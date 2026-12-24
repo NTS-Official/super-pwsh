@@ -65,7 +65,8 @@ try {
     $specFile = Join-Path $root 'examples/teamctl.json'
     Register-SuperPwshSpec -Path $specFile
     $names=@(Get-SuperPwshSpec | Where-Object Enabled | ForEach-Object Name)
-    Check (($names -join ',') -eq 'agy,git,teamctl') 'Active spec list'
+    $builtInCount = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/SuperPwsh/Specs') -Filter *.json).Count
+    Check ($names.Count -eq $builtInCount+1 -and 'agy' -in $names -and 'git' -in $names -and 'teamctl' -in $names) 'Active spec list'
     $custom=@{version=1;name='git';subcommands=@(@{name='company';argument='path';showPathsOnEmpty=$false})}
     $rejected=$false; try { Register-SuperPwshSpec -Spec $custom } catch { $rejected=$true }; Check $rejected 'Unforced built-in override'
     Register-SuperPwshSpec -Spec $custom -Force
@@ -75,7 +76,7 @@ try {
     }
     $ps=[powershell]::Create(); try {
         $names=$ps.AddScript('param($p) Import-Module $p; Get-SuperPwshSpec | ForEach-Object Source').AddArgument($manifest).Invoke()
-        Check (-not $ps.HadErrors -and ($names -join ',') -eq 'BuiltIn,BuiltIn') 'Spec registry leaked to another runspace'
+        Check (-not $ps.HadErrors -and $names.Count -eq $builtInCount -and !@($names | Where-Object { $_ -ne 'BuiltIn' }).Count) 'Spec registry leaked to another runspace'
     } finally { $ps.Dispose() }
     Set-SuperPwshOption @{BuiltInSpecs=@('agy')}; Unregister-SuperPwshSpec git
     Check (-not (Get-SuperPwshSpec | Where-Object Name -eq git).Enabled) 'Removal did not restore configured built-in policy'

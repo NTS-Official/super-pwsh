@@ -1,0 +1,434 @@
+{
+  "version": 1,
+  "name": "claude",
+  "description": "Anthropic Claude Code",
+  "aliases": ["claude.cmd", "claude.ps1"],
+  "argument": "native",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"], "global": true },
+    { "name": "--print", "description": "输出本次回复后退出", "aliases": ["-p"] },
+    { "name": "--continue", "description": "继续当前目录中最近的会话", "aliases": ["-c"] },
+    { "name": "--resume", "description": "按名称或会话 ID 继续会话", "aliases": ["-r"] },
+    { "name": "--fork-session", "description": "分叉会话继续" },
+    { "name": "--worktree", "description": "在独立 worktree 中启动", "aliases": ["-w"] },
+    { "name": "--no-session-persistence", "description": "停用会话持久化" },
+    { "name": "--output-format", "description": "选择非交互式输出格式", "choices": ["text", "json", "stream-json"] },
+    { "name": "--input-format", "description": "选择非交互式输入格式", "choices": ["text", "stream-json"] },
+    { "name": "--json-schema", "description": "指定结构化输出的 JSON Schema", "value": "text" },
+    { "name": "--max-budget-usd", "description": "限制 API 费用", "value": "text" },
+    { "name": "--debug", "description": "启用调试日志", "aliases": ["-d"] },
+    { "name": "--debug-file", "description": "指定调试日志路径", "value": "path" },
+    { "name": "--verbose", "description": "输出详细信息" },
+    { "name": "--ide", "description": "连接 IDE" },
+    { "name": "--agent", "description": "指定会话代理", "value": "text" },
+    { "name": "--agents", "description": "定义自定义代理", "value": "text" },
+    { "name": "--model", "description": "指定模型", "value": "text" },
+    { "name": "--effort", "description": "设置推理强度", "value": "text" },
+    { "name": "--fallback-model", "description": "指定备用模型", "value": "text" },
+    { "name": "--permission-mode", "description": "选择权限模式", "choices": ["acceptEdits", "auto", "bypassPermissions", "manual", "dontAsk", "plan", "default"] },
+    { "name": "--permission-prompts", "description": "指定权限提示处理方", "choices": ["host", "none"] },
+    { "name": "--restricted", "description": "在受限模式下启动" },
+    { "name": "--allowedTools", "description": "指定允许的工具", "value": "text", "aliases": ["--allowed-tools"] },
+    { "name": "--disallowedTools", "description": "指定禁止的工具", "value": "text", "aliases": ["--disallowed-tools"] },
+    { "name": "--tools", "description": "指定可用的内置工具", "value": "text" },
+    { "name": "--add-dir", "description": "增加工作目录", "value": "path" },
+    { "name": "--settings", "description": "加载设置文件或 JSON", "value": "path" },
+    { "name": "--mcp-config", "description": "加载 MCP 配置文件或 JSON", "value": "path" },
+    { "name": "--plugin-dir", "description": "加载插件目录或 ZIP 文件", "value": "path" },
+    { "name": "--strict-mcp-config", "description": "仅使用显式指定的 MCP 配置" },
+    { "name": "--plugin-url", "description": "用 URL 指定插件", "value": "text" },
+    { "name": "--setting-sources", "description": "选择设置来源", "choices": ["user", "project", "local"] },
+    { "name": "--system-prompt", "description": "指定系统提示词", "value": "text" },
+    { "name": "--append-system-prompt", "description": "追加系统提示词", "value": "text" },
+    { "name": "--system-prompt-snapshot", "description": "控制系统提示词快照", "choices": ["on", "off"] },
+    { "name": "--name", "description": "给会话命名", "value": "text", "aliases": ["-n"] },
+    { "name": "--session-id", "description": "指定会话 UUID", "value": "text" },
+    { "name": "--include-partial-messages", "description": "在流式输出中包含部分消息" },
+    { "name": "--include-hook-events", "description": "包含 Hook 生命周期事件" },
+    { "name": "--replay-user-messages", "description": "回显标准输入消息" },
+    { "name": "--disable-slash-commands", "description": "停用斜杠命令" },
+    { "name": "--background", "description": "在后台启动会话", "aliases": ["--bg"] },
+    { "name": "--bare", "description": "以精简模式启动" },
+    { "name": "--chrome", "description": "启用 Chrome 集成" },
+    { "name": "--no-chrome", "description": "停用 Chrome 集成" },
+    { "name": "--safe-mode", "description": "在安全模式下启动" },
+    { "name": "--desktop", "description": "在 Claude 桌面应用中打开" },
+    { "name": "--from-pr", "description": "继续关联到 PR 的会话" },
+    { "name": "--remote-control", "description": "开启远程控制" },
+    { "name": "--tmux", "description": "在 tmux 中运行 worktree" },
+    { "name": "--version", "description": "显示版本", "aliases": ["-v"] }
+  ],
+  "subcommands": [
+    {
+      "name": "mcp",
+      "description": "配置和管理 MCP 服务",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "添加 MCP 服务",
+          "argument": "native",
+          "options": [
+            { "name": "--transport", "description": "选择 MCP 传输方式", "choices": ["stdio", "sse", "http"], "aliases": ["-t"] },
+            { "name": "--scope", "description": "选择配置作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--env", "description": "传入环境变量", "value": "text", "aliases": ["-e"] },
+            { "name": "--header", "description": "传入请求头", "value": "text", "aliases": ["-H"] },
+            { "name": "--callback-port", "description": "指定 OAuth 回调端口", "value": "text" },
+            { "name": "--client-id", "description": "指定 OAuth 客户端 ID", "value": "text" },
+            { "name": "--client-secret", "description": "提示输入 OAuth 客户端密钥" }
+          ]
+        },
+        {
+          "name": "add-json",
+          "description": "用 JSON 添加 MCP 服务",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--client-secret", "description": "提示输入 OAuth 密钥" }
+          ]
+        },
+        {
+          "name": "add-from-claude-desktop",
+          "description": "导入 Claude Desktop 的 MCP 配置",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "查看 MCP 服务",
+          "argument": "native"
+        },
+        {
+          "name": "remove",
+          "description": "移除 MCP 服务",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出 MCP 服务",
+          "argument": "native"
+        },
+        {
+          "name": "login",
+          "description": "授权 MCP 服务",
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "清除 MCP 服务 OAuth 授权",
+          "argument": "native"
+        },
+        {
+          "name": "reset-project-choices",
+          "description": "重置项目 MCP 服务的授权选择",
+          "argument": "native"
+        },
+        {
+          "name": "serve",
+          "description": "运行 Claude Code MCP 服务",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "description": "管理 Claude Code 插件",
+      "argument": "native",
+      "aliases": ["plugins"],
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装插件",
+          "argument": "native",
+          "aliases": ["i"],
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--json", "description": "以 JSON 输出" },
+            { "name": "--yes", "description": "确认显示的安装命令", "aliases": ["-y"] },
+            { "name": "--marketplace", "description": "指定市场来源", "value": "path" },
+            { "name": "--config", "description": "设置插件配置项", "value": "text" }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "卸载插件",
+          "argument": "native",
+          "aliases": ["remove"],
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "创建插件骨架",
+          "argument": "native",
+          "aliases": ["new"]
+        },
+        {
+          "name": "prune",
+          "description": "移除不再使用的自动依赖",
+          "argument": "native",
+          "aliases": ["autoremove"]
+        },
+        {
+          "name": "marketplace",
+          "description": "管理插件市场",
+          "argument": "native",
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "添加市场",
+              "argument": "native",
+              "positionals": [
+                { "value": "path" }
+              ]
+            },
+            {
+              "name": "remove",
+              "description": "移除市场",
+              "argument": "native",
+              "aliases": ["rm"]
+            },
+            {
+              "name": "list",
+              "description": "列出市场",
+              "argument": "native",
+              "options": [
+                { "name": "--json", "description": "以 JSON 输出" }
+              ]
+            },
+            {
+              "name": "update",
+              "description": "更新市场目录",
+              "argument": "native"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出已安装的插件",
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出" },
+            { "name": "--available", "description": "显示可用插件" }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "更新插件",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--json", "description": "以 JSON 输出" },
+            { "name": "--yes", "description": "确认显示的安装命令", "aliases": ["-y"] }
+          ]
+        },
+        {
+          "name": "enable",
+          "description": "启用插件",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "disable",
+          "description": "停用插件",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "configure",
+          "description": "查看或写入插件设置",
+          "argument": "native",
+          "options": [
+            { "name": "--values-stdin", "description": "从标准输入读取配置" }
+          ]
+        },
+        {
+          "name": "validate",
+          "description": "验证插件或市场清单",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        },
+        {
+          "name": "details",
+          "description": "查看插件详情",
+          "argument": "native"
+        },
+        {
+          "name": "eval",
+          "description": "运行插件评估",
+          "argument": "native"
+        },
+        {
+          "name": "tag",
+          "description": "为插件版本创建 Git 标签",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        },
+        {
+          "name": "test",
+          "description": "运行插件测试",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        },
+        {
+          "name": "restore-set-aside",
+          "description": "恢复插件的保留配置",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "description": "管理登录",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "login",
+          "description": "登录 Claude Code",
+          "argument": "native",
+          "options": [
+            { "name": "--console", "description": "通过 Anthropic Console 登录" },
+            { "name": "--claudeai", "description": "通过 Claude 订阅登录" },
+            { "name": "--sso", "description": "使用单点登录" },
+            { "name": "--email", "description": "预填登录邮箱", "value": "text" }
+          ]
+        },
+        {
+          "name": "status",
+          "description": "查看当前登录状态",
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出" },
+            { "name": "--text", "description": "以文本输出" }
+          ]
+        },
+        {
+          "name": "logout",
+          "description": "退出登录",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "stop",
+      "description": "停止后台会话",
+      "argument": "native",
+      "aliases": ["kill"]
+    },
+    {
+      "name": "update",
+      "description": "更新 Claude Code",
+      "argument": "native",
+      "aliases": ["upgrade"]
+    },
+    {
+      "name": "agents",
+      "description": "查看后台代理",
+      "argument": "native",
+      "options": [
+        { "name": "--all", "description": "包含其他项目" },
+        { "name": "--cwd", "description": "指定工作目录", "value": "path" },
+        { "name": "--json", "description": "以 JSON 输出" },
+        { "name": "--add-dir", "description": "增加工作目录", "value": "path" },
+        { "name": "--model", "description": "指定模型", "value": "text" },
+        { "name": "--permission-mode", "description": "选择权限模式", "choices": ["acceptEdits", "auto", "bypassPermissions", "manual", "dontAsk", "plan", "default"] },
+        { "name": "--settings", "description": "加载设置文件或 JSON", "value": "path" },
+        { "name": "--plugin-dir", "description": "加载插件目录或 ZIP 文件", "value": "path" },
+        { "name": "--mcp-config", "description": "加载 MCP 配置文件或 JSON", "value": "path" },
+        { "name": "--effort", "description": "设置推理强度", "value": "text" }
+      ]
+    },
+    {
+      "name": "attach",
+      "description": "连接后台会话",
+      "argument": "native"
+    },
+    {
+      "name": "logs",
+      "description": "查看后台会话的终端日志",
+      "argument": "native"
+    },
+    {
+      "name": "rm",
+      "description": "移除已停止的后台会话",
+      "argument": "native"
+    },
+    {
+      "name": "doctor",
+      "description": "检查 Claude Code 安装",
+      "argument": "native"
+    },
+    {
+      "name": "gateway",
+      "description": "运行企业网关",
+      "argument": "native",
+      "options": [
+        { "name": "--config", "description": "指定网关配置文件", "value": "path" }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "安装 Claude Code",
+      "argument": "native",
+      "positionals": [
+        { "choices": ["stable", "latest"], "description": "安装渠道" }
+      ],
+      "options": [
+        { "name": "--force", "description": "强制安装" }
+      ]
+    },
+    {
+      "name": "import",
+      "description": "导入其他代理配置",
+      "argument": "native",
+      "options": [
+        { "name": "--dry-run", "description": "预览导入项" },
+        { "name": "--yes", "description": "确认导入" }
+      ]
+    },
+    {
+      "name": "purge",
+      "description": "清理指定项目的本机 Claude Code 数据",
+      "argument": "native",
+      "positionals": [
+        { "value": "path" }
+      ]
+    },
+    {
+      "name": "respawn",
+      "description": "重启后台会话",
+      "argument": "native"
+    },
+    {
+      "name": "setup-token",
+      "description": "初始化长期认证令牌",
+      "argument": "native"
+    },
+    {
+      "name": "ultrareview",
+      "description": "在云端多代理审查当前分支",
+      "argument": "native"
+    },
+    {
+      "name": "auto-mode",
+      "description": "查看或重置自动模式配置",
+      "argument": "native"
+    }
+  ]
+}

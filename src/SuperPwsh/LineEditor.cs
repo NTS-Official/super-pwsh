@@ -3,7 +3,7 @@ using System.Management.Automation;
 namespace SuperPwsh;
 
 // Owned by the input thread. Navigation changes the preview, not the edit revision.
-internal sealed class LineEditor(HistoryStore history, ITextClipboard? clipboard = null, EditorOptions? options = null,
+internal sealed partial class LineEditor(HistoryStore history, ITextClipboard? clipboard = null, EditorOptions? options = null,
                                  FastCompletion? fast = null, ICompletionObserver? observer = null)
 {
     public LineBuffer Buffer { get; } = new();
@@ -40,6 +40,9 @@ internal sealed class LineEditor(HistoryStore history, ITextClipboard? clipboard
 
     private void Invalidate(bool request)
     {
+        if (ActionState != ActionMode.Closed) Menu.Hide();
+        ActionState = ActionMode.Closed;
+        RenameText = "";
         _acceptSuggestions = request;
         Dismissed = Expanded = TipVisible = false;
         _revision++;
@@ -104,7 +107,7 @@ internal sealed class LineEditor(HistoryStore history, ITextClipboard? clipboard
 
     private void Preview(bool confirm = false)
     {
-        if (!_options.LiveInsertOnNavigate && !confirm) return;
+        if (!_options.LiveInsertOnNavigate && !confirm && ActionState != ActionMode.Preview) return;
         if (!Menu.HasSelection || (Menu.Mode == MenuMode.CompletionGrid && !CurrentGrid))
             return;
         _origin ??= Buffer.Capture();
@@ -127,11 +130,13 @@ internal sealed class LineEditor(HistoryStore history, ITextClipboard? clipboard
         Menu.ClearSelection();
     }
 
+    internal bool EnterRunsSelection => ActionState == ActionMode.Closed && (_options.EnterBehaviorWhenSelected == EnterBehavior.ConfirmAndExecute ||
+        (_options.EnterBehaviorWhenSelected == EnterBehavior.ExecuteHistoryOnly && (Menu.Mode == MenuMode.HistoryList || Menu.GetSelectedCompletion()?.ResultType == CompletionResultType.History)));
+
     private void Confirm(bool enter = false)
     {
         if (!Menu.HasSelection || (Menu.Mode == MenuMode.CompletionGrid && !CurrentGrid)) { UndoPreview(); return; }
-        bool execute = enter && (_options.EnterBehaviorWhenSelected == EnterBehavior.ConfirmAndExecute ||
-            (_options.EnterBehaviorWhenSelected == EnterBehavior.ExecuteHistoryOnly && (Menu.Mode == MenuMode.HistoryList || Menu.GetSelectedCompletion()?.ResultType == CompletionResultType.History)));
+        bool execute = enter && EnterRunsSelection;
         if (!_options.LiveInsertOnNavigate) Preview(confirm: true);
         if (_origin is { } state && state.Text != Buffer.Text) _journal.Record(state);
         _origin = null;
@@ -254,6 +259,12 @@ internal sealed class LineEditor(HistoryStore history, ITextClipboard? clipboard
 
     internal void Paste(string? text, PasteTarget? beforeEscape = null)
     {
+        if (ActionState == ActionMode.TypingName)
+        {
+            AppendName(text);
+            return;
+        }
+        if (ActionState != ActionMode.Closed) { CloseActions(); beforeEscape = null; }
         _journal.BreakTyping();
         _highSurrogate = '\0';
         if (string.IsNullOrEmpty(text)) return;
@@ -308,9 +319,16 @@ internal sealed class LineEditor(HistoryStore history, ITextClipboard? clipboard
 
     private void Dispatch(KeyEventRecord key)
     {
+        if (!key.Alt && !key.Shift && (key.UnicodeChar == '\x1c' ||
+            key.Ctrl && (key.wVirtualKeyCode == 0xDC || key.UnicodeChar == '\\')))
+        {
+            _options.ShowHints = !_options.ShowHints;
+            return;
+        }
         key = _options.Bindings.Resolve(key);
         ushort vk = key.wVirtualKeyCode;
         bool ctrl = key.Ctrl && !key.Alt, shift = key.Shift;
+        if (ActionKey(key)) return;
         if (vk == 0x70 && !key.Alt && !ctrl)
         {
             Expanded = !Expanded;

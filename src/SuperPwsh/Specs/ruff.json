@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "name": "ruff",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "aliases": ["-V"] },
+    { "name": "--verbose", "description": "显示详细输出", "aliases": ["-v"] },
+    { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+    { "name": "--silent", "aliases": ["-s"] },
+    { "name": "--isolated" },
+    { "name": "--config", "description": "指定配置文件或目录", "value": "path" },
+    { "name": "--color", "description": "控制彩色输出", "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "check",
+      "options": [
+        { "name": "--fix" },
+        { "name": "--no-fix" },
+        { "name": "--unsafe-fixes" },
+        { "name": "--no-unsafe-fixes" },
+        { "name": "--show-fixes" },
+        { "name": "--diff" },
+        { "name": "--watch", "aliases": ["-w"] },
+        { "name": "--fix-only" },
+        { "name": "--ignore-noqa" },
+        { "name": "--preview" },
+        { "name": "--no-preview" },
+        { "name": "--statistics" },
+        { "name": "--show-files" },
+        { "name": "--show-settings" },
+        { "name": "--no-cache", "description": "禁用缓存", "aliases": ["-n"] },
+        { "name": "--exit-zero" },
+        { "name": "--exit-non-zero-on-fix" },
+        { "name": "--respect-gitignore" },
+        { "name": "--no-respect-gitignore" },
+        { "name": "--force-exclude" },
+        { "name": "--output-format", "choices": ["concise", "full", "json", "json-lines", "junit", "grouped", "github", "gitlab", "pylint", "rdjson", "azure", "sarif"] },
+        { "name": "--output-file", "description": "指定输出文件", "value": "path", "aliases": ["-o"] },
+        { "name": "--target-version", "value": "text" },
+        { "name": "--extension", "value": "text" },
+        { "name": "--select", "value": "text" },
+        { "name": "--ignore", "value": "text" },
+        { "name": "--extend-select", "value": "text" },
+        { "name": "--per-file-ignores", "value": "text" },
+        { "name": "--extend-per-file-ignores", "value": "text" },
+        { "name": "--fixable", "value": "text" },
+        { "name": "--unfixable", "value": "text" },
+        { "name": "--exclude", "value": "text" },
+        { "name": "--extend-exclude", "value": "text" },
+        { "name": "--line-length", "value": "text" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--stdin-filename", "value": "path" }
+      ]
+    },
+    {
+      "name": "format",
+      "options": [
+        { "name": "--check", "description": "只检查" },
+        { "name": "--diff" },
+        { "name": "--preview" },
+        { "name": "--no-preview" },
+        { "name": "--no-cache", "description": "禁用缓存", "aliases": ["-n"] },
+        { "name": "--exit-non-zero-on-format" },
+        { "name": "--respect-gitignore" },
+        { "name": "--no-respect-gitignore" },
+        { "name": "--force-exclude" },
+        { "name": "--extension", "value": "text" },
+        { "name": "--target-version", "value": "text" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--stdin-filename", "value": "path" },
+        { "name": "--exclude", "value": "text" },
+        { "name": "--extend-exclude", "value": "text" },
+        { "name": "--line-length", "value": "text" },
+        { "name": "--range", "value": "text" }
+      ]
+    },
+    {
+      "name": "rule",
+      "options": [
+        { "name": "--all", "description": "包含所有项" },
+        { "name": "--output-format", "choices": ["text", "json"] }
+      ]
+    },
+    {
+      "name": "config",
+      "options": [
+        { "name": "--output-format", "choices": ["text", "json"] }
+      ]
+    },
+    {
+      "name": "linter",
+      "options": [
+        { "name": "--output-format", "choices": ["text", "json"] }
+      ]
+    },
+    { "name": "clean" },
+    { "name": "server" },
+    {
+      "name": "version",
+      "options": [
+        { "name": "--output-format", "choices": ["text", "json"] }
+      ]
+    }
+  ],
+  "description": "检查和格式化 Python 代码"
+}

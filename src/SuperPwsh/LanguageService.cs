@@ -7,12 +7,18 @@ namespace SuperPwsh;
 internal sealed class LanguageService : IDisposable
 {
     private sealed record Work(CompletionRequest Request, string Cwd, bool Tokens, bool Diagnostics, bool Tooltips,
-        Action<Insights> Publish);
+        Action<Insights> Publish, EditIntent? Edit = null);
+    private abstract record EditIntent;
+    private sealed record FixSelection(int Start, int End) : EditIntent;
+    private sealed record RenameSymbol(string Name) : EditIntent;
 
     private abstract record Signal;
     private sealed record Changed : Signal;
     private sealed record Received(Session Session, JsonElement Message) : Signal;
     private sealed record Failed(Session Session, Exception Error) : Signal;
+    private sealed record DiagnosticsDeadline(Session Session, Work Work) : Signal;
+
+    private enum ActionStage { None, AwaitingDiagnostics, Fixes, Formatting, Rename, Complete }
 
     private sealed class Session(LanguageConnection connection, string cwd, long generation) : IDisposable
     {
@@ -27,14 +33,26 @@ internal sealed class LanguageService : IDisposable
         internal LanguageDocument? Document { get; set; }
         internal Work? Active { get; set; }
         internal Insights? Snapshot { get; set; }
+        internal JsonElement RawDiagnostics { get; set; }
+        internal ActionStage Stage { get; set; }
+        internal List<CompletionItem> Edits { get; } = [];
+        internal CancellationTokenSource? DiagnosticsWait { get; set; }
         internal CancellationTokenSource Startup { get; } = new();
 
         public void Dispose()
         {
+            CancelDiagnosticsWait();
             Startup.Cancel();
             Startup.Dispose();
             Pending.Clear();
             Connection.Dispose();
+        }
+
+        internal void CancelDiagnosticsWait()
+        {
+            DiagnosticsWait?.Cancel();
+            DiagnosticsWait?.Dispose();
+            DiagnosticsWait = null;
         }
     }
 
@@ -61,13 +79,23 @@ internal sealed class LanguageService : IDisposable
     internal string Status => Volatile.Read(ref _status);
 
     internal void Update(CompletionRequest request, string cwd, EditorOptions options, Action<Insights> publish)
+        => QueueWork(new Work(request, cwd, options.SemanticHighlighting, options.Diagnostics, options.ShowTooltips, publish));
+
+    internal void RequestActions(CompletionRequest request, string cwd, EditorOptions options, int start, int end, Action<Insights> publish)
+        => QueueWork(new Work(request, cwd, options.SemanticHighlighting, options.Diagnostics, options.ShowTooltips, publish,
+            new FixSelection(Math.Clamp(start, 0, request.Text.Length), Math.Clamp(end, 0, request.Text.Length))));
+
+    internal void RequestRename(CompletionRequest request, string cwd, EditorOptions options, string newName, Action<Insights> publish)
+        => QueueWork(new Work(request, cwd, options.SemanticHighlighting, options.Diagnostics, options.ShowTooltips, publish,
+            new RenameSymbol(newName)));
+
+    private void QueueWork(Work work)
     {
         lock (_gate)
         {
             if (_disposed) return;
-            Volatile.Write(ref _latest, new Work(request, cwd, options.SemanticHighlighting, options.Diagnostics,
-                options.ShowTooltips, publish));
-            _cwd = cwd;
+            Volatile.Write(ref _latest, work);
+            _cwd = work.Cwd;
             QueueChange();
         }
     }
@@ -148,6 +176,10 @@ internal sealed class LanguageService : IDisposable
                         case Received received when ReferenceEquals(received.Session, session):
                             await Receive(received.Session, received.Message, stop).ConfigureAwait(false);
                             break;
+                        case DiagnosticsDeadline timeout when ReferenceEquals(timeout.Session, session)
+                            && ReferenceEquals(timeout.Work, session.Active) && session.Stage == ActionStage.AwaitingDiagnostics:
+                            await SendFixes(session, stop).ConfigureAwait(false);
+                            break;
 
                         case Failed failure when ReferenceEquals(failure.Session, session):
                             throw failure.Error;
@@ -192,11 +224,14 @@ internal sealed class LanguageService : IDisposable
             capabilities = new
             {
                 general = new { positionEncodings = new[] { "utf-16" } },
+                workspace = new { configuration = true, workspaceEdit = new { documentChanges = true } },
                 textDocument = new
                 {
                     completion = new { completionItem = new { snippetSupport = false, documentationFormat = new[] { "plaintext" } } },
                     hover = new { contentFormat = new[] { "plaintext" } },
                     signatureHelp = new { signatureInformation = new { documentationFormat = new[] { "plaintext" } } },
+                    codeAction = new { codeActionLiteralSupport = new { codeActionKind = new { valueSet = new[] { "quickfix", "refactor" } } } },
+                    rename = new { prepareSupport = false },
                     semanticTokens = new
                     {
                         requests = new { full = true }, formats = new[] { "relative" },
@@ -220,14 +255,19 @@ internal sealed class LanguageService : IDisposable
         foreach (int id in session.Pending.Keys)
             await Notify(session, "$/cancelRequest", new { id }, stop).ConfigureAwait(false);
         session.Pending.Clear();
+        session.CancelDiagnosticsWait();
+        session.Stage = ActionStage.None;
+        session.Edits.Clear();
 
         bool hasText = work is not null && !string.IsNullOrWhiteSpace(work.Request.Text);
+        bool analyze = work is not null && (work.Diagnostics || work.Edit is FixSelection);
         bool sameDocument = hasText && session.Document is not null && session.Document.Text == work!.Request.Text
-            && session.DiagnosticsEnabled == work.Diagnostics;
+            && session.DiagnosticsEnabled == analyze;
         if (!sameDocument && session.Document is { } previous)
         {
             await Notify(session, "textDocument/didClose", new { textDocument = new { uri = previous.Uri } }, stop).ConfigureAwait(false);
             session.Document = null;
+            session.RawDiagnostics = default;
         }
 
         Insights? previousSnapshot = sameDocument ? session.Snapshot : null;
@@ -235,13 +275,13 @@ internal sealed class LanguageService : IDisposable
         session.Snapshot = null;
         if (!hasText || work is null || !ReferenceEquals(work, Volatile.Read(ref _latest))) return;
 
-        if (session.DiagnosticsEnabled != work.Diagnostics)
+        if (session.DiagnosticsEnabled != analyze)
         {
             await Notify(session, "workspace/didChangeConfiguration", new
             {
-                settings = new { powershell = new { analyzeOpenDocumentsOnly = true, scriptAnalysis = new { enable = work.Diagnostics } } }
+                settings = new { powershell = new { analyzeOpenDocumentsOnly = true, scriptAnalysis = new { enable = analyze } } }
             }, stop).ConfigureAwait(false);
-            session.DiagnosticsEnabled = work.Diagnostics;
+            session.DiagnosticsEnabled = analyze;
         }
         if (session.Document is null)
         {
@@ -258,6 +298,11 @@ internal sealed class LanguageService : IDisposable
         session.Snapshot = new Insights(work.Request.Text, work.Request.Cursor, work.Request.Revision,
             work.Tokens ? previousSnapshot?.Tokens ?? [] : [], work.Diagnostics ? previousSnapshot?.Diagnostics ?? [] : [],
             "", "", null);
+        if (work.Edit is not null)
+        {
+            await BeginActions(session, work, stop).ConfigureAwait(false);
+            return;
+        }
         if (previousSnapshot is not null) Publish(session);
 
         var textDocument = new { uri = document.Uri };
@@ -283,19 +328,35 @@ internal sealed class LanguageService : IDisposable
         JsonElement parameters = message.Field("params");
         if (method.Length != 0 && id.ValueKind is JsonValueKind.String or JsonValueKind.Number)
         {
-            await session.Connection.Send(new { jsonrpc = "2.0", id, error = new { code = -32601, message = "Method not found." } },
-                stop).ConfigureAwait(false);
+            if (method == "workspace/configuration")
+            {
+                var settings = parameters.Field("items").Elements().Select(item => item.Field("section").String() switch
+                {
+                    "powershell.rename" when session.Stage == ActionStage.Rename && session.Active?.Edit is RenameSymbol
+                        && ReferenceEquals(session.Active, Volatile.Read(ref _latest)) => new { acceptDisclaimer = true, createParameterAlias = false },
+                    _ => null
+                }).ToArray();
+                await session.Connection.Send(new { jsonrpc = "2.0", id, result = settings }, stop).ConfigureAwait(false);
+            }
+            else
+                await session.Connection.Send(new { jsonrpc = "2.0", id, error = new { code = -32601, message = "Method not found." } },
+                    stop).ConfigureAwait(false);
             return;
         }
 
         if (method == "textDocument/publishDiagnostics")
         {
-            if (session.Active is { Diagnostics: true } work && ReferenceEquals(work, Volatile.Read(ref _latest))
-                && session.Document is { } open && parameters.Field("uri").String() == open.Uri
-                && session.Snapshot is { } previous)
+            if (session.Document is { } open && parameters.Field("uri").String() == open.Uri)
             {
-                session.Snapshot = previous with { Diagnostics = LanguageResults.Diagnostics(parameters, open) };
-                Publish(session);
+                session.RawDiagnostics = parameters.Field("diagnostics");
+                if (session.Active is { } work && ReferenceEquals(work, Volatile.Read(ref _latest)) && session.Snapshot is { } previous)
+                {
+                    if (work.Diagnostics)
+                        session.Snapshot = previous with { Diagnostics = LanguageResults.Diagnostics(parameters, open) };
+                    if (session.Stage == ActionStage.AwaitingDiagnostics)
+                        await SendFixes(session, stop).ConfigureAwait(false);
+                    if (work.Edit is null) Publish(session);
+                }
             }
             return;
         }
@@ -307,7 +368,7 @@ internal sealed class LanguageService : IDisposable
             string error = failure.Field("message").String();
             if (request == "initialize") throw new InvalidDataException($"PowerShell Editor Services rejected initialization. {error}");
             Trace.TraceWarning("PowerShell Editor Services {0}: {1}", request, error);
-            return;
+            if (session.Active?.Edit is null) return;
         }
 
         JsonElement result = message.Field("result");
@@ -326,6 +387,11 @@ internal sealed class LanguageService : IDisposable
 
         if (session.Active is not { } active || !ReferenceEquals(active, Volatile.Read(ref _latest))
             || session.Document is not { } document || session.Snapshot is not { } snapshot) return;
+        if (active.Edit is not null)
+        {
+            await ReceiveActions(session, request, result, stop).ConfigureAwait(false);
+            return;
+        }
         session.Snapshot = request switch
         {
             "textDocument/semanticTokens/full" => snapshot with { Tokens = LanguageResults.Tokens(result, document, session.Legend) },
@@ -333,6 +399,96 @@ internal sealed class LanguageService : IDisposable
             "textDocument/signatureHelp" => snapshot with { Signature = LanguageResults.Signature(result) },
             "textDocument/completion" => snapshot with { Completion = LanguageResults.Completion(result, document, active.Request) },
             _ => snapshot
+        };
+        Publish(session);
+    }
+
+    private async Task BeginActions(Session session, Work work, CancellationToken stop)
+    {
+        LanguageDocument document = session.Document!;
+        if (work.Edit is RenameSymbol rename)
+        {
+            session.Stage = ActionStage.Rename;
+            await Request(session, "textDocument/rename", new
+            {
+                textDocument = new { uri = document.Uri },
+                position = document.Position(Math.Clamp(work.Request.Cursor, 0, document.Text.Length)),
+                newName = rename.Name
+            }, stop).ConfigureAwait(false);
+            return;
+        }
+
+        if (session.RawDiagnostics.ValueKind == JsonValueKind.Array)
+        {
+            await SendFixes(session, stop).ConfigureAwait(false);
+            return;
+        }
+
+        session.Stage = ActionStage.AwaitingDiagnostics;
+        session.DiagnosticsWait = CancellationTokenSource.CreateLinkedTokenSource(stop);
+        _ = Task.Delay(TimeSpan.FromSeconds(3), session.DiagnosticsWait.Token).ContinueWith(
+            _ => _signals.Writer.TryWrite(new DiagnosticsDeadline(session, work)), CancellationToken.None,
+            TaskContinuationOptions.OnlyOnRanToCompletion, TaskScheduler.Default);
+    }
+
+    private async Task SendFixes(Session session, CancellationToken stop)
+    {
+        if (session.Active is not { Edit: FixSelection selection } work
+            || !ReferenceEquals(work, Volatile.Read(ref _latest))) return;
+        session.CancelDiagnosticsWait();
+
+        LanguageDocument document = session.Document!;
+        int first = Math.Min(selection.Start, selection.End);
+        int last = Math.Max(selection.Start, selection.End);
+        if (first == last)
+        {
+            while (first > 0 && document.Text[first - 1] is not ('\n' or '\r')) first--;
+            while (last < document.Text.Length && document.Text[last] is not ('\n' or '\r')) last++;
+        }
+        JsonElement[] diagnostics = session.RawDiagnostics.Elements()
+            .Where(item => document.Range(item.Field("range")) is { } range
+                && range.Start <= last && range.Start + range.Length >= first)
+            .Take(128).ToArray();
+        session.Stage = ActionStage.Fixes;
+        await Request(session, "textDocument/codeAction", new
+        {
+            textDocument = new { uri = document.Uri },
+            range = new { start = document.Position(first), end = document.Position(last) },
+            context = new { diagnostics, triggerKind = 1 }
+        }, stop).ConfigureAwait(false);
+    }
+
+    private async Task ReceiveActions(Session session, string method, JsonElement result, CancellationToken stop)
+    {
+        LanguageDocument document = session.Document!;
+        if (session.Stage == ActionStage.Fixes && method == "textDocument/codeAction")
+        {
+            session.Edits.AddRange(LanguageActions.CodeActions(result, document));
+            session.Stage = ActionStage.Formatting;
+            await Request(session, "textDocument/formatting", new
+            {
+                textDocument = new { uri = document.Uri },
+                options = new { tabSize = 4, insertSpaces = true }
+            }, stop).ConfigureAwait(false);
+            return;
+        }
+
+        if (session.Stage == ActionStage.Formatting && method == "textDocument/formatting")
+        {
+            if (LanguageActions.Format(result, document) is { } format) session.Edits.Add(format);
+        }
+        else if (session.Stage == ActionStage.Rename && method == "textDocument/rename" && session.Active?.Edit is RenameSymbol rename)
+        {
+            if (LanguageActions.Rename(result, document, rename.Name) is { } edit) session.Edits.Add(edit);
+        }
+        else return;
+
+        session.Stage = ActionStage.Complete;
+        CompletionRequest request = session.Active!.Request;
+        session.Snapshot = session.Snapshot! with
+        {
+            Actions = new CompletionSnapshot(request.Revision, request.Text, request.Cursor, 0, request.Text.Length,
+                session.Edits.DistinctBy(item => item.CompletionText, StringComparer.Ordinal).ToArray())
         };
         Publish(session);
     }

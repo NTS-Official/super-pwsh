@@ -35,6 +35,8 @@ internal static class TipPanel
         string candidate = selected?.ToolTip.Trim() ?? string.Empty;
         if (selected != null && (candidate == selected.ListItemText.Trim() || candidate == selected.CompletionText.Trim()))
             candidate = string.Empty;
+        if (!options.ShowTooltips && hints.Expanded && hints.Signature.Length > 0)
+            sections.Add((hints.Signature, options.Palette["Signature"]));
         if (options.ShowTooltips)
         {
             if (candidate.Length > 0) sections.Add((candidate, options.Palette["Tooltip"]));

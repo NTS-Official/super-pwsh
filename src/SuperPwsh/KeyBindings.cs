@@ -7,13 +7,14 @@ internal sealed class KeyBindings
     private const uint C = ConsoleModeScope.LeftCtrlPressed, S = ConsoleModeScope.ShiftPressed, A = ConsoleModeScope.LeftAltPressed;
     private static readonly Dictionary<string, int> Named = new(StringComparer.OrdinalIgnoreCase) {
         ["Enter"] = 13, ["Tab"] = 9, ["Escape"] = 27, ["Backspace"] = 8, ["Delete"] = 46,
-        ["Space"] = 32, ["F1"] = 112, ["PageUp"] = 33, ["PageDown"] = 34,
+        ["Space"] = 32, ["F1"] = 112, ["F2"] = 113, ["F3"] = 114, ["."] = 190, ["PageUp"] = 33, ["PageDown"] = 34,
         ["Left"] = 37, ["Up"] = 38, ["Right"] = 39, ["Down"] = 40, ["Home"] = 36, ["End"] = 35
     };
     private static readonly Dictionary<string, (int Vk, uint Mod)> Actions = new(StringComparer.OrdinalIgnoreCase) {
         ["Ignore"]=(0,0), ["AcceptLine"]=(13,0), ["Complete"]=(9,0), ["PreviousCompletion"]=(9,S), ["Escape"]=(27,0),
         ["History"]=('R',C), ["Up"]=(38,0), ["Down"]=(40,0), ["Left"]=(37,0), ["Right"]=(39,0),
         ["Help"]=(112,0), ["Suggest"]=(32,C), ["PageUp"]=(33,0), ["PageDown"]=(34,0),
+        ["CodeActions"]=(113,0), ["Rename"]=(114,0),
         ["SelectLeft"]=(37,S), ["SelectRight"]=(39,S), ["SelectUp"]=(38,S), ["SelectDown"]=(40,S),
         ["WordLeft"]=(37,C), ["WordRight"]=(39,C), ["SelectWordLeft"]=(37,C|S), ["SelectWordRight"]=(39,C|S),
         ["Home"]=(36,0), ["End"]=(35,0), ["BufferStart"]=(36,C), ["BufferEnd"]=(35,C),
@@ -24,6 +25,8 @@ internal sealed class KeyBindings
     };
     internal static readonly KeyBindings Empty = new([]);
     private readonly Dictionary<(int, uint), (int Vk, uint Mod)> _map = [];
+    private readonly Dictionary<string, string> _labels = new(StringComparer.OrdinalIgnoreCase);
+    internal string? Label(string action) => _labels.GetValueOrDefault(action);
     internal bool HasCustom => _map.Count != 0;
     internal KeyBindings(Dictionary<string, string> map)
     {
@@ -46,7 +49,23 @@ internal sealed class KeyBindings
                 vk = last[0];
             }
             if (!_map.TryAdd((vk, mods), output)) throw new ArgumentException($"Duplicate chord '{key}'.");
+            _labels.TryAdd(action, LabelFor(vk, mods));
         }
+        foreach (var (action, chord) in Actions)
+            if (action != "Ignore" && !_map.ContainsKey(chord))
+                _labels.TryAdd(action, LabelFor(chord.Vk, chord.Mod));
+        if (!_map.ContainsKey((190,C))) _labels.TryAdd("CodeActions", "^.");
+    }
+
+    private static string LabelFor(int vk, uint mods)
+    {
+        string name = vk switch
+        {
+            27 => "Esc", 8 => "Bksp", 33 => "PgUp", 34 => "PgDn",
+            >= 'A' and <= 'Z' => ((char)vk).ToString(),
+            _ => Named.First(entry => entry.Value == vk).Key
+        };
+        return ((mods & A) != 0 ? "M-" : "") + ((mods & S) != 0 ? "S-" : "") + ((mods & C) != 0 ? "^" : "") + name;
     }
     // Legacy VT Alt+letter is ESC followed by a letter; only consume it as a chord when explicitly bound.
     internal bool TryVtAlt(char ch, out KeyEventRecord key)

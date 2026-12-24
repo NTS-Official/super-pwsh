@@ -20,7 +20,7 @@ $script:adapterInit = { param($Source, $Target, $Executable)
 
 # Decode stdout explicitly (a redirected Windows pwsh can otherwise use the OEM/ANSI
 # codepage and corrupt even the *syntax* of fd's UTF-8 script). Never mutate console CPs.
-function Invoke-AdapterExe([string]$Path, [string[]]$Vector, [string]$Cwd, [int]$Limit = 4194304, [hashtable]$EnvOverrides = @{}) {
+function Invoke-AdapterExe([string]$Path, [string[]]$Vector, [string]$Cwd, [int]$Limit = 4194304, [hashtable]$EnvOverrides = @{}, [switch]$HelpText) {
     $info = [Diagnostics.ProcessStartInfo]::new($Path)
     $info.UseShellExecute = $false; $info.CreateNoWindow = $true; $info.WorkingDirectory = $Cwd
     $info.RedirectStandardOutput = $info.RedirectStandardError = $info.RedirectStandardInput = $true
@@ -30,13 +30,18 @@ function Invoke-AdapterExe([string]$Path, [string[]]$Vector, [string]$Cwd, [int]
     $proc = [Diagnostics.Process]::new(); $proc.StartInfo = $info; $started = $false
     try {
         $started = $proc.Start(); $proc.StandardInput.Close()
-        $discard = $proc.StandardError.BaseStream.CopyToAsync([IO.Stream]::Null)
+        if ($HelpText) { $errors = [char[]]::new($Limit) }
+        $errorsTask = if ($HelpText) {
+            $proc.StandardError.ReadBlockAsync($errors,0,$errors.Length)
+        } else { $proc.StandardError.BaseStream.CopyToAsync([IO.Stream]::Null) }
         $text = [Text.StringBuilder]::new(); $buf = [char[]]::new(4096)
         while (($n = $proc.StandardOutput.Read($buf,0,$buf.Length)) -gt 0) {
             if ($text.Length + $n -gt $Limit) { throw 'Adapter output limit exceeded.' }
             $null = $text.Append($buf,0,$n)
         }
-        $proc.WaitForExit(); $discard.GetAwaiter().GetResult() | Out-Null
+        $proc.WaitForExit()
+        $errorCount = $errorsTask.GetAwaiter().GetResult()
+        if ($HelpText) { return $text.ToString() + [Environment]::NewLine + [string]::new($errors,0,$errorCount) }
         if ($proc.ExitCode -ne 0) { throw 'Adapter executable returned a failure.' }
         $text.ToString()
     } finally {
@@ -96,21 +101,25 @@ function Get-AdapterTableMatches($Key, [scriptblock]$Provider, [string]$Name, [C
     $cases[$scope] | Where-Object { $_.CompletionText.StartsWith($Prefix,[StringComparison]::OrdinalIgnoreCase) } | Sort-Object ListItemText
 }
 
-function Invoke-AdapterWorker {
+function Invoke-OfficialCompletion {
     param([string]$Name, [string]$Exe, [string]$Kind, [string[]]$Generator, [string]$Directory,
-          [string]$Line, [int]$Cursor, [string]$Word, [string[]]$Words)
+          [string]$Line, [int]$Cursor, [string]$Word, [string[]]$Words, [string]$ScriptPath)
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $false
     $VerbosePreference = $DebugPreference = $ProgressPreference = 'SilentlyContinue'
-    try { Set-Location -LiteralPath $Directory }
-    catch { return [pscustomobject]@{ Items=@(); NoFiles=$false; Error='query' } }
     $key = $Name + '|' + $Exe
     try {
+        if ($ScriptPath) {
+            $file = [IO.FileInfo]::new($ScriptPath)
+            if (!$file.Exists -or $file.Length -gt 4MB) { throw 'Invalid completion script.' }
+            $key += '|' + $file.LastWriteTimeUtc.Ticks
+        }
         if (!$script:adapterProviders.ContainsKey($key)) {
             $provider = $Kind
-            if ($Generator.Count) {
+            if ($Generator.Count -or $ScriptPath) {
                 # Only explicit, project-owned generator argv. Never execute user input or load a profile.
-                $source = Invoke-AdapterExe $Exe $Generator $Directory
+                $source = if ($ScriptPath) { [IO.File]::ReadAllText($ScriptPath) }
+                          else { Invoke-AdapterExe $Exe $Generator $Directory }
                 if (!$source) { throw 'Generator failed or returned unsupported output.' }
                 if ($Kind -eq 'Just' -and $source.Contains('JUST_COMPLETE') -and !$source.Contains('Register-ArgumentCompleter')) {
                     $provider = 'JustDynamic'
@@ -150,12 +159,6 @@ function Invoke-AdapterWorker {
         } else {
             $directive = 0
             switch ($provider) {
-                'Git' {
-                    if ($Words.Count -lt 2 -or $Words[0] -notin 'switch','checkout','merge','rebase','branch','diff','log','restore' -or $Words[-1].StartsWith('-')) {
-                        return [pscustomobject]@{ Items=@(); NoFiles=$false; Error='' }
-                    }
-                    $vector = @('for-each-ref','--count=2048','--format=%(refname:short)','refs/heads','refs/remotes')
-                }
                 'Dotnet' { $vector = @('complete','--position',"$Cursor",$Line) }
                 'WinGet' { $vector = @('complete',"--word=$Word",'--commandline',$Line,'--position',"$Cursor") }
                 'JustDynamic' {
@@ -188,8 +191,7 @@ function Invoke-AdapterWorker {
                 $value,$tip = $row -split "`t",2
                 if (!$value) { continue }; if (!$tip) { $tip = $value }
                 $insert = $value
-                if ($provider -eq 'Git' -and !$value.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { continue }
-                if ($provider -in 'Cobra','JustDynamic','Git') {
+                if ($provider -in 'Cobra','JustDynamic') {
                     if ($provider -eq 'Cobra') {
                         if ($flag -and $value.StartsWith($flag,[StringComparison]::OrdinalIgnoreCase)) { $value = $value.Substring($flag.Length) }
                         if (!$value.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)) { continue }
@@ -208,4 +210,47 @@ function Invoke-AdapterWorker {
         $stage = if ($script:adapterProviders.ContainsKey($key)) { 'query' } else { 'generator' }
         [pscustomobject]@{ Items=@(); NoFiles=$false; Error=$stage }
     }
+}
+
+function Invoke-AdapterWorker {
+    param([string]$Name, [string]$Exe, [string]$Kind, [string[]]$Generator, [string]$Directory,
+          [string]$Line, [int]$Cursor, [string]$Word, [string[]]$Words, [string]$ScriptPath, [bool]$ParseHelp)
+    $ErrorActionPreference = 'Stop'
+    $items = [Collections.Generic.List[object]]::new()
+    $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $noFiles = $false
+    $failure = ''
+    try {
+        Set-Location -LiteralPath $Directory
+        if ($Kind -in 'Git','Local' -or ($Name -eq 'docker' -and $Kind -eq 'Cobra')) {
+            try {
+                $values = @(Get-NativeValueCompletion -Name $Name -Exe $Exe -Directory $Directory -Words (@($Name) + $Words))
+            } catch {
+                $failure = 'query'
+                $values = @()
+            }
+            foreach ($match in $values) {
+                if ($seen.Add($match.CompletionText)) {
+                    $items.Add(@($match.CompletionText,$match.ListItemText,$match.ResultType.ToString(),$match.ToolTip))
+                }
+            }
+        }
+        if (!$items.Count -and $Kind -notin 'Git','Local','Help') {
+            $reply = Invoke-OfficialCompletion $Name $Exe $Kind $Generator $Directory $Line $Cursor $Word $Words $ScriptPath
+            $noFiles = $reply.NoFiles
+            $failure = $reply.Error
+            foreach ($row in $reply.Items) {
+                if ($seen.Add($row[0])) { $items.Add($row) }
+            }
+        }
+        if ($ParseHelp -and $Exe.EndsWith('.exe',[StringComparison]::OrdinalIgnoreCase)) {
+            foreach ($match in (Get-NativeHelpCompletion -Exe $Exe -Directory $Directory -Words $Words)) {
+                if ($seen.Add($match.CompletionText)) {
+                    $items.Add(@($match.CompletionText,$match.ListItemText,$match.ResultType.ToString(),$match.ToolTip))
+                }
+            }
+        }
+    } catch { $failure = 'query' }
+    if ($items.Count) { $failure = '' }
+    [pscustomobject]@{ Items=$items.ToArray(); NoFiles=$noFiles; Error=$failure }
 }

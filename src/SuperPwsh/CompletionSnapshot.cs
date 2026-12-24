@@ -37,6 +37,7 @@ internal sealed record CompletionItem(string CompletionText, string ListItemText
 internal sealed record CompletionSnapshot(long Revision, string InputText, int Cursor, int ReplacementIndex,
                                           int ReplacementLength, IReadOnlyList<CompletionItem> Items)
 {
+    internal bool IsCodeAction { get; init; }
     public bool Matches(long revision, string text, int cursor) => Revision == revision && Cursor == cursor
         && string.Equals(InputText, text, StringComparison.Ordinal);
     internal EditRange RangeOf(CompletionItem i) => i.Range ?? new EditRange(ReplacementIndex, ReplacementLength);

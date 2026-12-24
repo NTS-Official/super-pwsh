@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "netstat",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "-a" },
+    { "name": "-b" },
+    { "name": "-c" },
+    { "name": "-d" },
+    { "name": "-e" },
+    { "name": "-f" },
+    { "name": "-i" },
+    { "name": "-n" },
+    { "name": "-o" },
+    { "name": "-q" },
+    { "name": "-r" },
+    { "name": "-s" },
+    { "name": "-t" },
+    { "name": "-x" },
+    { "name": "-y" },
+    { "name": "/?", "description": "显示帮助" },
+    { "name": "-p", "choices": ["tcp", "udp", "tcpv6", "udpv6"] }
+  ],
+  "description": "查看网络连接",
+  "ignoreCase": true
+}

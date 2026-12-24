@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "sfc",
+  "options": [
+    { "name": "/?", "description": "显示帮助" },
+    { "name": "/scannow" },
+    { "name": "/verifyonly" },
+    { "name": "/scanfile" },
+    { "name": "/verifyfile" },
+    { "name": "/offbootdir" },
+    { "name": "/offwindir" },
+    { "name": "/offlogfile" }
+  ],
+  "description": "检查和修复 Windows 系统文件",
+  "ignoreCase": true
+}

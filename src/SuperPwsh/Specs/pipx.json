@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "name": "pipx",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--quiet", "description": "减少输出" },
+    { "name": "-q" },
+    { "name": "--verbose", "description": "显示详细输出" },
+    { "name": "-v" }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--force", "description": "强制执行" },
+        { "name": "--include-deps" },
+        { "name": "--python", "value": "text" },
+        { "name": "--pip-args", "value": "text" }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--include-injected" },
+        { "name": "--pip-args", "value": "text" }
+      ]
+    },
+    {
+      "name": "upgrade-all",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--include-injected" }
+      ]
+    },
+    {
+      "name": "list",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--json", "description": "输出 JSON" },
+        { "name": "--short" }
+      ]
+    },
+    {
+      "name": "run",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-cache", "description": "禁用缓存" },
+        { "name": "--spec", "value": "text" },
+        { "name": "--python", "value": "text" }
+      ]
+    },
+    {
+      "name": "runpip",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "inject",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--include-apps" },
+        { "name": "--include-deps" }
+      ]
+    },
+    {
+      "name": "ensurepath",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--force", "description": "强制执行" }
+      ]
+    },
+    {
+      "name": "environment",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    }
+  ],
+  "description": "安装并运行 Python 应用"
+}

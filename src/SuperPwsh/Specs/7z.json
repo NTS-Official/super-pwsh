@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "name": "7z",
+  "description": "创建和解压归档",
+  "aliases": ["7za", "7zr"],
+  "options": [
+    { "name": "-h", "aliases": ["-?"] }
+  ],
+  "subcommands": [
+    {
+      "name": "a",
+      "description": "添加到归档",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "b",
+      "description": "测试压缩性能",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "d",
+      "description": "删除归档成员",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "e",
+      "description": "解压到平面目录",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "h",
+      "description": "计算文件哈希",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "i",
+      "description": "显示支持格式",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "l",
+      "description": "列出归档内容",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "rn",
+      "description": "重命名归档成员",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "t",
+      "description": "检查归档完整性",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "u",
+      "description": "更新归档",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    },
+    {
+      "name": "x",
+      "description": "按原路径解压",
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示" },
+        { "name": "-r", "description": "递归处理子目录" },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式" },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录" },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别" },
+        { "name": "-p", "value": "text", "description": "指定密码" },
+        { "name": "-v", "value": "text", "description": "设置分卷大小" },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数" },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "repeatable": true }
+      ]
+    }
+  ]
+}

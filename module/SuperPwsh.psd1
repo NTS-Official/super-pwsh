@@ -1,6 +1,6 @@
 @{
     RootModule = 'SuperPwsh.psm1'
-    ModuleVersion = '0.1.0'
+    ModuleVersion = '0.3.1'
     GUID = '7c8c7813-6386-4310-8452-f4f80d0c2e27'
     Author = 'SuperPwsh contributors'
     Description = 'Inline PowerShell editor with PSES language services, live completion, semantic highlighting and tooltips for Windows Terminal.'
@@ -15,6 +15,7 @@
         'Get-SuperPwshSpec'
         'Unregister-SuperPwshSpec'
         'Get-SuperPwshNativeAdapter'
+        'Clear-SuperPwshCompletionCache'
         'Get-SuperPwshStatus'
         'Restart-SuperPwshLanguageServer'
     )
@@ -24,7 +25,7 @@
     PrivateData = @{
         PSData = @{
             Tags = @('PowerShell', 'Autocomplete', 'Completion', 'ReadLine', 'Terminal', 'Console', 'Windows')
-            ReleaseNotes = 'Inline editor with PowerShell Editor Services, history prediction and configurable native completion.'
+            ReleaseNotes = 'Gradle, Android and agent CLI completion. Preview PowerShell fixes, refactorings and formatting before applying them.'
         }
     }
 }

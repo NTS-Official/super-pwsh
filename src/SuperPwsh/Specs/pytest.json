@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "pytest",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "-V" },
+    { "name": "--verbose", "description": "显示详细输出" },
+    { "name": "-v" },
+    { "name": "--quiet", "description": "减少输出" },
+    { "name": "-q" },
+    { "name": "--exitfirst" },
+    { "name": "-x" },
+    { "name": "--collect-only" },
+    { "name": "--disable-warnings" },
+    { "name": "--no-header" },
+    { "name": "--no-summary" },
+    { "name": "--strict-markers" },
+    { "name": "--strict-config" },
+    { "name": "-s" },
+    { "name": "--capture", "value": "text" },
+    { "name": "--maxfail", "value": "text" },
+    { "name": "--tb", "value": "text" },
+    { "name": "-k", "value": "text" },
+    { "name": "-m", "value": "text" },
+    { "name": "-c", "value": "text" },
+    { "name": "--rootdir", "value": "text" },
+    { "name": "--junitxml", "value": "text" },
+    { "name": "--durations", "value": "text" }
+  ],
+  "argument": "path",
+  "description": "运行 Python 测试"
+}

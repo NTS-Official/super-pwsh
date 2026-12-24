@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "tailscale",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--socket", "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "up",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--accept-routes" },
+        { "name": "--accept-dns" },
+        { "name": "--ssh" },
+        { "name": "--reset" },
+        { "name": "--auth-key", "value": "text" },
+        { "name": "--hostname", "value": "text" },
+        { "name": "--advertise-routes", "value": "text" },
+        { "name": "--exit-node", "value": "text" },
+        { "name": "--login-server", "value": "text" }
+      ]
+    },
+    {
+      "name": "down",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "status",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--json", "description": "输出 JSON" },
+        { "name": "--active" },
+        { "name": "--peers" },
+        { "name": "--self" }
+      ]
+    },
+    {
+      "name": "ip",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-4" },
+        { "name": "-6" }
+      ]
+    },
+    {
+      "name": "ping",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--verbose", "description": "显示详细输出" },
+        { "name": "--c", "value": "text" },
+        { "name": "--timeout", "value": "text" }
+      ]
+    },
+    {
+      "name": "version",
+      "options": [
+        { "name": "--json", "description": "输出 JSON" }
+      ]
+    },
+    {
+      "name": "logout",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "set",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--accept-routes" },
+        { "name": "--accept-dns" },
+        { "name": "--ssh" },
+        { "name": "--hostname", "value": "text" },
+        { "name": "--exit-node", "value": "text" },
+        { "name": "--advertise-routes", "value": "text" }
+      ]
+    }
+  ],
+  "description": "管理本机 Tailscale 连接"
+}

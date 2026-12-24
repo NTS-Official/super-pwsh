@@ -6,7 +6,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>SuperPwsh</AssemblyName>
     <RootNamespace>SuperPwsh</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.3.1</Version>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
   </PropertyGroup>
@@ -20,7 +20,7 @@
   <!-- The build output is a standalone, name-importable PowerShell module. -->
   <Target Name="PackageModule" AfterTargets="Build">
     <ItemGroup>
-      <ModuleFiles Include="$(MSBuildProjectDirectory)/../../module/SuperPwsh.psd1;$(MSBuildProjectDirectory)/../../module/SuperPwsh.psm1;$(MSBuildProjectDirectory)/../../module/NativeAdapters.json;$(MSBuildProjectDirectory)/../../module/NativeAdapterWorker.ps1;$(TargetPath)" />
+      <ModuleFiles Include="$(MSBuildProjectDirectory)/../../module/SuperPwsh.psd1;$(MSBuildProjectDirectory)/../../module/SuperPwsh.psm1;$(MSBuildProjectDirectory)/../../module/NativeAdapters.json;$(MSBuildProjectDirectory)/../../module/Native*.ps1;$(TargetPath)" />
     </ItemGroup>
     <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(MSBuildProjectDirectory)/../../bin/$(Configuration)/SuperPwsh" SkipUnchangedFiles="true" />
     <ItemGroup>

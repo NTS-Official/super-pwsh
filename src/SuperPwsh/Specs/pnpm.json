@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "name": "pnpm",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "aliases": ["-v"] },
+    { "name": "--recursive", "description": "递归处理" },
+    { "name": "-r" },
+    { "name": "--workspace-root" },
+    { "name": "-w" }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "options": [
+        { "name": "--frozen-lockfile" },
+        { "name": "--offline", "description": "离线运行" },
+        { "name": "--prefer-offline" },
+        { "name": "--ignore-scripts" }
+      ]
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "--save-dev", "aliases": ["-D"] },
+        { "name": "--save-prod" },
+        { "name": "-P" },
+        { "name": "--global", "aliases": ["-g"] },
+        { "name": "--workspace", "description": "处理指定工作区" }
+      ]
+    },
+    {
+      "name": "remove",
+      "aliases": ["rm", "uninstall", "un"],
+      "description": "从项目移除软件包",
+      "options": [
+        { "name": "--global", "aliases": ["-g"] }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "运行 package.json 中的脚本",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--if-present" },
+        { "name": "--parallel" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "exec",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--parallel" }
+      ]
+    },
+    {
+      "name": "test",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "update",
+      "options": [
+        { "name": "--latest" },
+        { "name": "--interactive", "description": "启用交互输入" }
+      ]
+    },
+    {
+      "name": "dlx",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "list",
+      "options": [
+        { "name": "--json", "description": "输出 JSON" },
+        { "name": "--depth", "value": "text" }
+      ]
+    },
+    {
+      "name": "audit",
+      "options": [
+        { "name": "--json", "description": "输出 JSON" },
+        { "name": "--fix" }
+      ]
+    }
+  ],
+  "description": "管理 Node.js 软件包",
+  "aliases": ["pnpm.cmd", "pnpm.ps1"]
+}

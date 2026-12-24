@@ -1,0 +1,20 @@
+[
+  { "line": "gradle --con", "expected": "--console" },
+  { "line": ".\\gradlew --warning-mode sum", "expected": "summary" },
+  { "line": ".\\gradlew.bat assembleD", "expected": "assembleDebug" },
+  { "line": "& 'C:\\demo project\\gradlew.cmd' --dry-r", "expected": "--dry-run" },
+  { "line": "gradle wrapper --distribution-type a", "expected": "all" },
+  { "line": "adb -s emulator-5554 install --stream", "expected": "--streaming" },
+  { "line": "adb logcat -b ev", "expected": "events" },
+  { "line": "fastboot flashing get_", "expected": "get_unlock_ability" },
+  { "line": "sdkmanager.bat --ch", "expected": "--channel" },
+  { "line": "avdmanager.bat create avd --pa", "expected": "--package" },
+  { "line": "emulator -gpu sw", "expected": "swiftshader" },
+  { "line": "android emulator st", "expected": "start" },
+  { "line": "android sdk list --all-v", "expected": "--all-versions" },
+  { "line": "apkanalyzer.bat manifest appli", "expected": "application-id" },
+  { "line": "aapt dump bad", "expected": "badging" },
+  { "line": "aapt2 link --pro", "expected": "--proto-format" },
+  { "line": "apksigner.bat sign --v3-signing-enabled tr", "expected": "true" },
+  { "line": "zipalign -P 1", "expected": "16" }
+]

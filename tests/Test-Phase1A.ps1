@@ -163,6 +163,8 @@ if ($ConsoleChild) {
 [SuperPwsh.Tests.Phase1B]::Replay() | ForEach-Object { "PASS $_" }
 [SuperPwsh.Tests.Phase2]::Replay() | ForEach-Object { "PASS $_" }
 [SuperPwsh.Tests.Phase3]::Replay() | ForEach-Object { "PASS $_" }
+[SuperPwsh.Tests.ActionMenuTests]::Replay() | ForEach-Object { "PASS $_" }
+[SuperPwsh.Tests.StaticRules]::Replay((Join-Path $PSScriptRoot 'SpecExamples.json')) | ForEach-Object { "PASS $_" }
 
 $cases = @('Get-Ch', 'dotnet bu')
 foreach ($cli in @{ uv = 'uv run --a'; fd = 'fd --ex'; rg = 'rg --co' }.GetEnumerator()) {

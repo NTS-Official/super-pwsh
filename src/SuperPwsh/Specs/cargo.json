@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "name": "cargo",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "-V", "global": true },
+    { "name": "--list", "description": "列出可用项目", "global": true },
+    { "name": "--verbose", "description": "显示详细输出", "global": true },
+    { "name": "-v", "global": true },
+    { "name": "--quiet", "description": "减少输出", "global": true },
+    { "name": "-q", "global": true },
+    { "name": "--locked", "global": true },
+    { "name": "--offline", "description": "离线运行", "global": true },
+    { "name": "--frozen", "global": true },
+    { "name": "--color", "description": "控制彩色输出", "value": "text", "global": true },
+    { "name": "--config", "description": "指定配置文件或目录", "value": "text", "global": true },
+    { "name": "--explain", "value": "text", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "options": [
+        { "name": "--release" },
+        { "name": "--workspace", "description": "处理指定工作区" },
+        { "name": "--all-targets" },
+        { "name": "--all-features" },
+        { "name": "--no-default-features" },
+        { "name": "--lib" },
+        { "name": "--bins" },
+        { "name": "--tests" },
+        { "name": "--examples" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "value": "text" },
+        { "name": "-j", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--target-dir", "value": "path" },
+        { "name": "--manifest-path", "value": "text" },
+        { "name": "--features", "value": "text" },
+        { "name": "--profile", "value": "text" },
+        { "name": "--bin", "value": "text" },
+        { "name": "--example", "value": "text" }
+      ]
+    },
+    {
+      "name": "check",
+      "options": [
+        { "name": "--release" },
+        { "name": "--workspace", "description": "处理指定工作区" },
+        { "name": "--all-targets" },
+        { "name": "--all-features" },
+        { "name": "--no-default-features" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "value": "text" },
+        { "name": "-j", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--target-dir", "value": "path" },
+        { "name": "--manifest-path", "value": "text" },
+        { "name": "--features", "value": "text" },
+        { "name": "--profile", "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--release" },
+        { "name": "--all-features" },
+        { "name": "--no-default-features" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "value": "text" },
+        { "name": "-j", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--manifest-path", "value": "text" },
+        { "name": "--features", "value": "text" },
+        { "name": "--profile", "value": "text" },
+        { "name": "--bin", "value": "text" },
+        { "name": "--example", "value": "text" }
+      ]
+    },
+    {
+      "name": "test",
+      "options": [
+        { "name": "--release" },
+        { "name": "--workspace", "description": "处理指定工作区" },
+        { "name": "--all-features" },
+        { "name": "--no-default-features" },
+        { "name": "--no-run" },
+        { "name": "--lib" },
+        { "name": "--bins" },
+        { "name": "--tests" },
+        { "name": "--doc" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "value": "text" },
+        { "name": "-j", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--manifest-path", "value": "text" },
+        { "name": "--features", "value": "text" },
+        { "name": "--profile", "value": "text" }
+      ]
+    },
+    {
+      "name": "new",
+      "options": [
+        { "name": "--bin" },
+        { "name": "--lib" },
+        { "name": "--name", "value": "text" },
+        { "name": "--edition", "value": "text" },
+        { "name": "--vcs", "value": "text" }
+      ]
+    },
+    {
+      "name": "init",
+      "options": [
+        { "name": "--bin" },
+        { "name": "--lib" },
+        { "name": "--name", "value": "text" },
+        { "name": "--edition", "value": "text" },
+        { "name": "--vcs", "value": "text" }
+      ]
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "--dev" },
+        { "name": "--build" },
+        { "name": "--optional" },
+        { "name": "--no-default-features" },
+        { "name": "--features", "value": "text" },
+        { "name": "--git", "value": "text" },
+        { "name": "--branch", "description": "指定分支", "value": "text" },
+        { "name": "--tag", "value": "text" },
+        { "name": "--rev", "value": "text" },
+        { "name": "--path", "value": "text" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--manifest-path", "value": "text" }
+      ]
+    },
+    {
+      "name": "remove",
+      "options": [
+        { "name": "--dev" },
+        { "name": "--build" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--manifest-path", "value": "text" }
+      ]
+    },
+    {
+      "name": "clean",
+      "options": [
+        { "name": "--release" },
+        { "name": "--doc" },
+        { "name": "--dry-run", "description": "预览操作" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--target-dir", "value": "path" },
+        { "name": "--manifest-path", "value": "text" },
+        { "name": "--profile", "value": "text" }
+      ]
+    },
+    {
+      "name": "doc",
+      "options": [
+        { "name": "--open" },
+        { "name": "--no-deps" },
+        { "name": "--release" },
+        { "name": "--workspace", "description": "处理指定工作区" },
+        { "name": "--all-features" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--manifest-path", "value": "text" },
+        { "name": "--features", "value": "text" }
+      ]
+    },
+    {
+      "name": "update",
+      "options": [
+        { "name": "--dry-run", "description": "预览操作" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--precise", "value": "text" },
+        { "name": "--manifest-path", "value": "text" }
+      ]
+    },
+    {
+      "name": "search",
+      "options": [
+        { "name": "--limit", "value": "text" },
+        { "name": "--registry", "value": "text" }
+      ]
+    },
+    {
+      "name": "install",
+      "options": [
+        { "name": "--force", "description": "强制执行" },
+        { "name": "--locked" },
+        { "name": "--debug" },
+        { "name": "--all-features" },
+        { "name": "--no-default-features" },
+        { "name": "--version", "description": "显示版本", "value": "text" },
+        { "name": "--git", "value": "text" },
+        { "name": "--branch", "description": "指定分支", "value": "text" },
+        { "name": "--tag", "value": "text" },
+        { "name": "--rev", "value": "text" },
+        { "name": "--path", "value": "text" },
+        { "name": "--root", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--features", "value": "text" },
+        { "name": "--bin", "value": "text" }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "options": [
+        { "name": "--root", "value": "text" },
+        { "name": "--bin", "value": "text" }
+      ]
+    },
+    {
+      "name": "publish",
+      "options": [
+        { "name": "--dry-run", "description": "预览操作" },
+        { "name": "--no-verify" },
+        { "name": "--allow-dirty" },
+        { "name": "--registry", "value": "text" },
+        { "name": "--token", "value": "text" },
+        { "name": "--manifest-path", "value": "text" },
+        { "name": "--package", "value": "text" },
+        { "name": "-p", "value": "text" }
+      ]
+    }
+  ],
+  "description": "构建和管理 Rust 项目"
+}

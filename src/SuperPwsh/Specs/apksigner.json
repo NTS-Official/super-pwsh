@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "name": "apksigner",
+  "options": [
+    {
+      "name": "--help"
+    }
+  ],
+  "description": "签名和验证 Android APK",
+  "subcommands": [
+    {
+      "name": "sign",
+      "options": [
+        {
+          "name": "--ks",
+          "value": "path"
+        },
+        {
+          "name": "--key",
+          "value": "path"
+        },
+        {
+          "name": "--cert",
+          "value": "path"
+        },
+        {
+          "name": "--out",
+          "value": "path"
+        },
+        {
+          "name": "--in",
+          "value": "path"
+        },
+        {
+          "name": "--lineage",
+          "value": "path"
+        },
+        {
+          "name": "--ks-key-alias",
+          "value": "text"
+        },
+        {
+          "name": "--ks-pass",
+          "value": "text"
+        },
+        {
+          "name": "--key-pass",
+          "value": "text"
+        },
+        {
+          "name": "--min-sdk-version",
+          "value": "text"
+        },
+        {
+          "name": "--max-sdk-version",
+          "value": "text"
+        },
+        {
+          "name": "--v1-signing-enabled",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--v2-signing-enabled",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--v3-signing-enabled",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--v4-signing-enabled",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--verbose"
+        },
+        {
+          "name": "--next-signer"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "options": [
+        {
+          "name": "--verbose"
+        },
+        {
+          "name": "--print-certs"
+        },
+        {
+          "name": "-Werr"
+        },
+        {
+          "name": "--min-sdk-version",
+          "value": "text"
+        },
+        {
+          "name": "--max-sdk-version",
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "rotate",
+      "options": [
+        {
+          "name": "--out",
+          "value": "path"
+        },
+        {
+          "name": "--in",
+          "value": "path"
+        },
+        {
+          "name": "--old-signer"
+        },
+        {
+          "name": "--new-signer"
+        },
+        {
+          "name": "--verbose"
+        }
+      ]
+    },
+    {
+      "name": "version"
+    },
+    {
+      "name": "help"
+    }
+  ],
+  "aliases": [
+    "apksigner.bat",
+    "apksigner.cmd"
+  ]
+}

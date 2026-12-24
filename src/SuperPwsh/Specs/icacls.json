@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "icacls",
+  "options": [
+    { "name": "/?", "description": "显示帮助" },
+    { "name": "/T" },
+    { "name": "/C" },
+    { "name": "/L" },
+    { "name": "/Q" },
+    { "name": "/reset" },
+    { "name": "/verify" },
+    { "name": "/inheritance", "choices": ["e", "d", "r"], "description": "启用、禁用或移除继承的权限" },
+    { "name": "/save", "value": "path" },
+    { "name": "/restore", "value": "path" },
+    { "name": "/setowner", "value": "text" },
+    { "name": "/findsid", "value": "text" },
+    { "name": "/substitute", "value": "text" },
+    { "name": "/grant", "value": "text" },
+    { "name": "/deny", "value": "text" },
+    { "name": "/remove", "value": "text" }
+  ],
+  "argument": "path",
+  "description": "查看和管理 Windows 文件权限",
+  "ignoreCase": true
+}

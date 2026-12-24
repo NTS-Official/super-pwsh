@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "name": "winget",
+  "description": "管理 Windows 软件包",
+  "ignoreCase": true,
+  "options": [
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--info" },
+    { "name": "--help", "description": "显示帮助", "global": true },
+    { "name": "--disable-interactivity", "global": true },
+    { "name": "--verbose-logs", "global": true },
+    { "name": "--proxy", "value": "text", "global": true },
+    { "name": "--no-proxy", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "argument": "native",
+      "options": [
+        { "name": "--id", "value": "text" },
+        { "name": "--name", "value": "text" },
+        { "name": "--moniker", "value": "text" },
+        { "name": "--source", "description": "指定源", "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "aliases": ["-e"] },
+        { "name": "--accept-source-agreements" },
+        { "name": "--version", "description": "显示版本", "value": "text", "aliases": ["-v"] },
+        { "name": "--scope", "choices": ["user", "machine"] },
+        { "name": "--architecture", "choices": ["x86", "x64", "arm", "arm64"], "aliases": ["-a"] },
+        { "name": "--location", "value": "path", "aliases": ["-l"] },
+        { "name": "--manifest", "description": "指定清单文件", "value": "path", "aliases": ["-m"] },
+        { "name": "--override", "value": "text" },
+        { "name": "--silent" },
+        { "name": "--interactive", "description": "启用交互输入" },
+        { "name": "--accept-package-agreements" },
+        { "name": "--force", "description": "强制执行" }
+      ]
+    },
+    {
+      "name": "show",
+      "argument": "native",
+      "options": [
+        { "name": "--id", "value": "text" },
+        { "name": "--name", "value": "text" },
+        { "name": "--moniker", "value": "text" },
+        { "name": "--source", "description": "指定源", "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "aliases": ["-e"] },
+        { "name": "--accept-source-agreements" },
+        { "name": "--version", "description": "显示版本", "value": "text" },
+        { "name": "--versions" },
+        { "name": "--scope", "choices": ["user", "machine"] },
+        { "name": "--architecture", "choices": ["x86", "x64", "arm", "arm64"], "aliases": ["-a"] }
+      ]
+    },
+    {
+      "name": "search",
+      "argument": "native",
+      "options": [
+        { "name": "--id", "value": "text" },
+        { "name": "--name", "value": "text" },
+        { "name": "--moniker", "value": "text" },
+        { "name": "--source", "description": "指定源", "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "aliases": ["-e"] },
+        { "name": "--accept-source-agreements" },
+        { "name": "--tag", "value": "text" },
+        { "name": "--command", "value": "text" },
+        { "name": "--count", "value": "text" }
+      ]
+    },
+    {
+      "name": "list",
+      "argument": "native",
+      "options": [
+        { "name": "--id", "value": "text" },
+        { "name": "--name", "value": "text" },
+        { "name": "--moniker", "value": "text" },
+        { "name": "--source", "description": "指定源", "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "aliases": ["-e"] },
+        { "name": "--accept-source-agreements" },
+        { "name": "--scope", "choices": ["user", "machine"] },
+        { "name": "--upgrade-available" }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "argument": "native",
+      "options": [
+        { "name": "--id", "value": "text" },
+        { "name": "--name", "value": "text" },
+        { "name": "--moniker", "value": "text" },
+        { "name": "--source", "description": "指定源", "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "aliases": ["-e"] },
+        { "name": "--accept-source-agreements" },
+        { "name": "--version", "description": "显示版本", "value": "text" },
+        { "name": "--scope", "choices": ["user", "machine"] },
+        { "name": "--architecture", "choices": ["x86", "x64", "arm", "arm64"], "aliases": ["-a"] },
+        { "name": "--location", "value": "path" },
+        { "name": "--all", "description": "包含所有项" },
+        { "name": "--include-unknown" },
+        { "name": "--silent" },
+        { "name": "--interactive", "description": "启用交互输入" },
+        { "name": "--accept-package-agreements" }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "argument": "native",
+      "options": [
+        { "name": "--id", "value": "text" },
+        { "name": "--name", "value": "text" },
+        { "name": "--moniker", "value": "text" },
+        { "name": "--source", "description": "指定源", "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "aliases": ["-e"] },
+        { "name": "--accept-source-agreements" },
+        { "name": "--version", "description": "显示版本", "value": "text" },
+        { "name": "--scope", "choices": ["user", "machine"] },
+        { "name": "--silent" },
+        { "name": "--interactive", "description": "启用交互输入" }
+      ]
+    },
+    {
+      "name": "export",
+      "options": [
+        { "name": "--output", "description": "指定输出文件或目录", "value": "path", "aliases": ["-o"] },
+        { "name": "--source", "description": "指定源", "value": "native" },
+        { "name": "--include-versions" },
+        { "name": "--accept-source-agreements" }
+      ]
+    },
+    {
+      "name": "import",
+      "options": [
+        { "name": "--import-file", "value": "path", "aliases": ["-i"] },
+        { "name": "--ignore-unavailable" },
+        { "name": "--ignore-versions" },
+        { "name": "--accept-package-agreements" },
+        { "name": "--accept-source-agreements" }
+      ]
+    },
+    {
+      "name": "source",
+      "subcommands": [
+        {
+          "name": "add",
+          "options": [
+            { "name": "--accept-source-agreements" },
+            { "name": "--explicit" },
+            { "name": "--name", "value": "text" },
+            { "name": "--arg", "value": "text" },
+            { "name": "--type", "value": "text" },
+            { "name": "--trust-level", "value": "text" },
+            { "name": "--header", "description": "添加请求头", "value": "text" }
+          ]
+        },
+        {
+          "name": "list",
+          "options": [
+            { "name": "--name", "value": "text" }
+          ]
+        },
+        {
+          "name": "update",
+          "options": [
+            { "name": "--name", "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "options": [
+            { "name": "--name", "value": "text" }
+          ]
+        },
+        {
+          "name": "reset",
+          "options": [
+            { "name": "--force", "description": "强制执行" },
+            { "name": "--name", "value": "text" }
+          ]
+        },
+        {
+          "name": "export",
+          "options": [
+            { "name": "--name", "value": "text" }
+          ]
+        },
+        {
+          "name": "edit",
+          "options": [
+            { "name": "--explicit" },
+            { "name": "--name", "value": "text" }
+          ]
+        }
+      ]
+    },
+    { "name": "settings" },
+    { "name": "features" },
+    { "name": "hash" },
+    { "name": "validate" },
+    { "name": "download" },
+    { "name": "configure" },
+    { "name": "repair" },
+    { "name": "pin" },
+    { "name": "complete" }
+  ]
+}

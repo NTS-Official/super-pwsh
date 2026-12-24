@@ -1,43 +1,170 @@
 {
   "version": 1,
   "name": "git",
-  "description": "Distributed version control",
   "options": [
-    { "name": "--version", "description": "Print the Git version" },
-    { "name": "--help", "description": "Show help" },
-    { "name": "--no-pager", "description": "Do not page output" },
-    { "name": "-C", "value": "path", "description": "Run as if started in this directory" },
-    { "name": "-c", "value": "text", "description": "Set a configuration variable" },
-    { "name": "--git-dir=", "value": "path", "description": "Repository directory" },
-    { "name": "--work-tree=", "value": "path", "description": "Working tree" }
+    { "name": "--help", "description": "Show help", "global": false },
+    { "name": "--version", "description": "Print the Git version", "global": false },
+    { "name": "--no-pager", "global": true, "description": "Do not page output" },
+    { "name": "--paginate", "global": true },
+    { "name": "-C", "value": "path", "global": true, "description": "Run as if started in this directory", "repeatable": true },
+    { "name": "-c", "value": "text", "global": true, "description": "Set a configuration variable", "repeatable": true },
+    { "name": "--git-dir=", "value": "path", "global": true, "description": "Repository directory" },
+    { "name": "--work-tree=", "value": "path", "global": true, "description": "Working tree" }
   ],
   "subcommands": [
     {
       "name": "status",
+      "options": [
+        { "name": "--short", "aliases": ["-s"], "description": "Concise output" },
+        { "name": "--branch", "description": "Show branch information", "aliases": ["-b"] },
+        { "name": "--porcelain=", "choices": ["v1", "v2"], "description": "Machine-readable format" },
+        { "name": "--ignored" },
+        { "name": "--untracked-files=", "choices": ["no", "normal", "all"], "description": "Untracked file reporting" }
+      ],
       "description": "Show working tree status",
       "argument": "path",
-      "showPathsOnEmpty": false,
-      "options": [
-        { "name": "--short", "description": "Concise output" },
-        { "name": "--branch", "description": "Show branch information" },
-        { "name": "--porcelain=", "choices": ["v1","v2"], "description": "Machine-readable format" },
-        { "name": "--untracked-files=", "choices": ["no","normal","all"], "description": "Untracked file reporting" }
-      ]
+      "showPathsOnEmpty": false
     },
     {
-      "name": "stash",
-      "description": "Stash working tree changes",
-      "subcommands": [
-        { "name": "list" },
-        { "name": "show" },
-        { "name": "push" },
-        { "name": "pop" },
-        { "name": "apply" }
-      ]
+      "name": "add",
+      "options": [
+        { "name": "--all", "description": "包含所有项", "aliases": ["-A"] },
+        { "name": "--patch", "aliases": ["-p"] },
+        { "name": "--dry-run", "description": "预览操作", "aliases": ["-n"] },
+        { "name": "--force", "description": "强制执行", "aliases": ["-f"] }
+      ],
+      "description": "Add paths to the index",
+      "argument": "path"
+    },
+    {
+      "name": "commit",
+      "options": [
+        { "name": "--all", "description": "包含所有项", "aliases": ["-a"] },
+        { "name": "--amend" },
+        { "name": "--no-edit" },
+        { "name": "--signoff", "aliases": ["-s"] },
+        { "name": "--message", "value": "text", "aliases": ["-m"] },
+        { "name": "--file", "description": "指定文件", "value": "path", "aliases": ["-F"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "diff",
+      "options": [
+        { "name": "--cached" },
+        { "name": "--staged" },
+        { "name": "--stat" },
+        { "name": "--name-only" },
+        { "name": "--name-status" },
+        { "name": "--check", "description": "只检查" }
+      ],
+      "description": "Show changes"
+    },
+    {
+      "name": "log",
+      "options": [
+        { "name": "--oneline" },
+        { "name": "--graph" },
+        { "name": "--all", "description": "包含所有项" },
+        { "name": "--decorate" },
+        { "name": "--max-count", "value": "text", "aliases": ["-n"] },
+        { "name": "--author", "value": "text" },
+        { "name": "--since", "value": "text" },
+        { "name": "--until", "value": "text" },
+        { "name": "--stat" }
+      ],
+      "description": "Show commit history"
+    },
+    {
+      "name": "clone",
+      "options": [
+        { "name": "--bare" },
+        { "name": "--mirror" },
+        { "name": "--recursive", "description": "递归处理" },
+        { "name": "--branch", "description": "指定分支", "value": "text", "aliases": ["-b"] },
+        { "name": "--depth", "value": "text" },
+        { "name": "--origin", "value": "text", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "fetch",
+      "options": [
+        { "name": "--all", "description": "包含所有项" },
+        { "name": "--prune", "aliases": ["-p"] },
+        { "name": "--tags" },
+        { "name": "--dry-run", "description": "预览操作" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "pull",
+      "options": [
+        { "name": "--rebase" },
+        { "name": "--ff-only" },
+        { "name": "--no-rebase" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "push",
+      "options": [
+        { "name": "--all", "description": "包含所有项" },
+        { "name": "--tags" },
+        { "name": "--force-with-lease" },
+        { "name": "--set-upstream", "aliases": ["-u"] },
+        { "name": "--dry-run", "description": "预览操作" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "branch",
+      "options": [
+        { "name": "--all", "description": "包含所有项", "aliases": ["-a"] },
+        { "name": "--delete", "aliases": ["-d"] },
+        { "name": "-D" },
+        { "name": "--list", "description": "列出可用项目" },
+        { "name": "--show-current" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "switch",
+      "options": [
+        { "name": "--detach", "description": "在后台运行或分离" },
+        { "name": "--create", "value": "text", "aliases": ["-c"] },
+        { "name": "-C", "value": "path" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "checkout",
+      "options": [
+        { "name": "--detach", "description": "在后台运行或分离" },
+        { "name": "-b", "value": "text" },
+        { "name": "-B", "value": "text" },
+        { "name": "--force", "description": "强制切换分支", "aliases": ["-f"] },
+        { "name": "--ours" },
+        { "name": "--theirs" },
+        { "name": "--ignore-skip-worktree-bits" },
+        { "name": "--recurse-submodules" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "restore",
+      "options": [
+        { "name": "--staged" },
+        { "name": "--worktree" },
+        { "name": "--source", "description": "指定源", "value": "text", "aliases": ["-s"] }
+      ],
+      "argument": "path"
     },
     {
       "name": "remote",
-      "description": "Manage remotes",
+      "options": [
+        { "name": "--verbose", "description": "显示详细输出", "aliases": ["-v"] }
+      ],
       "subcommands": [
         { "name": "add", "argument": "native" },
         { "name": "remove", "argument": "native" },
@@ -45,45 +172,40 @@
         { "name": "show", "argument": "native" },
         { "name": "get-url", "argument": "native" },
         { "name": "set-url", "argument": "native" }
-      ]
+      ],
+      "description": "Manage remotes"
     },
     {
-      "name": "log",
-      "description": "Show commit history",
-      "options": [
-        { "name": "--oneline" },
-        { "name": "--graph" },
-        { "name": "--stat" },
-        { "name": "--decorate" }
-      ]
+      "name": "stash",
+      "subcommands": [
+        {
+          "name": "push",
+          "options": [
+            { "name": "--include-untracked", "aliases": ["-u"] },
+            { "name": "--all", "description": "包含所有项", "aliases": ["-a"] },
+            { "name": "--message", "value": "text", "aliases": ["-m"] }
+          ]
+        },
+        {
+          "name": "pop",
+          "options": [
+            { "name": "--index" }
+          ]
+        },
+        { "name": "list" },
+        {
+          "name": "apply",
+          "options": [
+            { "name": "--index" }
+          ]
+        },
+        { "name": "show" }
+      ],
+      "description": "Stash working tree changes"
     },
-    {
-      "name": "diff",
-      "description": "Show changes",
-      "options": [
-        { "name": "--stat" },
-        { "name": "--cached" },
-        { "name": "--name-only" }
-      ]
-    },
-    {
-      "name": "add",
-      "description": "Add paths to the index",
-      "argument": "path",
-      "options": [
-        { "name": "--patch" },
-        { "name": "--all" }
-      ]
-    },
-    { "name": "branch", "argument": "native" },
-    { "name": "switch", "argument": "native" },
-    { "name": "commit", "argument": "native" },
-    { "name": "fetch", "argument": "native" },
-    { "name": "pull", "argument": "native" },
-    { "name": "push", "argument": "native" },
     { "name": "show", "argument": "native" },
     { "name": "tag", "argument": "native" },
-    { "name": "clone", "argument": "native" },
-    { "name": "init", "argument": "native" }
-  ]
+    { "name": "init", "argument": "path" }
+  ],
+  "description": "Git 版本控制"
 }

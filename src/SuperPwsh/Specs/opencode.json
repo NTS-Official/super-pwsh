@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "name": "opencode",
+  "description": "OpenCode CLI",
+  "aliases": ["opencode.cmd", "opencode.ps1"],
+  "argument": "native",
+  "positionals": [
+    { "value": "path", "description": "项目目录" }
+  ],
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"], "global": true },
+    { "name": "--version", "description": "显示版本", "aliases": ["-v"], "global": true },
+    { "name": "--print-logs", "description": "将日志发到标准错误流", "global": true },
+    { "name": "--log-level", "description": "选择日志级别", "choices": ["DEBUG", "INFO", "WARN", "ERROR"], "global": true },
+    { "name": "--pure", "description": "跳过外部插件", "global": true },
+    { "name": "--port", "description": "指定监听端口", "value": "text" },
+    { "name": "--hostname", "description": "指定监听地址", "value": "text" },
+    { "name": "--mdns", "description": "启用 mDNS 发现" },
+    { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "value": "text" },
+    { "name": "--cors", "description": "添加允许的跨域来源", "value": "text" },
+    { "name": "--continue", "description": "继续最近的会话", "aliases": ["-c"] },
+    { "name": "--session", "description": "指定会话 ID", "value": "text", "aliases": ["-s"] },
+    { "name": "--fork", "description": "分叉已有会话" },
+    { "name": "--model", "description": "指定 provider/model 格式的模型", "value": "text", "aliases": ["-m"] },
+    { "name": "--agent", "description": "指定代理", "value": "text" },
+    { "name": "--mini", "description": "使用精简交互界面" },
+    { "name": "--no-replay", "description": "恢复会话时不回放历史" },
+    { "name": "--replay-limit", "description": "限定回放消息数量", "value": "text" },
+    { "name": "--prompt", "description": "设置启动提示词", "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "非交互式运行提示词或命令",
+      "argument": "native",
+      "options": [
+        { "name": "--continue", "description": "继续最近的会话", "aliases": ["-c"] },
+        { "name": "--session", "description": "指定会话 ID", "value": "text", "aliases": ["-s"] },
+        { "name": "--fork", "description": "分叉已有会话" },
+        { "name": "--model", "description": "指定 provider/model 格式的模型", "value": "text", "aliases": ["-m"] },
+        { "name": "--agent", "description": "指定代理", "value": "text" },
+        { "name": "--username", "description": "指定连接用户名", "value": "text", "aliases": ["-u"] },
+        { "name": "--password", "description": "指定连接密码", "value": "text", "aliases": ["-p"] },
+        { "name": "--command", "description": "指定要运行的命令", "value": "text" },
+        { "name": "--format", "description": "选择输出格式", "choices": ["default", "json"] },
+        { "name": "--file", "description": "附加文件", "value": "path", "aliases": ["-f"] },
+        { "name": "--title", "description": "指定会话标题", "value": "text" },
+        { "name": "--attach", "description": "连接已有服务", "value": "text" },
+        { "name": "--dir", "description": "设置工作目录", "value": "path" },
+        { "name": "--port", "description": "指定端口", "value": "text" },
+        { "name": "--variant", "description": "选择模型变体", "value": "text" },
+        { "name": "--thinking", "description": "显示推理过程" },
+        { "name": "--interactive", "description": "继续进入交互界面", "aliases": ["-i"] }
+      ]
+    },
+    {
+      "name": "attach",
+      "description": "连接已有 OpenCode Server",
+      "argument": "native",
+      "options": [
+        { "name": "--continue", "description": "继续最近的会话", "aliases": ["-c"] },
+        { "name": "--session", "description": "指定会话 ID", "value": "text", "aliases": ["-s"] },
+        { "name": "--fork", "description": "分叉已有会话" },
+        { "name": "--username", "description": "指定连接用户名", "value": "text", "aliases": ["-u"] },
+        { "name": "--password", "description": "指定连接密码", "value": "text", "aliases": ["-p"] },
+        { "name": "--mini", "description": "使用精简交互界面" },
+        { "name": "--no-replay", "description": "恢复会话时不回放历史" },
+        { "name": "--replay-limit", "description": "限定回放消息数量", "value": "text" },
+        { "name": "--dir", "description": "设置工作目录", "value": "path" }
+      ]
+    },
+    {
+      "name": "mcp",
+      "description": "管理 MCP 服务",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "新增 MCP 服务",
+          "argument": "native",
+          "options": [
+            { "name": "--url", "description": "指定远程服务地址", "value": "text" },
+            { "name": "--env", "description": "设置环境变量", "value": "text" },
+            { "name": "--header", "description": "设置请求头", "value": "text" }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出 MCP 服务",
+          "argument": "native"
+        },
+        {
+          "name": "auth",
+          "description": "进行 MCP 服务授权",
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "清除服务授权",
+          "argument": "native"
+        },
+        {
+          "name": "debug",
+          "description": "调试 MCP 服务",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "providers",
+      "description": "管理模型提供方",
+      "argument": "native",
+      "aliases": ["auth"],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出模型提供方",
+          "argument": "native"
+        },
+        {
+          "name": "login",
+          "description": "登录模型提供方",
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "退出模型提供方",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "description": "管理代理",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "创建代理",
+          "argument": "native",
+          "options": [
+            { "name": "--path", "description": "指定代理文件路径", "value": "path" },
+            { "name": "--description", "description": "设置代理描述", "value": "text" },
+            { "name": "--mode", "description": "设置代理模式", "choices": ["primary", "subagent", "all"] },
+            { "name": "--permissions", "description": "设置代理权限", "value": "text" },
+            { "name": "--tools", "description": "指定代理工具", "value": "text" },
+            { "name": "--model", "description": "指定代理模型", "value": "text", "aliases": ["-m"] }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出可用代理",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "session",
+      "description": "管理会话",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出会话",
+          "argument": "native",
+          "options": [
+            { "name": "--format", "description": "选择输出格式", "choices": ["table", "json"] },
+            { "name": "--max-count", "description": "限制会话数量", "value": "text", "aliases": ["-n"] }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "删除指定会话",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "description": "安装插件",
+      "argument": "native",
+      "aliases": ["plug"],
+      "options": [
+        { "name": "--global", "description": "在用户配置安装插件", "aliases": ["-g"] },
+        { "name": "--force", "description": "强制安装", "aliases": ["-f"] }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "生成 Shell 补全脚本",
+      "argument": "native"
+    },
+    {
+      "name": "serve",
+      "description": "启动无界面服务",
+      "argument": "native",
+      "options": [
+        { "name": "--port", "description": "指定监听端口", "value": "text" },
+        { "name": "--hostname", "description": "指定监听地址", "value": "text" },
+        { "name": "--mdns", "description": "启用 mDNS 发现" },
+        { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "value": "text" },
+        { "name": "--cors", "description": "添加允许的跨域来源", "value": "text" }
+      ]
+    },
+    {
+      "name": "web",
+      "description": "启动 Web 界面",
+      "argument": "native",
+      "options": [
+        { "name": "--port", "description": "指定监听端口", "value": "text" },
+        { "name": "--hostname", "description": "指定监听地址", "value": "text" },
+        { "name": "--mdns", "description": "启用 mDNS 发现" },
+        { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "value": "text" },
+        { "name": "--cors", "description": "添加允许的跨域来源", "value": "text" }
+      ]
+    },
+    {
+      "name": "acp",
+      "description": "启动 ACP 服务",
+      "argument": "native",
+      "options": [
+        { "name": "--port", "description": "指定监听端口", "value": "text" },
+        { "name": "--hostname", "description": "指定监听地址", "value": "text" },
+        { "name": "--mdns", "description": "启用 mDNS 发现" },
+        { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "value": "text" },
+        { "name": "--cors", "description": "添加允许的跨域来源", "value": "text" },
+        { "name": "--cwd", "description": "设置工作目录", "value": "path" }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "升级 OpenCode",
+      "argument": "native",
+      "options": [
+        { "name": "--method", "description": "选择升级方式", "value": "text", "aliases": ["-m"] },
+        { "name": "--major", "description": "允许升级主版本" }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "卸载 OpenCode",
+      "argument": "native",
+      "options": [
+        { "name": "--dry-run", "description": "预览卸载操作" },
+        { "name": "--keep-config", "description": "保留配置", "aliases": ["-c"] },
+        { "name": "--keep-data", "description": "保留数据", "aliases": ["-d"] },
+        { "name": "--force", "description": "强制卸载", "aliases": ["-f"] }
+      ]
+    },
+    {
+      "name": "models",
+      "description": "列出模型",
+      "argument": "native",
+      "options": [
+        { "name": "--refresh", "description": "刷新模型列表" },
+        { "name": "--verbose", "description": "显示模型详情" }
+      ]
+    },
+    {
+      "name": "stats",
+      "description": "显示令牌用量和费用",
+      "argument": "native",
+      "options": [
+        { "name": "--days", "description": "查询最近几天", "value": "text" },
+        { "name": "--tools", "description": "限制工具统计行数", "value": "text" },
+        { "name": "--models", "description": "显示模型用量" },
+        { "name": "--project", "description": "指定项目", "value": "text" }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "将会话导出为 JSON",
+      "argument": "native"
+    },
+    {
+      "name": "import",
+      "description": "从 JSON 导入会话",
+      "argument": "native",
+      "positionals": [
+        { "value": "path" }
+      ]
+    },
+    {
+      "name": "github",
+      "description": "管理 GitHub 代理",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装 GitHub 代理",
+          "argument": "native"
+        },
+        {
+          "name": "run",
+          "description": "运行 GitHub 代理",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "pr",
+      "description": "检出 PR 并启动 OpenCode",
+      "argument": "native"
+    },
+    {
+      "name": "db",
+      "description": "使用会话数据库",
+      "argument": "native",
+      "options": [
+        { "name": "--format", "description": "选择查询输出格式", "choices": ["json", "tsv"] }
+      ],
+      "subcommands": [
+        {
+          "name": "path",
+          "description": "显示数据库路径",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "description": "调试 OpenCode",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "config",
+          "description": "查看配置",
+          "argument": "native"
+        },
+        {
+          "name": "lsp",
+          "description": "调试语言服务",
+          "argument": "native"
+        },
+        {
+          "name": "rg",
+          "description": "检查搜索工具",
+          "argument": "native"
+        },
+        {
+          "name": "file",
+          "description": "查看文件状态",
+          "argument": "native"
+        },
+        {
+          "name": "skill",
+          "description": "查看技能",
+          "argument": "native"
+        },
+        {
+          "name": "startup",
+          "description": "分析启动过程",
+          "argument": "native"
+        },
+        {
+          "name": "agent",
+          "description": "查看指定代理",
+          "argument": "native"
+        },
+        {
+          "name": "paths",
+          "description": "查看目录位置",
+          "argument": "native"
+        },
+        {
+          "name": "info",
+          "description": "查看调试信息",
+          "argument": "native"
+        }
+      ]
+    }
+  ]
+}

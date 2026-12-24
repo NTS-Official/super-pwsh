@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "name": "codex",
+  "description": "OpenAI Codex CLI",
+  "aliases": ["codex.cmd", "codex.ps1"],
+  "argument": "native",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"], "global": true },
+    { "name": "--config", "description": "覆盖配置项", "value": "text", "aliases": ["-c"], "global": true },
+    { "name": "--enable", "description": "启用功能", "value": "text", "global": true },
+    { "name": "--disable", "description": "停用功能", "value": "text", "global": true },
+    { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+    { "name": "--image", "description": "附加图片", "value": "path", "aliases": ["-i"] },
+    { "name": "--cd", "description": "设置工作目录", "value": "path", "aliases": ["-C"] },
+    { "name": "--sandbox", "description": "选择沙箱策略", "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+    { "name": "--ask-for-approval", "description": "选择审批策略", "choices": ["on-request", "never"], "aliases": ["-a"] },
+    { "name": "--profile", "description": "加载配置档", "value": "text", "aliases": ["-p"] },
+    { "name": "--add-dir", "description": "增加可写目录", "value": "path" },
+    { "name": "--oss", "description": "使用开源模型提供方" },
+    { "name": "--local-provider", "description": "选择本地模型提供方", "choices": ["lmstudio", "ollama"] },
+    { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+    { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+    { "name": "--search", "description": "启用实时搜索" },
+    { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面" },
+    { "name": "--no-daemon", "description": "跳过共享后台服务" },
+    { "name": "--strict-config", "description": "遇到未知配置项时退出" },
+    { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+    { "name": "--env", "description": "指定 Cloud 环境", "value": "text" },
+    { "name": "--worktree", "description": "在独立 Git worktree 中启动" },
+    { "name": "--version", "description": "显示版本", "aliases": ["-V"] },
+    { "name": "--approve-for-me", "description": "将审批请求交给自动审核" }
+  ],
+  "subcommands": [
+    {
+      "name": "exec",
+      "description": "非交互式运行 Codex",
+      "argument": "native",
+      "aliases": ["e"],
+      "options": [
+        { "name": "--json", "description": "以 JSONL 输出事件" },
+        { "name": "--output-last-message", "description": "写入最后一条代理消息", "value": "path", "aliases": ["-o"] },
+        { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "value": "path" },
+        { "name": "--ephemeral", "description": "以临时会话运行" },
+        { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行" },
+        { "name": "--ignore-user-config", "description": "跳过用户配置" },
+        { "name": "--ignore-rules", "description": "跳过规则文件" },
+        { "name": "--reasoning-summary", "description": "选择推理摘要级别", "choices": ["auto", "concise", "detailed", "none"] },
+        { "name": "--verbosity", "description": "选择详细程度", "choices": ["low", "medium", "high"] },
+        { "name": "--effort", "description": "设置推理强度", "value": "text" },
+        { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+        { "name": "--image", "description": "附加图片", "value": "path", "aliases": ["-i"] },
+        { "name": "--cd", "description": "设置工作目录", "value": "path", "aliases": ["-C"] },
+        { "name": "--sandbox", "description": "选择沙箱策略", "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+        { "name": "--profile", "description": "加载配置档", "value": "text", "aliases": ["-p"] },
+        { "name": "--add-dir", "description": "增加可写目录", "value": "path" },
+        { "name": "--oss", "description": "使用开源模型提供方" },
+        { "name": "--local-provider", "description": "选择本地模型提供方", "choices": ["lmstudio", "ollama"] },
+        { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+        { "name": "--strict-config", "description": "遇到未知配置项时退出" },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+        { "name": "--env", "description": "指定 Cloud 环境", "value": "text" },
+        { "name": "--worktree", "description": "在独立 Git worktree 中启动" },
+        { "name": "--color", "description": "设置输出颜色", "choices": ["always", "never", "auto"] },
+        { "name": "--web-search", "description": "控制网页搜索模式", "choices": ["disabled", "cached", "indexed", "live"] },
+        { "name": "--approvals-reviewer", "description": "选择审批方", "choices": ["user", "auto-review", "auto_review"] },
+        { "name": "--service-tier", "description": "指定服务级别", "value": "text" },
+        { "name": "--read-memories", "description": "启用记忆读取" },
+        { "name": "--no-read-memories", "description": "停用记忆读取" },
+        { "name": "--subagents", "description": "启用子代理" },
+        { "name": "--no-subagents", "description": "停用子代理" },
+        { "name": "--trust", "description": "信任当前目录的项目配置" }
+      ],
+      "subcommands": [
+        {
+          "name": "resume",
+          "description": "非交互式继续会话",
+          "argument": "native",
+          "options": [
+            { "name": "--last", "description": "继续最近的会话" },
+            { "name": "--all", "description": "显示其他目录的会话" },
+            { "name": "--json", "description": "以 JSONL 输出事件" },
+            { "name": "--output-last-message", "description": "写入最后一条代理消息", "value": "path", "aliases": ["-o"] },
+            { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "value": "path" },
+            { "name": "--ephemeral", "description": "以临时会话运行" },
+            { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行" },
+            { "name": "--ignore-user-config", "description": "跳过用户配置" },
+            { "name": "--ignore-rules", "description": "跳过规则文件" },
+            { "name": "--reasoning-summary", "description": "选择推理摘要级别", "choices": ["auto", "concise", "detailed", "none"] },
+            { "name": "--verbosity", "description": "选择详细程度", "choices": ["low", "medium", "high"] },
+            { "name": "--effort", "description": "设置推理强度", "value": "text" },
+            { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+            { "name": "--image", "description": "附加图片", "value": "path", "aliases": ["-i"] },
+            { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+            { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+            { "name": "--strict-config", "description": "遇到未知配置项时退出" },
+            { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+            { "name": "--env", "description": "指定 Cloud 环境", "value": "text" }
+          ]
+        },
+        {
+          "name": "fork",
+          "description": "非交互式分叉已有会话",
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSONL 输出事件" },
+            { "name": "--output-last-message", "description": "写入最后一条代理消息", "value": "path", "aliases": ["-o"] },
+            { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "value": "path" },
+            { "name": "--ephemeral", "description": "以临时会话运行" },
+            { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行" },
+            { "name": "--ignore-user-config", "description": "跳过用户配置" },
+            { "name": "--ignore-rules", "description": "跳过规则文件" },
+            { "name": "--reasoning-summary", "description": "选择推理摘要级别", "choices": ["auto", "concise", "detailed", "none"] },
+            { "name": "--verbosity", "description": "选择详细程度", "choices": ["low", "medium", "high"] },
+            { "name": "--effort", "description": "设置推理强度", "value": "text" },
+            { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+            { "name": "--image", "description": "附加图片", "value": "path", "aliases": ["-i"] },
+            { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+            { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+            { "name": "--strict-config", "description": "遇到未知配置项时退出" },
+            { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+            { "name": "--env", "description": "指定 Cloud 环境", "value": "text" }
+          ]
+        },
+        {
+          "name": "review",
+          "description": "非交互式审查仓库",
+          "argument": "native",
+          "options": [
+            { "name": "--uncommitted", "description": "审查未提交改动" },
+            { "name": "--base", "description": "与指定分支比较", "value": "text" },
+            { "name": "--commit", "description": "审查单个提交", "value": "text" },
+            { "name": "--title", "description": "设置审查标题", "value": "text" },
+            { "name": "--json", "description": "以 JSONL 输出事件" },
+            { "name": "--output-last-message", "description": "写入最后一条代理消息", "value": "path", "aliases": ["-o"] },
+            { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "value": "path" },
+            { "name": "--ephemeral", "description": "以临时会话运行" },
+            { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行" },
+            { "name": "--ignore-user-config", "description": "跳过用户配置" },
+            { "name": "--ignore-rules", "description": "跳过规则文件" },
+            { "name": "--reasoning-summary", "description": "选择推理摘要级别", "choices": ["auto", "concise", "detailed", "none"] },
+            { "name": "--verbosity", "description": "选择详细程度", "choices": ["low", "medium", "high"] },
+            { "name": "--effort", "description": "设置推理强度", "value": "text" },
+            { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+            { "name": "--image", "description": "附加图片", "value": "path", "aliases": ["-i"] },
+            { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+            { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+            { "name": "--strict-config", "description": "遇到未知配置项时退出" },
+            { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+            { "name": "--env", "description": "指定 Cloud 环境", "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "description": "审查当前仓库",
+      "argument": "native",
+      "options": [
+        { "name": "--uncommitted", "description": "审查未提交改动" },
+        { "name": "--base", "description": "与指定分支比较", "value": "text" },
+        { "name": "--commit", "description": "审查单个提交", "value": "text" },
+        { "name": "--title", "description": "设置审查标题", "value": "text" }
+      ]
+    },
+    {
+      "name": "resume",
+      "description": "继续交互式会话",
+      "argument": "native",
+      "options": [
+        { "name": "--last", "description": "继续最近的会话" },
+        { "name": "--all", "description": "显示其他目录的会话" },
+        { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+        { "name": "--image", "description": "附加图片", "value": "path", "aliases": ["-i"] },
+        { "name": "--cd", "description": "设置工作目录", "value": "path", "aliases": ["-C"] },
+        { "name": "--sandbox", "description": "选择沙箱策略", "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+        { "name": "--ask-for-approval", "description": "选择审批策略", "choices": ["on-request", "never"], "aliases": ["-a"] },
+        { "name": "--profile", "description": "加载配置档", "value": "text", "aliases": ["-p"] },
+        { "name": "--add-dir", "description": "增加可写目录", "value": "path" },
+        { "name": "--oss", "description": "使用开源模型提供方" },
+        { "name": "--local-provider", "description": "选择本地模型提供方", "choices": ["lmstudio", "ollama"] },
+        { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+        { "name": "--search", "description": "启用实时搜索" },
+        { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面" },
+        { "name": "--no-daemon", "description": "跳过共享后台服务" },
+        { "name": "--strict-config", "description": "遇到未知配置项时退出" },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+        { "name": "--env", "description": "指定 Cloud 环境", "value": "text" },
+        { "name": "--include-non-interactive", "description": "包含非交互式会话" }
+      ]
+    },
+    {
+      "name": "fork",
+      "description": "分叉已有的交互式会话",
+      "argument": "native",
+      "options": [
+        { "name": "--last", "description": "继续最近的会话" },
+        { "name": "--all", "description": "显示其他目录的会话" },
+        { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+        { "name": "--image", "description": "附加图片", "value": "path", "aliases": ["-i"] },
+        { "name": "--cd", "description": "设置工作目录", "value": "path", "aliases": ["-C"] },
+        { "name": "--sandbox", "description": "选择沙箱策略", "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+        { "name": "--ask-for-approval", "description": "选择审批策略", "choices": ["on-request", "never"], "aliases": ["-a"] },
+        { "name": "--profile", "description": "加载配置档", "value": "text", "aliases": ["-p"] },
+        { "name": "--add-dir", "description": "增加可写目录", "value": "path" },
+        { "name": "--oss", "description": "使用开源模型提供方" },
+        { "name": "--local-provider", "description": "选择本地模型提供方", "choices": ["lmstudio", "ollama"] },
+        { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+        { "name": "--search", "description": "启用实时搜索" },
+        { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面" },
+        { "name": "--no-daemon", "description": "跳过共享后台服务" },
+        { "name": "--strict-config", "description": "遇到未知配置项时退出" },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+        { "name": "--env", "description": "指定 Cloud 环境", "value": "text" },
+        { "name": "--worktree", "description": "在独立 Git worktree 中启动" }
+      ]
+    },
+    {
+      "name": "agents",
+      "description": "打开会话管理界面",
+      "argument": "native",
+      "options": [
+        { "name": "--cd", "description": "设置工作目录", "value": "path", "aliases": ["-C"] },
+        { "name": "--remote", "description": "连接远程 App Server", "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "value": "text" },
+        { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面" },
+        { "name": "--no-daemon", "description": "跳过共享后台服务" },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话" },
+        { "name": "--env", "description": "指定 Cloud 环境", "value": "text" }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "生成 Shell 补全脚本",
+      "argument": "native",
+      "positionals": [
+        { "choices": ["bash", "elvish", "fish", "powershell", "zsh"], "description": "目标 Shell" }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "登录 Codex",
+      "argument": "native",
+      "options": [
+        { "name": "--device-auth", "description": "使用设备验证码登录" },
+        { "name": "--with-api-key", "description": "从标准输入读取 API 密钥" },
+        { "name": "--with-access-token", "description": "从标准输入读取访问令牌" }
+      ],
+      "subcommands": [
+        {
+          "name": "status",
+          "description": "查看登录状态",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "mcp",
+      "description": "管理 MCP 服务",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出配置的服务",
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出" }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "查看服务配置",
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出" }
+          ]
+        },
+        {
+          "name": "add",
+          "description": "新增 MCP 服务",
+          "argument": "native",
+          "options": [
+            { "name": "--url", "description": "指定服务地址", "value": "text" },
+            { "name": "--env", "description": "设置服务的环境变量", "value": "text" },
+            { "name": "--bearer-token-env-var", "description": "指定令牌所在的环境变量名称", "value": "text" },
+            { "name": "--oauth-client-id", "description": "指定 OAuth 客户端 ID", "value": "text" },
+            { "name": "--oauth-client-secret", "description": "指定 OAuth 客户端密钥", "value": "text" },
+            { "name": "--oauth-client-registration", "description": "选择 OAuth 客户端注册方式", "choices": ["auto", "cimd", "dcr"] },
+            { "name": "--oauth-resource", "description": "指定 OAuth 资源标识", "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "移除 MCP 服务",
+          "argument": "native"
+        },
+        {
+          "name": "login",
+          "description": "完成 MCP 服务授权",
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "移除 MCP 服务授权",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "description": "管理插件",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "添加插件",
+          "argument": "native"
+        },
+        {
+          "name": "list",
+          "description": "查看插件",
+          "argument": "native"
+        },
+        {
+          "name": "remove",
+          "description": "移除插件",
+          "argument": "native"
+        },
+        {
+          "name": "marketplace",
+          "description": "管理插件市场",
+          "argument": "native",
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "添加插件市场",
+              "argument": "native"
+            },
+            {
+              "name": "list",
+              "description": "列出插件市场",
+              "argument": "native"
+            },
+            {
+              "name": "upgrade",
+              "description": "刷新市场目录",
+              "argument": "native"
+            },
+            {
+              "name": "remove",
+              "description": "移除插件市场",
+              "argument": "native"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app-server",
+      "description": "运行 Codex App Server",
+      "argument": "native",
+      "options": [
+        { "name": "--listen", "description": "设置监听地址", "value": "text" },
+        { "name": "--log-dir", "description": "设置日志目录", "value": "path" },
+        { "name": "--stdio", "description": "通过标准输入输出连接" }
+      ],
+      "subcommands": [
+        {
+          "name": "daemon",
+          "description": "管理 App Server 后台进程",
+          "argument": "native"
+        },
+        {
+          "name": "proxy",
+          "description": "转发 App Server 连接",
+          "argument": "native"
+        },
+        {
+          "name": "generate-ts",
+          "description": "生成 TypeScript 接口",
+          "argument": "native",
+          "options": [
+            { "name": "--out", "description": "指定输出目录", "value": "path", "aliases": ["-o"] }
+          ]
+        },
+        {
+          "name": "generate-json-schema",
+          "description": "生成 JSON Schema",
+          "argument": "native",
+          "options": [
+            { "name": "--out", "description": "指定输出目录", "value": "path", "aliases": ["-o"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "features",
+      "description": "管理功能开关",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出功能开关",
+          "argument": "native"
+        },
+        {
+          "name": "enable",
+          "description": "启用功能",
+          "argument": "native"
+        },
+        {
+          "name": "disable",
+          "description": "停用功能",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "注销当前登录",
+      "argument": "native"
+    },
+    {
+      "name": "remote-control",
+      "description": "管理远程控制",
+      "argument": "native"
+    },
+    {
+      "name": "app",
+      "description": "打开 Codex 桌面版",
+      "argument": "native",
+      "positionals": [
+        { "value": "path" }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新 Codex",
+      "argument": "native"
+    },
+    {
+      "name": "doctor",
+      "description": "检查本机 Codex 状态",
+      "argument": "native",
+      "options": [
+        { "name": "--json", "description": "以 JSON 输出" },
+        { "name": "--network-only", "description": "仅检查网络" },
+        { "name": "--summary", "description": "显示摘要" },
+        { "name": "--all", "description": "运行全部检查" },
+        { "name": "--no-color", "description": "关闭输出颜色" },
+        { "name": "--ascii", "description": "使用 ASCII 输出" }
+      ]
+    },
+    {
+      "name": "sandbox",
+      "description": "配置 Codex 沙箱",
+      "argument": "native",
+      "options": [
+        { "name": "--cd", "description": "设置工作目录", "value": "path", "aliases": ["-C"] },
+        { "name": "--permission-profile", "description": "选择权限配置档", "value": "text", "aliases": ["-P"] },
+        { "name": "--profile", "description": "选择配置档", "value": "text", "aliases": ["-p"] }
+      ]
+    },
+    {
+      "name": "debug",
+      "description": "查看调试信息",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "models",
+          "description": "查看模型信息",
+          "argument": "native"
+        },
+        {
+          "name": "app-server",
+          "description": "调试 App Server",
+          "argument": "native"
+        },
+        {
+          "name": "prompt-input",
+          "description": "调试提示输入",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "description": "向已有会话排队发送消息",
+      "argument": "native",
+      "options": [
+        { "name": "--thread", "description": "指定会话", "value": "text" },
+        { "name": "--message", "description": "指定消息", "value": "text" },
+        { "name": "--resume", "description": "继续指定会话" }
+      ]
+    },
+    {
+      "name": "archive",
+      "description": "归档会话",
+      "argument": "native"
+    },
+    {
+      "name": "unarchive",
+      "description": "取消会话归档",
+      "argument": "native"
+    },
+    {
+      "name": "delete",
+      "description": "删除已保存的会话",
+      "argument": "native"
+    },
+    {
+      "name": "migrate-rollouts",
+      "description": "迁移旧版会话历史",
+      "argument": "native"
+    },
+    {
+      "name": "migrate-nfs-db",
+      "description": "迁移 SQLite 数据库模式",
+      "argument": "native"
+    },
+    {
+      "name": "exec-server",
+      "description": "运行独立的执行服务",
+      "argument": "native"
+    },
+    {
+      "name": "help",
+      "description": "显示子命令帮助",
+      "argument": "native"
+    }
+  ]
+}

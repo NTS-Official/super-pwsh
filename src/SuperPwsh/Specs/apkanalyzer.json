@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "name": "apkanalyzer",
+  "options": [
+    {
+      "name": "--human-readable",
+      "description": "以便于阅读的格式输出"
+    }
+  ],
+  "description": "查看 APK 内容",
+  "subcommands": [
+    {
+      "name": "apk",
+      "subcommands": [
+        {
+          "name": "summary",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "file-size",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "download-size",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "features",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "compare",
+          "positionals": [
+            {
+              "value": "path"
+            },
+            {
+              "value": "path"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "subcommands": [
+        {
+          "name": "list",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "cat",
+          "options": [
+            {
+              "name": "--file",
+              "description": "指定 APK 内部的路径",
+              "value": "text"
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "manifest",
+      "subcommands": [
+        {
+          "name": "print",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "application-id",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "version-name",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "version-code",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "min-sdk",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "target-sdk",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "permissions",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "debuggable",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dex",
+      "subcommands": [
+        {
+          "name": "list",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "packages",
+          "options": [
+            {
+              "name": "--files",
+              "value": "text"
+            },
+            {
+              "name": "--defined-only"
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "code",
+          "options": [
+            {
+              "name": "--class",
+              "value": "text"
+            },
+            {
+              "name": "--method",
+              "value": "text"
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resources",
+      "argument": "native"
+    }
+  ],
+  "aliases": [
+    "apkanalyzer.bat",
+    "apkanalyzer.cmd"
+  ]
+}

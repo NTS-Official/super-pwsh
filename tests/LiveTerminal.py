@@ -57,16 +57,38 @@ def capture(name):
                 cell = screen.buffer[row][column]
                 point = (24 + column * 12, 24 + row * 29)
                 color = '#' + cell.fg if len(cell.fg) == 6 and all(ch in '0123456789abcdef' for ch in cell.fg.lower()) else '#cdd6f4'
-                if len(cell.bg) == 6 and all(ch in '0123456789abcdef' for ch in cell.bg.lower()):
-                    draw.rectangle((*point, point[0]+12, point[1]+29), fill='#'+cell.bg)
+                fill = '#' + cell.bg if len(cell.bg) == 6 and all(ch in '0123456789abcdef' for ch in cell.bg.lower()) else background
+                if cell.reverse:
+                    color, fill = fill, color
+                if fill != background:
+                    draw.rectangle((*point, point[0]+11, point[1]+28), fill=fill)
                 draw.text(point, cell.data, font=font, fill=color)
         folder = root / 'docs'
         folder.mkdir(exist_ok=True)
         picture.save(folder / (name+'.png'))
 
-Thread(target=consume, daemon=True).start()
+reader = Thread(target=consume, daemon=True)
+reader.start()
 try:
     expect('PS demo>')
+    expect('^\\ Hints')
+    terminal.write('\x1c')
+    with changed:
+        if not changed.wait_for(lambda: '^\\ Hints' not in lines(), 5):
+            raise AssertionError(f'Could not hide shortcut bar\n{lines()}')
+    terminal.write("Write-Output 'C:\\demo'\r")
+    expect('\nC:\\demo')
+    terminal.write('docker compose up --det')
+    expect('--detach')
+    if '^\\ Hints' in lines():
+        raise AssertionError('Bar returned on the next prompt')
+    terminal.write('\x1c')
+    expect('^\\ Hints')
+    expect('PS demo> docker compose up --det')
+    terminal.write('\x03')
+    terminal.write('taskkill /IM pws')
+    expect('pwsh.exe')
+    terminal.write('\x03')
     terminal.write('Get-ChildItem -')
     expect('Recurse')
     expect('[-Path')
@@ -86,6 +108,21 @@ try:
     capture('tooltip')
     print(lines(),flush=True)
     terminal.write('\x03')
+    terminal.write('gci\x1bOQ')
+    expect('Code Actions')
+    expect('Enter Apply')
+    expect('PS demo> Get-ChildItem')
+    terminal.write('\r\x1a')
+    expect('PS demo> gci')
+    terminal.write('\x03')
+    terminal.write('$before = 1; $before\x1b[D\x1bOR')
+    expect('Rename (current input only)')
+    expect('Enter Preview')
+    terminal.write('after\r')
+    expect('PS demo> $after = 1; $after')
+    terminal.write('\x1b')
+    expect('PS demo> $before = 1; $before')
+    terminal.write('\x03')
     terminal.write('Write-Output "alpha-中文"\r')
     expect('\nalpha-中文')
     terminal.write('Write-Output "')
@@ -100,6 +137,9 @@ try:
         timings.append((monotonic()-start)*1000)
     print(f'ConPTY key to screen P95 {quantiles(timings, n=20)[18]:.2f} ms, {len(timings)} keys')
     terminal.write('\x03exit\r')
-    print('PASS live ConPTY completion, PSES status, prompt and session function.')
+    reader.join(timeout=10)
+    if reader.is_alive():
+        raise AssertionError('PowerShell did not exit after the final prompt')
+    print('PASS live ConPTY completion, PSES, Quick Fix, undo, rename preview and Escape.')
 finally:
     terminal.close(force=True)

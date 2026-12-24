@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "name": "yarn",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "aliases": ["-v"] }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "options": [
+        { "name": "--immutable" },
+        { "name": "--immutable-cache" },
+        { "name": "--check-cache" }
+      ]
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "--dev", "aliases": ["-D"] },
+        { "name": "--peer" },
+        { "name": "-P" },
+        { "name": "--exact" },
+        { "name": "-E" }
+      ]
+    },
+    {
+      "name": "remove",
+      "options": [
+        { "name": "--all", "description": "包含所有项" }
+      ]
+    },
+    {
+      "name": "run",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "exec",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "test",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "dlx",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "up",
+      "options": [
+        { "name": "--interactive", "description": "启用交互输入" },
+        { "name": "-i" }
+      ]
+    },
+    {
+      "name": "why",
+      "options": [
+        { "name": "--recursive", "description": "递归处理" },
+        { "name": "-R" }
+      ]
+    },
+    {
+      "name": "workspace",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "workspaces",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    }
+  ],
+  "description": "管理 Node.js 软件包",
+  "aliases": ["yarn.cmd", "yarn.ps1"]
+}

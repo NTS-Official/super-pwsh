@@ -28,6 +28,7 @@ internal sealed class CompletionEngine(bool appendDirectorySeparator = true, Nat
     {
         if (_shutdown) return;
         lock (_lock) _pending = request;
+        adapters?.CancelSuperseded(request.Revision);
         _requestSignal.Set();
     }
 
@@ -124,7 +125,7 @@ internal sealed class CompletionEngine(bool appendDirectorySeparator = true, Nat
 
         try
         {
-            adapters?.BeginCompletion(this);
+            adapters?.BeginCompletion(this, req.Revision);
             CommandCompletion cc = CommandCompletion.CompleteInput(
                 req.Text,
                 req.Cursor,

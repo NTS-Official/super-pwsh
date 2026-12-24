@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "nslookup",
+  "description": "查询 DNS",
+  "ignoreCase": true,
+  "argument": "native",
+  "options": [
+    { "name": "-debug" },
+    { "name": "-nodebug" },
+    { "name": "-d2" },
+    { "name": "-nod2" },
+    { "name": "-recurse" },
+    { "name": "-norecurse" },
+    { "name": "-search" },
+    { "name": "-nosearch" },
+    { "name": "-vc" },
+    { "name": "-novc" },
+    { "name": "-defname" },
+    { "name": "-nodefname" },
+    { "name": "-timeout=", "value": "text" },
+    { "name": "-retry=", "value": "text" },
+    { "name": "-port=", "value": "text" },
+    { "name": "-domain=", "value": "text" },
+    { "name": "-srchlist=", "value": "text" },
+    { "name": "-type=", "choices": ["A", "AAAA", "ANY", "CNAME", "MX", "NS", "PTR", "SOA", "SRV", "TXT"], "aliases": ["-querytype="], "description": "指定 DNS 记录类型" },
+    { "name": "-class=", "choices": ["IN", "CHAOS", "HESIOD", "ANY"] }
+  ]
+}

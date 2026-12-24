@@ -18,6 +18,50 @@ public static class Phase2
             var h = new HistoryStore(path); h.Add("go old"); h.Add("go recent");
             var passed = new List<string>();
             void Run(string name, Action test) { test(); passed.Add(name); }
+            static string Bar(EditorOptions options, LineEditor editor) =>
+                TextWidth.WithoutSgr(string.Join('\n', ShortcutBar.Build(options, editor, 100, 2)));
+            Run("Nano bar follows bindings and fits narrow screens", () =>
+            {
+                var options = Options("""{"KeyMap":{"Ctrl+R":"Ignore","Ctrl+G":"History","F2":"Ignore","Alt+A":"CodeActions"}}""");
+                var editor = new LineEditor(h, options:options);
+                string bar = Bar(options, editor);
+                Check(bar.Contains("^G History") && !bar.Contains("^R") && bar.Contains("M-A Actions"), "stale key labels");
+                for (int width = 1; width <= 120; width++)
+                for (int rows = 0; rows <= 2; rows++)
+                {
+                    var lines = ShortcutBar.Build(options, editor, width, rows);
+                    Check(lines.Length <= rows && lines.All(line => TextWidth.WithoutSgr(line).Length < width), "bar wrapped");
+                    if (width >= 9 && rows > 0)
+                        Check(lines.Any(line => line.Contains("\x1b[7m^\\") && line.Contains("Hints")), "missing toggle");
+                }
+            });
+            Run("Win32 and VT hint toggle preserves preview, rename, draft and session preference", () =>
+            {
+                var options = new EditorOptions();
+                var editor = new LineEditor(h, options:options);
+                editor.HandleKey(Key(0xDC,'\\'), out _);
+                State(editor, "\\");
+                Check(options.ShowHints && Bar(options, editor).Contains("^R History"), "hints off by default");
+                editor.Apply(Pending(editor, "one", "two"));
+                Press(editor, Down);
+                var original = editor.Document;
+                Press(editor, 0xDC, ctrl:true);
+                State(editor, "one", true);
+                Check(editor.Document == original && !options.ShowHints && options.ShowTooltips && Bar(options, editor) == "", "toggle changed preview");
+                Press(editor, Esc);
+                Press(editor, Enter);
+                var next = new LineEditor(h, options:options);
+                Check(Bar(options, next) == "", "next prompt forgot preference");
+                var decoder = new VtInputDecoder(next);
+                foreach (char ch in "\\\x1c") decoder.Feed(Key(0,ch),out _);
+                State(next, "\\");
+                Check(options.ShowHints, "VT FS ignored");
+                Press(next, 114);
+                Type(next, "newName");
+                Check(Bar(options, next).Contains("Enter Preview"), "rename bar");
+                foreach (char ch in "\x1b[92;5u") decoder.Feed(Key(0,ch),out _);
+                Check(!options.ShowHints && next.ActionState == ActionMode.TypingName && next.RenameText == "newName","CSI-u changed rename");
+            });
             Run("Key overrides and highlighted-only navigation, commit vs execute", () =>
             {
                 var options = Options("""{"KeyMap":{"Ctrl+G":"History","Ctrl+R":"Ignore"},"LiveInsertOnNavigate":false,"EnterBehaviorWhenSelected":"ExecuteHistoryOnly"}""");
@@ -38,15 +82,15 @@ public static class Phase2
                 var hintOpts = Options("""{"EnterBehaviorWhenSelected":"ExecuteHistoryOnly"}""");
                 var hintEd = new LineEditor(h,options:hintOpts); Type(hintEd,"go");
                 var hintQ = Pending(hintEd) with { Items=[new("gone","gone","",CompletionResultType.Command),new("go recent","go recent","History",CompletionResultType.History,new(0,2))] };
-                hintEd.Apply(hintQ); var hintRenderer = new TerminalRenderer(hintOpts,h);
-                Press(hintEd,Down); string cmdHeader = TextWidth.WithoutSgr(hintRenderer.BuildMenuLines(hintEd.Menu,false,100,30,6,hintEd.FilterText,false)[0]);
-                Check(cmdHeader.Contains("Tab/Enter confirm"),"ExecuteHistoryOnly dropped Enter confirm for regular completion");
-                Press(hintEd,Right); string histHeader = TextWidth.WithoutSgr(hintRenderer.BuildMenuLines(hintEd.Menu,false,100,30,6,hintEd.FilterText,false)[0]);
-                Check(histHeader.Contains("Tab confirm / Enter run"),"ExecuteHistoryOnly missed Enter run for history item");
+                hintEd.Apply(hintQ);
+                Press(hintEd,Down);
+                Check(Bar(hintOpts,hintEd).Contains("Enter Confirm"),"ExecuteHistoryOnly dropped Enter confirm for regular completion");
+                Press(hintEd,Right);
+                Check(Bar(hintOpts,hintEd).Contains("Enter Run"),"ExecuteHistoryOnly missed Enter run for history item");
                 var execOpts = Options("""{"EnterBehaviorWhenSelected":"ConfirmAndExecute"}""");
                 var execEd = new LineEditor(h,options:execOpts); Type(execEd,"go"); execEd.Apply(Pending(execEd,"gone"));
-                Press(execEd,Down); string execHeader = TextWidth.WithoutSgr(new TerminalRenderer(execOpts,h).BuildMenuLines(execEd.Menu,false,100,30,6,execEd.FilterText,false)[0]);
-                Check(execHeader.Contains("Tab confirm / Enter run"),"ConfirmAndExecute missed Enter run hint");
+                Press(execEd,Down);
+                Check(Bar(execOpts,execEd).Contains("Enter Run") && Bar(execOpts,execEd).Contains("Tab Confirm"),"ConfirmAndExecute missed Enter run hint");
             });
             Run("Stacked sections, focus, hints, colors, glyphs, row/column caps", () =>
             {

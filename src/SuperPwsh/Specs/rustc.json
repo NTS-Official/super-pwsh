@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "rustc",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "aliases": ["-V"] },
+    { "name": "--verbose", "description": "显示详细输出", "aliases": ["-v"] },
+    { "name": "--test", "description": "运行测试" },
+    { "name": "-g" },
+    { "name": "-O" },
+    { "name": "--edition", "choices": ["2015", "2018", "2021", "2024"] },
+    { "name": "--crate-type", "choices": ["bin", "lib", "rlib", "dylib", "cdylib", "staticlib", "proc-macro"] },
+    { "name": "--crate-name", "value": "text" },
+    { "name": "--emit", "value": "text" },
+    { "name": "--target", "description": "指定目标", "value": "text" },
+    { "name": "--out-dir", "value": "path" },
+    { "name": "--extern", "value": "text" },
+    { "name": "--cfg", "value": "text" },
+    { "name": "--print", "value": "text" },
+    { "name": "--error-format", "choices": ["human", "json", "short"] },
+    { "name": "-o", "value": "path" },
+    { "name": "-L", "value": "text" },
+    { "name": "-C", "value": "text" },
+    { "name": "-A", "value": "text" },
+    { "name": "-W", "value": "text" },
+    { "name": "-D", "value": "text" },
+    { "name": "-F", "value": "text" }
+  ],
+  "argument": "path",
+  "description": "编译 Rust 源码"
+}

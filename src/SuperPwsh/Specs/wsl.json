@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "wsl",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--status" },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--list", "description": "列出可用项目", "aliases": ["-l"] },
+    { "name": "--verbose", "description": "显示详细输出", "aliases": ["-v"] },
+    { "name": "--all", "description": "包含所有项" },
+    { "name": "--running" },
+    { "name": "--install" },
+    { "name": "--update" },
+    { "name": "--shutdown" },
+    { "name": "--terminate", "value": "native", "aliases": ["-t"] },
+    { "name": "--distribution", "value": "native", "aliases": ["-d"], "description": "指定 WSL 发行版" },
+    { "name": "--user", "value": "text", "aliases": ["-u"] },
+    { "name": "--set-default", "value": "native", "aliases": ["-s"] },
+    { "name": "--set-version", "value": "text" },
+    { "name": "--set-default-version", "value": "text" },
+    { "name": "--unregister", "value": "native" },
+    { "name": "--export", "value": "text" },
+    { "name": "--import", "value": "text" },
+    { "name": "--import-in-place", "value": "text" },
+    { "name": "--mount", "value": "text" },
+    { "name": "--unmount", "value": "text" }
+  ],
+  "description": "管理 Windows Subsystem for Linux",
+  "ignoreCase": true
+}

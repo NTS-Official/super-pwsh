@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "ninja",
+  "description": "运行 Ninja 构建",
+  "argument": "native",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--verbose", "description": "显示详细输出", "aliases": ["-v"] },
+    { "name": "-n", "description": "预览构建命令" },
+    { "name": "-C", "value": "path", "description": "构建前切换目录" },
+    { "name": "-f", "value": "path", "description": "指定构建文件" },
+    { "name": "-j", "value": "text" },
+    { "name": "-k", "value": "text" },
+    { "name": "-l", "value": "text" },
+    { "name": "-t", "choices": ["list", "clean", "commands", "compdb", "graph", "query", "targets", "deps", "missingdeps", "rules", "recompact"], "description": "运行 Ninja 工具" },
+    { "name": "-d", "choices": ["list", "stats", "explain", "keepdepfile", "keeprsp"], "description": "开启调试模式" },
+    { "name": "-w", "choices": ["list", "dupbuild=warn", "dupbuild=err", "phonycycle=warn", "phonycycle=err"] }
+  ]
+}

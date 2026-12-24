@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "name": "aapt2",
+  "options": [
+    {
+      "name": "--help"
+    }
+  ],
+  "description": "编译和链接 Android 资源",
+  "subcommands": [
+    {
+      "name": "compile",
+      "options": [
+        {
+          "name": "-o",
+          "value": "path"
+        },
+        {
+          "name": "--dir",
+          "value": "path"
+        },
+        {
+          "name": "--zip",
+          "value": "path"
+        },
+        {
+          "name": "--legacy"
+        },
+        {
+          "name": "--no-crunch"
+        },
+        {
+          "name": "-v"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "options": [
+        {
+          "name": "-o",
+          "value": "path"
+        },
+        {
+          "name": "--manifest",
+          "value": "path"
+        },
+        {
+          "name": "-I",
+          "value": "path"
+        },
+        {
+          "name": "-R",
+          "value": "path"
+        },
+        {
+          "name": "--java",
+          "value": "path"
+        },
+        {
+          "name": "--proguard",
+          "value": "path"
+        },
+        {
+          "name": "--stable-ids",
+          "value": "path"
+        },
+        {
+          "name": "--emit-ids",
+          "value": "path"
+        },
+        {
+          "name": "--package-id",
+          "value": "text"
+        },
+        {
+          "name": "--min-sdk-version",
+          "value": "text"
+        },
+        {
+          "name": "--target-sdk-version",
+          "value": "text"
+        },
+        {
+          "name": "--version-code",
+          "value": "text"
+        },
+        {
+          "name": "--version-name",
+          "value": "text"
+        },
+        {
+          "name": "--proto-format"
+        },
+        {
+          "name": "--static-lib"
+        },
+        {
+          "name": "--shared-lib"
+        },
+        {
+          "name": "--no-auto-version"
+        },
+        {
+          "name": "--auto-add-overlay"
+        },
+        {
+          "name": "-v"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "dump",
+      "subcommands": [
+        {
+          "name": "badging",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "configurations",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "packagename",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "permissions",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "resources",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "strings",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "xmlstrings",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "xmltree",
+          "options": [
+            {
+              "name": "--file",
+              "value": "text"
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "positionals": [
+        {
+          "value": "path"
+        },
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "optimize",
+      "options": [
+        {
+          "name": "-o",
+          "value": "path"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "version"
+    }
+  ]
+}

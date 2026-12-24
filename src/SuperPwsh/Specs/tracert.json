@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "tracert",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "-d" },
+    { "name": "-R" },
+    { "name": "-4" },
+    { "name": "-6" },
+    { "name": "/?", "description": "显示帮助" },
+    { "name": "-h", "value": "text" },
+    { "name": "-j", "value": "text" },
+    { "name": "-w", "value": "text" },
+    { "name": "-S", "value": "text" }
+  ],
+  "description": "跟踪网络路由",
+  "ignoreCase": true
+}

@@ -99,6 +99,11 @@ function Get-SuperPwshNativeAdapter {
     $script:session.Adapters.List()
 }
 
+function Clear-SuperPwshCompletionCache {
+    [CmdletBinding()] param()
+    $script:session.Adapters.ClearCache()
+}
+
 function Register-SuperPwshSpec {
     [CmdletBinding(DefaultParameterSetName='File')]
     param(
@@ -136,5 +141,5 @@ function Restart-SuperPwshLanguageServer {
     $script:session.RestartLanguageServer()
 }
 $ExecutionContext.SessionState.Module.OnRemove = { try { Disable-SuperPwsh } finally { $script:session.Dispose() } }
-Export-ModuleMember -Function Enable-SuperPwsh,Disable-SuperPwsh,Get-SuperPwshOption,Set-SuperPwshOption,Register-SuperPwshSpec,Get-SuperPwshSpec,Unregister-SuperPwshSpec,Get-SuperPwshNativeAdapter,Get-SuperPwshStatus,Restart-SuperPwshLanguageServer
+Export-ModuleMember -Function Enable-SuperPwsh,Disable-SuperPwsh,Get-SuperPwshOption,Set-SuperPwshOption,Register-SuperPwshSpec,Get-SuperPwshSpec,Unregister-SuperPwshSpec,Get-SuperPwshNativeAdapter,Clear-SuperPwshCompletionCache,Get-SuperPwshStatus,Restart-SuperPwshLanguageServer
 Enable-SuperPwsh

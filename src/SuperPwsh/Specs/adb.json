@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "name": "adb",
+  "options": [
+    {
+      "name": "--help",
+      "aliases": [
+        "-h"
+      ]
+    },
+    {
+      "name": "-a"
+    },
+    {
+      "name": "--exit-on-write-error"
+    },
+    {
+      "name": "-d",
+      "description": "选用 USB 设备",
+      "global": true,
+      "excludes": [
+        "-s",
+        "-t",
+        "-e"
+      ]
+    },
+    {
+      "name": "-e",
+      "description": "选用 TCP/IP 设备",
+      "global": true,
+      "excludes": [
+        "-s",
+        "-t",
+        "-d"
+      ]
+    },
+    {
+      "name": "-s",
+      "description": "按序列号选设备",
+      "value": "native",
+      "global": true,
+      "excludes": [
+        "-d",
+        "-e",
+        "-t"
+      ]
+    },
+    {
+      "name": "-t",
+      "description": "按传输 ID 选设备",
+      "value": "native",
+      "global": true,
+      "excludes": [
+        "-d",
+        "-e",
+        "-s"
+      ]
+    },
+    {
+      "name": "-H",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-P",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-L",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--one-device",
+      "value": "text",
+      "global": true
+    }
+  ],
+  "description": "使用 Android Debug Bridge",
+  "subcommands": [
+    {
+      "name": "help"
+    },
+    {
+      "name": "version"
+    },
+    {
+      "name": "start-server"
+    },
+    {
+      "name": "kill-server"
+    },
+    {
+      "name": "wait-for-device"
+    },
+    {
+      "name": "get-state"
+    },
+    {
+      "name": "get-serialno"
+    },
+    {
+      "name": "get-devpath"
+    },
+    {
+      "name": "root"
+    },
+    {
+      "name": "unroot"
+    },
+    {
+      "name": "usb"
+    },
+    {
+      "name": "bugreport"
+    },
+    {
+      "name": "devices",
+      "options": [
+        {
+          "name": "-l",
+          "description": "显示设备详细信息"
+        }
+      ]
+    },
+    {
+      "name": "connect",
+      "positionals": [
+        {
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "disconnect",
+      "positionals": [
+        {
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "pair",
+      "options": [
+        {
+          "name": "--qr"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "text"
+        },
+        {
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "shell",
+      "options": [
+        {
+          "name": "-e"
+        },
+        {
+          "name": "-n"
+        },
+        {
+          "name": "-T"
+        },
+        {
+          "name": "-t"
+        },
+        {
+          "name": "-x"
+        }
+      ],
+      "argument": "native",
+      "stopAtPositional": true
+    },
+    {
+      "name": "install",
+      "options": [
+        {
+          "name": "-l"
+        },
+        {
+          "name": "-r"
+        },
+        {
+          "name": "-t"
+        },
+        {
+          "name": "-s"
+        },
+        {
+          "name": "-d"
+        },
+        {
+          "name": "-g"
+        },
+        {
+          "name": "--instant"
+        },
+        {
+          "name": "--streaming"
+        },
+        {
+          "name": "--no-streaming"
+        },
+        {
+          "name": "--incremental"
+        },
+        {
+          "name": "--no-incremental"
+        },
+        {
+          "name": "--staged"
+        },
+        {
+          "name": "--abi",
+          "value": "text"
+        },
+        {
+          "name": "--user",
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "install-multiple",
+      "options": [
+        {
+          "name": "-r"
+        },
+        {
+          "name": "-t"
+        },
+        {
+          "name": "-d"
+        },
+        {
+          "name": "-g"
+        },
+        {
+          "name": "-p"
+        },
+        {
+          "name": "--staged"
+        },
+        {
+          "name": "--user",
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "install-multi-package",
+      "options": [
+        {
+          "name": "-r"
+        },
+        {
+          "name": "-t"
+        },
+        {
+          "name": "-d"
+        },
+        {
+          "name": "-g"
+        },
+        {
+          "name": "--staged"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "options": [
+        {
+          "name": "-k"
+        },
+        {
+          "name": "--user",
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "push",
+      "options": [
+        {
+          "name": "-z",
+          "choices": [
+            "any",
+            "none",
+            "brotli",
+            "lz4",
+            "zstd"
+          ]
+        },
+        {
+          "name": "-Z"
+        },
+        {
+          "name": "-q"
+        },
+        {
+          "name": "--sync"
+        },
+        {
+          "name": "-n"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path"
+        },
+        {
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "pull",
+      "options": [
+        {
+          "name": "-z",
+          "choices": [
+            "any",
+            "none",
+            "brotli",
+            "lz4",
+            "zstd"
+          ]
+        },
+        {
+          "name": "-Z"
+        },
+        {
+          "name": "-q"
+        },
+        {
+          "name": "-a"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "native"
+        },
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "sync",
+      "options": [
+        {
+          "name": "-z",
+          "choices": [
+            "any",
+            "none",
+            "brotli",
+            "lz4",
+            "zstd"
+          ]
+        },
+        {
+          "name": "-Z"
+        },
+        {
+          "name": "-q"
+        },
+        {
+          "name": "-l"
+        },
+        {
+          "name": "-n"
+        }
+      ],
+      "positionals": [
+        {
+          "choices": [
+            "all",
+            "data",
+            "odm",
+            "odm_dlkm",
+            "oem",
+            "product",
+            "system",
+            "system_dlkm",
+            "system_ext",
+            "vendor",
+            "vendor_dlkm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "logcat",
+      "options": [
+        {
+          "name": "-b",
+          "choices": [
+            "main",
+            "system",
+            "events",
+            "radio",
+            "crash",
+            "all"
+          ]
+        },
+        {
+          "name": "-v",
+          "choices": [
+            "brief",
+            "long",
+            "process",
+            "raw",
+            "tag",
+            "thread",
+            "threadtime",
+            "time"
+          ]
+        },
+        {
+          "name": "-c"
+        },
+        {
+          "name": "-d"
+        },
+        {
+          "name": "-t",
+          "value": "text"
+        },
+        {
+          "name": "-T",
+          "value": "text"
+        },
+        {
+          "name": "--pid",
+          "value": "text"
+        },
+        {
+          "name": "-s",
+          "value": "text"
+        },
+        {
+          "name": "-f",
+          "value": "path"
+        }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "forward",
+      "options": [
+        {
+          "name": "--list"
+        },
+        {
+          "name": "--no-rebind"
+        },
+        {
+          "name": "--remove-all"
+        },
+        {
+          "name": "--remove",
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "text"
+        },
+        {
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "options": [
+        {
+          "name": "--list"
+        },
+        {
+          "name": "--no-rebind"
+        },
+        {
+          "name": "--remove-all"
+        },
+        {
+          "name": "--remove",
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "text"
+        },
+        {
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "reboot",
+      "positionals": [
+        {
+          "choices": [
+            "bootloader",
+            "recovery",
+            "sideload",
+            "sideload-auto-reboot",
+            "fastboot"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "remount",
+      "options": [
+        {
+          "name": "-R"
+        }
+      ]
+    },
+    {
+      "name": "tcpip",
+      "positionals": [
+        {
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "emu",
+      "argument": "native"
+    },
+    {
+      "name": "mdns",
+      "subcommands": [
+        {
+          "name": "check"
+        },
+        {
+          "name": "services"
+        }
+      ]
+    }
+  ]
+}

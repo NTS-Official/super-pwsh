@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "twine",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--no-color", "description": "关闭彩色输出" }
+  ],
+  "subcommands": [
+    {
+      "name": "check",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+        { "name": "--strict" }
+      ]
+    },
+    {
+      "name": "upload",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+        { "name": "--attestations" },
+        { "name": "--sign" },
+        { "name": "-s" },
+        { "name": "--non-interactive" },
+        { "name": "--skip-existing" },
+        { "name": "--verbose", "description": "显示详细输出" },
+        { "name": "--disable-progress-bar" },
+        { "name": "--repository", "value": "text" },
+        { "name": "-r", "value": "text" },
+        { "name": "--repository-url", "value": "text" },
+        { "name": "--sign-with", "value": "text" },
+        { "name": "--identity", "value": "text" },
+        { "name": "-i", "value": "text" },
+        { "name": "--username", "description": "指定用户名", "value": "text" },
+        { "name": "-u", "value": "text" },
+        { "name": "--password", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--comment", "value": "text" },
+        { "name": "-c", "value": "text" },
+        { "name": "--config-file", "description": "指定配置文件", "value": "path" },
+        { "name": "--cert", "value": "text" },
+        { "name": "--client-cert", "value": "text" }
+      ]
+    },
+    {
+      "name": "register",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+        { "name": "--non-interactive" },
+        { "name": "--verbose", "description": "显示详细输出" },
+        { "name": "--disable-progress-bar" },
+        { "name": "--repository", "value": "text" },
+        { "name": "-r", "value": "text" },
+        { "name": "--repository-url", "value": "text" },
+        { "name": "--username", "description": "指定用户名", "value": "text" },
+        { "name": "-u", "value": "text" },
+        { "name": "--password", "value": "text" },
+        { "name": "-p", "value": "text" },
+        { "name": "--comment", "value": "text" },
+        { "name": "-c", "value": "text" },
+        { "name": "--config-file", "description": "指定配置文件", "value": "path" },
+        { "name": "--cert", "value": "text" },
+        { "name": "--client-cert", "value": "text" }
+      ]
+    }
+  ],
+  "description": "检查和上传 Python 软件包"
+}

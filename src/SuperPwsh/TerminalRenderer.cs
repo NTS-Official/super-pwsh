@@ -162,8 +162,11 @@ internal sealed class TerminalRenderer(EditorOptions options, HistoryStore histo
         return _styles;
     }
 
-    public bool Render(LineBuffer buffer, MenuState menu, bool isBusy, string filter, bool showHistory, bool resizeOnly = false)
+    public bool Render(LineEditor editor, bool resizeOnly = false)
     {
+        var buffer = editor.Buffer;
+        var menu = editor.Menu;
+        bool showHistory = editor.ShowSecondaryHistory;
         var view = ConsoleModeScope.View();
         if (!Locate(view,buffer)) return false;
         var (w,h) = (view.Width,view.Height);
@@ -174,12 +177,13 @@ internal sealed class TerminalRenderer(EditorOptions options, HistoryStore histo
             ? TipPanel.Build(options, hints, menu.GetSelectedCompletion(), buffer.Cursor, w, h - reserve - Math.Min(2, layout.Rows.Count))
             : [];
         int visible = Math.Min(h - reserve - tips.Count, layout.Rows.Count);
-        var lines = BuildMenuLines(menu, isBusy, w, h, h - visible - tips.Count, filter, showHistory);
+        var lines = BuildMenuLines(menu, editor.AwaitingCompletion, w, h, h - visible - tips.Count, editor.FilterText, showHistory);
         int menuCount = Math.Min(lines.Count, h - visible - tips.Count);
         if (!options.ShowPanelHeaders || tips.Count > 0) visible = Math.Min(layout.Rows.Count, h - menuCount - tips.Count);
+        var shortcuts = ShortcutBar.Build(options, editor, w, h - visible - menuCount - tips.Count);
         string prediction = Hints is { Prediction.Length: > 0 } && !menu.HasSelection && !buffer.HasSelection && buffer.Cursor == buffer.Length
             ? layout.Prediction(Hints.Prediction, col) : string.Empty;
-        bool plain = menuCount==0 && tips.Count==0 && prediction.Length==0 && visible==layout.Rows.Count && _originRow+visible<=h;
+        bool plain = shortcuts.Length==0 && menuCount==0 && tips.Count==0 && prediction.Length==0 && visible==layout.Rows.Count && _originRow+visible<=h;
         if (resizeOnly && !_detached && plain && _plainFrame && ReferenceEquals(buffer.Text,_drawnText) &&
             buffer.Cursor==_drawnCursor && _drawnSelection==(buffer.SelectionStart,buffer.SelectionEnd) && (view.Col,view.Row)==(col,_originRow+row))
         {
@@ -189,7 +193,7 @@ internal sealed class TerminalRenderer(EditorOptions options, HistoryStore histo
         }
         int unscrolled = _originRow;
         var sb = new StringBuilder(BeginSync).Append(HideCursor);
-        MakeRoom(sb, h, visible + menuCount + tips.Count);
+        MakeRoom(sb, h, visible + menuCount + tips.Count + shortcuts.Length);
         MoveTo(sb, layout.Rows[0].Column, _originRow);
         sb.Append(ClearToEndOfScreen);
         // Pin the prompt row; if input exceeds the screen, keep the caret's rows below it visible.
@@ -218,6 +222,11 @@ internal sealed class TerminalRenderer(EditorOptions options, HistoryStore histo
         {
             MoveTo(sb, 0, _originRow + visible + menuCount + i);
             sb.Append(tips[i]);
+        }
+        for (int index = 0; index < shortcuts.Length; index++)
+        {
+            MoveTo(sb, 0, _originRow + visible + menuCount + tips.Count + index);
+            sb.Append(shortcuts[index]);
         }
         MoveTo(sb, col, _originRow + row - skip);
         string frame=sb.Append(ShowCursor).Append(EndSync).ToString();
@@ -355,18 +364,7 @@ internal sealed class TerminalRenderer(EditorOptions options, HistoryStore histo
         menu.VisibleRows = maxBodyRows;
         int total = menu.HistoryItems.Count;
         if (options.ShowPanelHeaders)
-        {
-            string header = total > 0
-                ? $"─ History ({total}) · type to filter · ↑/↓ preview · Tab/Enter confirm · Esc back "
-                : "─ History (no matches) · edit to filter · Esc back ";
-            if (!options.ShowHints || options.Bindings.HasCustom) header = $"─ History ({total}) ";
-            else
-            {
-                if (!options.LiveInsertOnNavigate) header = header.Replace("preview", "select");
-                if (options.EnterBehaviorWhenSelected != EnterBehavior.Confirm) header = header.Replace("Tab/Enter confirm", "Tab confirm / Enter run");
-            }
-            lines.Add(FormatHeader(header, FgMauve, winW));
-        }
+            lines.Add(FormatHeader(total > 0 ? $"─ History ({total}) " : "─ History (no matches) ", FgMauve, winW));
 
         if (total == 0)
             return;
@@ -418,16 +416,10 @@ internal sealed class TerminalRenderer(EditorOptions options, HistoryStore histo
             string rangeInfo = totalRows > maxBodyRows
                 ? $" [{startRow * cols + 1}-{Math.Min(total, endRow * cols)}/{total}]"
                 : $" ({total})";
-            string hint = focus?.HasSelection == true
-                ? "↑↓←→ preview · Tab/Enter confirm · Esc undo"
-                : "↓/Tab select · ↑ history · Enter run";
-            bool hints = options.ShowHints && !options.Bindings.HasCustom && focus != null;
-            if (!options.LiveInsertOnNavigate) hint = hint.Replace("preview", "select");
-            bool enterRuns = options.EnterBehaviorWhenSelected == EnterBehavior.ConfirmAndExecute ||
-                (options.EnterBehaviorWhenSelected == EnterBehavior.ExecuteHistoryOnly &&
-                 focus?.GetSelectedCompletion()?.ResultType == CompletionResultType.History);
-            if (enterRuns) hint = hint.Replace("Tab/Enter confirm", "Tab confirm / Enter run");
-            lines.Add(FormatHeader($"─ Completions{rangeInfo}{busyMark}{(hints ? " · " + hint : "")} ", FgBlue, winW));
+            if (grid.Snapshot.IsCodeAction)
+                lines.Add(FormatHeader($"─ Code Actions{rangeInfo} ", FgBlue, winW));
+            else
+                lines.Add(FormatHeader($"─ Completions{rangeInfo}{busyMark} ", FgBlue, winW));
         }
 
         if (focus != null) _firstGridBodyLine = lines.Count;

@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "name": "rustup",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "-V" },
+    { "name": "--verbose", "description": "显示详细输出" },
+    { "name": "-v" },
+    { "name": "--quiet", "description": "减少输出" },
+    { "name": "-q" }
+  ],
+  "subcommands": [
+    {
+      "name": "show",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        { "name": "active-toolchain" },
+        { "name": "home" }
+      ]
+    },
+    {
+      "name": "update",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-self-update" }
+      ]
+    },
+    {
+      "name": "default",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "toolchain",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        { "name": "list" },
+        {
+          "name": "install",
+          "options": [
+            { "name": "--profile", "value": "text" },
+            { "name": "--component", "value": "text" },
+            { "name": "--target", "description": "指定目标", "value": "text" }
+          ]
+        },
+        { "name": "uninstall" }
+      ]
+    },
+    {
+      "name": "target",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "options": [
+            { "name": "--installed" }
+          ]
+        },
+        {
+          "name": "add",
+          "options": [
+            { "name": "--toolchain", "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "options": [
+            { "name": "--toolchain", "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "component",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "options": [
+            { "name": "--installed" }
+          ]
+        },
+        {
+          "name": "add",
+          "options": [
+            { "name": "--toolchain", "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "options": [
+            { "name": "--toolchain", "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--install" }
+      ]
+    }
+  ],
+  "description": "管理 Rust 工具链"
+}

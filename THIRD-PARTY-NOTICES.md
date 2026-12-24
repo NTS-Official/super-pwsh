@@ -2,6 +2,8 @@
 
 SuperPwsh adapts the editor, native adapters, specifications, and tests from Notch-FGJ/PSAutocomplete 0.1.0. See LICENSE.PSAutocomplete for the original copyright and MIT license. SuperPwsh adds language services, inline presentation, history integration, adapter controls, and new installation tooling.
 
+Some command and option tables are adapted from JackScott7/PS7-Completion at revision `70fa1408ec2c020f74dd9f5b0026b0397e611c74`. See LICENSE.PS7-Completion for the MIT license. The lazy loading design also draws on daxian-dbw/PSNativeToolCompletion. Neither module is required at runtime.
+
 The installer obtains PowerShell/PowerShellEditorServices 4.7.0 separately. Its LICENSE and NOTICE.txt and the bundled PowerShell modules stay under PSES in the installed module.
 
 ## Packaged dependencies

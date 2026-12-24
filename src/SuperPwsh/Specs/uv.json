@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "name": "uv",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "aliases": ["-V"] },
+    { "name": "--quiet", "description": "减少输出", "aliases": ["-q"], "global": true },
+    { "name": "--verbose", "description": "显示详细输出", "aliases": ["-v"], "global": true },
+    { "name": "--offline", "description": "离线运行", "global": true },
+    { "name": "--no-cache", "description": "禁用缓存", "global": true },
+    { "name": "--directory", "description": "指定工作目录", "value": "path", "global": true },
+    { "name": "--project", "description": "指定项目路径", "value": "path", "global": true },
+    { "name": "--config-file", "description": "指定配置文件", "value": "path", "global": true },
+    { "name": "--cache-dir", "description": "指定缓存目录", "value": "path", "global": true },
+    { "name": "--color", "description": "控制彩色输出", "value": "text", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "init",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--lib" },
+        { "name": "--app" },
+        { "name": "--bare" },
+        { "name": "--name", "value": "text" },
+        { "name": "--python", "value": "text" }
+      ]
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--dev" },
+        { "name": "--no-sync" },
+        { "name": "--optional", "value": "text" },
+        { "name": "--group", "value": "text" },
+        { "name": "--index", "value": "text" },
+        { "name": "--python", "value": "text" }
+      ]
+    },
+    {
+      "name": "remove",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--dev" },
+        { "name": "--no-sync" },
+        { "name": "--group", "value": "text" }
+      ]
+    },
+    {
+      "name": "sync",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--frozen" },
+        { "name": "--locked" },
+        { "name": "--all-extras" },
+        { "name": "--no-dev" },
+        { "name": "--python", "value": "text" },
+        { "name": "--group", "value": "text" }
+      ]
+    },
+    {
+      "name": "lock",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--upgrade" },
+        { "name": "--check", "description": "只检查" },
+        { "name": "--python", "value": "text" },
+        { "name": "--upgrade-package", "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--frozen" },
+        { "name": "--locked" },
+        { "name": "--no-sync" },
+        { "name": "--python", "value": "text" },
+        { "name": "--with", "value": "text" }
+      ]
+    },
+    {
+      "name": "venv",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--seed" },
+        { "name": "--clear" },
+        { "name": "--python", "value": "text" },
+        { "name": "--prompt", "value": "text" }
+      ]
+    },
+    {
+      "name": "python",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "options": [
+            { "name": "--installed" }
+          ]
+        },
+        { "name": "install" },
+        { "name": "find" },
+        { "name": "pin" },
+        { "name": "uninstall" }
+      ]
+    },
+    {
+      "name": "tool",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "run",
+          "stopAtPositional": true,
+          "options": [
+            { "name": "--from", "value": "text" },
+            { "name": "--python", "value": "text" }
+          ]
+        },
+        {
+          "name": "install",
+          "options": [
+            { "name": "--python", "value": "text" }
+          ]
+        },
+        { "name": "list" },
+        { "name": "uninstall" },
+        {
+          "name": "upgrade",
+          "options": [
+            { "name": "--all", "description": "包含所有项" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pip",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "install",
+          "options": [
+            { "name": "--upgrade" },
+            { "name": "--no-deps" },
+            { "name": "--system" },
+            { "name": "--requirement", "description": "读取依赖文件", "value": "path" },
+            { "name": "-r", "value": "text" },
+            { "name": "--python", "value": "text" }
+          ]
+        },
+        { "name": "list" },
+        { "name": "freeze" },
+        { "name": "uninstall" },
+        { "name": "check" },
+        {
+          "name": "compile",
+          "options": [
+            { "name": "--output-file", "description": "指定输出文件", "value": "path" },
+            { "name": "-o", "value": "text" }
+          ]
+        },
+        {
+          "name": "sync",
+          "options": [
+            { "name": "--python", "value": "text" }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "管理 Python 项目及其依赖"
+}

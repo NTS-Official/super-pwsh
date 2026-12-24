@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "ipconfig",
+  "options": [
+    { "name": "/?", "description": "显示帮助" },
+    { "name": "/all" },
+    { "name": "/allcompartments" },
+    { "name": "/flushdns" },
+    { "name": "/displaydns" },
+    { "name": "/registerdns" },
+    { "name": "/renew", "value": "native", "description": "可指定网络适配器名称" },
+    { "name": "/release", "value": "native", "description": "可指定网络适配器名称" },
+    { "name": "/renew6", "value": "native", "description": "可指定网络适配器名称" },
+    { "name": "/release6", "value": "native", "description": "可指定网络适配器名称" },
+    { "name": "/showclassid", "value": "native", "description": "可指定网络适配器名称" },
+    { "name": "/setclassid", "value": "native", "description": "可指定网络适配器名称" },
+    { "name": "/showclassid6", "value": "native", "description": "可指定网络适配器名称" },
+    { "name": "/setclassid6", "value": "native", "description": "可指定网络适配器名称" }
+  ],
+  "description": "查看和管理 Windows 网络配置",
+  "ignoreCase": true
+}

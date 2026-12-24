@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Check tag and package versions
+        run: |
+          $version = (Import-PowerShellDataFile ./module/SuperPwsh.psd1).ModuleVersion
+          $project = [xml](Get-Content ./src/SuperPwsh/SuperPwsh.csproj -Raw)
+          if ($env:GITHUB_REF_NAME -cne "v$version" -or $project.Project.PropertyGroup.Version -cne $version) {
+            throw "Tag $env:GITHUB_REF_NAME must match module $version and project $($project.Project.PropertyGroup.Version)."
+          }
+          "PACKAGE=dist/SuperPwsh-$version-win.zip" >> $env:GITHUB_ENV
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build Windows package
+        run: ./Build.ps1
+
+      - name: Test module
+        run: ./tests/Test-Module.ps1
+
+      - name: Verify package and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $checksum = "$env:PACKAGE.sha256"
+          $hash = (Get-FileHash -LiteralPath $env:PACKAGE -Algorithm SHA256).Hash.ToLowerInvariant()
+          $name = Split-Path -Leaf $env:PACKAGE
+          if ((Get-Content -LiteralPath $checksum -Raw).Trim() -cne "$hash  $name") {
+            throw "Invalid checksum for $name."
+          }
+          gh release create $env:GITHUB_REF_NAME $env:PACKAGE $checksum --verify-tag --title "SuperPwsh $env:GITHUB_REF_NAME" --notes-from-tag

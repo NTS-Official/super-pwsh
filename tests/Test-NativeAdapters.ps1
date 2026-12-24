@@ -107,6 +107,7 @@ $eventName='Local\psac-adapter-'+[guid]::NewGuid().ToString('N'); $entered=[Thre
 $global:psacFixture=$null
 try {
     [IO.File]::Copy((Join-Path $mod 'NativeAdapterWorker.ps1'),$worker)
+    Copy-Item -LiteralPath (Join-Path $mod 'NativeHelp.ps1'),(Join-Path $mod 'NativeValues.ps1') -Destination $dir
     $body={ param($Counter,$ModeFile,$PidFile,$EventName)
         [IO.File]::AppendAllText($Counter,"generation`n")
         switch ([IO.File]::ReadAllText($ModeFile)) {
@@ -165,5 +166,8 @@ Register-ArgumentCompleter -Native -CommandName pwsh -ScriptBlock {
 } finally {
     if ($global:psacFixture) { $global:psacFixture.SetReaderEnabled($false); $global:psacFixture.Adapters.Dispose() }
     $entered.Dispose()
-    foreach ($f in $worker,$catalog,$generator,$countFile,$modeFile,$pidFile) { [IO.File]::Delete($f) }; [IO.Directory]::Delete($dir)
+    foreach ($file in $worker,$catalog,$generator,$countFile,$modeFile,$pidFile,(Join-Path $dir 'NativeHelp.ps1'),(Join-Path $dir 'NativeValues.ps1')) {
+        [IO.File]::Delete($file)
+    }
+    [IO.Directory]::Delete($dir)
 }

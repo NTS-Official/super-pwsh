@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "sqlite3",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "-help" },
+    { "name": "-version" },
+    { "name": "-batch" },
+    { "name": "-bail" },
+    { "name": "-readonly" },
+    { "name": "-header" },
+    { "name": "-noheader" },
+    { "name": "-csv" },
+    { "name": "-column" },
+    { "name": "-json" },
+    { "name": "-line" },
+    { "name": "-list" },
+    { "name": "-table" },
+    { "name": "-box" },
+    { "name": "-markdown" },
+    { "name": "-quote" },
+    { "name": "-html" },
+    { "name": "-echo" },
+    { "name": "-cmd", "value": "text" },
+    { "name": "-init", "value": "path" },
+    { "name": "-separator", "value": "text" },
+    { "name": "-newline", "value": "text" },
+    { "name": "-nullvalue", "value": "text" }
+  ],
+  "argument": "path",
+  "description": "操作 SQLite 数据库"
+}

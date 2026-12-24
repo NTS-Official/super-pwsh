@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "name": "dotnet",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--info" },
+    { "name": "--list-sdks" },
+    { "name": "--list-runtimes" }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-restore", "description": "跳过依赖还原" },
+        { "name": "--no-incremental" },
+        { "name": "--nologo" },
+        { "name": "--configuration", "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "value": "text", "aliases": ["-r"] },
+        { "name": "--output", "description": "指定输出文件或目录", "value": "path", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "test",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-build", "description": "跳过构建" },
+        { "name": "--no-restore", "description": "跳过依赖还原" },
+        { "name": "--list-tests" },
+        { "name": "--configuration", "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "value": "text", "aliases": ["-r"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "run",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-build", "description": "跳过构建" },
+        { "name": "--no-restore", "description": "跳过依赖还原" },
+        { "name": "--no-launch-profile" },
+        { "name": "--configuration", "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "value": "text", "aliases": ["-r"] },
+        { "name": "--project", "description": "指定项目路径", "value": "path" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "publish",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-build", "description": "跳过构建" },
+        { "name": "--no-restore", "description": "跳过依赖还原" },
+        { "name": "--self-contained" },
+        { "name": "--configuration", "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "value": "text", "aliases": ["-r"] },
+        { "name": "--output", "description": "指定输出文件或目录", "value": "path", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "restore",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--force", "description": "强制执行" },
+        { "name": "--no-cache", "description": "禁用缓存" },
+        { "name": "--configuration", "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "new",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--list", "description": "列出可用项目" },
+        { "name": "--search" }
+      ]
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "remove",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "list",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "clean",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-restore", "description": "跳过依赖还原" },
+        { "name": "--configuration", "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "pack",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-build", "description": "跳过构建" },
+        { "name": "--no-restore", "description": "跳过依赖还原" },
+        { "name": "--configuration", "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "value": "text", "aliases": ["-r"] },
+        { "name": "--output", "description": "指定输出文件或目录", "value": "path", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "tool",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "install",
+          "options": [
+            { "name": "--global" },
+            { "name": "--local" },
+            { "name": "--ignore-failed-sources" },
+            { "name": "--version", "description": "显示版本", "value": "text" },
+            { "name": "--add-source", "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "update",
+          "options": [
+            { "name": "--global" },
+            { "name": "--local" },
+            { "name": "--version", "description": "显示版本", "value": "text" }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "options": [
+            { "name": "--global" },
+            { "name": "--local" }
+          ]
+        },
+        {
+          "name": "list",
+          "options": [
+            { "name": "--global" },
+            { "name": "--local" }
+          ]
+        },
+        {
+          "name": "restore",
+          "options": [
+            { "name": "--ignore-failed-sources" },
+            { "name": "--add-source", "value": "text" }
+          ]
+        },
+        {
+          "name": "search",
+          "options": [
+            { "name": "--detail" },
+            { "name": "--prerelease" },
+            { "name": "--take", "value": "text" },
+            { "name": "--skip", "value": "text" }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "构建和运行 .NET 项目"
+}

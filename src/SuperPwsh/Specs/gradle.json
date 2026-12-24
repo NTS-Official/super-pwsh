@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "name": "gradle",
+  "options": [
+    {
+      "name": "--help",
+      "description": "显示帮助",
+      "aliases": [
+        "-h",
+        "-?"
+      ]
+    },
+    {
+      "name": "--version",
+      "aliases": [
+        "-v"
+      ]
+    },
+    {
+      "name": "--show-version",
+      "aliases": [
+        "-V"
+      ]
+    },
+    {
+      "name": "--daemon",
+      "global": true
+    },
+    {
+      "name": "--no-daemon",
+      "global": true
+    },
+    {
+      "name": "--status",
+      "global": true
+    },
+    {
+      "name": "--stop",
+      "global": true
+    },
+    {
+      "name": "--foreground",
+      "global": true
+    },
+    {
+      "name": "--configuration-cache",
+      "global": true
+    },
+    {
+      "name": "--no-configuration-cache",
+      "global": true
+    },
+    {
+      "name": "--build-cache",
+      "global": true
+    },
+    {
+      "name": "--no-build-cache",
+      "global": true
+    },
+    {
+      "name": "--parallel",
+      "global": true
+    },
+    {
+      "name": "--no-parallel",
+      "global": true
+    },
+    {
+      "name": "--offline",
+      "global": true
+    },
+    {
+      "name": "--refresh-dependencies",
+      "global": true
+    },
+    {
+      "name": "--rerun-tasks",
+      "global": true
+    },
+    {
+      "name": "--continue",
+      "global": true
+    },
+    {
+      "name": "--scan",
+      "global": true
+    },
+    {
+      "name": "--no-scan",
+      "global": true
+    },
+    {
+      "name": "--profile",
+      "global": true
+    },
+    {
+      "name": "--write-locks",
+      "global": true
+    },
+    {
+      "name": "--watch-fs",
+      "global": true
+    },
+    {
+      "name": "--no-watch-fs",
+      "global": true
+    },
+    {
+      "name": "--no-rebuild",
+      "global": true
+    },
+    {
+      "name": "--dry-run",
+      "description": "预览要运行的任务",
+      "global": true,
+      "aliases": [
+        "-m"
+      ]
+    },
+    {
+      "name": "--stacktrace",
+      "description": "打印错误堆栈",
+      "aliases": [
+        "-s"
+      ],
+      "global": true
+    },
+    {
+      "name": "--full-stacktrace",
+      "description": "打印完整堆栈",
+      "aliases": [
+        "-S"
+      ],
+      "global": true
+    },
+    {
+      "name": "--quiet",
+      "aliases": [
+        "-q"
+      ],
+      "global": true
+    },
+    {
+      "name": "--warn",
+      "aliases": [
+        "-w"
+      ],
+      "global": true
+    },
+    {
+      "name": "--info",
+      "aliases": [
+        "-i"
+      ],
+      "global": true
+    },
+    {
+      "name": "--debug",
+      "aliases": [
+        "-d"
+      ],
+      "global": true
+    },
+    {
+      "name": "--project-dir",
+      "description": "切换项目目录",
+      "value": "path",
+      "aliases": [
+        "-p"
+      ],
+      "global": true
+    },
+    {
+      "name": "--gradle-user-home",
+      "description": "指定 Gradle 用户目录",
+      "value": "path",
+      "aliases": [
+        "-g"
+      ],
+      "global": true
+    },
+    {
+      "name": "--init-script",
+      "description": "指定初始化脚本",
+      "value": "path",
+      "aliases": [
+        "-I"
+      ],
+      "global": true
+    },
+    {
+      "name": "--project-cache-dir",
+      "description": "指定项目缓存",
+      "value": "path",
+      "global": true
+    },
+    {
+      "name": "--include-build",
+      "description": "包含另一个构建",
+      "value": "path",
+      "global": true
+    },
+    {
+      "name": "--exclude-task",
+      "description": "排除任务",
+      "value": "native",
+      "aliases": [
+        "-x"
+      ],
+      "global": true
+    },
+    {
+      "name": "--max-workers",
+      "description": "限制并行工作进程",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--console",
+      "description": "指定控制台输出格式",
+      "choices": [
+        "auto",
+        "plain",
+        "rich",
+        "verbose"
+      ],
+      "global": true
+    },
+    {
+      "name": "--warning-mode",
+      "description": "指定警告处理方式",
+      "choices": [
+        "all",
+        "fail",
+        "summary",
+        "none"
+      ],
+      "global": true
+    },
+    {
+      "name": "--configuration-cache-problems",
+      "description": "指定配置缓存问题的处理方式",
+      "choices": [
+        "fail",
+        "warn"
+      ],
+      "global": true
+    }
+  ],
+  "description": "构建和管理 Gradle 项目",
+  "subcommands": [
+    {
+      "name": "build"
+    },
+    {
+      "name": "assemble"
+    },
+    {
+      "name": "check"
+    },
+    {
+      "name": "clean"
+    },
+    {
+      "name": "test"
+    },
+    {
+      "name": "projects"
+    },
+    {
+      "name": "properties"
+    },
+    {
+      "name": "resolvableConfigurations"
+    },
+    {
+      "name": "outgoingVariants"
+    },
+    {
+      "name": "buildEnvironment"
+    },
+    {
+      "name": "init"
+    },
+    {
+      "name": "installDebug"
+    },
+    {
+      "name": "assembleDebug"
+    },
+    {
+      "name": "assembleRelease"
+    },
+    {
+      "name": "bundleDebug"
+    },
+    {
+      "name": "bundleRelease"
+    },
+    {
+      "name": "lint"
+    },
+    {
+      "name": "lintDebug"
+    },
+    {
+      "name": "testDebugUnitTest"
+    },
+    {
+      "name": "connectedAndroidTest"
+    },
+    {
+      "name": "tasks",
+      "options": [
+        {
+          "name": "--all",
+          "description": "显示所有可见任务"
+        },
+        {
+          "name": "--group",
+          "value": "text"
+        }
+      ],
+      "description": "列出项目任务"
+    },
+    {
+      "name": "help",
+      "options": [
+        {
+          "name": "--task",
+          "description": "查看指定任务帮助",
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "dependencies",
+      "options": [
+        {
+          "name": "--configuration",
+          "description": "选择依赖配置",
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "dependencyInsight",
+      "options": [
+        {
+          "name": "--dependency",
+          "value": "text"
+        },
+        {
+          "name": "--configuration",
+          "value": "native"
+        },
+        {
+          "name": "--single-path"
+        },
+        {
+          "name": "--all-variants"
+        }
+      ]
+    },
+    {
+      "name": "wrapper",
+      "options": [
+        {
+          "name": "--gradle-version",
+          "value": "text"
+        },
+        {
+          "name": "--distribution-type",
+          "choices": [
+            "bin",
+            "all"
+          ]
+        },
+        {
+          "name": "--gradle-distribution-url",
+          "value": "text"
+        },
+        {
+          "name": "--gradle-distribution-sha256-sum",
+          "value": "text"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "gradle.bat",
+    "gradle.cmd",
+    "gradlew",
+    "gradlew.bat",
+    "gradlew.cmd"
+  ],
+  "argument": "native"
+}

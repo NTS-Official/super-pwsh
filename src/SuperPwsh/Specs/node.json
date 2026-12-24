@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "node",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "aliases": ["-v"] },
+    { "name": "--check", "description": "只检查", "aliases": ["-c"] },
+    { "name": "--interactive", "description": "启用交互输入", "aliases": ["-i"] },
+    { "name": "--test", "description": "运行测试" },
+    { "name": "--watch" },
+    { "name": "--inspect" },
+    { "name": "--inspect-brk" },
+    { "name": "--no-warnings" },
+    { "name": "--eval", "value": "text", "aliases": ["-e"] },
+    { "name": "--print", "value": "text", "aliases": ["-p"] },
+    { "name": "--require", "value": "text", "aliases": ["-r"] },
+    { "name": "--import", "value": "text" },
+    { "name": "--input-type", "choices": ["module", "commonjs"] },
+    { "name": "--env-file", "description": "从文件加载环境变量", "value": "path" }
+  ],
+  "argument": "path",
+  "description": "执行 JavaScript"
+}

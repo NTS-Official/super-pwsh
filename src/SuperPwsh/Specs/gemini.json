@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "name": "gemini",
+  "description": "Google Gemini CLI",
+  "aliases": ["gemini.cmd", "gemini.ps1"],
+  "argument": "native",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"], "global": true },
+    { "name": "--debug", "description": "输出调试日志", "aliases": ["-d"], "global": true },
+    { "name": "--version", "description": "显示版本", "aliases": ["-v"] },
+    { "name": "--model", "description": "指定模型", "value": "text", "aliases": ["-m"] },
+    { "name": "--prompt", "description": "以非交互式模式发送提示词", "value": "text", "aliases": ["-p"] },
+    { "name": "--prompt-interactive", "description": "发送提示词后进入交互界面", "value": "text", "aliases": ["-i"] },
+    { "name": "--sandbox", "description": "启用沙箱", "aliases": ["-s"] },
+    { "name": "--approval-mode", "description": "选择工具审批模式", "choices": ["default", "auto_edit", "yolo", "plan"] },
+    { "name": "--output-format", "description": "选择输出格式", "choices": ["text", "json", "stream-json"], "aliases": ["-o"] },
+    { "name": "--worktree", "description": "在独立 Git worktree 中启动", "aliases": ["-w"] },
+    { "name": "--resume", "description": "继续现有会话", "aliases": ["-r"] },
+    { "name": "--list-sessions", "description": "列出当前项目的会话" },
+    { "name": "--delete-session", "description": "删除指定会话", "value": "text" },
+    { "name": "--list-extensions", "description": "列出可用扩展", "aliases": ["-l"] },
+    { "name": "--extensions", "description": "指定启用的扩展", "value": "text", "aliases": ["-e"] },
+    { "name": "--include-directories", "description": "添加工作目录", "value": "path" },
+    { "name": "--allowed-mcp-server-names", "description": "指定允许的 MCP 服务", "value": "text" },
+    { "name": "--screen-reader", "description": "启用屏幕阅读器模式" },
+    { "name": "--experimental-acp", "description": "启用 ACP 模式" }
+  ],
+  "subcommands": [
+    {
+      "name": "mcp",
+      "description": "管理 MCP 服务",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "添加 MCP 服务",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "choices": ["user", "project"], "aliases": ["-s"] },
+            { "name": "--transport", "description": "选择 MCP 传输方式", "choices": ["stdio", "sse", "http"], "aliases": ["-t"] },
+            { "name": "--env", "description": "设置环境变量", "value": "text" },
+            { "name": "--include-tools", "description": "指定包含的工具", "value": "text" },
+            { "name": "--exclude-tools", "description": "指定排除的工具", "value": "text" },
+            { "name": "--header", "description": "设置请求头", "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "移除 MCP 服务",
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "choices": ["user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出 MCP 服务",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "extensions",
+      "description": "管理 Gemini CLI 扩展",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装扩展",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ],
+          "options": [
+            { "name": "--ref", "description": "选择 Git 分支、标签或提交", "value": "text" },
+            { "name": "--auto-update", "description": "启用自动更新" }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出已安装的扩展",
+          "argument": "native"
+        },
+        {
+          "name": "update",
+          "description": "更新扩展",
+          "argument": "native",
+          "options": [
+            { "name": "--all", "description": "更新全部扩展" }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "卸载扩展",
+          "argument": "native"
+        },
+        {
+          "name": "enable",
+          "description": "启用扩展",
+          "argument": "native"
+        },
+        {
+          "name": "disable",
+          "description": "停用扩展",
+          "argument": "native"
+        },
+        {
+          "name": "link",
+          "description": "链接本地扩展",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        },
+        {
+          "name": "new",
+          "description": "创建扩展",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        },
+        {
+          "name": "validate",
+          "description": "验证扩展",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "skills",
+      "description": "管理代理技能",
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出发现的技能",
+          "argument": "native"
+        },
+        {
+          "name": "install",
+          "description": "安装技能",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        },
+        {
+          "name": "link",
+          "description": "链接本地技能",
+          "argument": "native",
+          "positionals": [
+            { "value": "path" }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "卸载技能",
+          "argument": "native"
+        },
+        {
+          "name": "enable",
+          "description": "启用技能",
+          "argument": "native",
+          "options": [
+            { "name": "--all", "description": "启用全部技能" }
+          ]
+        },
+        {
+          "name": "disable",
+          "description": "停用技能",
+          "argument": "native",
+          "options": [
+            { "name": "--all", "description": "停用全部技能" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新 Gemini CLI",
+      "argument": "native"
+    }
+  ]
+}

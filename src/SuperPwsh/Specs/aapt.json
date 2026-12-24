@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "name": "aapt",
+  "description": "检查和管理 APK 资源",
+  "subcommands": [
+    {
+      "name": "list",
+      "options": [
+        {
+          "name": "-a"
+        },
+        {
+          "name": "-v"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "dump",
+      "subcommands": [
+        {
+          "name": "badging",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "permissions",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "resources",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "configurations",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "xmltree",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        },
+        {
+          "name": "xmlstrings",
+          "positionals": [
+            {
+              "value": "path"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "package",
+      "options": [
+        {
+          "name": "-f"
+        },
+        {
+          "name": "-m"
+        },
+        {
+          "name": "-v"
+        },
+        {
+          "name": "-u"
+        },
+        {
+          "name": "-z"
+        },
+        {
+          "name": "-M",
+          "value": "path"
+        },
+        {
+          "name": "-S",
+          "value": "path"
+        },
+        {
+          "name": "-A",
+          "value": "path"
+        },
+        {
+          "name": "-I",
+          "value": "path"
+        },
+        {
+          "name": "-F",
+          "value": "path"
+        },
+        {
+          "name": "-J",
+          "value": "path"
+        },
+        {
+          "name": "-G",
+          "value": "path"
+        },
+        {
+          "name": "--min-sdk-version",
+          "value": "text"
+        },
+        {
+          "name": "--target-sdk-version",
+          "value": "text"
+        },
+        {
+          "name": "--version-code",
+          "value": "text"
+        },
+        {
+          "name": "--version-name",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "add",
+      "positionals": [
+        {
+          "value": "path",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "positionals": [
+        {
+          "value": "path"
+        },
+        {
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "version"
+    }
+  ]
+}

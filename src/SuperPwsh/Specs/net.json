@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "name": "net",
+  "options": [
+    { "name": "/?", "description": "显示帮助" }
+  ],
+  "subcommands": [
+    {
+      "name": "user",
+      "options": [
+        { "name": "/help" },
+        { "name": "/add" },
+        { "name": "/delete" },
+        { "name": "/active:", "choices": ["yes", "no"] }
+      ]
+    },
+    {
+      "name": "localgroup",
+      "options": [
+        { "name": "/help" },
+        { "name": "/add" },
+        { "name": "/delete" }
+      ]
+    },
+    {
+      "name": "group",
+      "options": [
+        { "name": "/help" },
+        { "name": "/add" },
+        { "name": "/delete" }
+      ]
+    },
+    {
+      "name": "use",
+      "options": [
+        { "name": "/help" },
+        { "name": "/delete" },
+        { "name": "/persistent:", "choices": ["yes", "no"] }
+      ]
+    },
+    {
+      "name": "share",
+      "options": [
+        { "name": "/help" },
+        { "name": "/delete" }
+      ]
+    },
+    {
+      "name": "start",
+      "options": [
+        { "name": "/help" }
+      ]
+    },
+    {
+      "name": "stop",
+      "options": [
+        { "name": "/help" }
+      ]
+    },
+    {
+      "name": "accounts",
+      "options": [
+        { "name": "/help" }
+      ]
+    },
+    {
+      "name": "session",
+      "options": [
+        { "name": "/help" }
+      ]
+    },
+    {
+      "name": "view",
+      "options": [
+        { "name": "/help" }
+      ]
+    },
+    {
+      "name": "help",
+      "options": [
+        { "name": "/?", "description": "显示帮助" }
+      ]
+    }
+  ],
+  "description": "管理 Windows 网络资源",
+  "ignoreCase": true
+}

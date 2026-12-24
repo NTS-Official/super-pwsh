@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "name": "reg",
+  "options": [
+    { "name": "/?", "description": "显示帮助" }
+  ],
+  "subcommands": [
+    {
+      "name": "query",
+      "options": [
+        { "name": "/help" },
+        { "name": "/ve" },
+        { "name": "/s" },
+        { "name": "/k" },
+        { "name": "/d" },
+        { "name": "/c" },
+        { "name": "/e" },
+        { "name": "/z" },
+        { "name": "/v", "value": "text" },
+        { "name": "/f", "value": "text" },
+        { "name": "/t", "choices": ["REG_SZ", "REG_MULTI_SZ", "REG_EXPAND_SZ", "REG_DWORD", "REG_QWORD", "REG_BINARY", "REG_NONE"] }
+      ]
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "/help" },
+        { "name": "/ve" },
+        { "name": "/f" },
+        { "name": "/v", "value": "text" },
+        { "name": "/t", "choices": ["REG_SZ", "REG_MULTI_SZ", "REG_EXPAND_SZ", "REG_DWORD", "REG_QWORD", "REG_BINARY", "REG_NONE"] },
+        { "name": "/s", "value": "text" },
+        { "name": "/d", "value": "text" }
+      ]
+    },
+    {
+      "name": "delete",
+      "options": [
+        { "name": "/help" },
+        { "name": "/ve" },
+        { "name": "/va" },
+        { "name": "/f" },
+        { "name": "/v", "value": "text" }
+      ]
+    },
+    {
+      "name": "copy",
+      "options": [
+        { "name": "/help" },
+        { "name": "/s" },
+        { "name": "/f" }
+      ]
+    },
+    {
+      "name": "export",
+      "options": [
+        { "name": "/help" },
+        { "name": "/y" }
+      ],
+      "positionals": [
+        { "value": "native", "description": "注册表键路径" },
+        { "value": "path", "description": "导出的注册表文件" }
+      ]
+    },
+    {
+      "name": "import",
+      "options": [
+        { "name": "/help" }
+      ],
+      "positionals": [
+        { "value": "path", "description": "要导入的注册表文件" }
+      ]
+    },
+    {
+      "name": "save",
+      "options": [
+        { "name": "/help" },
+        { "name": "/y" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "load",
+      "options": [
+        { "name": "/help" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "unload",
+      "options": [
+        { "name": "/help" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "restore",
+      "options": [
+        { "name": "/help" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "compare",
+      "options": [
+        { "name": "/help" },
+        { "name": "/ve" },
+        { "name": "/s" },
+        { "name": "/v", "value": "text" }
+      ]
+    },
+    {
+      "name": "flags",
+      "options": [
+        { "name": "/help" }
+      ]
+    }
+  ],
+  "description": "查看和管理 Windows 注册表",
+  "ignoreCase": true
+}

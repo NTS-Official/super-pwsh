@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "rg",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "aliases": ["-V"] },
+    { "name": "--ignore-case", "description": "忽略大小写", "aliases": ["-i"], "repeatable": false, "excludes": ["--case-sensitive", "--smart-case"] },
+    { "name": "--case-sensitive", "description": "区分大小写", "aliases": ["-s"], "repeatable": false, "excludes": ["--ignore-case", "--smart-case"] },
+    { "name": "--smart-case", "description": "根据搜索词决定是否区分大小写", "aliases": ["-S"], "repeatable": false, "excludes": ["--ignore-case", "--case-sensitive"] },
+    { "name": "--fixed-strings", "description": "按字面文本匹配", "aliases": ["-F"] },
+    { "name": "--line-number", "description": "显示行号", "aliases": ["-n"] },
+    { "name": "--files" },
+    { "name": "--hidden" },
+    { "name": "--no-ignore" },
+    { "name": "--count", "aliases": ["-c"] },
+    { "name": "--files-with-matches", "aliases": ["-l"] },
+    { "name": "--invert-match", "aliases": ["-v"] },
+    { "name": "--word-regexp", "aliases": ["-w"] },
+    { "name": "--json", "description": "输出 JSON" },
+    { "name": "--pcre2", "description": "使用 PCRE2 正则表达式", "aliases": ["-P"] },
+    { "name": "--regexp", "description": "指定正则表达式", "value": "text", "aliases": ["-e"] },
+    { "name": "--file", "description": "指定文件", "value": "path", "aliases": ["-f"] },
+    { "name": "--glob", "description": "按通配符筛选路径", "value": "text", "aliases": ["-g"] },
+    { "name": "--type", "value": "text", "aliases": ["-t"] },
+    { "name": "--type-not", "value": "text", "aliases": ["-T"] },
+    { "name": "--context", "description": "指定 Docker context", "value": "text", "aliases": ["-C"] },
+    { "name": "--after-context", "value": "text", "aliases": ["-A"] },
+    { "name": "--before-context", "value": "text", "aliases": ["-B"] },
+    { "name": "--max-count", "value": "text", "aliases": ["-m"] },
+    { "name": "--replace", "value": "text", "aliases": ["-r"] },
+    { "name": "--encoding", "description": "指定文本编码", "value": "text" },
+    { "name": "--color=", "description": "设置颜色输出方式", "choices": ["never", "auto", "always", "ansi"] }
+  ],
+  "description": "在文件中搜索文本",
+  "positionals": [
+    { "value": "text", "description": "第一个位置参数是搜索模式" },
+    { "value": "path", "description": "要搜索的文件或目录", "repeatable": true }
+  ]
+}

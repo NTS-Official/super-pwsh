@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "name": "android",
+  "options": [
+    {
+      "name": "--sdk",
+      "description": "指定 Android SDK 目录",
+      "value": "path",
+      "global": true
+    },
+    {
+      "name": "--help",
+      "description": "显示帮助",
+      "aliases": [
+        "-h"
+      ],
+      "global": true
+    },
+    {
+      "name": "--verbose",
+      "description": "显示详细输出",
+      "aliases": [
+        "-v"
+      ],
+      "global": true
+    },
+    {
+      "name": "--version",
+      "description": "显示版本",
+      "aliases": [
+        "-V"
+      ],
+      "global": true
+    }
+  ],
+  "description": "Google Android CLI",
+  "subcommands": [
+    {
+      "name": "sdk",
+      "options": [
+        {
+          "name": "--ignore-outdated-xmls",
+          "global": true
+        },
+        {
+          "name": "--platform",
+          "value": "text",
+          "global": true
+        }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "options": [
+            {
+              "name": "--all"
+            },
+            {
+              "name": "--all-versions"
+            },
+            {
+              "name": "--beta"
+            },
+            {
+              "name": "--canary"
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "argument": "native"
+        },
+        {
+          "name": "remove",
+          "argument": "native"
+        },
+        {
+          "name": "update",
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "emulator",
+      "subcommands": [
+        {
+          "name": "list"
+        },
+        {
+          "name": "start",
+          "options": [
+            { "name": "--cold" },
+            { "name": "--headless" }
+          ],
+          "positionals": [
+            {
+              "value": "native"
+            }
+          ]
+        },
+        {
+          "name": "stop",
+          "positionals": [
+            {
+              "value": "native"
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "options": [
+            { "name": "--force" }
+          ],
+          "positionals": [
+            {
+              "value": "native"
+            }
+          ]
+        },
+        {
+          "name": "create"
+        }
+      ]
+    },
+    {
+      "name": "device",
+      "subcommands": [
+        { "name": "hub", "argument": "native" },
+        { "name": "remote", "argument": "native" }
+      ]
+    },
+    {
+      "name": "skills",
+      "subcommands": [
+        {
+          "name": "install"
+        },
+        {
+          "name": "remove"
+        },
+        {
+          "name": "search"
+        },
+        {
+          "name": "list"
+        }
+      ]
+    },
+    {
+      "name": "analyze",
+      "positionals": [
+        {
+          "value": "path",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "describe",
+      "positionals": [
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "argument": "native"
+    },
+    {
+      "name": "run",
+      "argument": "native"
+    },
+    {
+      "name": "install",
+      "positionals": [
+        {
+          "value": "path",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "auth"
+    },
+    {
+      "name": "completion"
+    },
+    {
+      "name": "create"
+    },
+    {
+      "name": "docs"
+    },
+    {
+      "name": "help"
+    },
+    {
+      "name": "info"
+    },
+    {
+      "name": "init"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "layout"
+    },
+    {
+      "name": "preview"
+    },
+    {
+      "name": "profiler"
+    },
+    {
+      "name": "screen"
+    },
+    {
+      "name": "signals"
+    },
+    {
+      "name": "studio"
+    },
+    {
+      "name": "update"
+    }
+  ]
+}

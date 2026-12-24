@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "name": "bun",
+  "description": "运行 JavaScript 和管理软件包",
+  "argument": "path",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--revision" },
+    { "name": "--cwd", "value": "path", "global": true, "description": "指定工作目录" },
+    { "name": "--hot" },
+    { "name": "--watch" }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "options": [
+        { "name": "--hot" },
+        { "name": "--watch" },
+        { "name": "--silent" },
+        { "name": "--bun" },
+        { "name": "--filter", "description": "使用过滤条件", "value": "text" }
+      ],
+      "argument": "native",
+      "stopAtPositional": true
+    },
+    {
+      "name": "test",
+      "options": [
+        { "name": "--watch" },
+        { "name": "--coverage" },
+        { "name": "--bail" },
+        { "name": "--only" },
+        { "name": "--pass-with-no-tests" },
+        { "name": "--timeout", "value": "text" },
+        { "name": "--test-name-pattern", "value": "text" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "build",
+      "options": [
+        { "name": "--minify" },
+        { "name": "--splitting" },
+        { "name": "--compile" },
+        { "name": "--watch" },
+        { "name": "--external", "value": "text" },
+        { "name": "--outdir", "value": "path" },
+        { "name": "--outfile", "value": "path" },
+        { "name": "--target", "description": "指定目标", "choices": ["browser", "bun", "node"] },
+        { "name": "--format", "description": "指定输出格式", "choices": ["esm", "cjs", "iife"] },
+        { "name": "--sourcemap", "choices": ["none", "inline", "linked", "external"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "install",
+      "options": [
+        { "name": "--frozen-lockfile" },
+        { "name": "--production" },
+        { "name": "--ignore-scripts" },
+        { "name": "--dry-run", "description": "预览操作" },
+        { "name": "--filter", "description": "使用过滤条件", "value": "text" }
+      ]
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "--dev" },
+        { "name": "--optional" },
+        { "name": "--peer" },
+        { "name": "--exact" },
+        { "name": "--global" },
+        { "name": "--ignore-scripts" }
+      ]
+    },
+    {
+      "name": "remove",
+      "options": [
+        { "name": "--global" }
+      ]
+    },
+    {
+      "name": "update",
+      "options": [
+        { "name": "--latest" },
+        { "name": "--interactive", "description": "启用交互输入" }
+      ]
+    },
+    {
+      "name": "pm",
+      "subcommands": [
+        { "name": "bin" },
+        { "name": "ls" },
+        { "name": "hash" },
+        { "name": "cache" },
+        { "name": "migrate" },
+        { "name": "untrusted" },
+        { "name": "trust" }
+      ]
+    },
+    { "name": "x" },
+    { "name": "repl" },
+    { "name": "link" },
+    { "name": "unlink" },
+    { "name": "outdated" },
+    { "name": "audit" },
+    { "name": "publish" },
+    { "name": "create" },
+    { "name": "init" },
+    { "name": "patch" },
+    { "name": "patch-commit" },
+    { "name": "upgrade" }
+  ]
+}

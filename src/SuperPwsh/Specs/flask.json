@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "flask",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--debug" },
+    { "name": "--no-debug" },
+    { "name": "--app", "value": "text", "aliases": ["-A"] },
+    { "name": "--env-file", "description": "从文件加载环境变量", "value": "path" },
+    { "name": "-e", "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--reload" },
+        { "name": "--no-reload" },
+        { "name": "--debugger" },
+        { "name": "--no-debugger" },
+        { "name": "--with-threads" },
+        { "name": "--without-threads" },
+        { "name": "--host", "description": "指定主机", "value": "text", "aliases": ["-h"] },
+        { "name": "--port", "description": "指定端口", "value": "text", "aliases": ["-p"] },
+        { "name": "--cert", "value": "path" },
+        { "name": "--key", "value": "path" },
+        { "name": "--extra-files", "value": "text" },
+        { "name": "--exclude-patterns", "value": "text" }
+      ]
+    },
+    {
+      "name": "routes",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--all-methods" },
+        { "name": "--sort", "choices": ["endpoint", "methods", "domain", "rule", "match"] }
+      ]
+    },
+    {
+      "name": "shell",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    }
+  ],
+  "description": "管理 Flask 应用"
+}

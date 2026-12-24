@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "tar",
+  "description": "创建和解压归档",
+  "argument": "path",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "--create", "aliases": ["-c"], "description": "创建归档", "repeatable": false, "excludes": ["--list", "--extract", "--append", "--update"] },
+    { "name": "--extract", "aliases": ["-x"], "description": "解压归档", "repeatable": false, "excludes": ["--list", "--create", "--append", "--update"] },
+    { "name": "--list", "description": "列出归档内容", "aliases": ["-t"], "repeatable": false, "excludes": ["--create", "--extract", "--append", "--update"] },
+    { "name": "--append", "aliases": ["-r"], "description": "向现有归档添加文件", "repeatable": false, "excludes": ["--create", "--extract", "--list", "--update"] },
+    { "name": "--update", "aliases": ["-u"], "description": "更新归档中的文件", "repeatable": false, "excludes": ["--create", "--extract", "--list", "--append"] },
+    { "name": "--file", "description": "指定归档文件", "value": "path", "aliases": ["-f"] },
+    { "name": "--directory", "description": "切换到指定目录", "value": "path", "aliases": ["-C"] },
+    { "name": "--gzip", "aliases": ["-z"], "description": "使用 gzip 压缩" },
+    { "name": "--bzip2", "aliases": ["-j"], "description": "使用 bzip2 压缩" },
+    { "name": "--xz", "aliases": ["-J"] },
+    { "name": "--verbose", "description": "显示详细输出", "aliases": ["-v"] },
+    { "name": "--files-from", "value": "path", "aliases": ["-T"] },
+    { "name": "--exclude", "value": "text", "repeatable": true },
+    { "name": "--exclude-from", "value": "path", "aliases": ["-X"] },
+    { "name": "--format", "description": "选择归档格式", "choices": ["ustar", "pax", "cpio", "shar"] },
+    { "name": "--strip-components", "value": "text", "description": "解压时移除前几级路径" },
+    { "name": "--keep-old-files" },
+    { "name": "--no-overwrite-dir" },
+    { "name": "--numeric-owner" },
+    { "name": "--no-same-owner" },
+    { "name": "--no-same-permissions" }
+  ]
+}

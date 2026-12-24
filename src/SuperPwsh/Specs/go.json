@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "name": "go",
+  "description": "构建、测试和管理 Go 项目",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "-C", "value": "path", "global": true, "description": "运行前切换目录" }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "构建 Go 软件包",
+      "argument": "path",
+      "options": [
+        { "name": "-o", "value": "path" },
+        { "name": "-a" },
+        { "name": "-n" },
+        { "name": "-race" },
+        { "name": "-msan" },
+        { "name": "-asan" },
+        { "name": "-trimpath" },
+        { "name": "-v" },
+        { "name": "-work" },
+        { "name": "-x" },
+        { "name": "-p", "value": "text" },
+        { "name": "-tags", "value": "text" },
+        { "name": "-gcflags", "value": "text" },
+        { "name": "-ldflags", "value": "text" },
+        { "name": "-asmflags", "value": "text" },
+        { "name": "-mod", "choices": ["readonly", "vendor", "mod"] },
+        { "name": "-modfile", "value": "text" },
+        { "name": "-overlay", "value": "text" },
+        { "name": "-buildmode", "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "argument": "path",
+      "options": [
+        { "name": "-a" },
+        { "name": "-n" },
+        { "name": "-race" },
+        { "name": "-msan" },
+        { "name": "-asan" },
+        { "name": "-trimpath" },
+        { "name": "-v" },
+        { "name": "-work" },
+        { "name": "-x" },
+        { "name": "-p", "value": "text" },
+        { "name": "-tags", "value": "text" },
+        { "name": "-gcflags", "value": "text" },
+        { "name": "-ldflags", "value": "text" },
+        { "name": "-asmflags", "value": "text" },
+        { "name": "-mod", "choices": ["readonly", "vendor", "mod"] },
+        { "name": "-modfile", "value": "text" },
+        { "name": "-overlay", "value": "text" },
+        { "name": "-buildmode", "value": "text" }
+      ]
+    },
+    {
+      "name": "test",
+      "argument": "path",
+      "options": [
+        { "name": "-a" },
+        { "name": "-n" },
+        { "name": "-race" },
+        { "name": "-msan" },
+        { "name": "-asan" },
+        { "name": "-trimpath" },
+        { "name": "-v" },
+        { "name": "-work" },
+        { "name": "-x" },
+        { "name": "-p", "value": "text" },
+        { "name": "-tags", "value": "text" },
+        { "name": "-gcflags", "value": "text" },
+        { "name": "-ldflags", "value": "text" },
+        { "name": "-asmflags", "value": "text" },
+        { "name": "-mod", "choices": ["readonly", "vendor", "mod"] },
+        { "name": "-modfile", "value": "text" },
+        { "name": "-overlay", "value": "text" },
+        { "name": "-buildmode", "value": "text" },
+        { "name": "-cover" },
+        { "name": "-failfast" },
+        { "name": "-short" },
+        { "name": "-json" },
+        { "name": "-run", "value": "text" },
+        { "name": "-bench", "value": "text" },
+        { "name": "-count", "value": "text" },
+        { "name": "-timeout", "value": "text" },
+        { "name": "-coverprofile", "value": "text" },
+        { "name": "-coverpkg", "value": "text" }
+      ]
+    },
+    {
+      "name": "mod",
+      "subcommands": [
+        {
+          "name": "init",
+          "options": [
+            { "name": "-x" }
+          ]
+        },
+        {
+          "name": "tidy",
+          "options": [
+            { "name": "-e" },
+            { "name": "-v" },
+            { "name": "-x" },
+            { "name": "-diff" },
+            { "name": "-go", "value": "text" },
+            { "name": "-compat", "value": "text" }
+          ]
+        },
+        {
+          "name": "download",
+          "options": [
+            { "name": "-json" },
+            { "name": "-x" }
+          ]
+        },
+        {
+          "name": "vendor",
+          "options": [
+            { "name": "-e" },
+            { "name": "-v" },
+            { "name": "-o", "value": "text" }
+          ]
+        },
+        {
+          "name": "graph",
+          "options": [
+            { "name": "-go", "value": "text" }
+          ]
+        },
+        {
+          "name": "edit",
+          "options": [
+            { "name": "-json" },
+            { "name": "-print" },
+            { "name": "-module", "value": "text" },
+            { "name": "-go", "value": "text" },
+            { "name": "-require", "value": "text" },
+            { "name": "-replace", "value": "text" }
+          ]
+        },
+        { "name": "verify" },
+        { "name": "why" }
+      ]
+    },
+    {
+      "name": "work",
+      "subcommands": [
+        {
+          "name": "init",
+          "options": [],
+          "argument": "path"
+        },
+        {
+          "name": "use",
+          "options": [
+            { "name": "-r" }
+          ],
+          "argument": "path"
+        },
+        { "name": "sync" },
+        { "name": "edit" },
+        { "name": "vendor" }
+      ]
+    },
+    {
+      "name": "get",
+      "options": [
+        { "name": "-u" },
+        { "name": "-t" },
+        { "name": "-x" }
+      ]
+    },
+    {
+      "name": "install",
+      "options": [
+        { "name": "-v" },
+        { "name": "-x" }
+      ]
+    },
+    {
+      "name": "fmt",
+      "options": [
+        { "name": "-n" },
+        { "name": "-x" }
+      ]
+    },
+    {
+      "name": "vet",
+      "options": [
+        { "name": "-v" },
+        { "name": "-json" }
+      ]
+    },
+    {
+      "name": "list",
+      "options": [
+        { "name": "-m" },
+        { "name": "-u" },
+        { "name": "-json" },
+        { "name": "-deps" },
+        { "name": "-test" },
+        { "name": "-f", "value": "text" }
+      ]
+    },
+    {
+      "name": "env",
+      "options": [
+        { "name": "-json" },
+        { "name": "-changed" },
+        { "name": "-w" },
+        { "name": "-u" }
+      ]
+    },
+    { "name": "clean" },
+    { "name": "doc" },
+    { "name": "fix" },
+    { "name": "generate" },
+    { "name": "tool" },
+    { "name": "version" },
+    { "name": "help" },
+    { "name": "bug" },
+    { "name": "telemetry" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "zipalign",
+  "options": [
+    {
+      "name": "-c"
+    },
+    {
+      "name": "-f"
+    },
+    {
+      "name": "-v"
+    },
+    {
+      "name": "-z"
+    },
+    {
+      "name": "-P",
+      "description": "指定共享库页对齐大小",
+      "choices": [
+        "4",
+        "16",
+        "64"
+      ]
+    }
+  ],
+  "description": "对齐 APK ZIP 条目",
+  "positionals": [
+    {
+      "choices": [
+        "4"
+      ]
+    },
+    {
+      "value": "path"
+    },
+    {
+      "value": "path"
+    }
+  ]
+}

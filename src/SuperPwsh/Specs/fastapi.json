@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "fastapi",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本" }
+  ],
+  "subcommands": [
+    {
+      "name": "dev",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--reload" },
+        { "name": "--no-reload" },
+        { "name": "--host", "description": "指定主机", "value": "text" },
+        { "name": "--port", "description": "指定端口", "value": "text" },
+        { "name": "--app", "value": "text" },
+        { "name": "--entrypoint", "value": "text" },
+        { "name": "--root-path", "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--reload" },
+        { "name": "--no-reload" },
+        { "name": "--host", "description": "指定主机", "value": "text" },
+        { "name": "--port", "description": "指定端口", "value": "text" },
+        { "name": "--app", "value": "text" },
+        { "name": "--entrypoint", "value": "text" },
+        { "name": "--root-path", "value": "text" },
+        { "name": "--workers", "value": "text" }
+      ]
+    }
+  ],
+  "description": "启动 FastAPI 应用"
+}

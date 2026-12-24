@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "name": "docker",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本" },
+    { "name": "-v" },
+    { "name": "--debug", "aliases": ["-D"] },
+    { "name": "--tls" },
+    { "name": "--tlsverify" },
+    { "name": "--config", "description": "指定配置文件或目录", "value": "path" },
+    { "name": "--context", "description": "指定 Docker context", "value": "text", "aliases": ["-c"] },
+    { "name": "--host", "description": "指定主机", "value": "text", "aliases": ["-H"] },
+    { "name": "--log-level", "description": "设置日志级别", "value": "text", "aliases": ["-l"] },
+    { "name": "--tlscacert", "value": "text" },
+    { "name": "--tlscert", "value": "text" },
+    { "name": "--tlskey", "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--no-cache", "description": "禁用缓存" },
+        { "name": "--pull" },
+        { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+        { "name": "--tag", "value": "text", "aliases": ["-t"] },
+        { "name": "--file", "description": "指定文件", "value": "path", "aliases": ["-f"] },
+        { "name": "--build-arg", "value": "text" },
+        { "name": "--target", "description": "指定目标", "value": "text" },
+        { "name": "--platform", "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--detach", "description": "在后台运行或分离", "aliases": ["-d"] },
+        { "name": "--interactive", "description": "启用交互输入", "aliases": ["-i"] },
+        { "name": "--tty", "description": "分配终端", "aliases": ["-t"] },
+        { "name": "--rm", "description": "退出后移除容器" },
+        { "name": "--privileged" },
+        { "name": "--name", "value": "text" },
+        { "name": "--publish", "description": "发布端口", "value": "text", "aliases": ["-p"] },
+        { "name": "--volume", "value": "text", "aliases": ["-v"] },
+        { "name": "--env", "description": "设置环境变量", "value": "text", "aliases": ["-e"] },
+        { "name": "--env-file", "description": "从文件加载环境变量", "value": "path" },
+        { "name": "--network", "value": "text" },
+        { "name": "--workdir", "value": "text", "aliases": ["-w"] },
+        { "name": "--user", "value": "text", "aliases": ["-u"] },
+        { "name": "--entrypoint", "value": "text" },
+        { "name": "--restart", "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "exec",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--detach", "description": "在后台运行或分离", "aliases": ["-d"] },
+        { "name": "--interactive", "description": "启用交互输入", "aliases": ["-i"] },
+        { "name": "--tty", "description": "分配终端", "aliases": ["-t"] },
+        { "name": "--privileged" },
+        { "name": "--env", "description": "设置环境变量", "value": "text", "aliases": ["-e"] },
+        { "name": "--env-file", "description": "从文件加载环境变量", "value": "path" },
+        { "name": "--workdir", "value": "text", "aliases": ["-w"] },
+        { "name": "--user", "value": "text", "aliases": ["-u"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "ps",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--all", "description": "包含所有项", "aliases": ["-a"] },
+        { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+        { "name": "--size", "aliases": ["-s"] },
+        { "name": "--no-trunc" },
+        { "name": "--filter", "description": "使用过滤条件", "value": "text", "aliases": ["-f"] },
+        { "name": "--format", "description": "指定输出格式", "value": "text" },
+        { "name": "--last", "value": "text" },
+        { "name": "-n", "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "images",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--all", "description": "包含所有项", "aliases": ["-a"] },
+        { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+        { "name": "--digests" },
+        { "name": "--no-trunc" },
+        { "name": "--filter", "description": "使用过滤条件", "value": "text", "aliases": ["-f"] },
+        { "name": "--format", "description": "指定输出格式", "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "pull",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--all-tags" },
+        { "name": "-a" },
+        { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+        { "name": "--platform", "value": "text" }
+      ]
+    },
+    {
+      "name": "push",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--all-tags" },
+        { "name": "-a" },
+        { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] }
+      ]
+    },
+    {
+      "name": "logs",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--follow", "aliases": ["-f"] },
+        { "name": "--timestamps", "aliases": ["-t"] },
+        { "name": "--details" },
+        { "name": "--since", "value": "text" },
+        { "name": "--until", "value": "text" },
+        { "name": "--tail", "value": "text", "aliases": ["-n"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "inspect",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--size", "aliases": ["-s"] },
+        { "name": "--format", "description": "指定输出格式", "value": "text" },
+        { "name": "-f", "value": "text" },
+        { "name": "--type", "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "stop",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--time", "value": "text" },
+        { "name": "-t", "value": "text" },
+        { "name": "--signal", "value": "text" },
+        { "name": "-s", "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "start",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--attach" },
+        { "name": "-a" },
+        { "name": "--interactive", "description": "启用交互输入", "aliases": ["-i"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "restart",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--time", "value": "text" },
+        { "name": "-t", "value": "text" },
+        { "name": "--signal", "value": "text" },
+        { "name": "-s", "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "rm",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--force", "description": "强制执行", "aliases": ["-f"] },
+        { "name": "--volumes", "aliases": ["-v"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "rmi",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--force", "description": "强制执行", "aliases": ["-f"] },
+        { "name": "--no-prune" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "info",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--format", "description": "指定输出格式", "value": "text" },
+        { "name": "-f", "value": "text" }
+      ]
+    },
+    {
+      "name": "version",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--format", "description": "指定输出格式", "value": "text" },
+        { "name": "-f", "value": "text" }
+      ]
+    },
+    {
+      "name": "login",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--password-stdin" },
+        { "name": "--username", "description": "指定用户名", "value": "text" },
+        { "name": "-u", "value": "text" },
+        { "name": "--password", "value": "text" },
+        { "name": "-p", "value": "text" }
+      ]
+    },
+    {
+      "name": "logout",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "compose",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--dry-run", "description": "预览操作", "global": true },
+        { "name": "--compatibility", "global": true },
+        { "name": "--all-resources", "global": true },
+        { "name": "--file", "description": "指定文件", "value": "path", "global": true, "aliases": ["-f"] },
+        { "name": "--project-name", "value": "text", "aliases": ["-p"], "global": true },
+        { "name": "--project-directory", "value": "path", "global": true },
+        { "name": "--env-file", "description": "从文件加载环境变量", "value": "path", "global": true },
+        { "name": "--profile", "value": "text", "global": true },
+        { "name": "--parallel", "value": "text", "global": true },
+        { "name": "--ansi", "choices": ["auto", "always", "never"], "global": true },
+        { "name": "--progress", "choices": ["auto", "tty", "plain", "json", "quiet"], "global": true }
+      ],
+      "subcommands": [
+        {
+          "name": "up",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--detach", "description": "在后台运行或分离", "aliases": ["-d"], "repeatable": false },
+            { "name": "--build", "repeatable": false, "excludes": ["--no-build"] },
+            { "name": "--no-build", "description": "跳过构建", "repeatable": false, "excludes": ["--build"] },
+            { "name": "--no-deps" },
+            { "name": "--force-recreate" },
+            { "name": "--no-recreate" },
+            { "name": "--remove-orphans" },
+            { "name": "--wait" },
+            { "name": "--abort-on-container-exit" },
+            { "name": "--scale", "value": "text" },
+            { "name": "--timeout", "value": "text", "aliases": ["-t"] },
+            { "name": "--wait-timeout", "value": "text" },
+            { "name": "--exit-code-from", "value": "text" },
+            { "name": "--pull", "choices": ["always", "missing", "never"] }
+          ],
+          "description": "创建并启动 Compose 服务",
+          "argument": "native"
+        },
+        {
+          "name": "down",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--volumes", "aliases": ["-v"] },
+            { "name": "--remove-orphans" },
+            { "name": "--rmi", "value": "text" },
+            { "name": "--timeout", "value": "text", "aliases": ["-t"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "build",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--no-cache", "description": "禁用缓存" },
+            { "name": "--pull" },
+            { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+            { "name": "--build-arg", "value": "text" },
+            { "name": "--builder", "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "ps",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--all", "description": "包含所有项", "aliases": ["-a"] },
+            { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+            { "name": "--services" },
+            { "name": "--format", "description": "指定输出格式", "value": "text" },
+            { "name": "--filter", "description": "使用过滤条件", "value": "text" },
+            { "name": "--status", "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "logs",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--follow", "aliases": ["-f"] },
+            { "name": "--timestamps", "aliases": ["-t"] },
+            { "name": "--no-color", "description": "关闭彩色输出" },
+            { "name": "--tail", "value": "text", "aliases": ["-n"] },
+            { "name": "--since", "value": "text" },
+            { "name": "--until", "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "config",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+            { "name": "--services" },
+            { "name": "--images" },
+            { "name": "--volumes" },
+            { "name": "--no-interpolate" },
+            { "name": "--format", "description": "指定输出格式", "value": "text" },
+            { "name": "--output", "description": "指定输出文件或目录", "value": "text", "aliases": ["-o"] }
+          ]
+        },
+        {
+          "name": "pull",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+            { "name": "--ignore-pull-failures" },
+            { "name": "--policy", "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "push",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--quiet", "description": "减少输出", "aliases": ["-q"] },
+            { "name": "--ignore-push-failures" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "start",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--wait" },
+            { "name": "--wait-timeout", "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "stop",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--timeout", "value": "text", "aliases": ["-t"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "restart",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--no-deps" },
+            { "name": "--timeout", "value": "text", "aliases": ["-t"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "exec",
+          "stopAtPositional": true,
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--detach", "description": "在后台运行或分离", "aliases": ["-d"] },
+            { "name": "-T" },
+            { "name": "--interactive", "description": "启用交互输入" },
+            { "name": "--env", "description": "设置环境变量", "value": "text", "aliases": ["-e"] },
+            { "name": "--index", "value": "text" },
+            { "name": "--user", "value": "text", "aliases": ["-u"] },
+            { "name": "--workdir", "value": "text", "aliases": ["-w"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "run",
+          "stopAtPositional": true,
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--detach", "description": "在后台运行或分离", "aliases": ["-d"] },
+            { "name": "--rm", "description": "退出后移除容器" },
+            { "name": "--no-deps" },
+            { "name": "-T" },
+            { "name": "--service-ports" },
+            { "name": "--build" },
+            { "name": "--name", "value": "text" },
+            { "name": "--env", "description": "设置环境变量", "value": "text", "aliases": ["-e"] },
+            { "name": "--env-from-file", "value": "path" },
+            { "name": "--publish", "description": "发布端口", "value": "text", "aliases": ["-p"] },
+            { "name": "--volume", "value": "text", "aliases": ["-v"] },
+            { "name": "--user", "value": "text", "aliases": ["-u"] },
+            { "name": "--workdir", "value": "text", "aliases": ["-w"] },
+            { "name": "--entrypoint", "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "version",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--short" },
+            { "name": "--format", "description": "指定输出格式", "value": "text" }
+          ]
+        }
+      ],
+      "description": "管理 Compose 应用"
+    }
+  ],
+  "description": "管理容器和镜像"
+}

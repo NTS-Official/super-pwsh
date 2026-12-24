@@ -33,7 +33,7 @@ internal sealed class LanguageConnection : IDisposable
         foreach (string argument in new[]
         {
             "-NoLogo", "-NoProfile", "-NonInteractive", "-File", script,
-            "-HostName", "SuperPwsh", "-HostProfileId", "SuperPwsh", "-HostVersion", "0.1.0",
+            "-HostName", "SuperPwsh", "-HostProfileId", "SuperPwsh", "-HostVersion", typeof(EditorSession).Assembly.GetName().Version!.ToString(3),
             "-SessionDetailsPath", Path.Combine(_directory, "session.json"),
             "-LogPath", Path.Combine(_directory, "server.log"), "-LogLevel", "Error",
             "-Stdio", "-LanguageServiceOnly"

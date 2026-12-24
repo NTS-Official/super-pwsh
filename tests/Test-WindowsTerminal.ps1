@@ -57,7 +57,7 @@ public static class ConsoleSample {
     $line = PSConsoleHostReadLine
     $screen = $sample.GetAwaiter().GetResult()
     $status = (Get-SuperPwshStatus).LanguageServer
-    if ($line -cne 'Get-ChildItem -' -or $status -ne 'Ready' -or !$screen.Contains('Recurse') -or !$screen.Contains('[-Path')) {
+    if ($line -cne 'Get-ChildItem -' -or $status -ne 'Ready' -or !$screen.Contains('Recurse') -or !$screen.Contains('[-Path') -or !$screen.Contains('^\ Hints')) {
         throw "Text=$line Server=$status Screen=$screen"
     }
     Disable-SuperPwsh

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "taskkill",
+  "description": "按进程名或进程 ID 结束任务",
+  "ignoreCase": true,
+  "options": [
+    { "name": "/?", "description": "显示帮助" },
+    { "name": "/F" },
+    { "name": "/T" },
+    { "name": "/S", "value": "text" },
+    { "name": "/U", "value": "text" },
+    { "name": "/P", "value": "text" },
+    { "name": "/PID", "value": "native", "description": "指定进程 ID" },
+    { "name": "/IM", "value": "native", "description": "指定进程映像名" },
+    { "name": "/FI", "value": "text", "repeatable": true, "description": "按条件筛选进程" }
+  ]
+}

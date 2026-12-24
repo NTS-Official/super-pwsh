@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "name": "sc",
+  "description": "查询和管理 Windows 服务",
+  "ignoreCase": true,
+  "executableOnly": true,
+  "subcommands": [
+    {
+      "name": "query",
+      "description": "查询服务状态",
+      "argument": "native",
+      "options": [
+        { "name": "type=", "choices": ["driver", "service", "all", "own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "state=", "choices": ["active", "inactive", "all"], "description": "按服务状态筛选" },
+        { "name": "bufsize=", "value": "text" },
+        { "name": "ri=", "value": "text" },
+        { "name": "group=", "value": "text" }
+      ]
+    },
+    {
+      "name": "queryex",
+      "description": "查询服务扩展状态",
+      "argument": "native",
+      "options": [
+        { "name": "type=", "choices": ["driver", "service", "all", "own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "state=", "choices": ["active", "inactive", "all"], "description": "按服务状态筛选" },
+        { "name": "bufsize=", "value": "text" },
+        { "name": "ri=", "value": "text" },
+        { "name": "group=", "value": "text" }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "创建服务",
+      "argument": "native",
+      "options": [
+        { "name": "type=", "choices": ["own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "start=", "choices": ["boot", "system", "auto", "demand", "disabled", "delayed-auto"], "description": "设置服务启动类型" },
+        { "name": "error=", "choices": ["normal", "severe", "critical", "ignore"] },
+        { "name": "tag=", "choices": ["yes", "no"] },
+        { "name": "binPath=", "value": "path" },
+        { "name": "group=", "value": "text" },
+        { "name": "depend=", "value": "text" },
+        { "name": "obj=", "value": "text" },
+        { "name": "DisplayName=", "value": "text" },
+        { "name": "password=", "value": "text" }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "修改服务配置",
+      "argument": "native",
+      "options": [
+        { "name": "type=", "choices": ["own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "start=", "choices": ["boot", "system", "auto", "demand", "disabled", "delayed-auto"], "description": "设置服务启动类型" },
+        { "name": "error=", "choices": ["normal", "severe", "critical", "ignore"] },
+        { "name": "tag=", "choices": ["yes", "no"] },
+        { "name": "binPath=", "value": "path" },
+        { "name": "group=", "value": "text" },
+        { "name": "depend=", "value": "text" },
+        { "name": "obj=", "value": "text" },
+        { "name": "DisplayName=", "value": "text" },
+        { "name": "password=", "value": "text" }
+      ]
+    },
+    { "name": "start", "argument": "native" },
+    { "name": "stop", "argument": "native" },
+    { "name": "qc", "argument": "native" },
+    { "name": "delete", "argument": "native" },
+    { "name": "description", "argument": "native" },
+    { "name": "pause", "argument": "native" },
+    { "name": "continue", "argument": "native" },
+    { "name": "interrogate", "argument": "native" },
+    { "name": "enumdepend", "argument": "native" },
+    { "name": "qdescription", "argument": "native" },
+    { "name": "qfailure", "argument": "native" }
+  ]
+}

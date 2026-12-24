@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "name": "zig",
+  "description": "构建、测试和运行 Zig 程序",
+  "options": [
+    { "name": "--help", "description": "显示帮助" }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别" },
+        { "name": "--summary", "choices": ["all", "new", "failures", "none"], "description": "设置构建摘要的显示范围" },
+        { "name": "--verbose", "description": "显示详细输出" },
+        { "name": "--watch" },
+        { "name": "--fetch" },
+        { "name": "-j", "value": "text" },
+        { "name": "--maxrss", "value": "text" },
+        { "name": "--build-file", "value": "path" },
+        { "name": "--prefix", "description": "指定安装前缀", "value": "path", "aliases": ["-p"] },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--global-cache-dir", "value": "path" },
+        { "name": "-Dtarget", "value": "text" },
+        { "name": "-Doptimize", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"] }
+      ]
+    },
+    {
+      "name": "build-exe",
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别" },
+        { "name": "-fPIC" },
+        { "name": "-fno-pic" },
+        { "name": "-lc" },
+        { "name": "-target", "value": "text" },
+        { "name": "-mcpu", "value": "text" },
+        { "name": "-femit-bin=", "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--global-cache-dir", "value": "path" }
+      ]
+    },
+    {
+      "name": "build-lib",
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别" },
+        { "name": "-fPIC" },
+        { "name": "-fno-pic" },
+        { "name": "-lc" },
+        { "name": "-target", "value": "text" },
+        { "name": "-mcpu", "value": "text" },
+        { "name": "-femit-bin=", "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--global-cache-dir", "value": "path" }
+      ]
+    },
+    {
+      "name": "build-obj",
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别" },
+        { "name": "-fPIC" },
+        { "name": "-fno-pic" },
+        { "name": "-lc" },
+        { "name": "-target", "value": "text" },
+        { "name": "-mcpu", "value": "text" },
+        { "name": "-femit-bin=", "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--global-cache-dir", "value": "path" }
+      ]
+    },
+    {
+      "name": "test",
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别" },
+        { "name": "-fPIC" },
+        { "name": "-fno-pic" },
+        { "name": "-lc" },
+        { "name": "-target", "value": "text" },
+        { "name": "-mcpu", "value": "text" },
+        { "name": "-femit-bin=", "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--global-cache-dir", "value": "path" }
+      ]
+    },
+    {
+      "name": "run",
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别" },
+        { "name": "-fPIC" },
+        { "name": "-fno-pic" },
+        { "name": "-lc" },
+        { "name": "-target", "value": "text" },
+        { "name": "-mcpu", "value": "text" },
+        { "name": "-femit-bin=", "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "value": "path" },
+        { "name": "--global-cache-dir", "value": "path" }
+      ]
+    },
+    {
+      "name": "fmt",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--check", "description": "只检查" },
+        { "name": "--stdin" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "ast-check",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--check", "description": "只检查" },
+        { "name": "--stdin" }
+      ],
+      "argument": "path"
+    },
+    { "name": "cc" },
+    { "name": "translate-c" },
+    { "name": "objcopy" },
+    { "name": "libc" },
+    { "name": "env" },
+    { "name": "version" },
+    { "name": "targets" },
+    { "name": "init" },
+    { "name": "fetch" },
+    { "name": "ar" },
+    { "name": "ranlib" }
+  ]
+}

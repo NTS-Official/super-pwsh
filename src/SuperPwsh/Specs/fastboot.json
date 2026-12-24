@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "name": "fastboot",
+  "options": [
+    {
+      "name": "-s",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-S",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-p",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--set-active",
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--slot",
+      "description": "指定目标槽位",
+      "choices": [
+        "a",
+        "b",
+        "all",
+        "other"
+      ],
+      "global": true
+    },
+    {
+      "name": "-w",
+      "global": true
+    },
+    {
+      "name": "--disable-verity",
+      "global": true
+    },
+    {
+      "name": "--disable-verification",
+      "global": true
+    },
+    {
+      "name": "--skip-reboot",
+      "global": true
+    },
+    {
+      "name": "--skip-secondary",
+      "global": true
+    },
+    {
+      "name": "--verbose",
+      "global": true
+    },
+    {
+      "name": "--help",
+      "global": true
+    },
+    {
+      "name": "--version",
+      "global": true
+    }
+  ],
+  "description": "操作 Android bootloader",
+  "subcommands": [
+    {
+      "name": "devices",
+      "options": [
+        {
+          "name": "-l"
+        }
+      ]
+    },
+    {
+      "name": "getvar",
+      "positionals": [
+        {
+          "choices": [
+            "all",
+            "product",
+            "serialno",
+            "current-slot",
+            "slot-count",
+            "is-userspace",
+            "unlocked",
+            "secure"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flash",
+      "options": [
+        {
+          "name": "--dtb",
+          "value": "path"
+        }
+      ],
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ]
+        },
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "positionals": [
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "flashall"
+    },
+    {
+      "name": "boot",
+      "positionals": [
+        {
+          "value": "path"
+        },
+        {
+          "value": "path"
+        },
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "reboot",
+      "positionals": [
+        {
+          "choices": [
+            "bootloader",
+            "fastboot",
+            "recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "erase",
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "set_active",
+      "positionals": [
+        {
+          "choices": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flashing",
+      "subcommands": [
+        {
+          "name": "lock"
+        },
+        {
+          "name": "unlock"
+        },
+        {
+          "name": "lock_critical"
+        },
+        {
+          "name": "unlock_critical"
+        },
+        {
+          "name": "get_unlock_ability"
+        }
+      ]
+    },
+    {
+      "name": "fetch",
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ]
+        },
+        {
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "oem",
+      "argument": "native"
+    }
+  ]
+}

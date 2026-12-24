@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "name": "npm",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本", "aliases": ["-v"] },
+    { "name": "--global", "aliases": ["-g"] },
+    { "name": "--prefix", "description": "指定安装前缀", "value": "path" },
+    { "name": "--registry", "value": "text" },
+    { "name": "--userconfig", "value": "path" }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "aliases": ["i", "add"],
+      "description": "安装项目依赖或指定软件包",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--save-dev", "aliases": ["-D"] },
+        { "name": "--save-exact", "aliases": ["-E"] },
+        { "name": "--global", "aliases": ["-g"] },
+        { "name": "--package-lock-only" },
+        { "name": "--ignore-scripts" },
+        { "name": "--dry-run", "description": "预览操作" }
+      ]
+    },
+    {
+      "name": "ci",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--ignore-scripts" },
+        { "name": "--dry-run", "description": "预览操作" }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "aliases": ["remove", "rm", "un"],
+      "description": "从项目移除软件包",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--global", "aliases": ["-g"] },
+        { "name": "--save-dev", "aliases": ["-D"] }
+      ]
+    },
+    {
+      "name": "update",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--global", "aliases": ["-g"] }
+      ]
+    },
+    {
+      "name": "run",
+      "aliases": ["run-script"],
+      "description": "运行 package.json 中的脚本",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--if-present" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "test",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "start",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ]
+    },
+    {
+      "name": "exec",
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--yes" },
+        { "name": "--package", "value": "text" }
+      ]
+    },
+    {
+      "name": "init",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--yes", "aliases": ["-y"] }
+      ]
+    },
+    {
+      "name": "list",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--all", "description": "包含所有项" },
+        { "name": "--json", "description": "输出 JSON" },
+        { "name": "--global", "aliases": ["-g"] },
+        { "name": "--depth", "value": "text" }
+      ]
+    },
+    {
+      "name": "audit",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--json", "description": "输出 JSON" }
+      ],
+      "subcommands": [
+        {
+          "name": "fix",
+          "options": [
+            { "name": "--force", "description": "强制执行" },
+            { "name": "--dry-run", "description": "预览操作" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outdated",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--json", "description": "输出 JSON" }
+      ]
+    },
+    {
+      "name": "view",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "--json", "description": "输出 JSON" }
+      ]
+    }
+  ],
+  "description": "管理 Node.js 软件包",
+  "aliases": ["npm.cmd", "npm.ps1"]
+}

@@ -6,11 +6,12 @@ $root = $PSScriptRoot
 if ($LASTEXITCODE -ne 0) { throw "dotnet build failed with exit code $LASTEXITCODE" }
 $dist = Join-Path $root 'dist'
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("SuperPwsh-package-" + [guid]::NewGuid())
-$archive = Join-Path $dist 'SuperPwsh-0.1.0-win.zip'
+$version = (Import-PowerShellDataFile (Join-Path $root 'module/SuperPwsh.psd1')).ModuleVersion
+$archive = Join-Path $dist "SuperPwsh-$version-win.zip"
 try {
     New-Item -ItemType Directory -Path $stage, $dist -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $root 'bin/Release/SuperPwsh') -Destination $stage -Recurse
-    foreach ($name in @('README.md', 'README.en.md', 'LICENSE.PSAutocomplete', 'THIRD-PARTY-NOTICES.md', 'Install.ps1', 'Uninstall.ps1')) {
+    foreach ($name in @('README.md', 'README.en.md', 'THIRD-PARTY-NOTICES.md', 'Install.ps1', 'Uninstall.ps1') + (Get-ChildItem -LiteralPath $root -File -Filter 'LICENSE*').Name) {
         Copy-Item -LiteralPath (Join-Path $root $name) -Destination $stage
     }
     if (Test-Path -LiteralPath (Join-Path $root 'docs')) { Copy-Item -LiteralPath (Join-Path $root 'docs') -Destination $stage -Recurse }

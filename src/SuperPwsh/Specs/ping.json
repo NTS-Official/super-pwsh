@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "ping",
+  "options": [
+    { "name": "-t" },
+    { "name": "-a" },
+    { "name": "-f" },
+    { "name": "-R" },
+    { "name": "-p" },
+    { "name": "-4" },
+    { "name": "-6" },
+    { "name": "/?", "description": "显示帮助" },
+    { "name": "-n", "value": "text" },
+    { "name": "-l", "value": "text" },
+    { "name": "-i", "value": "text" },
+    { "name": "-v", "value": "text" },
+    { "name": "-r", "value": "text" },
+    { "name": "-s", "value": "text" },
+    { "name": "-j", "value": "text" },
+    { "name": "-k", "value": "text" },
+    { "name": "-w", "value": "text" },
+    { "name": "-S", "value": "text" },
+    { "name": "-c", "value": "text" }
+  ],
+  "description": "测试网络连通性"
+}

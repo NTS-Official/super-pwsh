@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "name": "emulator",
+  "options": [
+    {
+      "name": "-avd",
+      "description": "选择 AVD",
+      "value": "native"
+    },
+    {
+      "name": "-list-avds"
+    },
+    {
+      "name": "-no-window"
+    },
+    {
+      "name": "-no-audio"
+    },
+    {
+      "name": "-no-boot-anim"
+    },
+    {
+      "name": "-no-snapshot"
+    },
+    {
+      "name": "-no-snapshot-load"
+    },
+    {
+      "name": "-no-snapshot-save"
+    },
+    {
+      "name": "-wipe-data"
+    },
+    {
+      "name": "-read-only"
+    },
+    {
+      "name": "-verbose"
+    },
+    {
+      "name": "-version"
+    },
+    {
+      "name": "-help"
+    },
+    {
+      "name": "-writable-system"
+    },
+    {
+      "name": "-show-kernel"
+    },
+    {
+      "name": "-no-accel"
+    },
+    {
+      "name": "-accel-check"
+    },
+    {
+      "name": "-gpu",
+      "description": "选择图形后端",
+      "choices": [
+        "auto",
+        "host",
+        "software",
+        "swiftshader",
+        "lavapipe",
+        "swangle",
+        "guest"
+      ]
+    },
+    {
+      "name": "-accel",
+      "description": "设置硬件加速",
+      "choices": [
+        "auto",
+        "off",
+        "on"
+      ]
+    },
+    {
+      "name": "-netdelay",
+      "choices": [
+        "none",
+        "gprs",
+        "edge",
+        "umts",
+        "lte",
+        "evdo"
+      ]
+    },
+    {
+      "name": "-netspeed",
+      "choices": [
+        "full",
+        "gsm",
+        "hscsd",
+        "gprs",
+        "edge",
+        "umts",
+        "hsdpa",
+        "lte",
+        "evdo"
+      ]
+    },
+    {
+      "name": "-memory",
+      "value": "text"
+    },
+    {
+      "name": "-cores",
+      "value": "text"
+    },
+    {
+      "name": "-port",
+      "value": "text"
+    },
+    {
+      "name": "-ports",
+      "value": "text"
+    },
+    {
+      "name": "-timezone",
+      "value": "text"
+    },
+    {
+      "name": "-http-proxy",
+      "value": "text"
+    },
+    {
+      "name": "-snapshot",
+      "value": "text"
+    },
+    {
+      "name": "-camera-front",
+      "value": "text"
+    },
+    {
+      "name": "-camera-back",
+      "value": "text"
+    },
+    {
+      "name": "-datadir",
+      "value": "path"
+    },
+    {
+      "name": "-sysdir",
+      "value": "path"
+    },
+    {
+      "name": "-sdcard",
+      "value": "path"
+    },
+    {
+      "name": "-kernel",
+      "value": "path"
+    },
+    {
+      "name": "-system",
+      "value": "path"
+    },
+    {
+      "name": "-ramdisk",
+      "value": "path"
+    },
+    {
+      "name": "-initdata",
+      "value": "path"
+    }
+  ],
+  "description": "启动 Android 模拟器",
+  "argument": "native"
+}

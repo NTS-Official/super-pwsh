@@ -53,7 +53,7 @@ public sealed class EditorSession : IDisposable
     public void SetReaderEnabled(bool enabled)
     {
         if (!enabled) { _language?.Dispose(); _language = null; }
-        Adapters?.SetAllowed(_options.NativeAdapters);
+        Adapters?.Configure(_options);
         Adapters?.SetEnabled(enabled && _options.AutoLoadNativeCompleters && _options.NativeCompletion);
         _readerEnabled = enabled;
     }
@@ -95,7 +95,7 @@ public sealed class EditorSession : IDisposable
     {
         Adapters?.ValidateNames(next.NativeAdapters);
         Adapters?.SetEnabled(_readerEnabled && next.AutoLoadNativeCompleters && next.NativeCompletion);
-        Adapters?.SetAllowed(next.NativeAdapters);
+        Adapters?.Configure(next);
         if (!string.Equals(_options.HistoryPath, next.HistoryPath, StringComparison.OrdinalIgnoreCase)) _history = null;
         else _history?.SetPolicy(next);
         _options = next;
@@ -128,11 +128,14 @@ internal sealed class EditorOptions
         Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
     };
     public bool SpecCompletion { get; set; } = true;
-    public string[] BuiltInSpecs { get; set; } = ["git", "agy"];
+    public string[] BuiltInSpecs { get; set; } = ["*"];
     public bool HistoryCompletion { get; set; } = true;
     public bool NativeCompletion { get; set; } = true;
     public bool AutoLoadNativeCompleters { get; set; }
     public string[] NativeAdapters { get; set; } = ["*"];
+    public string[] NativeHelpCommands { get; set; } = [];
+    public Dictionary<string, string> NativeCompletionScripts { get; set; } = [];
+    public int NativeCompletionTimeoutMs { get; set; } = 1500;
     public InputMode InputMode { get; set; }
     public EnterBehavior EnterBehaviorWhenSelected { get; set; }
     public bool LiveInsertOnNavigate { get; set; } = true;
@@ -163,7 +166,9 @@ internal sealed class EditorOptions
     internal HistoryRules Rules { get; private set; } = HistoryRules.Default;
     internal void UseConsoleDefaults()
     {
-        NativeAdapters = ["git", "dotnet", "winget", "gh", "docker"];
+        NativeAdapters = ["git", "dotnet", "winget", "gh", "docker", "ssh", "taskkill", "sc",
+            "schtasks", "wsl", "npm", "pnpm", "bun", "cmake",
+            "gradle", "android", "adb", "emulator", "avdmanager", "sdkmanager"];
         AutoLoadNativeCompleters = true;
         HistoryMatch = HistoryMatch.Fuzzy;
         MemoryOnlyCommands = [@"password|passwd|access.?token|api.?key|secret|asplaintext|bearer\s"];
@@ -176,8 +181,21 @@ internal sealed class EditorOptions
             throw new ArgumentException("Invalid enumerated option value.");
         if (MaxRows is < 1 or > 40 || MaxColumns is < 1 or > 16 || MaxColumnWidth is < 8 or > 120 || MaxHistory is < 1 or > 100000)
             throw new ArgumentOutOfRangeException("Expected MaxRows 1..40, MaxColumns 1..16, MaxColumnWidth 8..120 and MaxHistory 1..100000.");
-        if (BuiltInSpecs.Any(s => s == null || !SpecRegistry.BuiltIns.ContainsKey(s)) || BuiltInSpecs.Distinct(StringComparer.OrdinalIgnoreCase).Count() != BuiltInSpecs.Length)
-            throw new ArgumentException("BuiltInSpecs must contain distinct built-in command names (git, agy).");
+        if (BuiltInSpecs is not ["*"] && (BuiltInSpecs.Any(s => s == null || !SpecRegistry.BuiltIns.ContainsKey(s)) ||
+            BuiltInSpecs.Distinct(StringComparer.OrdinalIgnoreCase).Count() != BuiltInSpecs.Length))
+            throw new ArgumentException("BuiltInSpecs requires ['*'] or distinct names from Get-SuperPwshSpec.");
+        if (NativeCompletionTimeoutMs is < 100 or > 30000)
+            throw new ArgumentOutOfRangeException(nameof(NativeCompletionTimeoutMs), "Expected 100..30000 ms.");
+        var trusted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var name in NativeHelpCommands.Concat(NativeCompletionScripts.Keys))
+            if (name is not { Length: > 0 and <= 80 } || !char.IsAsciiLetterOrDigit(name[0]) ||
+                name.Any(ch => !char.IsAsciiLetterOrDigit(ch) && ch is not ('-' or '_' or '.')) ||
+                name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || !trusted.Add(name))
+                throw new ArgumentException("Specify each trusted tool once, by bare command name without .exe.");
+        foreach (var path in NativeCompletionScripts.Values)
+            if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path) ||
+                !path.EndsWith(".ps1", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("NativeCompletionScripts requires absolute .ps1 paths.");
         if (!Path.IsPathFullyQualified(HistoryPath) || !string.Equals(Path.GetExtension(HistoryPath), ".jsonl", StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("HistoryPath must be an absolute path to a dedicated .jsonl file.");
         HistoryPath = Path.GetFullPath(HistoryPath);

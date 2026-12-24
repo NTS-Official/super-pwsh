@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "python",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本", "aliases": ["-V"] },
+    { "name": "-b" },
+    { "name": "-B" },
+    { "name": "-E" },
+    { "name": "-i" },
+    { "name": "-I" },
+    { "name": "-O" },
+    { "name": "-OO" },
+    { "name": "-q" },
+    { "name": "-s" },
+    { "name": "-S" },
+    { "name": "-u" },
+    { "name": "-v" },
+    { "name": "-x" },
+    { "name": "-c", "value": "text" },
+    { "name": "-m", "choices": ["pip", "venv", "http.server", "unittest", "json.tool"] },
+    { "name": "-W", "value": "text" },
+    { "name": "-X", "value": "text" }
+  ],
+  "argument": "path",
+  "description": "运行 Python 程序",
+  "aliases": ["python3"]
+}

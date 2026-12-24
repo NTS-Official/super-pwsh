@@ -168,7 +168,7 @@ internal sealed class VtInputDecoder(LineEditor editor)
         {
             if (fields[0].Length == 0) return false; // CSI u with no code is not a keyboard report.
             if (final == '~' && !int.TryParse(fields[2], out code)) return false;
-            int key = code switch { 13 => 13, 9 => 9, 27 => 27, 8 or 127 => 8,
+            int key = code switch { 13 => 13, 9 => 9, 27 => 27, 8 or 127 => 8, 46 => 190, '\\' => 0xDC,
                 >= 'a' and <= 'z' => code - 32, >= 'A' and <= 'Z' => code, _ => 0 };
             if (!Rune.IsValid(code)) return false;
             if (code > char.MaxValue)
@@ -182,8 +182,8 @@ internal sealed class VtInputDecoder(LineEditor editor)
         int vk = final switch
         {
             'A' => 38, 'B' => 40, 'C' => 39, 'D' => 37, 'H' => 36, 'F' => 35, 'M' => 13,
-            'P' => 112,
-            '~' => code switch { 1 or 7 => 36, 3 => 46, 4 or 8 => 35, 5 => 33, 6 => 34, 11 => 112, _ => 0 }, _ => 0,
+            'P' => 112, 'Q' => 113, 'R' => 114,
+            '~' => code switch { 1 or 7 => 36, 3 => 46, 4 or 8 => 35, 5 => 33, 6 => 34, 11 => 112, 12 => 113, 13 => 114, _ => 0 }, _ => 0,
         };
         return vk != 0 && Send(vk, '\0', shift, ctrl, alt);
     }

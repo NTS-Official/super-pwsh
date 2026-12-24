@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "name": "gh",
+  "options": [
+    { "name": "--help", "description": "显示帮助" },
+    { "name": "--version", "description": "显示版本" }
+  ],
+  "subcommands": [
+    {
+      "name": "auth",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "login",
+          "options": [
+            { "name": "--web" },
+            { "name": "--with-token" },
+            { "name": "--hostname", "value": "text" },
+            { "name": "--git-protocol", "value": "text" }
+          ]
+        },
+        {
+          "name": "status",
+          "options": [
+            { "name": "--active" },
+            { "name": "--hostname", "value": "text" }
+          ]
+        },
+        {
+          "name": "logout",
+          "options": [
+            { "name": "--hostname", "value": "text" },
+            { "name": "--user", "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pr",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-R", "value": "text" },
+        { "name": "--repo", "value": "text" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "options": [
+            { "name": "--help", "description": "显示帮助" },
+            { "name": "--state", "choices": ["open", "closed", "merged", "all"] },
+            { "name": "--base", "value": "text" },
+            { "name": "--head", "value": "text" },
+            { "name": "--author", "value": "text" },
+            { "name": "--limit", "value": "text" },
+            { "name": "--json", "description": "输出 JSON", "value": "text" },
+            { "name": "--jq", "value": "text" }
+          ]
+        },
+        {
+          "name": "view",
+          "options": [
+            { "name": "--web" },
+            { "name": "--comments" },
+            { "name": "--json", "description": "输出 JSON", "value": "text" },
+            { "name": "--jq", "value": "text" }
+          ]
+        },
+        {
+          "name": "create",
+          "options": [
+            { "name": "--draft" },
+            { "name": "--web" },
+            { "name": "--fill" },
+            { "name": "--title", "value": "text" },
+            { "name": "--body", "value": "text" },
+            { "name": "--base", "value": "text" },
+            { "name": "--head", "value": "text" }
+          ]
+        },
+        {
+          "name": "checkout",
+          "options": [
+            { "name": "--detach", "description": "在后台运行或分离" },
+            { "name": "--force", "description": "强制执行" },
+            { "name": "--branch", "description": "指定分支", "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "issue",
+      "options": [
+        { "name": "--help", "description": "显示帮助" },
+        { "name": "-R", "value": "text" },
+        { "name": "--repo", "value": "text" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "options": [
+            { "name": "--state", "value": "text" },
+            { "name": "--label", "value": "text" },
+            { "name": "--assignee", "value": "text" },
+            { "name": "--limit", "value": "text" }
+          ]
+        },
+        {
+          "name": "view",
+          "options": [
+            { "name": "--web" },
+            { "name": "--comments" }
+          ]
+        },
+        {
+          "name": "create",
+          "options": [
+            { "name": "--web" },
+            { "name": "--title", "value": "text" },
+            { "name": "--body", "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "repo",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        { "name": "clone", "stopAtPositional": true },
+        {
+          "name": "view",
+          "options": [
+            { "name": "--web" },
+            { "name": "--json", "description": "输出 JSON", "value": "text" },
+            { "name": "--jq", "value": "text" }
+          ]
+        },
+        {
+          "name": "list",
+          "options": [
+            { "name": "--limit", "value": "text" },
+            { "name": "--language", "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "workflow",
+      "options": [
+        { "name": "--help", "description": "显示帮助" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "options": [
+            { "name": "--all", "description": "包含所有项" }
+          ]
+        },
+        {
+          "name": "view",
+          "options": [
+            { "name": "--web" },
+            { "name": "--yaml" }
+          ]
+        },
+        {
+          "name": "run",
+          "options": [
+            { "name": "--ref", "value": "text" },
+            { "name": "--field", "value": "text" },
+            { "name": "--raw-field", "value": "text" }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "GitHub 命令行工具"
+}

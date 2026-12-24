@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "name": "schtasks",
+  "description": "管理 Windows 计划任务",
+  "ignoreCase": true,
+  "options": [
+    { "name": "/?", "description": "显示帮助", "global": true },
+    { "name": "/S", "value": "text", "global": true },
+    { "name": "/U", "value": "text", "global": true },
+    { "name": "/P", "value": "text", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "/Create",
+      "options": [
+        { "name": "/NP" },
+        { "name": "/V1" },
+        { "name": "/HRESULT" },
+        { "name": "/F" },
+        { "name": "/IT" },
+        { "name": "/Z" },
+        { "name": "/K" },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径" },
+        { "name": "/TR", "value": "text" },
+        { "name": "/ST", "value": "text" },
+        { "name": "/SD", "value": "text" },
+        { "name": "/ED", "value": "text" },
+        { "name": "/ET", "value": "text" },
+        { "name": "/MO", "value": "text" },
+        { "name": "/D", "value": "text" },
+        { "name": "/M", "value": "text" },
+        { "name": "/RU", "value": "text" },
+        { "name": "/RP", "value": "text" },
+        { "name": "/I", "value": "text" },
+        { "name": "/RI", "value": "text" },
+        { "name": "/DU", "value": "text" },
+        { "name": "/DELAY", "value": "text" },
+        { "name": "/EC", "value": "text" },
+        { "name": "/SC", "choices": ["MINUTE", "HOURLY", "DAILY", "WEEKLY", "MONTHLY", "ONCE", "ONSTART", "ONLOGON", "ONIDLE", "ONEVENT"], "description": "指定任务计划类型" },
+        { "name": "/RL", "choices": ["LIMITED", "HIGHEST"] },
+        { "name": "/XML", "value": "path" }
+      ]
+    },
+    {
+      "name": "/Query",
+      "options": [
+        { "name": "/NH" },
+        { "name": "/V" },
+        { "name": "/XML" },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径" },
+        { "name": "/FO", "choices": ["TABLE", "LIST", "CSV"], "description": "指定任务列表的输出格式" }
+      ]
+    },
+    {
+      "name": "/Delete",
+      "options": [
+        { "name": "/F" },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径" }
+      ]
+    },
+    {
+      "name": "/Change",
+      "options": [
+        { "name": "/ENABLE" },
+        { "name": "/DISABLE" },
+        { "name": "/IT" },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径" },
+        { "name": "/TR", "value": "text" },
+        { "name": "/ST", "value": "text" },
+        { "name": "/SD", "value": "text" },
+        { "name": "/ED", "value": "text" },
+        { "name": "/ET", "value": "text" },
+        { "name": "/RU", "value": "text" },
+        { "name": "/RP", "value": "text" }
+      ]
+    },
+    {
+      "name": "/Run",
+      "options": [
+        { "name": "/I" },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径" }
+      ]
+    },
+    {
+      "name": "/End",
+      "options": [
+        { "name": "/TN", "value": "native", "description": "任务名称或路径" }
+      ]
+    },
+    {
+      "name": "/ShowSid",
+      "options": [
+        { "name": "/TN", "value": "native", "description": "任务名称或路径" }
+      ]
+    }
+  ]
+}

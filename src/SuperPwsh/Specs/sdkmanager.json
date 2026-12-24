@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "name": "sdkmanager",
+  "options": [
+    {
+      "name": "--sdk_root",
+      "description": "指定 SDK 目录",
+      "value": "path"
+    },
+    {
+      "name": "--channel",
+      "description": "按渠道筛选软件包",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "--help"
+    },
+    {
+      "name": "--version"
+    },
+    {
+      "name": "--verbose"
+    },
+    {
+      "name": "--list"
+    },
+    {
+      "name": "--list_installed"
+    },
+    {
+      "name": "--install"
+    },
+    {
+      "name": "--uninstall"
+    },
+    {
+      "name": "--update"
+    },
+    {
+      "name": "--licenses"
+    },
+    {
+      "name": "--include_obsolete"
+    },
+    {
+      "name": "--no_https"
+    },
+    {
+      "name": "--package_file",
+      "value": "path"
+    },
+    {
+      "name": "--proxy",
+      "choices": [
+        "http",
+        "socks"
+      ]
+    },
+    {
+      "name": "--proxy_host",
+      "value": "text"
+    },
+    {
+      "name": "--proxy_port",
+      "value": "text"
+    }
+  ],
+  "description": "管理 Android SDK 软件包",
+  "aliases": [
+    "sdkmanager.bat",
+    "sdkmanager.cmd"
+  ],
+  "argument": "native"
+}

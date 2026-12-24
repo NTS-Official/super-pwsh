@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "name": "avdmanager",
+  "options": [
+    {
+      "name": "--help",
+      "aliases": [
+        "-h"
+      ]
+    },
+    {
+      "name": "--verbose",
+      "aliases": [
+        "-v"
+      ]
+    },
+    {
+      "name": "--silent",
+      "aliases": [
+        "-s"
+      ]
+    }
+  ],
+  "description": "管理 Android 虚拟设备",
+  "subcommands": [
+    {
+      "name": "list",
+      "options": [
+        {
+          "name": "-c"
+        },
+        {
+          "name": "-0"
+        }
+      ],
+      "subcommands": [
+        {
+          "name": "avd"
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "device"
+        }
+      ]
+    },
+    {
+      "name": "create",
+      "subcommands": [
+        {
+          "name": "avd",
+          "options": [
+            {
+              "name": "--name",
+              "description": "选择虚拟设备",
+              "value": "native",
+              "aliases": [
+                "-n"
+              ]
+            },
+            {
+              "name": "--package",
+              "description": "选择已安装的系统镜像",
+              "value": "native",
+              "aliases": [
+                "-k"
+              ]
+            },
+            {
+              "name": "--device",
+              "description": "选择设备型号",
+              "value": "native",
+              "aliases": [
+                "-d"
+              ]
+            },
+            {
+              "name": "--path",
+              "description": "AVD 存储目录",
+              "value": "path",
+              "aliases": [
+                "-p"
+              ]
+            },
+            {
+              "name": "--sdcard",
+              "description": "选择 SD 卡镜像",
+              "value": "path",
+              "aliases": [
+                "-c"
+              ]
+            },
+            {
+              "name": "--force",
+              "aliases": [
+                "-f"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "subcommands": [
+        {
+          "name": "avd",
+          "options": [
+            {
+              "name": "--name",
+              "description": "选择虚拟设备",
+              "value": "native",
+              "aliases": [
+                "-n"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "move",
+      "subcommands": [
+        {
+          "name": "avd",
+          "options": [
+            {
+              "name": "--name",
+              "description": "选择虚拟设备",
+              "value": "native",
+              "aliases": [
+                "-n"
+              ]
+            },
+            {
+              "name": "--rename",
+              "description": "指定新名称",
+              "value": "text",
+              "aliases": [
+                "-r"
+              ]
+            },
+            {
+              "name": "--path",
+              "description": "指定存储路径",
+              "value": "path",
+              "aliases": [
+                "-p"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "avdmanager.bat",
+    "avdmanager.cmd"
+  ]
+}

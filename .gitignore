@@ -1,0 +1,8 @@
+# .NET build and restore output
+[Bb]in/
+[Oo]bj/
+
+.graphflow/
+.artifacts/
+dist/
+*.user

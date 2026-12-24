@@ -1,0 +1,95 @@
+[CmdletBinding()]
+param(
+    [string]$ModulePath = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell/Modules'),
+    [string]$ProfilePath = $PROFILE.CurrentUserCurrentHost
+)
+$ErrorActionPreference = 'Stop'
+$modulePath = [IO.Path]::GetFullPath($ModulePath)
+$profilePath = [IO.Path]::GetFullPath($ProfilePath)
+$destination = Join-Path $modulePath 'SuperPwsh'
+$statePath = Join-Path $modulePath '.SuperPwsh-install.json'
+$backupPath = Join-Path $modulePath '.SuperPwsh-previous'
+$packageModule = Join-Path $PSScriptRoot 'SuperPwsh'
+if (-not (Test-Path -LiteralPath (Join-Path $packageModule 'SuperPwsh.psd1'))) {
+    & dotnet build (Join-Path $PSScriptRoot 'src/SuperPwsh/SuperPwsh.csproj') -c Release
+    if ($LASTEXITCODE -ne 0) { throw "dotnet build failed with exit code $LASTEXITCODE" }
+    $packageModule = Join-Path $PSScriptRoot 'bin/Release/SuperPwsh'
+}
+$stage = Join-Path ([IO.Path]::GetTempPath()) ("SuperPwsh-install-" + [guid]::NewGuid())
+$guard = '($IsWindows -and $Host.Name -eq ''ConsoleHost'' -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected -and $env:TERM_PROGRAM -ne ''vscode'' -and -not (@([Environment]::GetCommandLineArgs()) -match ''^-(file|f|command|c|encodedcommand|enc|noninteractive|noni)(:|$)''))'
+$block = "# SuperPwsh begin`nif ($guard) {`n    Import-Module SuperPwsh`n    Enable-SuperPwsh`n}`n# SuperPwsh end"
+try {
+    New-Item -ItemType Directory -Path $stage -Force | Out-Null
+    Copy-Item -LiteralPath $packageModule -Destination (Join-Path $stage 'SuperPwsh') -Recurse
+    $zip = Join-Path $PSScriptRoot '.artifacts/PSES.zip'
+    if (-not (Test-Path -LiteralPath $zip)) {
+        $zip = Join-Path $stage 'PSES.zip'
+        Invoke-WebRequest -Uri 'https://github.com/PowerShell/PowerShellEditorServices/releases/download/v4.7.0/PowerShellEditorServices.zip' -OutFile $zip
+    }
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '5084f0326cc88539e9d880b08f6c52ce5be4672bb8ecee8921e35f8895a6b9d7') { throw 'PSES archive SHA256 mismatch.' }
+    $pses = Join-Path $stage 'SuperPwsh/PSES'
+    Expand-Archive -LiteralPath $zip -DestinationPath $pses
+    if (-not (Test-Path -LiteralPath (Join-Path $pses 'PowerShellEditorServices/Start-EditorServices.ps1'))) { throw 'PSES archive has an unexpected layout.' }
+    $existingState = Test-Path -LiteralPath $statePath
+    if ($existingState) {
+        $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+        if ($state.ProfilePath -ne $profilePath) { throw 'An installation already uses a different profile path.' }
+    } else {
+        if (Test-Path -LiteralPath $backupPath) { throw "Backup path already exists: $backupPath" }
+        $state = [pscustomobject]@{ ProfilePath = $profilePath; ProfileExisted = (Test-Path -LiteralPath $profilePath); HadModule = (Test-Path -LiteralPath $destination); Block = $block; Replacements = @(); Files = @() }
+    }
+    $profileText = if (Test-Path -LiteralPath $profilePath) { [IO.File]::ReadAllText($profilePath) } else { '' }
+    if ($existingState -and -not $profileText.Contains($state.Block)) { throw 'The SuperPwsh profile block was changed or removed.' }
+    if (-not $existingState) {
+        $pattern = '(?im)^[ \t]*(?:Import-Module[ \t]+(?:-Name[ \t]+)?["'']?(?:syntax-highlighting|PSAutocomplete)["'']?|Invoke-Expression \(&starship init powershell\)|Set-PSReadLineOption -PredictionSource History)[ \t]*(?:#[^\r\n]*)?(?=\r?$)'
+        $replacements = [Collections.Generic.List[object]]::new()
+        $profileText = [regex]::Replace($profileText, $pattern, [Text.RegularExpressions.MatchEvaluator]{ param($match)
+            $original = $match.Value.TrimEnd("`r", "`n")
+            $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($original))
+            $condition = switch -Regex ($original) {
+                '^\s*Invoke-Expression' { 'Get-Command starship -CommandType Application -ErrorAction Ignore' }
+                '^\s*Set-PSReadLineOption' { '-not [Console]::IsOutputRedirected -and $Host.UI.SupportsVirtualTerminal' }
+                default { "-not $guard" }
+            }
+            $replacement = "if ($condition) {`n$original`n} # SuperPwsh saved $encoded"
+            $replacements.Add([pscustomobject]@{ Original = $original; Replacement = $replacement })
+            return $replacement
+        })
+        $state.Replacements = @($replacements)
+        $separator = if ($profileText.Length -gt 0 -and -not $profileText.EndsWith("`n")) { "`n" } else { '' }
+        $state.Block = "$separator$block`n"
+        $profileText += $state.Block
+    }
+    $stageModule = Join-Path $stage 'SuperPwsh'
+    $state.Files = @(Get-ChildItem -LiteralPath $stageModule -File -Recurse | ForEach-Object { [pscustomobject]@{ Path = [IO.Path]::GetRelativePath($stageModule, $_.FullName); Hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash } })
+    New-Item -ItemType Directory -Path $modulePath, (Split-Path -Parent $profilePath) -Force | Out-Null
+    if (-not $existingState -and $state.ProfileExisted) {
+        $profileBackup = "$profilePath.SuperPwsh-$([guid]::NewGuid()).bak"
+        [IO.File]::Copy($profilePath, $profileBackup)
+        Write-Host "Profile backup: $profileBackup"
+    }
+    if ($existingState) {
+        $oldFiles = @(Get-ChildItem -LiteralPath $destination -File -Recurse -ErrorAction Stop)
+        $oldState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+        if ($oldFiles.Count -ne @($oldState.Files).Count) { throw 'Installed module has changed. Keep it and resolve the changes before reinstalling.' }
+        foreach ($file in $oldState.Files) {
+            $path = Join-Path $destination $file.Path
+            if (-not (Test-Path -LiteralPath $path) -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $file.Hash) { throw 'Installed module has changed. Keep it and resolve the changes before reinstalling.' }
+            if ($path.EndsWith('.dll')) { [IO.File]::Open($path, 'Open', 'ReadWrite', 'None').Dispose() }
+        }
+        Move-Item -LiteralPath $destination -Destination (Join-Path $stage 'previous')
+    } elseif ($state.HadModule) {
+        Move-Item -LiteralPath $destination -Destination $backupPath
+    }
+    try { Move-Item -LiteralPath $stageModule -Destination $destination }
+    catch {
+        if ($existingState) { Move-Item -LiteralPath (Join-Path $stage 'previous') -Destination $destination }
+        elseif ($state.HadModule) { Move-Item -LiteralPath $backupPath -Destination $destination }
+        throw
+    }
+    $state | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $statePath -Encoding utf8NoBOM
+    if (-not $existingState) { [IO.File]::WriteAllText($profilePath, $profileText, [Text.UTF8Encoding]::new($false)) }
+    Write-Host "Installed SuperPwsh to $destination"
+} finally {
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+}

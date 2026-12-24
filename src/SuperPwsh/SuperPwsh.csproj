@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SuperPwsh</AssemblyName>
+    <RootNamespace>SuperPwsh</RootNamespace>
+    <Version>0.1.0</Version>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SuperPwsh.Tests" />
+    <EmbeddedResource Include="Specs/*.json" LogicalName="SuperPwsh.Specs.%(Filename).json" />
+    <PackageReference Include="PowerShellStandard.Library" Version="5.1.1" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Terminal.Gui" Version="2.6.0" />
+  </ItemGroup>
+  <!-- The build output is a standalone, name-importable PowerShell module. -->
+  <Target Name="PackageModule" AfterTargets="Build">
+    <ItemGroup>
+      <ModuleFiles Include="$(MSBuildProjectDirectory)/../../module/SuperPwsh.psd1;$(MSBuildProjectDirectory)/../../module/SuperPwsh.psm1;$(MSBuildProjectDirectory)/../../module/NativeAdapters.json;$(MSBuildProjectDirectory)/../../module/NativeAdapterWorker.ps1;$(TargetPath)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(MSBuildProjectDirectory)/../../bin/$(Configuration)/SuperPwsh" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <ModuleLibrary Include="$(TargetDir)*.dll" Exclude="$(TargetPath);$(TargetDir)System.Management.Automation.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModuleLibrary)" DestinationFolder="$(MSBuildProjectDirectory)/../../bin/$(Configuration)/SuperPwsh/lib" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

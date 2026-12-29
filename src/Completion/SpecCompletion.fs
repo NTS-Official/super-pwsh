@@ -33,8 +33,8 @@ type private CliScope(root: CliSpec) =
         else null
 
     member _.IsBuiltIn =
-        match SpecCatalog.builtIns.Value.TryGetValue(spec.Name) with
-        | true, original -> spec = original
+        match SpecCatalog.index.Value.TryGetValue(spec.Name) with
+        | true, original -> original.Spec.IsValueCreated && spec = original.Spec.Value
         | _ -> false
 
     member _.ParseFlag(word: string) =
@@ -231,7 +231,7 @@ module internal SpecCompletion =
                     if scope.Accept(word, specs) then consume (index + 1) else None
         consume 1
 
-    let add (specs: IReadOnlyDictionary<string, CliSpec>) (request: CompletionRequest) (items: ResizeArray<CompletionItem>) ui =
+    let add (specs: IReadOnlyDictionary<string, CliSpec>) (request: CompletionRequest) (items: ResizeArray<CompletionItem>) ui (available: string -> bool) =
         let cursor = request.Cursor
         let command = if specs.Count = 0 || cursor <= 0 || cursor > request.Text.Length then null else commandAtCursor request
         let name = if isNull command then null else command.GetCommandName()
@@ -241,16 +241,27 @@ module internal SpecCompletion =
             if cursor <= head.EndOffset then
                 let prefix = request.Text.Substring(head.StartOffset, cursor - head.StartOffset)
                 let range = { Start = head.StartOffset; Length = head.EndOffset - head.StartOffset }
-                for KeyValue(key, spec) in specs do
-                    let label = if spec.ExecutableOnly then key + ".exe" else key
-                    if prefix.Length > 0 && label.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && label <> head.Text && items.Count < 64 then
-                        items.Add(CompletionItem(label, label, spec.Describe(ui), CompletionResultType.Command, Nullable range))
+                for key in specs.Keys do
+                    if items.Count < 64 && prefix.Length > 0 &&
+                       (key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                        (key + ".exe").StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) &&
+                       (available key || available (key + ".exe")) then
+                        let spec = specs[key]
+                        let label = if spec.ExecutableOnly then key + ".exe" else key
+                        if label.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && label <> head.Text && available label then
+                            items.Add(CompletionItem(label, label, spec.Describe(ui), CompletionResultType.Command, Nullable range))
                 Native
             else
                 let leaf = name.Substring(name.LastIndexOfAny([|'\\'; '/'|]) + 1)
                 let executable = leaf.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
-                let tool = if executable then leaf.Substring(0, leaf.Length - 4) else leaf
-                match specs.TryGetValue(tool) with
+                let tool =
+                    if executable then leaf.Substring(0, leaf.Length - 4)
+                    elif specs.ContainsKey(leaf) then leaf
+                    else IO.Path.GetFileNameWithoutExtension(leaf)
+                let found =
+                    if specs.ContainsKey(tool) && available name then specs.TryGetValue(tool)
+                    else false, null
+                match found with
                 | true, root when not root.ExecutableOnly || executable ->
                     let root =
                         let key = tool.ToLowerInvariant()
@@ -283,9 +294,11 @@ module internal SpecCompletion =
                     | None -> Native
                 | _ -> Native
 
-// Only bounded, in-memory sources run on the input thread.
+// Bare names use the shared prompt index. Explicit paths are checked literally.
 [<Sealed; AllowNullLiteral>]
-type internal FastCompletion(history: HistoryStore, options: EditorOptions, [<Optional>] specs: IReadOnlyDictionary<string, CliSpec>) =
+type internal FastCompletion(history: HistoryStore, options: EditorOptions, [<Optional>] specs: IReadOnlyDictionary<string, CliSpec>,
+                             [<Optional>] available: Func<string,bool>) =
+    let allowed name = not options.OnlyInstalledCommands || isNull available || available.Invoke(name)
     member _.Complete(request: CompletionRequest, [<Out>] pathHint: byref<NativePathHint>) =
         let items = ResizeArray<CompletionItem>()
         let snap = CompletionSnapshot(request.Revision, request.Text, request.Cursor, request.Cursor, 0, items)
@@ -293,7 +306,7 @@ type internal FastCompletion(history: HistoryStore, options: EditorOptions, [<Op
         if request.Text.Length > 4096 || String.IsNullOrWhiteSpace(request.Text) then snap
         else
             if options.SpecCompletion && not (isNull specs) then
-                pathHint <- SpecCompletion.add specs request items options.Ui
+                pathHint <- SpecCompletion.add specs request items options.Ui allowed
             if not options.HistoryCompletion || request.Cursor <> request.Text.Length then snap
             else
                 let matches = history.CompletionPrefixes(request.Text)

@@ -90,12 +90,17 @@ type internal EditorOptions() =
     let mutable rules = HistoryRules.Default
 
     static member Json = json
+
+    // A patch replaces whole collections. Validation only rebuilds derived state on the copy.
+    member internal this.CopyForPatch() = this.MemberwiseClone() :?> EditorOptions
     member internal this.Ui = UiText.For(this.Language)
     member internal _.Bindings = bindings
     member internal _.Palette = palette
     member internal _.Rules = rules
     [<JsonInclude>]
     member val Language = "Auto" with get, set
+    [<JsonInclude>]
+    member val OnlyInstalledCommands = true with get, set
     [<JsonInclude>]
     member val SpecCompletion = true with get, set
     [<JsonInclude>]

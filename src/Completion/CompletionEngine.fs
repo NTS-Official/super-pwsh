@@ -8,7 +8,7 @@ open System.Threading
 
 [<Sealed>]
 type internal CompletionEngine([<Optional; DefaultParameterValue(true)>] appendDirectorySeparator: bool,
-                               [<Optional>] adapters: NativeAdapterSession) =
+                               [<Optional>] adapters: NativeAdapterSession, [<Optional>] installed: InstalledCommands) =
     let gate = obj()
     let requestSignal = new AutoResetEvent(false)
     let shutdownEvent = new ManualResetEventSlim(false)
@@ -112,6 +112,7 @@ type internal CompletionEngine([<Optional; DefaultParameterValue(true)>] appendD
 
     // CommandCompletion runs on the PowerShell host thread in the caller's runspace.
     member _.RunHostLoop(onResult: Action<CompletionSnapshot>, [<Optional>] onInspection: Action<Insights>) =
+        if not (isNull installed) then installed.Warm()
         let variables = lazy (
             let host = ScriptBlock.Create("$ExecutionContext").Invoke().[0].BaseObject :?> EngineIntrinsics
             host.SessionState.PSVariable)

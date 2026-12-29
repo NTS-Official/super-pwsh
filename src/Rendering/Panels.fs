@@ -2,7 +2,6 @@ namespace SuperPwsh
 
 open System
 open System.Text
-open Terminal.Gui.Text
 
 module internal ShortcutBar =
     let Build(options: EditorOptions, editor: LineEditor, width: int, availableRows: int) =
@@ -94,7 +93,7 @@ module internal NavigationPanel =
             let reset = "\x1b[0m"
             let marker = if ascii then "> " else "▸ "
             let clean text =
-                if String.IsNullOrEmpty(text) then "" else TextWidth.SingleLine(TextWidth.WithoutSgr(text), ascii)
+                if String.IsNullOrEmpty(text) then "" else TextWidth.SingleLine(TextWidth.WithoutVt(text), ascii)
             let clip (text: string) indent = TextWidth.Truncate(text, width - indent - 1, if ascii then "..." else "…")
             let detail = clean targets[selected].Detail
             let showDetail = detail.Length > 0 && availableRows >= 2
@@ -182,14 +181,14 @@ module internal TipPanel =
                     let text, color = sections[index]
                     let budget = max 1 (limit - lines.Count - (sections.Count - index - 1))
                     let formatted =
-                        TextWidth.WithoutSgr(text).ReplaceLineEndings("\n").Split('\n')
+                        TextWidth.WithoutVt(text).ReplaceLineEndings("\n").Split('\n')
                         |> Seq.map (fun part -> TextWidth.SingleLine(part, ascii).Trim())
                         |> Seq.filter (fun part -> part.Length > 0)
-                        |> Seq.collect (fun part -> TextFormatter.WordWrapText(InputLayout.ClipCells(part, columns * (budget + 2), ellipsis), columns))
+                        |> Seq.collect (fun part -> TextWidth.WordWrap(part, columns))
                         |> Seq.truncate (budget + 1)
                         |> Seq.toArray
                     for row in 0 .. min budget formatted.Length - 1 do
                         let marker = if row = budget - 1 && formatted.Length > budget then ellipsis else ""
-                        let line = InputLayout.ClipCells(formatted[row] + marker, columns, ellipsis)
+                        let line = TextWidth.Truncate(formatted[row] + marker, columns, ellipsis)
                         if line.Length > 0 then lines.Add(indent + color + line + "\x1b[0m")
         lines

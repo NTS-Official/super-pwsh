@@ -21,19 +21,23 @@ type Reader private () =
                                                [<Optional>] clipboard: ITextClipboard, [<Optional>] options: EditorOptions,
                                                [<Optional>] observer: ICompletionObserver, [<Optional>] specs: IReadOnlyDictionary<string, CliSpec>,
                                                [<Optional>] adapters: NativeAdapterSession, [<Optional>] language: LanguageService,
-                                               [<Optional>] cwd: string) =
+                                               [<Optional>] cwd: string, [<Optional>] installed: InstalledCommands, [<Optional>] host: Management.Automation.EngineIntrinsics) =
         let options = if isNull options then EditorOptions() else options
         use console = new ConsoleModeScope(vtInput)
-        use engine = new CompletionEngine(options.AutoAppendDirectorySeparator, adapters)
         use wake = new AutoResetEvent(false)
         let renderer = TerminalRenderer(options, history)
         renderer.CaptureOrigin()
         let clipboard = if isNull clipboard then WindowsClipboard.Instance else clipboard
         let specs = if isNull specs then SpecRegistry().Snapshot(options) else specs
-        let editor = LineEditor(history, clipboard, options, FastCompletion(history, options, specs), observer)
+        let directory = if isNull cwd then Environment.CurrentDirectory else cwd
+        let index =
+            if options.OnlyInstalledCommands && specs.Count > 0 then if isNull installed then InstalledCommands() else installed
+            else null
+        let available = if isNull index then null else index.Snapshot(host, directory)
+        use engine = new CompletionEngine(options.AutoAppendDirectorySeparator, adapters, installed = index)
+        let editor = LineEditor(history, clipboard, options, FastCompletion(history, options, specs, available), observer)
         let vt = if vtInput then Some(VtInputDecoder(editor)) else None
         let hints = LineHints(editor, options, wake)
-        let directory = if isNull cwd then Environment.CurrentDirectory else cwd
         let mutable latest: CompletionSnapshot = null
         let mutable inputError: ExceptionDispatchInfo = null
 

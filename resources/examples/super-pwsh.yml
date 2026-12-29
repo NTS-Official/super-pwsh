@@ -53,6 +53,7 @@ editor:
 # 补全来源，星号表示全部内置规则
 completion:
   spec: true
+  onlyInstalledCommands: true
   builtInSpecs: ["*"]
   history: true
   native: true

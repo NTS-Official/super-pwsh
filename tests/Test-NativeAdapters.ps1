@@ -12,7 +12,13 @@ function Values([string]$line,[int]$pos=$line.Length) {
 }
 $root = Split-Path -Parent $PSScriptRoot
 $mod = Join-Path $root 'bin/Release/SuperPwsh'
-Import-Module (Join-Path $mod 'SuperPwsh.psd1')
+# Exercise opt-in independently of the user's console defaults and adapter list.
+$global:SuperPwshConfigPath = Join-Path $root ".tmp/adapters-$([guid]::NewGuid()).yml"
+try {
+    [IO.Directory]::CreateDirectory((Split-Path $global:SuperPwshConfigPath)) | Out-Null
+    [IO.File]::WriteAllText($global:SuperPwshConfigPath, "native:`n  timeoutMs: 10000`n  autoLoad: false`n  adapters: ['*']`n")
+    Import-Module (Join-Path $mod 'SuperPwsh.psd1')
+} finally { [IO.File]::Delete($global:SuperPwshConfigPath) }
 $global:LASTEXITCODE=67
 $enc=[Console]::OutputEncoding.CodePage
 try {

@@ -10,10 +10,18 @@ open System.Text.Json.Nodes
 // State belongs to the importing module instance. Each prompt sees one validated set of options.
 [<Sealed>]
 type EditorSession private (directory: string, engine: EngineIntrinsics, fallback: ScriptBlock option) as this =
+    static let optionFields = lazy (
+        let fields = Dictionary<string, Reflection.PropertyInfo>(StringComparer.OrdinalIgnoreCase)
+        for field in typeof<EditorOptions>.GetProperties(Reflection.BindingFlags.Instance ||| Reflection.BindingFlags.NonPublic ||| Reflection.BindingFlags.Public) do
+            if field.IsDefined(typeof<System.Text.Json.Serialization.JsonIncludeAttribute>, false) then fields.Add(field.Name, field)
+        fields)
+
     let mutable language: LanguageService = null
     let mutable history: HistoryStore = null
     let mutable options = EditorOptions()
+    let mutable firstPrompt = true
     let mutable readerEnabled = false
+    let installed = InstalledCommands()
     let specs = SpecRegistry()
     let host = if fallback.IsSome then null else engine
     let serverScript =
@@ -53,17 +61,21 @@ type EditorSession private (directory: string, engine: EngineIntrinsics, fallbac
 
     let validatedPatch (reset: EditorOptions) (patch: JsonObject) =
         let ui = options.Ui
-        let merged = JsonSerializer.SerializeToNode(options, EditorOptions.Json).AsObject()
-        let fields = JsonSerializer.SerializeToNode(reset, EditorOptions.Json).AsObject()
+        let next = options.CopyForPatch()
         let keys = HashSet<string>(StringComparer.OrdinalIgnoreCase)
         for KeyValue(key, value) in patch do
-            match fields |> Seq.tryFind (fun entry -> entry.Key.Equals(key, StringComparison.OrdinalIgnoreCase)) with
-            | None -> raise (ArgumentException(ui.Format("UnknownOption", key)))
-            | Some field ->
-                if not (keys.Add(field.Key)) then raise (ArgumentException(ui.Format("DuplicateOption", key)))
-                let node = if isNull value then field.Value else value
-                merged[field.Key] <- if isNull node then null else node.DeepClone()
-        let next = merged.Deserialize<EditorOptions>(EditorOptions.Json)
+            match optionFields.Value.TryGetValue(key) with
+            | false, _ -> raise (ArgumentException(ui.Format("UnknownOption", key)))
+            | true, field ->
+                if not (keys.Add(field.Name)) then raise (ArgumentException(ui.Format("DuplicateOption", key)))
+                try
+                    let setting =
+                        if isNull value then field.GetValue(reset)
+                        else value.Deserialize(field.PropertyType, EditorOptions.Json)
+                    field.SetValue(next, setting)
+                with :? JsonException as error ->
+                    let suffix = if isNull error.Path then "" else error.Path.TrimStart('$')
+                    raise (JsonException(error.Message, "$." + field.Name + suffix, error.LineNumber, error.BytePositionInLine, error))
         next.Validate(ui)
         validateAdapters next
         next
@@ -106,6 +118,10 @@ type EditorSession private (directory: string, engine: EngineIntrinsics, fallbac
             adapters.SetEnabled(enabled && options.AutoLoadNativeCompleters && options.NativeCompletion)
         readerEnabled <- enabled
 
+    member _.ClearCompletionCache() =
+        installed.Clear()
+        if not (isNull adapters) then adapters.ClearCache()
+
     member _.RegisterSpec(json, force) = specs.Register(json, force, options.Ui)
     member _.UnregisterSpec(name) = specs.Remove(name, options.Ui)
     member _.GetSpecs() = specs.List(options)
@@ -144,9 +160,13 @@ type EditorSession private (directory: string, engine: EngineIntrinsics, fallbac
         else
             let service = this.GetOrCreateLanguageService()
             let cwd = if isNull host then Environment.CurrentDirectory else host.SessionState.Path.CurrentFileSystemLocation.ProviderPath
-            if isNull history then history <- HistoryStore(options.HistoryPath, options, this.PreviousHistory)
+            if isNull history then history <- StartupProfile.measure "history" (fun () -> HistoryStore(options.HistoryPath, options, this.PreviousHistory))
+            let promptSpecs =
+                if firstPrompt then StartupProfile.measure "snapshot" (fun () -> specs.Snapshot(options))
+                else specs.Snapshot(options)
+            firstPrompt <- false
             Reader.ReadInteractiveLine(history, (options.InputMode = InputMode.VT), options = options,
-                                       specs = specs.Snapshot(options), adapters = adapters, language = service, cwd = cwd)
+                                       installed = installed, host = host, specs = promptSpecs, adapters = adapters, language = service, cwd = cwd)
 
     member _.Dispose() =
         closeLanguage ()

@@ -3,7 +3,8 @@
     [CmdletBinding()]
     param(
         [string]$ModulePath = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell/Modules'),
-        [string]$ProfilePath = $PROFILE.CurrentUserCurrentHost
+        [string]$ProfilePath = $PROFILE.CurrentUserCurrentHost,
+        [switch]$SkipDefenderPrompt
     )
     $ErrorActionPreference = 'Stop'
     if (-not $IsWindows -or $PSVersionTable.PSVersion -lt [version]'7.6') {
@@ -169,5 +170,38 @@ if (__GUARD__) {
         Write-Host "Installed SuperPwsh to $destination"
     } finally {
         if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+    }
+
+    if ($SkipDefenderPrompt -or $Host.Name -ne 'ConsoleHost' -or
+        -not [Environment]::UserInteractive -or [Console]::IsInputRedirected -or
+        [Console]::IsOutputRedirected -or ([Environment]::GetCommandLineArgs() -match '^-(noni|noninteractive)$')) {
+        return
+    }
+    try {
+        Write-Host "Microsoft Defender would skip scans for all current and future files under $destination (including PSES)."
+        $answer = Read-Host 'Add this folder to Defender exclusions? Requires administrator approval [y/N]'
+        if ($answer.Trim() -notin 'y', 'yes') { return }
+        if ($destination -match '[*?%"\x00-\x1f]' -or $destination -notmatch '^[A-Za-z]:\\') {
+            Write-Warning 'Defender exclusion requires a local folder without variables or wildcards.'
+            return
+        }
+        # Pass the path as a quoted literal, never as executable PowerShell.
+        $literal = [Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($destination)
+        $command = @"
+            `$ErrorActionPreference = 'Stop'
+            `$folder = '$literal'
+            if ((Get-MpPreference).ExclusionPath -notcontains `$folder) {
+                Add-MpPreference -ExclusionPath `$folder
+            }
+            if ((Get-MpPreference).ExclusionPath -notcontains `$folder) { exit 1 }
+"@
+        $admin = Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -Verb RunAs -Wait -PassThru -ArgumentList "-NoProfile -NonInteractive -Command `"$command`""
+        if ($admin.ExitCode -ne 0) {
+            Write-Warning "Could not verify Defender exclusion for $destination (exit $($admin.ExitCode))."
+            return
+        }
+        Write-Host "Verified Defender exclusion for $destination"
+    } catch {
+        Write-Warning "SuperPwsh is installed. Defender exclusion was not confirmed. $($_.Exception.Message)"
     }
 } @args

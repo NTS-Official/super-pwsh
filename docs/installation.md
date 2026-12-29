@@ -8,12 +8,22 @@
 
 [首页的一行命令](../README.md#安装)会直接运行仓库中的安装脚本。脚本从同一个正式版标签下载 Windows ZIP 和对应的 SHA-256 文件，校验通过后解压。希望先检查安装内容时，可以手动下载。
 
+### 可选的 Defender 排除项
+
+交互安装或更新成功后，脚本会显示模块目录并询问是否排除。默认选否，只有输入 `y` 或 `yes` 才会请求管理员权限并检查设置。取消授权或设置失败不影响安装。非交互和重定向运行会跳过询问，手动运行也可用 `.\Install.ps1 -SkipDefenderPrompt`。
+
+排除范围包含该目录中的 PSES、依赖库、脚本和今后写入的所有文件。选否和卸载都保留已有规则。若要撤销默认路径的规则，可在管理员 PowerShell 中运行以下命令（自定义路径请换成安装时显示的目录）。
+
+```powershell
+Remove-MpPreference -ExclusionPath (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell/Modules/SuperPwsh')
+```
+
 ### 手动安装
 
 从 [GitHub Releases](https://github.com/NTS-Official/super-pwsh/releases/latest) 下载 `SuperPwsh-X.Y.Z-win.zip` 和同名的 `.sha256` 文件。在下载目录执行以下命令，将示例版本号换成实际下载的版本。
 
 ```powershell
-$version = '0.4.0'
+$version = '0.5.1'
 $archive = "SuperPwsh-$version-win.zip"
 $expected = ((Get-Content -LiteralPath "$archive.sha256" -Raw).Trim() -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expected) {

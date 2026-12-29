@@ -67,6 +67,7 @@ module internal YamlConfiguration =
                 "autoAppendDirectorySeparator", nameof defaults.AutoAppendDirectorySeparator
                 "keyMap", nameof defaults.KeyMap ]
             "completion", dict [
+                "onlyInstalledCommands", nameof defaults.OnlyInstalledCommands
                 "spec", nameof defaults.SpecCompletion
                 "builtInSpecs", nameof defaults.BuiltInSpecs
                 "history", nameof defaults.HistoryCompletion
@@ -166,7 +167,7 @@ module internal YamlConfiguration =
                 else value
 
         let patch = JsonObject()
-        let startup = JsonSerializer.SerializeToNode(StartupSettings.Default).AsObject()
+        let mutable startup = StartupSettings.Default
         parser.Consume<StreamStart>() |> ignore
         if not (parser.Current :? StreamEnd) then
             parser.Consume<DocumentStart>() |> ignore
@@ -181,10 +182,18 @@ module internal YamlConfiguration =
                             locations.Add(field, key.Start)
                             let value = readValue field
                             if group.Value <> "startup" then patch[field] <- value
-                            elif not (isNull value) then startup[field] <- value))
+                            elif not (isNull value) then
+                                try
+                                    if field = nameof startup.AutoEnable then
+                                        startup <- { startup with AutoEnable = value.Deserialize<bool>() }
+                                    elif field = nameof startup.Specs then
+                                        startup <- { startup with Specs = value.Deserialize<string[]>() }
+                                    else startup <- { startup with Scripts = value.Deserialize<string[]>() }
+                                with :? JsonException -> invalid key (ui.Format("InvalidOptions", field))))
+
             parser.Consume<DocumentEnd>() |> ignore
         parser.Consume<StreamEnd>() |> ignore
-        startup.Deserialize<StartupSettings>(), patch
+        startup, patch
 
     let load (path: string) home (ui: UiText) applyPatch =
         let locations = Dictionary<string, Mark>()
@@ -201,8 +210,8 @@ module internal YamlConfiguration =
             | ".yml" | ".yaml" -> ()
             | _ -> fail Mark.Empty ui["OptionFile"]
             use input = new StreamReader(path, UTF8Encoding(false, true))
-            let startup, patch = parse input (Path.GetDirectoryName(path)) home ui locations
-            applyPatch patch
+            let startup, patch = StartupProfile.measure "yaml" (fun () -> parse input (Path.GetDirectoryName(path)) home ui locations)
+            StartupProfile.measure "binding" (fun () -> applyPatch patch)
             startup
         with
         | InvalidYamlValue(mark, message) -> fail mark message

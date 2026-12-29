@@ -8,28 +8,25 @@ open System.Text.Json
 
 [<Sealed; AllowNullLiteral>]
 type UiText private (language: string, messages: FrozenDictionary<string, string>) =
-    static let catalogs =
-        use resource = typeof<UiText>.Assembly.GetManifestResourceStream("SuperPwsh.Localization.json")
-        if isNull resource then raise (InvalidDataException("Missing embedded SuperPwsh.Localization.json"))
+    static let load locale = lazy (
+        use resource = typeof<UiText>.Assembly.GetManifestResourceStream($"SuperPwsh.Locale.{locale}.json")
+        if isNull resource then raise (InvalidDataException($"Missing embedded locale {locale}"))
         use document = JsonDocument.Parse(resource)
-        document.RootElement.EnumerateObject().ToFrozenDictionary(
-            (fun catalog -> catalog.Name),
-            (fun catalog ->
-                let messages = catalog.Value.EnumerateObject().ToFrozenDictionary(
-                                   (fun p -> p.Name), (fun p -> p.Value.GetString()), StringComparer.Ordinal)
-                UiText(catalog.Name, messages)),
-            StringComparer.OrdinalIgnoreCase)
+        let messages = document.RootElement.EnumerateObject().ToFrozenDictionary(
+                           (fun p -> p.Name), (fun p -> p.Value.GetString()), StringComparer.Ordinal)
+        UiText(locale, messages))
+
+    static let english = load "en-US"
+    static let chinese = load "zh-CN"
 
     member internal _.Language = language
     static member internal Auto =
-        catalogs[if CultureInfo.CurrentUICulture.TwoLetterISOLanguageName = "zh" then "zh-CN" else "en-US"]
+        if CultureInfo.CurrentUICulture.TwoLetterISOLanguageName = "zh" then chinese.Value else english.Value
 
     static member internal For(language: string) =
         if String.Equals(language, "Auto", StringComparison.OrdinalIgnoreCase) then UiText.Auto
-        else
-            match catalogs.TryGetValue(language) with
-            | true, catalog -> catalog
-            | _ -> catalogs["en-US"]
+        elif String.Equals(language, "zh-CN", StringComparison.OrdinalIgnoreCase) then chinese.Value
+        else english.Value
 
     /// Look up a module message. An unknown key throws KeyNotFoundException.
     member _.Item

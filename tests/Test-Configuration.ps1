@@ -129,7 +129,7 @@ native: {scripts: {tool: '~/自定义.ps1'}}
         Language='zh-CN'; Theme='TokyoNight'; GlyphMode='Ascii'; Colors=[ordered]@{ValidCommand='#A6E3A1';InvalidCommand='#F38BA8'}
         InputMode='VT'; EnterBehaviorWhenSelected='ExecuteHistoryOnly'; LiveInsertOnNavigate=$false; AutoAppendDirectorySeparator=$false
         KeyMap=[ordered]@{'Ctrl+G'='History';'Alt+A'='CodeActions'}
-        SpecCompletion=$true; BuiltInSpecs=@('git','dotnet'); HistoryCompletion=$true; NativeCompletion=$true
+        SpecCompletion=$true; OnlyInstalledCommands=$true; BuiltInSpecs=@('git','dotnet'); HistoryCompletion=$true; NativeCompletion=$true
         AutoLoadNativeCompleters=$true; NativeAdapters=@('git','dotnet','npm','docker'); NativeHelpCommands=@('mytool')
         NativeCompletionScripts=@{teamctl=(Join-Path $temp 'scripts/complete.ps1')}; NativeCompletionTimeoutMs=2000
         HistoryMode='MemoryOnly'; HistoryPath=(Join-Path $temp 'history/commands.jsonl'); MaxHistory=2500

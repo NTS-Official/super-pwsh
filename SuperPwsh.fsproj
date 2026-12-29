@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>SuperPwsh</AssemblyName>
     <RootNamespace>SuperPwsh</RootNamespace>
-    <Version>0.4.0</Version>
+    <Version>0.5.1</Version>
     <EnableDefaultItems>false</EnableDefaultItems>
     <ModuleOutput>$(MSBuildProjectDirectory)/bin/$(Configuration)/SuperPwsh</ModuleOutput>
     <LocalizationDirectory>src/Resources/i18n</LocalizationDirectory>
@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="SuperPwsh.Tests" />
+    <Compile Include="src/Hosting/StartupProfile.fs" />
     <Compile Include="src/Rendering/Theme.fs" />
     <Compile Include="src/Rendering/TextWidth.fs" />
     <Compile Include="src/Localization/UiText.fs" />
@@ -37,6 +38,7 @@
     <Compile Include="src/Language/LanguageResults.fs" />
     <Compile Include="src/Language/LanguageNavigation.fs" />
     <Compile Include="src/Language/LanguageActions.fs" />
+    <Compile Include="src/Language/InstalledCommands.fs" />
     <Compile Include="src/Language/LocalCommands.fs" />
     <Compile Include="src/Language/LanguageConnection.fs" />
     <Compile Include="src/Language/LanguageService.fs" />
@@ -50,14 +52,20 @@
     <Compile Include="src/Rendering/TerminalRenderer.fs" />
     <Compile Include="src/Hosting/Reader.fs" />
     <Compile Include="src/Hosting/EditorSession.fs" />
+    <SpecSource Include="src/Resources/spec/*.json" />
     <LocalizationSource Include="$(LocalizationDirectory)/*.json" />
-    <EmbeddedResource Include="$(IntermediateOutputPath)Localization.json" LogicalName="SuperPwsh.Localization.json" />
+    <EmbeddedResource Include="src/Resources/i18n/*.json" LogicalName="SuperPwsh.Locale.%(Filename).json" WithCulture="false" />
+    <EmbeddedResource Include="$(IntermediateOutputPath)SpecIndex.tsv" LogicalName="SuperPwsh.SpecIndex.tsv" />
     <EmbeddedResource Include="src/Resources/spec/*.json" LogicalName="SuperPwsh.Specs.%(Filename).json" />
     <PackageReference Include="PowerShellStandard.Library" Version="5.1.1" PrivateAssets="all" ExcludeAssets="runtime" />
     <PackageReference Include="System.Text.Json" Version="11.0.1" />
-    <PackageReference Include="Terminal.Gui" Version="2.6.0" />
     <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
+  <Target Name="SpecIndex" BeforeTargets="PrepareResources"
+          Inputs="src/Resources/spec;@(SpecSource);src/Completion/SpecIndex.fsx;$(MSBuildProjectFullPath)"
+          Outputs="$(IntermediateOutputPath)SpecIndex.tsv">
+    <Exec Command="dotnet fsi --exec &quot;src/Completion/SpecIndex.fsx&quot; &quot;$(IntermediateOutputPath)SpecIndex.tsv&quot;" />
+  </Target>
   <Target Name="MergeLocalization" BeforeTargets="PrepareResources"
           Inputs="@(LocalizationSource);src/Localization/MergeLocalization.fsx;$(MSBuildProjectFullPath)"
           Outputs="$(IntermediateOutputPath)Localization.json">
@@ -75,7 +83,10 @@
       <ModuleLibrary Include="@(ReferenceCopyLocalPaths)"
                      Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll' and '%(ReferenceCopyLocalPaths.DestinationSubDirectory)' == '' and '%(ReferenceCopyLocalPaths.Filename)' != 'System.Management.Automation'" />
     </ItemGroup>
-    <Delete Files="$(ModuleOutput)/lib/SuperPwsh.FSharp.dll" />
+    <ItemGroup>
+      <ObsoleteLibrary Include="$(ModuleOutput)/lib/*.dll" Exclude="@(ModuleLibrary->'$(ModuleOutput)/lib/%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Delete Files="@(ObsoleteLibrary)" />
     <Copy SourceFiles="@(ModuleLibrary)" DestinationFolder="$(ModuleOutput)/lib" SkipUnchangedFiles="true" />
   </Target>
 </Project>

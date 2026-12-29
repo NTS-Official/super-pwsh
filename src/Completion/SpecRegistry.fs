@@ -83,42 +83,47 @@ type internal SpecRegistry() =
     static member BuiltIns = SpecCatalog.builtIns.Value
 
     member _.Snapshot(options: EditorOptions) =
-        let map = Dictionary<string, CliSpec>(StringComparer.OrdinalIgnoreCase)
+        let map = Dictionary<string, SpecCatalog.Entry>(StringComparer.OrdinalIgnoreCase)
         if options.SpecCompletion then
             let builtIns = SpecRegistry.BuiltIns
             let names = if options.BuiltInSpecs.Contains("*") then builtIns.Keys else options.BuiltInSpecs :> seq<_>
-            for name in names do map.Add(name, builtIns[name])
+            for name in names do map.Add(name, SpecCatalog.index.Value[name])
             for tool in [| "zig"; "zls" |] do
                 let name = "any" + tool
                 if map.ContainsKey(name) && not (custom.ContainsKey(name)) then
-                    // Both wrappers select by the installed Zig version.
-                    let directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "anyzig", "zig")
-                    let stamp =
-                        try Directory.GetLastWriteTimeUtc(directory)
-                        with
-                        | :? IOException | :? UnauthorizedAccessException -> DateTime.MinValue
-                    let wrapper =
-                        match wrappers.TryGetValue(name) with
-                        | true, (previous, spec) when previous = stamp -> spec
-                        | _ ->
-                            let spec = SpecCatalog.versionSelector builtIns[tool] (ZigToolchain.installedVersions directory)
-                            wrappers[name] <- stamp, spec
-                            spec
-                    map[name] <- wrapper
-                    if map.ContainsKey(tool) && not (custom.ContainsKey(tool)) then
-                        let path = Environment.GetEnvironmentVariable("PATH") |> Option.ofObj |> Option.defaultValue ""
-                        let selected =
-                            match selections.TryGetValue(tool) with
-                            | true, (previous, selected) when previous = path -> selected
+                    let wrapper = lazy (lock wrappers (fun () ->
+                        // Both wrappers select by the installed Zig version.
+                        let directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "anyzig", "zig")
+                        let stamp =
+                            try Directory.GetLastWriteTimeUtc(directory)
+                            with
+                            | :? IOException | :? UnauthorizedAccessException -> DateTime.MinValue
+                        let wrapper =
+                            match wrappers.TryGetValue(name) with
+                            | true, (previous, spec) when previous = stamp -> spec
                             | _ ->
-                                let selected = ZigToolchain.resolve tool path
-                                selections[tool] <- path, selected
-                                selected
-                        if selected then map[tool] <- wrapper
-            for KeyValue(name, spec) in custom do map[name] <- spec
-            for spec in map.Values.ToArray() do
-                for alias in spec.Aliases do map.TryAdd(alias, spec) |> ignore
-        map :> IReadOnlyDictionary<string, CliSpec>
+                                let spec = SpecCatalog.versionSelector builtIns[tool] (ZigToolchain.installedVersions directory)
+                                wrappers[name] <- stamp, spec
+                                spec
+                        wrapper))
+                    map[name] <- { map[name] with Spec = wrapper }
+                    if map.ContainsKey(tool) && not (custom.ContainsKey(tool)) then
+                        let selectedSpec = lazy (lock selections (fun () ->
+                            let path = Environment.GetEnvironmentVariable("PATH") |> Option.ofObj |> Option.defaultValue ""
+                            let selected =
+                                match selections.TryGetValue(tool) with
+                                | true, (previous, selected) when previous = path -> selected
+                                | _ ->
+                                    let selected = ZigToolchain.resolve tool path
+                                    selections[tool] <- path, selected
+                                    selected
+                            if selected then wrapper.Value else builtIns[tool]))
+                        map[tool] <- { map[tool] with Spec = selectedSpec }
+            for KeyValue(name, spec) in custom do
+                map[name] <- { Aliases = spec.Aliases; Spec = lazy spec }
+            for entry in map.Values.ToArray() do
+                for alias in entry.Aliases do map.TryAdd(alias, entry) |> ignore
+        SpecCatalog.view map
 
     member _.List(options: EditorOptions) =
         let comparer = StringComparer.OrdinalIgnoreCase

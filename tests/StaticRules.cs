@@ -6,6 +6,71 @@ namespace SuperPwsh.Tests;
 
 public static class StaticRules
 {
+    public static void CheckLazyCatalog()
+    {
+        var options = new EditorOptions { BuiltInSpecs = ["*"] };
+        var registry = new SpecRegistry();
+        var prompt = registry.Snapshot(options);
+        var names = registry.List(options);
+        var index = SpecCatalog.index.Value;
+        Check(names.Length == index.Count && !index.Values.Any(e => e.Spec.IsValueCreated),
+            "Listing commands or creating a prompt parsed a built-in rule");
+        Check(ReferenceEquals(prompt["git"], registry.Snapshot(options)["GIT"]) &&
+            index.Values.Count(e => e.Spec.IsValueCreated) == 1, "Expected a single cached rule");
+    }
+
+    public static void CheckInstalled(System.Management.Automation.EngineIntrinsics host)
+    {
+        var options = new EditorOptions { HistoryCompletion = false, HistoryMode = HistoryMode.Disabled };
+        var specs = new SpecRegistry().Snapshot(options);
+        var history = new HistoryStore(options: options);
+        bool Offers(Func<string, bool> available, string text, string label) =>
+            new FastCompletion(history, options, specs, available).Complete(new(text, text.Length, 1), out _)
+                .Items.Any(item => item.ListItemText == label);
+        Check(options.OnlyInstalledCommands && !Offers(_ => false, "dock", "docker"), "Missing command appeared");
+        Check(!Offers(_ => false, "docker compose up --det", "--detach"), "Missing tool offered flags");
+        options.OnlyInstalledCommands = false;
+        Check(Offers(_ => false, "dock", "docker") && Offers(_ => false, "docker compose up --det", "--detach"),
+            "Disabling installed-only filter did not restore rules");
+        options.OnlyInstalledCommands = true;
+        Check(Offers(n => n == "python", "python -m pip install --up", "--upgrade"), "pip requires only python");
+        Check(Offers(n => n == "anyzig", "anyzig 0.14.1 build-exe -O Rel", "ReleaseFast"), "anyzig requires only wrapper");
+        var index = new InstalledCommands();
+        var original = Environment.GetEnvironmentVariable("PATH");
+        var extensions = Environment.GetEnvironmentVariable("PATHEXT");
+        var root = Directory.CreateTempSubdirectory();
+        try
+        {
+            var bin = root.CreateSubdirectory("bin").FullName;
+            File.WriteAllText(Path.Join(bin, "gradlew.bat"), "");
+            File.WriteAllText(Path.Join(bin, "Clang.EXE"), "");
+            Environment.SetEnvironmentVariable("PATH", root.FullName);
+            Environment.SetEnvironmentVariable("PATHEXT", ".EXE;.BAT");
+            var first = index.Snapshot(host, root.FullName);
+            Check(first("Get-Item") && first("Test-TemporaryCommand") && first("temporaryAlias"), "Session commands missing");
+            Check(!first("clang") && !first(@".\gradlew.bat"), "PATH escaped test directory");
+            Environment.SetEnvironmentVariable("PATH", bin);
+            var second = index.Snapshot(null!, bin);
+            Check(second("CLANG") && second("clang.exe"), "PATH change ignored");
+            Check(Offers(second, @".\gradlew.bat assembleD", "assembleDebug"), "Explicit wrapper missing");
+            Check(Offers(second, @".\gradlew --warning-mode sum", "summary"), "Wrapper extension missing");
+            Check(!Offers(second, @".\missing\gradlew.bat assembleD", "assembleDebug"), "Missing path used PATH");
+            Environment.SetEnvironmentVariable("PATHEXT", ".BAT");
+            Check(!index.Snapshot(null!, bin)("clang"), "PATHEXT change ignored");
+            Environment.SetEnvironmentVariable("PATH", ".");
+            Check(index.Snapshot(null!, bin)("gradlew") && !index.Snapshot(null!, root.FullName)("gradlew"), "Stale relative PATH");
+            File.WriteAllText(Path.Join(root.FullName, "newtool.bat"), "");
+            index.Clear();
+            Check(index.Snapshot(null!, root.FullName)("newtool"), "Manual refresh failed");
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("PATH", original);
+            Environment.SetEnvironmentVariable("PATHEXT", extensions);
+            root.Delete(true);
+        }
+    }
+
     private sealed record Example(string Line, string Expected);
 
     public static string[] Replay(string examplesPath)

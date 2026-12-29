@@ -1,14 +1,16 @@
+$startupClock = if ($env:SUPERPWSH_PROFILE_STARTUP -eq '1') { [Diagnostics.Stopwatch]::StartNew() }
+if ($startupClock) { $startupStart = [Diagnostics.Stopwatch]::GetTimestamp() }
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows -or [Environment]::Version.Major -lt 10) { throw 'SuperPwsh requires Windows and pwsh running .NET 10 or later.' }
-$dll = Join-Path $PSScriptRoot 'SuperPwsh.dll'
+$dll = [IO.Path]::Combine($PSScriptRoot, 'SuperPwsh.dll')
 $existingType = 'SuperPwsh.EditorSession' -as [type]
 if (-not $existingType) {
     $editorAssembly = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($dll))
     $loader = [Runtime.Loader.AssemblyLoadContext]::GetLoadContext($editorAssembly)
-    foreach ($library in [IO.Directory]::EnumerateFiles((Join-Path $PSScriptRoot 'lib'), '*.dll')) {
+    foreach ($library in [IO.Directory]::EnumerateFiles([IO.Path]::Combine($PSScriptRoot, 'lib'), '*.dll')) {
         if ([IO.Path]::GetFileName($library) -like 'System.*' -and [Environment]::Version.Major -ge 11 -and
-            [IO.File]::Exists((Join-Path $PSHOME ([IO.Path]::GetFileName($library))))) { continue }
+            [IO.File]::Exists([IO.Path]::Combine($PSHOME, [IO.Path]::GetFileName($library)))) { continue }
         $stream = [IO.File]::OpenRead($library)
         try { $null = $loader.LoadFromStream($stream) } finally { $stream.Dispose() }
     }
@@ -24,7 +26,15 @@ if (-not $existingType) {
         } finally { $pe.Dispose() }
     } finally { $stream.Dispose() }
 }
+if ($startupClock) {
+    [Console]::Error.WriteLine('[SuperPwsh] assembly {0:F2} ms', $startupClock.Elapsed.TotalMilliseconds)
+    $startupClock.Restart()
+}
 $script:session = [SuperPwsh.EditorSession]::new($PSScriptRoot,$ExecutionContext)
+if ($startupClock) {
+    [Console]::Error.WriteLine('[SuperPwsh] session {0:F2} ms', $startupClock.Elapsed.TotalMilliseconds)
+    $startupClock.Restart()
+}
 if (Get-Module PSReadLine) {
     $lineOptions = Get-PSReadLineOption
     if ($lineOptions.HistorySaveStyle -ne 'SaveNothing') {
@@ -121,7 +131,7 @@ function Get-SuperPwshNativeAdapter {
 
 function Clear-SuperPwshCompletionCache {
     [CmdletBinding()] param()
-    $script:session.Adapters.ClearCache()
+    $script:session.ClearCompletionCache()
 }
 
 function Register-SuperPwshSpec {
@@ -172,10 +182,14 @@ function Restart-SuperPwshLanguageServer {
 $ExecutionContext.SessionState.Module.OnRemove = { try { Disable-SuperPwsh } finally { $script:session.Dispose() } }
 Export-ModuleMember -Function Enable-SuperPwsh,Disable-SuperPwsh,Get-SuperPwshOption,Set-SuperPwshOption,Test-SuperPwshConfiguration,Register-SuperPwshSpec,Get-SuperPwshSpec,Unregister-SuperPwshSpec,Get-SuperPwshNativeAdapter,Clear-SuperPwshCompletionCache,Get-SuperPwshStatus,Restart-SuperPwshLanguageServer
 
+if ($startupClock) {
+    [Console]::Error.WriteLine('[SuperPwsh] reader setup {0:F2} ms', $startupClock.Elapsed.TotalMilliseconds)
+    $startupClock.Restart()
+}
 $script:startup = [SuperPwsh.StartupSettings]::Default
 $script:configLoaded = $false
-$customPath = Get-Variable -Name SuperPwshConfigPath -Scope Global -ErrorAction Ignore
-$script:configPath = if ($customPath) { [string]$customPath.Value } else { Join-Path $HOME '.config/super-pwsh.yml' }
+$customPath = $ExecutionContext.SessionState.PSVariable.Get('global:SuperPwshConfigPath')
+$script:configPath = if ($customPath) { [string]$customPath.Value } else { [IO.Path]::Combine($HOME, '.config/super-pwsh.yml') }
 try {
     if ([string]::IsNullOrWhiteSpace($script:configPath)) { throw $script:session.Messages['OptionFile'] }
     if ($script:configPath -match '^~[\\/]') { $script:configPath = Join-Path $HOME $script:configPath.Substring(2) }
@@ -200,8 +214,20 @@ try {
     if ($cause -is [IO.InvalidDataException]) { Write-Warning $cause.Message }
     else { Write-Warning ($script:session.Messages['ConfigError'] -f $script:configPath, 1, 1, $cause.Message) }
 }
+if ($startupClock) {
+    [Console]::Error.WriteLine('[SuperPwsh] configuration {0:F2} ms', $startupClock.Elapsed.TotalMilliseconds)
+    $startupClock.Restart()
+}
 foreach ($specPath in $script:startup.Specs) {
     try { Register-SuperPwshSpec -Path $specPath }
     catch { Write-Warning ($script:session.Messages['StartupSpec'] -f $specPath, $_.Exception.Message) }
 }
 if ($script:startup.AutoEnable) { Enable-SuperPwsh }
+if ($startupClock) {
+    [Console]::Error.WriteLine('[SuperPwsh] enable {0:F2} ms', $startupClock.Elapsed.TotalMilliseconds)
+    $startupClock.Restart()
+}
+if ($startupClock) {
+    $startupClock.Stop()
+    [Console]::Error.WriteLine('[SuperPwsh] module {0:F2} ms', [Diagnostics.Stopwatch]::GetElapsedTime($startupStart).TotalMilliseconds)
+}

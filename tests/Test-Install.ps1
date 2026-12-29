@@ -52,7 +52,7 @@ try {
     $remote = [scriptblock]::Create((Get-Content -LiteralPath "$root/resources/Install.ps1" -Raw))
     $checksum = "$('0' * 64)  $assetName"
     try {
-        & $remote -ModulePath $modules -ProfilePath $profile
+        & $remote -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile
         throw 'The installer accepted a mismatched checksum.'
     } catch [IO.InvalidDataException] {
         if (-not $_.Exception.Message.Contains($assetName)) { throw }
@@ -61,7 +61,7 @@ try {
         throw 'Checksum failure modified the existing installation.'
     }
     $checksum = Get-Content -LiteralPath "$assetPath.sha256" -Raw
-    & $remote -ModulePath $modules -ProfilePath $profile
+    & $remote -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile
     if ((Import-PowerShellDataFile "$modules/SuperPwsh/SuperPwsh.psd1").ModuleVersion -ne $version) { throw 'Wrong module version.' }
     $installed = [IO.File]::ReadAllText($profile)
     if (-not $installed.Contains('Import-Module PSReadLine') -or -not $installed.Contains('starship init powershell') -or -not $installed.Contains('SuperPwsh saved')) { throw 'Profile settings were not preserved.' }
@@ -112,21 +112,21 @@ Set-Alias -Name TestStartupAlias -Value Get-TestStartup
     $edited = $oldProfile.Replace('    Enable-SuperPwsh', '    # customized')
     [IO.File]::WriteAllText($profile, $edited)
     $rejected = $false
-    try { & (Join-Path $package 'Install.ps1') -ModulePath $modules -ProfilePath $profile } catch { $rejected = $true }
+    try { & (Join-Path $package 'Install.ps1') -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile } catch { $rejected = $true }
     if (-not $rejected -or [IO.File]::ReadAllText($profile) -cne $edited) { throw 'Modified legacy block was overwritten' }
     [IO.File]::WriteAllText($profile, $oldProfile)
-    & (Join-Path $package 'Install.ps1') -ModulePath $modules -ProfilePath $profile
+    & (Join-Path $package 'Install.ps1') -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile
     $installed += "`n# user change`n"
     if ([IO.File]::ReadAllText($profile) -cne $installed -or (Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json).Block -cne $current) {
         throw 'Legacy profile and installation record did not migrate together'
     }
-    & (Join-Path $package 'Install.ps1') -ModulePath $modules -ProfilePath $profile
+    & (Join-Path $package 'Install.ps1') -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile
     if ([IO.File]::ReadAllText($profile) -ne $installed) { throw 'Reinstallation changed the profile.' }
     & (Join-Path $package 'Uninstall.ps1') -ModulePath $modules -ProfilePath $profile
     if ([IO.File]::ReadAllText($config) -cne $settings) { throw 'Upgrade or uninstall changed the user YAML' }
     if ([IO.File]::ReadAllText($profile) -ne "$original`n# user change`n") { throw 'Uninstallation did not restore the profile and preserve later changes.' }
     if (-not (Test-Path -LiteralPath (Join-Path $modules 'SuperPwsh/old.txt'))) { throw 'Previous module was not restored.' }
-    & (Join-Path $package 'Install.ps1') -ModulePath $modules -ProfilePath $profile
+    & (Join-Path $package 'Install.ps1') -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile
     Add-Content -LiteralPath (Join-Path $modules 'SuperPwsh/SuperPwsh.psd1') -Value 'user change'
     $rejected = $false
     try { & (Join-Path $package 'Uninstall.ps1') -ModulePath $modules -ProfilePath $profile } catch { $rejected = $true }

@@ -15,6 +15,7 @@ root = Path(__file__).resolve().parents[1]
 module = (root / args.module).resolve(strict=True) if args.module else 'SuperPwsh'
 startup = (
     "$ErrorActionPreference='Stop';$global:SuperPwshConfigPath=(Resolve-Path ./resources/examples/super-pwsh.yml).Path;"
+    "function global:docker {};function global:deno {};"
     "Import-Module '" + str(module).replace("'", "''") + "';"
     "Set-SuperPwshOption @{HistoryMode='MemoryOnly'; Language='en-US'};"
     "function global:prompt { 'PS demo> ' };function global:Find-SuperExample {param([string]$Target)}"

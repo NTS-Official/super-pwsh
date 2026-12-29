@@ -18,6 +18,8 @@ This runs the [installer](https://github.com/NTS-Official/super-pwsh/blob/master
 
 Open a new PowerShell tab and run `Get-SuperPwshStatus`. Look for `Enabled` set to `True`. The language service starts in the background as you edit.
 
+After installation, the optional Microsoft Defender prompt defaults to **No**. Choosing **Yes** requires administrator approval and excludes the module folder, including PSES and future files. Use `-SkipDefenderPrompt` to skip it. Uninstalling leaves existing exclusions in place.
+
 ## Everyday shortcuts
 
 | Task | Keys |

@@ -95,6 +95,7 @@ editor:
 
 completion:
   spec: true
+  onlyInstalledCommands: true
   builtInSpecs: [git, dotnet]
   history: true
   native: true
@@ -305,6 +306,7 @@ Set-SuperPwshOption @{
 
 | YAML 字段 | PowerShell 选项 | 类型 | 交互默认值 | 用法 |
 | --- | --- | --- | --- | --- |
+| `completion.onlyInstalledCommands` | `OnlyInstalledCommands` | 布尔值 | 开 | 仅为当前会话或 PATH 中存在的命令显示静态候选与参数提示。显式路径按当前目录检查，包装命令只检查入口。设为 false 可查看所有已启用规则。PATH 或 PATHEXT 改变后自动刷新，同目录新装工具可运行 `Clear-SuperPwshCompletionCache`。 |
 | `completion.spec` | `SpecCompletion` | 布尔值 | 开 | 启用内置和会话注册的静态命令规则 |
 | `completion.builtInSpecs` | `BuiltInSpecs` | 字符串数组 | `@('*')` | 使用全部内置规则。也可指定不重复的名称数组，`@()` 关闭内置规则，保留自定义规则 |
 | `completion.history` | `HistoryCompletion` | 布尔值 | 开 | 在候选中加入历史匹配并显示灰色预测。记录方式由 `HistoryMode` 控制 |

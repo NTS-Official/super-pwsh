@@ -166,6 +166,12 @@ if ($ConsoleChild) {
     } finally { [IO.File]::Delete($file) }
     [Console]::WriteLine('P1A_CONSOLE_PASS'); exit 0
 }
+[SuperPwsh.Tests.StaticRules]::CheckLazyCatalog()
+& {
+    function Test-TemporaryCommand {}
+    Set-Alias temporaryAlias Test-TemporaryCommand
+    [SuperPwsh.Tests.StaticRules]::CheckInstalled($ExecutionContext)
+}
 [SuperPwsh.Tests.Phase1A]::Replay() | ForEach-Object { "PASS $_" }
 [SuperPwsh.Tests.Phase1B]::Replay() | ForEach-Object { "PASS $_" }
 [SuperPwsh.Tests.Phase2]::Replay() | ForEach-Object { "PASS $_" }

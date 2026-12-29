@@ -234,11 +234,33 @@ module internal SpecCatalog =
         wrapper.SlashOptions <- tool.SlashOptions
         wrapper
 
-    let builtIns = lazy (
-        let specs = Dictionary<string, CliSpec>(StringComparer.OrdinalIgnoreCase)
-        let assembly = typeof<CliSpec>.Assembly
-        for name in assembly.GetManifestResourceNames() do
-            if name.StartsWith("SuperPwsh.Specs.", StringComparison.Ordinal) then
-                let spec = validate (readBuiltIn name) (UiText.For("en-US"))
-                specs.Add(spec.Name, spec)
-        specs :> IReadOnlyDictionary<string, CliSpec>)
+    // Enumeration of keys must never materialize values, even for a wildcard prompt.
+    type Entry = { Aliases: string[]; Spec: Lazy<CliSpec> }
+
+    let view (entries: Dictionary<string, Entry>) =
+        let pairs () = entries |> Seq.map (fun pair -> KeyValuePair(pair.Key, pair.Value.Spec.Value))
+        { new IReadOnlyDictionary<string, CliSpec> with
+            member _.Count = entries.Count
+            member _.Keys = entries.Keys
+            member _.Values = entries.Values |> Seq.map (fun entry -> entry.Spec.Value)
+            member _.ContainsKey name = entries.ContainsKey(name)
+            member _.Item with get name = entries[name].Spec.Value
+            member _.TryGetValue(name, value) =
+                match entries.TryGetValue(name) with
+                | true, entry -> value <- entry.Spec.Value; true
+                | _ -> value <- null; false
+            member _.GetEnumerator() = (pairs ()).GetEnumerator()
+          interface System.Collections.IEnumerable with
+            member _.GetEnumerator() = (pairs () :> System.Collections.IEnumerable).GetEnumerator() }
+
+    let index = lazy (StartupProfile.measure "index" (fun () ->
+        let entries = Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase)
+        use reader = new StreamReader(typeof<CliSpec>.Assembly.GetManifestResourceStream("SuperPwsh.SpecIndex.tsv"))
+        while not reader.EndOfStream do
+            let fields = reader.ReadLine().Split('\t')
+            let resource = fields[1]
+            let spec = lazy (validate (readBuiltIn resource) (UiText.For("en-US")))
+            entries.Add(fields[0], { Aliases = fields[2..]; Spec = spec })
+        entries))
+
+    let builtIns = lazy (view index.Value)

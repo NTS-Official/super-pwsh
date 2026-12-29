@@ -260,6 +260,28 @@ public static class Phase1B
                 Check(snap.Cursor==5 && e.Apply(snap),"Completion did not receive the original UTF-16 offset");
                 Press(e,Down); State(e,"A👍🏻B",true,5); Press(e,Esc); State(e,"A👍🏽B",cursor:5);
             });
+            Run("Cell boundaries agree across wrapping, clipping and cursor positions", () =>
+            {
+                foreach (var glyph in new[] { "中", "あ", "한", "Ａ", "😀", "👍🏽", "👩‍💻", "🇨🇳", "❤️", "🫠" })
+                {
+                    string text = "e\u0301" + glyph + "x";
+                    var layout = new InputLayout(text, 0, 3);
+                    Check(TextWidth.GetDisplayWidth(text) == 4 && layout.Position(2) == (0, 1), glyph);
+                    Check(layout.Rows[0].End == text.Length - 1 && layout.Position(text.Length - 1) == (1, 0), glyph);
+                    Check(TextWidth.Truncate(text, 3, "") == text[..^1] &&
+                          TextWidth.Truncate(text, 2) == "e\u0301…", glyph);
+                    Check(TextWidth.WordWrap(text, 2).SequenceEqual(new[] { "e\u0301", glyph, "x" }), glyph);
+                }
+                Check(TextWidth.WordWrap("one two three", 7).SequenceEqual(new[] { "one two", "three" }), "word boundary");
+                Check(TextWidth.WordWrap("中a", 1).SequenceEqual(new[] { "�", "a" }), "single cell");
+            });
+            Run("VT strings and styling consume no cells and cannot escape a clipped label", () =>
+            {
+                const string label = "\u001b]8;;https://example.org\u001b\\中\u001b]8;;\a\u009b31me\u0301\u001b[0m\u001b[2K😀";
+                Check(TextWidth.GetDisplayWidth(label) == 5 && TextWidth.GetDisplayWidth(label.AsSpan()) == 5, "VT width");
+                Check(TextWidth.Truncate(label, 4) == "中e\u0301…", "unsafe clip");
+                Check(TextWidth.Truncate("中", 1, "😀") == "", "partial marker");
+            });
             Run("Physical layout: logical continuation prompts, cursor, soft wraps and selection", () =>
             {
                 static string RowText(InputLayout l, int i, string s, int a = 0, int b = 0)

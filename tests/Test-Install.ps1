@@ -120,7 +120,27 @@ Set-Alias -Name TestStartupAlias -Value Get-TestStartup
     if ([IO.File]::ReadAllText($profile) -cne $installed -or (Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json).Block -cne $current) {
         throw 'Legacy profile and installation record did not migrate together'
     }
-    & (Join-Path $package 'Install.ps1') -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile
+    # Keep a real stdio server alive across the update, as an open terminal would.
+    $start = [Diagnostics.ProcessStartInfo]::new((Join-Path $PSHOME 'pwsh.exe'))
+    $start.UseShellExecute = $false
+    $start.CreateNoWindow = $true
+    $start.RedirectStandardInput = $start.RedirectStandardOutput = $start.RedirectStandardError = $true
+    $serverScript = Join-Path $modules 'SuperPwsh/PSES/PowerShellEditorServices/Start-EditorServices.ps1'
+    foreach ($arg in '-NoLogo','-NoProfile','-NonInteractive','-File',$serverScript,'-HostName','SuperPwsh',
+        '-HostProfileId','SuperPwsh','-HostVersion',$version,'-SessionDetailsPath',"$temp/session.json",
+        '-LogPath',"$temp/server.log",'-LogLevel','Error','-Stdio','-LanguageServiceOnly') {
+        $start.ArgumentList.Add($arg)
+    }
+    $server = [Diagnostics.Process]::Start($start)
+    try {
+        if ($server.WaitForExit(1500)) { throw "PSES exited before reinstall: $($server.StandardError.ReadToEnd())" }
+        & (Join-Path $package 'Install.ps1') -SkipDefenderPrompt -ModulePath $modules -ProfilePath $profile
+        if (-not $server.HasExited) { throw 'Reinstallation left the old PSES running' }
+        Write-Host 'PASS stopped the installed PSES before replacing files'
+    } finally {
+        if (-not $server.HasExited) { $server.Kill(); $server.WaitForExit() }
+        $server.Dispose()
+    }
     if ([IO.File]::ReadAllText($profile) -ne $installed) { throw 'Reinstallation changed the profile.' }
     & (Join-Path $package 'Uninstall.ps1') -ModulePath $modules -ProfilePath $profile
     if ([IO.File]::ReadAllText($config) -cne $settings) { throw 'Upgrade or uninstall changed the user YAML' }

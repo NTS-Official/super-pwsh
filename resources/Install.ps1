@@ -31,6 +31,30 @@
         Expand-Archive -LiteralPath $archive -DestinationPath $Directory
     }
 
+    function Stop-SuperPwshLanguageServer([string]$Directory) {
+        $scriptPath = Join-Path $Directory 'PSES/PowerShellEditorServices/Start-EditorServices.ps1'
+        if (-not [IO.File]::Exists($scriptPath)) { return }
+        # Match the direct -File invocation in LanguageConnection, never a shell containing the path as text.
+        $pattern = '^(?:"[^"]+"|\S+) -NoLogo -NoProfile -NonInteractive -File (?:"{0}"|{0}) -HostName SuperPwsh -HostProfileId SuperPwsh -HostVersion \S+ -SessionDetailsPath .+ -LogPath .+ -LogLevel Error -Stdio -LanguageServiceOnly$' -f [regex]::Escape($scriptPath)
+        $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+        foreach ($candidate in Get-CimInstance Win32_Process -Filter "Name='pwsh.exe'") {
+            if ($candidate.ProcessId -eq $PID -or $candidate.CommandLine -notmatch $pattern) { continue }
+            $server = Get-Process -Id $candidate.ProcessId -ErrorAction Ignore
+            if (-not $server) { continue }
+            try {
+                # Hold a handle and check creation time to guard against PID reuse.
+                $null = $server.Handle
+                if ([Math]::Abs(($server.StartTime - $candidate.CreationDate).Ticks) -ge 10) { continue }
+                if ((Invoke-CimMethod -InputObject $candidate -MethodName GetOwnerSid).Sid -ne $owner) { continue }
+                $server.Kill()
+                if (-not $server.WaitForExit(10000)) { throw "SuperPwsh PSES (PID $($server.Id)) did not exit. Installation stopped." }
+                Write-Host "Stopped SuperPwsh PSES (PID $($server.Id))."
+            } catch {
+                if (-not $server.HasExited) { throw }
+            } finally { $server.Dispose() }
+        }
+    }
+
     $modulePath = [IO.Path]::GetFullPath($ModulePath)
     $profilePath = [IO.Path]::GetFullPath($ProfilePath)
     $destination = Join-Path $modulePath 'SuperPwsh'
@@ -153,6 +177,11 @@ if (__GUARD__) {
             foreach ($file in $oldState.Files) {
                 $path = Join-Path $destination $file.Path
                 if (-not (Test-Path -LiteralPath $path) -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $file.Hash) { throw 'Installed module has changed. Keep it and resolve the changes before reinstalling.' }
+            }
+        }
+        if ($existingState -or $state.HadModule) { Stop-SuperPwshLanguageServer $destination }
+        if ($existingState) {
+            foreach ($path in $oldFiles.FullName) {
                 if ($path.EndsWith('.dll')) { [IO.File]::Open($path, 'Open', 'ReadWrite', 'None').Dispose() }
             }
             Move-Item -LiteralPath $destination -Destination (Join-Path $stage 'previous')

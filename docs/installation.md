@@ -81,7 +81,7 @@ Get-Command PSConsoleHostReadLine -ErrorAction Ignore
 
 ## 更新和卸载
 
-关闭正在使用 SuperPwsh 的标签页，从 `pwsh -NoProfile` 会话重新运行安装命令即可更新。PowerShell 进程会保留已加载的程序集，更新后请开新会话。
+重新运行安装命令即可更新。校验通过后，安装脚本会自动停止当前用户从目标模块目录启动的 SuperPwsh PSES，等它退出后再替换文件。现有标签页会保留，语言服务请求可能中断。更新后请开新会话加载新版。若仍有其他进程占用 DLL，请关闭相关会话后重试。
 
 手动安装的用户可以在原解压目录使用 `Uninstall.ps1`。一键安装的用户可以先保存并检查[卸载脚本](https://raw.githubusercontent.com/NTS-Official/super-pwsh/master/resources/Uninstall.ps1)，再从脚本目录运行以下命令。
 

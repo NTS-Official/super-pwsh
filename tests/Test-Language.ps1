@@ -289,16 +289,45 @@ public static class LanguageIntegration
             object[] moved = WorkspaceAfter(31, () => File.Move(originalPath, renamedPath), WatcherChangeTypes.Renamed);
             if (!moved.Any(s => ((string)Property(s, "Detail")).EndsWith(renamedFile, StringComparison.OrdinalIgnoreCase)) ||
                 moved.Any(s => ((string)Property(s, "Detail")).EndsWith(file, StringComparison.OrdinalIgnoreCase)))
-                throw new InvalidOperationException("Workspace search returned the old path after a file rename.");
+                throw new InvalidOperationException("Expected " + renamedFile + " after rename, got: "
+                    + string.Join(" | ", moved.Select(s => Property(s, "Detail"))));
 
             if (WorkspaceAfter(32, () => File.Delete(renamedPath), WatcherChangeTypes.Deleted).Length != 0)
                 throw new InvalidOperationException("Workspace search returned a symbol from a deleted file.");
 
             const string dataFile = "data.psd1";
             object[] created = WorkspaceAfter(33,
-                () => File.WriteAllText(Path.Combine(directory.FullName, dataFile), "@{ WorkspaceTarget = 1 }"), WatcherChangeTypes.Created);
-            if (!created.Any(s => ((string)Property(s, "Detail")).EndsWith(dataFile, StringComparison.OrdinalIgnoreCase)))
+                () => File.WriteAllText(Path.Combine(directory.FullName, dataFile), "@{ WorkspaceTarget = 1; Nested = @{ WorkspaceTargetNested = 2 } }"), WatcherChangeTypes.Created);
+            if (!created.Any(s => ((string)Property(s, "Detail")).EndsWith(dataFile, StringComparison.OrdinalIgnoreCase)
+                    && ((string)Property(s, "Label")).Contains("WorkspaceTarget") && Property(s, "Range") == null))
                 throw new InvalidOperationException("Workspace search did not index a newly created PowerShell data file.");
+            optionsType.GetProperty("BlockCommentHelp", Members).SetValue(options, false);
+            string lines = (string)Property(Actions(CommentHelp(34, withFunction)).Single(), "CompletionText");
+            if (!lines.Contains("\n    #.SYNOPSIS\n") || lines.Contains("<#") || lines.Contains("\u0024{"))
+                throw new InvalidOperationException($"Invalid line comments: {lines}");
+            if (Actions(CommentHelp(35, lines)).Any())
+                throw new InvalidOperationException("Line-comment help was duplicated.");
+
+            const string parameter = "function Get-Test {\nparam($Name)\n$Name\n}\nGet-Test -Name demo";
+            optionsType.GetProperty("RenameParameterAlias", Members).SetValue(options, true);
+            requestRename.Invoke(service, new[] { Request(parameter, parameter.IndexOf("$Name") + 1, 36),
+                directory.FullName, options, "Other", publish });
+            string renamedParameter = (string)Property(Actions(Expect(36, value => Property(value, "Actions") != null,
+                "rename with parameter alias")).Single(), "CompletionText");
+            if (!renamedParameter.Contains("[Alias('Name')]$Other") || !renamedParameter.EndsWith("Get-Test -Other demo"))
+                throw new InvalidOperationException($"Missing parameter alias or call update: {renamedParameter}");
+
+            optionsType.GetProperty("FormatTabSize", Members).SetValue(options, 2);
+            foreach (var (revision, spaces, indent) in new[] { (37L, true, "  "), (38L, false, "\t") })
+            {
+                optionsType.GetProperty("FormatInsertSpaces", Members).SetValue(options, spaces);
+                language.GetMethod("RequestFormatting", Members).Invoke(service,
+                    new[] { Request(parameter, 0, revision), directory.FullName, options, Activator.CreateInstance(editRange), publish });
+                string formattedText = (string)Property(Actions(Expect(revision, value => Property(value, "Actions") != null,
+                    "format indentation")).Single(), "CompletionText");
+                if (!formattedText.Contains("\n" + indent + "param($Name)"))
+                    throw new InvalidOperationException($"Wrong indentation: {formattedText}");
+            }
             disable?.Invoke();
         }
         finally

@@ -163,6 +163,24 @@ module internal LanguageNavigation =
         |> fun items -> if kind = NavigationKind.CommandHelp then items else items |> Seq.distinct |> Seq.truncate 512
         |> Seq.toArray
 
+    // PSES 4.7 can omit data-file keys from both document and workspace symbols.
+    let DataKeys(path, text: string, query: string) = seq {
+        let ast, _, errors = Parser.ParseInput(text)
+        if errors.Length = 0 && not (isNull ast.EndBlock) && ast.EndBlock.Statements.Count = 1 then
+            match ast.EndBlock.Statements[0] with
+            | :? PipelineAst as pipeline ->
+                match pipeline.GetPureExpression() with
+                | :? HashtableAst as table ->
+                    for key, _ in table.KeyValuePairs do
+                        match key with
+                        | :? StringConstantExpressionAst as name when name.Value.Contains(query, StringComparison.OrdinalIgnoreCase) ->
+                            let extent = name.Extent
+                            yield readOnly $"{extent.StartLineNumber}:{extent.StartColumnNumber}  {caption name.Value}" (caption path)
+                        | _ -> ()
+                | _ -> ()
+            | _ -> ()
+    }
+
     let Highlights(result: JsonElement, doc: LanguageDocument) =
         result.Elements()
         |> Seq.choose (fun item ->

@@ -11,6 +11,7 @@
         'Disable-SuperPwsh'
         'Get-SuperPwshOption'
         'Set-SuperPwshOption'
+        'Test-SuperPwshConfiguration'
         'Register-SuperPwshSpec'
         'Get-SuperPwshSpec'
         'Unregister-SuperPwshSpec'

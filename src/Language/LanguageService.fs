@@ -31,6 +31,9 @@ type private LanguageWork =
       Highlights: bool
       Diagnostics: bool
       Tooltips: bool
+      FormatOptions: {| tabSize: int; insertSpaces: bool |}
+      BlockCommentHelp: bool
+      RenameParameterAlias: bool
       AutoSignatureHelp: bool
       InlayHints: bool
       InlineValues: bool
@@ -451,6 +454,8 @@ type internal LanguageService(serverScript: string) as this =
                 let work =
                     { Request = request; Cwd = directory; Publish = publish; Edit = edit; Frame = frame
                       DocumentGeneration = documentGeneration; Tokens = options.SemanticHighlighting; Highlights = options.DocumentHighlights
+                      FormatOptions = {| tabSize = options.FormatTabSize; insertSpaces = options.FormatInsertSpaces |}
+                      BlockCommentHelp = options.BlockCommentHelp; RenameParameterAlias = options.RenameParameterAlias
                       Diagnostics = options.Diagnostics; Tooltips = options.ShowTooltips; AutoSignatureHelp = options.AutoSignatureHelp
                       InlayHints = options.InlayHints; InlineValues = options.InlineValues; Ui = options.Ui }
                 Volatile.Write(&latest, Some work)
@@ -501,11 +506,10 @@ type internal LanguageService(serverScript: string) as this =
         session.Snapshot <- Some { snapshot with Actions = actions }
         publish session
 
-    let formatOptions = {| tabSize = 4; insertSpaces = true |}
-
     let requestFormatting (session: LanguageSession) snapshot = task {
         let doc = session.Document
         let textDocument = {| uri = doc.Uri |}
+        let formatOptions = session.Active.Value.FormatOptions
         match session.Active.Value.Edit with
         | FormatInput range when range.Length > 0 ->
             if doc.Contains(range) && session.Capabilities.RangeFormatting then
@@ -590,6 +594,25 @@ type internal LanguageService(serverScript: string) as this =
             publishNavigation session snapshot targets
     }
 
+    let readDataKeys (work: LanguageWork) query = seq {
+        // Bound local parsing to small files in the explicit search root. Never evaluate a manifest.
+        let enumeration = EnumerationOptions(AttributesToSkip = (FileAttributes.ReparsePoint ||| FileAttributes.Offline))
+        try
+            for file in DirectoryInfo(work.Cwd).EnumerateFiles("*.psd1", enumeration) |> Seq.truncate 32 do
+                if not stop.IsCancellationRequested && isCurrent work then
+                    try
+                        use stream = file.OpenRead()
+                        if stream.Length <= 65536L then
+                            use reader = new StreamReader(stream)
+                            yield! LanguageNavigation.DataKeys(file.FullName, reader.ReadToEnd(), query)
+                    with
+                    | :? IOException | :? UnauthorizedAccessException ->
+                        Trace.TraceWarning("Cannot read PowerShell data file {0}", file.FullName)
+        with
+        | :? IOException | :? UnauthorizedAccessException ->
+            Trace.TraceWarning("Cannot list PowerShell data files in {0}", work.Cwd)
+    }
+
     let receiveActions (session: LanguageSession) (work: LanguageWork) snapshot method result = task {
         let document = session.Document
         match session.Stage, method, work.Edit with
@@ -609,7 +632,7 @@ type internal LanguageService(serverScript: string) as this =
                 let content = text.Substring(range.Start, range.Length).TrimEnd('\n')
                 let! fragment = session.OpenText(content, document.Ui)
                 session.Stage <- FragmentFormatting(fragment, { range with Length = content.Length })
-                do! session.Request(FormattingMethod, {| textDocument = {| uri = fragment.Uri |}; options = formatOptions |})
+                do! session.Request(FormattingMethod, {| textDocument = {| uri = fragment.Uri |}; options = work.FormatOptions |})
             else publishActions session snapshot (LanguageActions.FormatSelection(result, document, range))
         | FragmentFormatting(fragment, range), FormattingMethod, _ ->
             do! session.CloseText(fragment)
@@ -630,6 +653,14 @@ type internal LanguageService(serverScript: string) as this =
             | Some name -> do! requestModule session snapshot name
             | None -> publishNavigation session snapshot [||]
         | _, _, Navigate(NavigationKind.CodeLens, _) -> do! receiveLenses session snapshot method result
+        | _, WorkspaceSymbolsMethod, Navigate(NavigationKind.WorkspaceSymbols, query) ->
+            let symbols = LanguageNavigation.Targets(NavigationKind.WorkspaceSymbols, result, document)
+            let targets =
+                Seq.append symbols (readDataKeys work query)
+                |> Seq.distinct
+                |> Seq.truncate 512
+                |> Seq.toArray
+            publishNavigation session snapshot targets
         | _, _, Navigate(kind, _) -> publishNavigation session snapshot (LanguageNavigation.Targets(kind, result, document))
         | _ -> ()
     }
@@ -676,7 +707,7 @@ type internal LanguageService(serverScript: string) as this =
                 let! fragment = session.OpenText("\n" + target.FunctionText, doc.Ui)
                 session.Stage <- CommentTemplate(fragment, target)
                 do! session.Request(CommentHelpMethod,
-                        {| documentUri = fragment.Uri; triggerPosition = fragment.Position(0); blockComment = true |})
+                        {| documentUri = fragment.Uri; triggerPosition = fragment.Position(0); blockComment = work.BlockCommentHelp |})
             | _ -> publishActions session snapshot null
         | FixSelection _ when not session.Capabilities.CodeActions -> do! requestFormatting session snapshot
         | FixSelection _ when session.RawDiagnostics.ValueKind = JsonValueKind.Array -> do! sendFixes session
@@ -760,15 +791,15 @@ type internal LanguageService(serverScript: string) as this =
         if method = "workspace/workspaceFolders" then
             session.Connection.Send({| jsonrpc = "2.0"; id = id; result = folders session.Workspace |}, stop)
         elif method = "workspace/configuration" then
-            let renaming =
+            let renameSettings =
                 match session.Active with
-                | Some ({ Edit = RenameSymbol _ } as work) -> (session.Stage = PreparingRename || session.Stage = Rename) && isCurrent work
-                | _ -> false
+                | Some ({ Edit = RenameSymbol _ } as work) when (session.Stage = PreparingRename || session.Stage = Rename) && isCurrent work ->
+                    box {| acceptDisclaimer = true; createParameterAlias = work.RenameParameterAlias |}
+                | _ -> null
             let settings =
                 parameters.Field("items").Elements()
                 |> Seq.map (fun item ->
-                    if renaming && item.Field("section").String() = "powershell.rename" then
-                        box {| acceptDisclaimer = true; createParameterAlias = false |}
+                    if item.Field("section").String() = "powershell.rename" then renameSettings
                     else null)
                 |> Seq.toArray
             session.Connection.Send({| jsonrpc = "2.0"; id = id; result = settings |}, stop)
@@ -994,7 +1025,7 @@ type internal LanguageService(serverScript: string) as this =
         | _ -> ()
 
     member _.RequestNavigation(request, cwd, options, kind, query, publish) =
-        enqueue request cwd options (Navigate(kind, query)) None publish
+        enqueue request cwd options (Navigate(kind, if isNull query then "" else query)) None publish
 
     member _.RequestFormatting(request, cwd, options, selection, publish) =
         enqueue request cwd options (FormatInput selection) None publish

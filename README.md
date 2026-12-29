@@ -29,7 +29,7 @@ Invoke-RestMethod https://raw.githubusercontent.com/NTS-Official/super-pwsh/mast
 | 写多行命令 | `Ctrl+J` 换行，语法未完整时也可按 `Enter` |
 | 显示或隐藏底部快捷键 | `Ctrl+\` |
 
-首次交互启动会创建带中文注释的 [`~/.config/super-pwsh.yml`](resources/examples/super-pwsh.yml)。想让候选区更紧凑，把 `panel.maxRows` 改成 `5`，保存后运行 `Set-SuperPwshOption -Path (Get-SuperPwshStatus).ConfigPath`。自定义路径、启动脚本和各项默认值见[配置手册](docs/configurations.md)。
+首次交互启动会创建带中文注释的 [`~/.config/super-pwsh.yml`](resources/examples/super-pwsh.yml)。想让候选区更紧凑，把 `panel.maxRows` 改成 `5`，保存后先用 `Test-SuperPwshConfiguration` 检查，再运行 `Set-SuperPwshOption -Path (Get-SuperPwshStatus).ConfigPath`。自定义路径、启动脚本和各项默认值见[配置手册](docs/configurations.md)。
 
 临时调整可用 `Set-SuperPwshOption @{ MaxRows = 5 }`，用 `Set-SuperPwshOption -Reset` 恢复默认设置。临时切回原读行器用 `Disable-SuperPwsh`，重新启用用 `Enable-SuperPwsh`。
 

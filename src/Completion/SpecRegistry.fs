@@ -12,7 +12,8 @@ module internal ZigToolchain =
         Regex.IsMatch(version, @"\A(?:master|[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)\z",
                       RegexOptions.CultureInvariant ||| RegexOptions.NonBacktracking)
 
-    let isAnyzigPath (path: string) =
+    let isWrapperPath (tool: string) (path: string) =
+        let wrapper = "any" + tool
         let directory = Path.GetDirectoryName(path)
         let folder =
             if String.Equals(Path.GetFileName(directory), "bin", StringComparison.OrdinalIgnoreCase) then
@@ -20,17 +21,17 @@ module internal ZigToolchain =
             else directory
         let name = Path.GetFileName(folder)
         not (String.IsNullOrEmpty(name)) &&
-            (name.Equals("anyzig", StringComparison.OrdinalIgnoreCase) ||
-             name.Equals(".anyzig", StringComparison.OrdinalIgnoreCase) ||
-             name.StartsWith("anyzig-", StringComparison.OrdinalIgnoreCase))
+            (name.Equals(wrapper, StringComparison.OrdinalIgnoreCase) ||
+             name.Equals("." + wrapper, StringComparison.OrdinalIgnoreCase) ||
+             name.StartsWith(wrapper + "-", StringComparison.OrdinalIgnoreCase))
 
-    // The standalone Windows download is also named zig.exe. Check its own
+    // The standalone Windows download is also named zig.exe or zls.exe. Check its own
     // command strings once per PATH change, without executing it or loading a large compiler.
-    let private isAnyzigExecutable (file: string) =
+    let private isWrapperExecutable tool (file: string) =
         try
             let target = File.ResolveLinkTarget(file, true)
             let executable = if isNull target then file else target.FullName
-            if isAnyzigPath executable || Path.GetFileName(executable).Equals("anyzig.exe", StringComparison.OrdinalIgnoreCase) then true
+            if isWrapperPath tool executable || Path.GetFileName(executable).Equals("any" + tool + ".exe", StringComparison.OrdinalIgnoreCase) then true
             else
                 use stream = File.OpenRead(executable)
                 if stream.Length = 0L || stream.Length > 8L * 1024L * 1024L then false
@@ -41,13 +42,13 @@ module internal ZigToolchain =
                     bytes.AsSpan().IndexOf("set-ad-hoc-version"B.AsSpan()) >= 0
         with
         // Inaccessible executables cannot be identified beyond their location.
-        | :? IOException | :? UnauthorizedAccessException -> isAnyzigPath file
+        | :? IOException | :? UnauthorizedAccessException -> isWrapperPath tool file
 
-    let resolve (path: string) =
+    let resolve tool (path: string) =
         path.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries ||| StringSplitOptions.TrimEntries)
-        |> Seq.map (fun entry -> Path.Combine(entry.Trim('"'), "zig.exe"))
+        |> Seq.map (fun entry -> Path.Combine(entry.Trim('"'), tool + ".exe"))
         |> Seq.tryFind File.Exists
-        |> Option.exists isAnyzigExecutable
+        |> Option.exists (isWrapperExecutable tool)
 
     let installedVersions directory =
         try
@@ -76,8 +77,8 @@ type SpecInfo =
 [<Sealed>]
 type internal SpecRegistry() =
     let custom = Dictionary<string, CliSpec>(StringComparer.OrdinalIgnoreCase)
-    let mutable zigPath = None
-    let mutable anyzig = None
+    let selections = Dictionary<string, string * bool>()
+    let wrappers = Dictionary<string, DateTime * CliSpec>()
 
     static member BuiltIns = SpecCatalog.builtIns.Value
 
@@ -87,30 +88,33 @@ type internal SpecRegistry() =
             let builtIns = SpecRegistry.BuiltIns
             let names = if options.BuiltInSpecs.Contains("*") then builtIns.Keys else options.BuiltInSpecs :> seq<_>
             for name in names do map.Add(name, builtIns[name])
-            if map.ContainsKey("anyzig") && not (custom.ContainsKey("anyzig")) then
-                let directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "anyzig", "zig")
-                let stamp =
-                    try Directory.GetLastWriteTimeUtc(directory)
-                    with
-                    | :? IOException | :? UnauthorizedAccessException -> DateTime.MinValue
-                let wrapper =
-                    match anyzig with
-                    | Some(previous, spec) when previous = stamp -> spec
-                    | _ ->
-                        let spec = SpecCatalog.anyzig builtIns["zig"] (ZigToolchain.installedVersions directory)
-                        anyzig <- Some(stamp, spec)
-                        spec
-                map["anyzig"] <- wrapper
-                if map.ContainsKey("zig") && not (custom.ContainsKey("zig")) then
-                    let path = Environment.GetEnvironmentVariable("PATH") |> Option.ofObj |> Option.defaultValue ""
-                    let selected =
-                        match zigPath with
-                        | Some(previous, selected) when previous = path -> selected
+            for tool in [| "zig"; "zls" |] do
+                let name = "any" + tool
+                if map.ContainsKey(name) && not (custom.ContainsKey(name)) then
+                    // Both wrappers select by the installed Zig version.
+                    let directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "anyzig", "zig")
+                    let stamp =
+                        try Directory.GetLastWriteTimeUtc(directory)
+                        with
+                        | :? IOException | :? UnauthorizedAccessException -> DateTime.MinValue
+                    let wrapper =
+                        match wrappers.TryGetValue(name) with
+                        | true, (previous, spec) when previous = stamp -> spec
                         | _ ->
-                            let selected = ZigToolchain.resolve path
-                            zigPath <- Some(path, selected)
-                            selected
-                    if selected then map["zig"] <- wrapper
+                            let spec = SpecCatalog.versionSelector builtIns[tool] (ZigToolchain.installedVersions directory)
+                            wrappers[name] <- stamp, spec
+                            spec
+                    map[name] <- wrapper
+                    if map.ContainsKey(tool) && not (custom.ContainsKey(tool)) then
+                        let path = Environment.GetEnvironmentVariable("PATH") |> Option.ofObj |> Option.defaultValue ""
+                        let selected =
+                            match selections.TryGetValue(tool) with
+                            | true, (previous, selected) when previous = path -> selected
+                            | _ ->
+                                let selected = ZigToolchain.resolve tool path
+                                selections[tool] <- path, selected
+                                selected
+                        if selected then map[tool] <- wrapper
             for KeyValue(name, spec) in custom do map[name] <- spec
             for spec in map.Values.ToArray() do
                 for alias in spec.Aliases do map.TryAdd(alias, spec) |> ignore

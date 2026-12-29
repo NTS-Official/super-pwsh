@@ -15,6 +15,10 @@ lsp:
   inlayHints: true
   inlineValues: true
   autoSignatureHelp: true
+  formatTabSize: 4     # 格式化缩进宽度，1 到 16
+  formatInsertSpaces: true # false 使用制表符
+  blockCommentHelp: true   # false 让 Ctrl+F2 生成逐行 # 注释
+  renameParameterAlias: false # F3 重命名函数参数时保留旧名作为别名
   hoverDelay: 0        # 毫秒，0 为立即显示
 
 # 候选和提示面板

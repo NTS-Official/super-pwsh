@@ -50,6 +50,23 @@ PowerShell Editor Services（PSES）在独立的本地 `pwsh` 进程中通过语
 
 **重命名**　输入 `$before = 1; $before + 2`，将光标放到变量名上，按 `F3`，输入 `after`，按一次 `Enter` 预览，再确认应用。PSES 会在你输入新名字时检查目标。光标位于 `Get-Date` 这类内置命令时，会提示此处无法重命名。新名字省略 `$`，首字符用字母或下划线，后续可用字母、数字、下划线或连字符，最多 128 个字符。重命名只接受针对当前输入的修改，不会写入工程文件。
 
+### 调整代码操作
+
+下面的设置只影响当前会话。想长期使用，可把[配置手册](configurations.md#语言服务和提示)中的对应字段写进 YAML 的 `lsp` 段。
+
+```powershell
+Set-SuperPwshOption @{
+    FormatTabSize = 2
+    FormatInsertSpaces = $true
+    BlockCommentHelp = $false
+    RenameParameterAlias = $true
+}
+```
+
+- 按 `Shift+F8` 试着格式化 `if($true){'ok'}`。整段、选区和 `F2` 菜单里的格式化都使用同一套缩进。需要制表符时把 `FormatInsertSpaces` 设为 `$false`。
+- 在没有帮助的函数里按 `Ctrl+F2`，每行帮助以 `#` 开头。默认使用 `<# … #>`。
+- 输入 `function Get-Test { param($Name) $Name }`，把光标放在参数声明上，按 `F3` 改名为 `Other`。启用 `RenameParameterAlias` 后，支持该设置的 PSES 会预览 `[Alias('Name')]$Other`，旧调用仍可用 `-Name`。确认前检查别名是否与其他参数冲突。
+
 ## 查定义、引用和符号
 
 在一段多行输入中定义函数并调用它，把光标放到调用处试用以下按键。结果取决于服务器支持的功能和当前上下文。
@@ -64,6 +81,8 @@ PowerShell Editor Services（PSES）在独立的本地 `pwsh` 进程中通过语
 | `F7` | 查看代码透镜标题和位置，确认可定位到输入内的位置，不执行透镜附带的命令 |
 
 首次明确查询工作区符号时，服务可能重启并为当前文件系统目录建立索引。建议先进入要查的项目目录。普通输入默认只分析打开的文档。
+
+`Shift+F4` 搜索时还会在当前目录补查最多 32 个不超过 64 KiB 的 `.psd1` 文件，只读取顶层哈希表中的常量键名。比如选中 `ModuleVersion` 再搜索，就能看到匹配的清单路径和行列。此补查不进入子目录，不执行文件，也不会显示键值。
 
 用方向键切换结果，`Enter` 或 `Tab` 跳到当前输入内的位置，`Esc` 退出。外部文件只显示路径和位置，不会自动打开文件。导航面板中的行列从 1 开始计数。
 

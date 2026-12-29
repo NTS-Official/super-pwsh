@@ -214,20 +214,24 @@ module internal SpecCatalog =
         use reader = new StreamReader(typeof<CliSpec>.Assembly.GetManifestResourceStream(name))
         deserialize (reader.ReadToEnd()) (UiText.For("en-US"))
 
-    let anyzig (zig: CliSpec) (versions: string[]) =
-        let spec = readBuiltIn "SuperPwsh.Specs.anyzig.json"
+    let versionSelector (tool: CliSpec) (versions: string[]) =
+        let spec = readBuiltIn $"SuperPwsh.Specs.any{tool.Name}.json"
         let command = spec.Subcommands |> Array.find (fun node -> node.Name = "any")
         let adHoc = command.Subcommands |> Array.find (fun node -> node.Name = "set-ad-hoc-version")
-        for node in [|spec :> CliNode; adHoc|] do
-            node.Positionals[0].Choices <- Array.append node.Positionals[0].Choices versions
+        // Only an explicit Zig invocation accepts master. Both wrappers save a concrete Zig version.
+        if versions.Length > 0 then
+            for node in [|spec :> CliNode; adHoc|] do
+                node.Positionals[0].Value <- null
+                node.Positionals[0].Choices <- Array.append node.Positionals[0].Choices versions
         let wrapper = validate spec (UiText.For("en-US"))
-        // Share the validated Zig tree. A version prefix switches to plain Zig exactly once.
-        wrapper.VersionTarget <- zig
-        wrapper.Subcommands <- Array.append wrapper.Subcommands zig.Subcommands
-        for KeyValue(name, child) in zig.Children do wrapper.Children.Add(name, child)
-        wrapper.Options <- zig.Options
-        wrapper.EffectiveOptions <- zig.EffectiveOptions
-        wrapper.Flags <- zig.Flags
+        wrapper.VersionTarget <- tool
+        wrapper.Subcommands <- Array.append wrapper.Subcommands tool.Subcommands
+        for KeyValue(name, child) in tool.Children do wrapper.Children.Add(name, child)
+        wrapper.Options <- tool.Options
+        wrapper.EffectiveOptions <- tool.EffectiveOptions
+        wrapper.Flags <- tool.Flags
+        wrapper.JoinedOptions <- tool.JoinedOptions
+        wrapper.SlashOptions <- tool.SlashOptions
         wrapper
 
     let builtIns = lazy (

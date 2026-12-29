@@ -3,6 +3,7 @@
   "name": "gdbserver",
   "description": "在目标机器上提供 GDB 远程调试接口",
   "descriptions": {"zh-CN":"在目标机器上提供 GDB 远程调试接口","en-US":"Provide a remote GDB debugging interface on the target machine"},
+  "aliases": ["gdbserver-multiarch"],
   "stopAtPositional": true,
   "positionals": [
     { "description": "监听地址、串口或 stdio", "descriptions": {"zh-CN": "监听地址、串口或 stdio", "en-US": "Listening address, serial device, or stdio"},"value": "text" },

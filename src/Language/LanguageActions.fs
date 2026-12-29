@@ -66,14 +66,15 @@ module internal LanguageActions =
         let content = result.Field("content")
         if content.ValueKind <> JsonValueKind.Array || content.GetArrayLength() < 3 || content.GetArrayLength() > 1024 then null
         else
-            // PSES returns VS Code snippets. Keep the placeholder text inside one block comment.
+            // PSES returns VS Code snippets. Only accept a complete block or a template made entirely of comment lines.
             let lines = content.EnumerateArray() |> Seq.map (fun line -> placeholder.Replace(line.String(), "$1")) |> Seq.toArray
             let validLine (line: string) =
                 not (line.Contains("<#") || line.Contains("#>") || line.Contains('\n') || line.Contains('\r'))
             let length = lines |> Array.sumBy (fun line -> target.Indent.Length + line.Length + 1)
-            if length > DocumentLimit || lines[0] <> "<#" || lines[lines.Length - 1] <> "#>" ||
-               content.EnumerateArray() |> Seq.exists (fun line -> line.ValueKind <> JsonValueKind.String) ||
-               not (Array.forall validLine lines[1..lines.Length - 2]) then null
+            let block = lines[0] = "<#" && Array.last lines = "#>" && Array.forall validLine lines[1..lines.Length - 2]
+            let comments = lines |> Array.forall (fun line -> line.StartsWith('#') && validLine line)
+            if length > DocumentLimit || not (block || comments) ||
+               content.EnumerateArray() |> Seq.exists (fun line -> line.ValueKind <> JsonValueKind.String) then null
             else
                 // Adjacent ordinary comments would become part of the help block in PowerShell.
                 let separator =
@@ -130,13 +131,14 @@ module internal LanguageActions =
             if not valid then null
             else
                 let output = StringBuilder(length)
-                let mutable offset, previous = 0, -1
+                // PSES inserts [Alias(...)] immediately before replacing the parameter at the same offset.
+                // Stable order allows preceding insertions, while a replacement consumes the range.
+                let mutable offset = 0
                 for range, insertion in edits |> Seq.sortBy (fun (range, _) -> range.Start) do
-                    if range.Start < offset || range.Start = previous then valid <- false
+                    if range.Start < offset then valid <- false
                     elif valid then
                         output.Append(document.Text, offset, range.Start - offset).Append(insertion) |> ignore
                         offset <- range.Start + range.Length
-                        previous <- range.Start
                 if not valid then null
                 else
                     let revised = output.Append(document.Text, offset, document.Text.Length - offset).ToString()

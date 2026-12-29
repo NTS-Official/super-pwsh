@@ -37,6 +37,24 @@ Set-SuperPwshOption @{ BuiltInSpecs = @('*') }
 
 `BuiltInSpecs = @()` 清空内置规则列表。`SpecCompletion = $false` 会暂停全部静态规则，包括会话中手动注册的规则。再设回 `$true` 就能继续用。需要自定义团队命令时，可以[注册自己的 JSON 规则](specs.md)。
 
+### Windows C/C++ 工具链
+
+在终端输入左列的片段，按 `Tab` 补全当前参数。静态规则不会运行编译器，也不会为你加载 Visual Studio 环境。执行前用 `Get-Command cl, clang, gcc -ErrorAction SilentlyContinue` 查看实际找到的工具。不同版本支持的选项以本机工具为准。
+
+| 输入 | 可选结果 |
+| --- | --- |
+| `cl /analyze:qu` | `/analyze:quiet` |
+| `clang-cl -diagnostics:co` | `column` |
+| `clang-cl /clang:-std=c++2` | `c++23`，保留前面的 `/clang:-std=` |
+| `clang --target=x86_64-w64-mi` | `x86_64-w64-mingw32` |
+| `x86_64-w64-mingw32-clang++ -mwin` | `-mwindows` |
+| `i686-w64-mingw32-g++ -Xlinker --subsystem=wi` | `windows` |
+| `gcc -mcrtdll=ucrtb` | `ucrtbase` |
+
+`-Xlinker` 只转交紧跟的一个参数。GCC 系列使用 `ld` 规则，Clang 对 `/` 开头的参数使用 `lld-link`，对 `-` 开头的参数使用 `ld.lld`。要传多个链接参数，分别写 `-Xlinker`。带逗号的 `-Wl,` 暂无嵌套补全。若手动缩小了 `completion.builtInSpecs`，请同时保留驱动程序和目标工具，例如 `[clang-cl, clang, lld-link, ld.lld]`。
+
+ZLS 也支持版本前缀。可以试试 `zls --log-level de` 和 `anyzls 0.14.1 --log-level wa`。若希望 `zls` 自动识别包装程序，保留 `zls` 和 `anyzls` 两项规则。
+
 ## 动态值和本机环境
 
 默认启用的适配器覆盖 Git、.NET、WinGet、GitHub CLI、Docker、SSH、Windows 本机命令、npm、pnpm、Bun、CMake，以及 Gradle 和部分 Android 工具。下表里的 `<空格>` 表示在该位置键入一个空格。

@@ -65,6 +65,7 @@
   "NoMatches": "no matches",
   "NoRename": "No rename available at cursor",
   "LanguageServerDisabled": "PowerShell language service is disabled.",
+  "YamlFile": "Expected a .yml or .yaml configuration file.",
   "OptionFile": "Expected a .json, .psd1, .yml or .yaml file.",
   "OptionRange": "{0} must be between {1} and {2}.",
   "OptionsObject": "Options must be a JSON object.",

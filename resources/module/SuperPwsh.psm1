@@ -95,6 +95,25 @@ function Set-SuperPwshOption {
     $script:session.Configure((ConvertTo-Json -InputObject $Option -Depth 12 -Compress -WarningAction Stop))
 }
 
+function Test-SuperPwshConfiguration {
+    <#
+    .SYNOPSIS
+    Validates a YAML file against the current options without applying it or loading startup files.
+    .DESCRIPTION
+    Returns $true on success. Throws if the file cannot be read or the settings are invalid.
+    .PARAMETER Path
+    Literal path to a .yml or .yaml file. Defaults to the configuration path used at import.
+    #>
+    [CmdletBinding()]
+    param([Parameter(Position=0)][ValidateNotNullOrEmpty()][string]$Path = $script:configPath)
+    $file = Get-Item -LiteralPath $Path -ErrorAction Stop
+    if ($file -isnot [IO.FileInfo] -or $file.Extension -notin '.yml', '.yaml') {
+        throw $script:session.Messages['YamlFile']
+    }
+    $script:session.ValidateYaml($file.FullName, $HOME)
+    $true
+}
+
 function Get-SuperPwshNativeAdapter {
     [CmdletBinding()] param()
     $script:session.Adapters.List()
@@ -151,7 +170,7 @@ function Restart-SuperPwshLanguageServer {
     $script:session.RestartLanguageServer()
 }
 $ExecutionContext.SessionState.Module.OnRemove = { try { Disable-SuperPwsh } finally { $script:session.Dispose() } }
-Export-ModuleMember -Function Enable-SuperPwsh,Disable-SuperPwsh,Get-SuperPwshOption,Set-SuperPwshOption,Register-SuperPwshSpec,Get-SuperPwshSpec,Unregister-SuperPwshSpec,Get-SuperPwshNativeAdapter,Clear-SuperPwshCompletionCache,Get-SuperPwshStatus,Restart-SuperPwshLanguageServer
+Export-ModuleMember -Function Enable-SuperPwsh,Disable-SuperPwsh,Get-SuperPwshOption,Set-SuperPwshOption,Test-SuperPwshConfiguration,Register-SuperPwshSpec,Get-SuperPwshSpec,Unregister-SuperPwshSpec,Get-SuperPwshNativeAdapter,Clear-SuperPwshCompletionCache,Get-SuperPwshStatus,Restart-SuperPwshLanguageServer
 
 $script:startup = [SuperPwsh.StartupSettings]::Default
 $script:configLoaded = $false

@@ -19,7 +19,7 @@
           "description": "设置项目外使用的 Zig 版本，省略版本号可清除设置",
           "descriptions": { "zh-CN": "设置项目外使用的 Zig 版本，省略版本号可清除设置", "en-US": "Set the Zig version for use outside projects, or omit the version to clear it" },
           "positionals": [
-            { "choices": ["master"], "description": "指定项目外使用的 Zig 版本", "descriptions": { "zh-CN": "指定项目外使用的 Zig 版本", "en-US": "Choose a Zig version for use outside projects" } }
+            { "value": "text", "description": "指定项目外使用的具体 Zig 版本", "descriptions": { "zh-CN": "指定项目外使用的具体 Zig 版本", "en-US": "Choose a specific Zig version for use outside projects" } }
           ]
         }
       ]

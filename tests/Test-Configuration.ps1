@@ -105,12 +105,25 @@ native: {scripts: {tool: '~/自定义.ps1'}}
     Assert-Setting ((Get-SuperPwshStatus).LanguageServerDisplay -ceq '已关闭') 'Missing Chinese disabled status'
     'PASS custom path, invalid startup fallback, spec order, manual enable and disabled service'
 
+    Assert-Setting ((Test-SuperPwshConfiguration) -eq $true) 'Default validation path did not use the imported YAML'
+    [IO.File]::WriteAllText($reload, "startup: {autoEnable: true, scripts: [启动.ps1]}`nlsp: {enabled: true}`npanel: {maxRows: 1}")
+    $validation = @(Test-SuperPwshConfiguration -Path $reload)
+    $status = Get-SuperPwshStatus
+    Assert-Setting ($validation.Count -eq 1 -and $validation[0] -is [bool] -and $validation[0]) 'Validation result must be a single true value'
+    Assert-Setting ((Get-SuperPwshOption).MaxRows -eq $options.MaxRows -and $status.LanguageServer -eq 'Disabled' -and
+        $status.Enabled -and -not $status.Startup.AutoEnable -and -not (Test-Path Variable:global:UnwantedStartup)) 'Validation applied settings or ran startup code'
+    $problem = $null
+    try { Test-SuperPwshConfiguration (Join-Path $temp '启动.ps1') } catch { $problem = $_.Exception.Message }
+    Assert-Setting ($problem -like '*.yml*') 'Expected a YAML-specific extension error'
+    'PASS YAML validation without applying options or running startup scripts'
+
     $yaml = [regex]::Match($manual, '(?ms)^```yaml\r?\n(.*?)^```').Groups[1].Value
     Assert-Setting ($yaml.Length -gt 0) 'Missing complete YAML example'
     [IO.File]::WriteAllText($reload, $yaml)
     $expected = @{
         LanguageServerEnabled=$true; SemanticHighlighting=$true; DocumentHighlights=$true; Diagnostics=$true
         InlineDiagnostics=$false; InlayHints=$true; InlineValues=$false; AutoSignatureHelp=$true; HoverDelay=250
+        FormatTabSize=2; FormatInsertSpaces=$true; BlockCommentHelp=$false; RenameParameterAlias=$true
         LayoutMode='StackedSections'; MaxRows=6; HeightPercent=40; MenuWidthPercent=65; MaxColumns=4; MaxColumnWidth=42
         TipRows=2; ExpandedTipRows=10; ShowPanelHeaders=$true; ShowHints=$false; ShowTooltips=$true
         Language='zh-CN'; Theme='TokyoNight'; GlyphMode='Ascii'; Colors=[ordered]@{ValidCommand='#A6E3A1';InvalidCommand='#F38BA8'}
@@ -145,6 +158,8 @@ native: {scripts: {tool: '~/自定义.ps1'}}
     $actual = Get-SuperPwshOption
     Assert-Setting ($actual.MaxRows -eq 4 -and $actual.Colors.Count -eq 0 -and $actual.MenuWidthPercent -eq 60 -and $null -eq $actual.HeightPercent) 'Partial merge or null reset'
     $unchanged = ConvertTo-Json -InputObject $actual -Depth 10 -Compress
+    [IO.File]::WriteAllText($reload, 'panel: {expandedTipRows: 2}')
+    Assert-Setting (Test-SuperPwshConfiguration $reload) 'Validation ignored the active tipRows setting'
     foreach ($bad in @(
         'unknown: true', 'panel: {unknown: 3}', 'panel: {maxRows: 4, maxRows: 7}', "panel: {}`npanel: {}",
         'panel: {maxRows: 0}', 'panel: {heightPercent: 101}', 'panel: {heightPercent: 0}', 'panel: {maxRows: "8"}',
@@ -156,12 +171,16 @@ native: {scripts: {tool: '~/自定义.ps1'}}
         'native: {adapters: [unknown]}', 'native: {scripts: {foo: ./foo.txt}}',
         'history: {skipCommands: ["["]}', 'startup: {scripts: missing.ps1}', 'startup: {autoEnable: 1}',
         'completion: {builtInSpecs: [null]}', 'panel: [', "panel: {}`n---`npanel: {}",
-        'editor: {keyMap: {Ctrl+G: [History]}}', 'lsp: {enabled: false, hoverDelay: -1}'
+        'editor: {keyMap: {Ctrl+G: [History]}}', 'lsp: {enabled: false, hoverDelay: -1}',
+        'lsp: {formatTabSize: 0}', 'lsp: {formatTabSize: 17}', 'lsp: {blockCommentHelp: 1}'
     )) {
         [IO.File]::WriteAllText($reload, $bad)
+        $validationError = $null
+        try { Test-SuperPwshConfiguration -Path $reload } catch { $validationError = $_.Exception.GetBaseException() }
         $problem = $null
         try { Set-SuperPwshOption -Path $reload } catch { $problem = $_.Exception.GetBaseException() }
         Assert-Setting ($problem -is [IO.InvalidDataException] -and $problem.Message.Contains($reload)) "Missing YAML failure for $bad ($problem)"
+        Assert-Setting ($validationError -is [IO.InvalidDataException] -and $validationError.Message -ceq $problem.Message) "Validation disagrees with loading for $bad"
         Assert-Setting ($unchanged -ceq (ConvertTo-Json -InputObject (Get-SuperPwshOption) -Depth 10 -Compress)) "Partial application of $bad"
     }
     'PASS missing fields, null resets, duplicate, type, range and atomic validation failures'

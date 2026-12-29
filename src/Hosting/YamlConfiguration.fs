@@ -38,6 +38,10 @@ module internal YamlConfiguration =
                 "inlayHints", nameof defaults.InlayHints
                 "inlineValues", nameof defaults.InlineValues
                 "autoSignatureHelp", nameof defaults.AutoSignatureHelp
+                "formatTabSize", nameof defaults.FormatTabSize
+                "formatInsertSpaces", nameof defaults.FormatInsertSpaces
+                "blockCommentHelp", nameof defaults.BlockCommentHelp
+                "renameParameterAlias", nameof defaults.RenameParameterAlias
                 "hoverDelay", nameof defaults.HoverDelay ]
             "panel", dict [
                 "layoutMode", nameof defaults.LayoutMode

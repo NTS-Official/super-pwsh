@@ -163,6 +163,14 @@ type internal EditorOptions() =
     [<JsonInclude>]
     member val AutoSignatureHelp = true with get, set
     [<JsonInclude>]
+    member val FormatTabSize = 4 with get, set
+    [<JsonInclude>]
+    member val FormatInsertSpaces = true with get, set
+    [<JsonInclude>]
+    member val BlockCommentHelp = true with get, set
+    [<JsonInclude>]
+    member val RenameParameterAlias = false with get, set
+    [<JsonInclude>]
     member val HoverDelay = 0 with get, set
     [<JsonInclude>]
     member val Theme = Theme.CatppuccinMocha with get, set
@@ -217,6 +225,7 @@ type internal EditorOptions() =
         let range name value low high =
             if value < low || value > high then
                 raise (InvalidOption(name, ui.Format("OptionRange", name, low, high)))
+        range (nameof this.FormatTabSize) this.FormatTabSize 1 16
         range (nameof this.MaxRows) this.MaxRows 1 40
         range (nameof this.MaxColumns) this.MaxColumns 1 16
         range (nameof this.MaxColumnWidth) this.MaxColumnWidth 8 120

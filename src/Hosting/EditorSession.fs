@@ -39,9 +39,11 @@ type EditorSession private (directory: string, engine: EngineIntrinsics, fallbac
             language.Dispose()
             language <- null
 
+    let validateAdapters (next: EditorOptions) =
+        if not (isNull adapters) then adapters.ValidateNames(next)
+
     let apply (next: EditorOptions) =
         if not (isNull adapters) then
-            adapters.ValidateNames(next)
             adapters.SetEnabled(readerEnabled && next.AutoLoadNativeCompleters && next.NativeCompletion)
             adapters.Configure(next)
         if not (String.Equals(options.HistoryPath, next.HistoryPath, StringComparison.OrdinalIgnoreCase)) then history <- null
@@ -49,7 +51,7 @@ type EditorSession private (directory: string, engine: EngineIntrinsics, fallbac
         if not next.LanguageServerEnabled then closeLanguage ()
         options <- next
 
-    let applyPatch (reset: EditorOptions) (patch: JsonObject) =
+    let validatedPatch (reset: EditorOptions) (patch: JsonObject) =
         let ui = options.Ui
         let merged = JsonSerializer.SerializeToNode(options, EditorOptions.Json).AsObject()
         let fields = JsonSerializer.SerializeToNode(reset, EditorOptions.Json).AsObject()
@@ -63,7 +65,13 @@ type EditorSession private (directory: string, engine: EngineIntrinsics, fallbac
                 merged[field.Key] <- if isNull node then null else node.DeepClone()
         let next = merged.Deserialize<EditorOptions>(EditorOptions.Json)
         next.Validate(ui)
-        apply next
+        validateAdapters next
+        next
+
+    let loadYaml path home onValidated =
+        let reset = EditorOptions()
+        defaults reset
+        YamlConfiguration.load path home options.Ui (validatedPatch reset >> onValidated)
 
     new() = new EditorSession(null, null, None)
     new(directory, host) = new EditorSession(directory, host, None)
@@ -112,20 +120,23 @@ type EditorSession private (directory: string, engine: EngineIntrinsics, fallbac
                 match JsonNode.Parse(json, documentOptions = parsing) with
                 | :? JsonObject as value -> value
                 | _ -> raise (ArgumentException(ui["OptionsObject"]))
-            applyPatch (EditorOptions()) patch
+            validatedPatch (EditorOptions()) patch |> apply
         with :? JsonException as error ->
             let path = if isNull error.Path then "$" else error.Path
             raise (ArgumentException(ui.Format("InvalidOptions", path), error))
 
     /// Apply a YAML patch atomically and return the startup instructions without executing them.
     member _.ConfigureYaml(path: string, home: string) =
-        let reset = EditorOptions()
-        defaults reset
-        YamlConfiguration.load path home options.Ui (applyPatch reset)
+        loadYaml path home apply
+
+    /// Validate a YAML patch against the current options. Throw on errors without applying it.
+    member _.ValidateYaml(path: string, home: string) =
+        loadYaml path home ignore |> ignore
 
     member _.Reset() =
         let next = EditorOptions()
         defaults next
+        validateAdapters next
         apply next
 
     member this.ReadLine() =

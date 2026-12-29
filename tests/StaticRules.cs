@@ -115,7 +115,7 @@ public static class StaticRules
 
         foreach (string name in new[] { "clang++", "g++", "x86_64-w64-mingw32-gcc", "llvm-objdump", "anyzig" })
             Check(Offers(name[..^1], name), $"Missing command or alias {name}");
-        foreach (string prefix in new[] { "g++ -std=", "clang++ -std=", "cl /std:", "clang-cl /std:" })
+        foreach (string prefix in new[] { "g++ -std=", "clang++ -std=", "cl /std:", "clang-cl /std:", "clang-cl /clang:-std=" })
         {
             string line = prefix + "c++2 file.cpp";
             var snapshot = engine.Complete(new(line, prefix.Length + 4, 0), out _);
@@ -124,7 +124,7 @@ public static class StaticRules
                 $"Wrong C++ standard insertion or edit range for {line}");
         }
         foreach (string prefix in new[] { "clang++ -I", "gcc -I", "cl /Fo", "cl -Fo", "cl /I", "cl /FI", "cl /external:I",
-                                         "ml64 /Fo", "clang-cl /I", "link /OUT:", "llvm-objcopy --add-gnu-debuglink=" })
+                                         "ml64 /Fo", "clang-cl /I", "clang-cl -I", "clang-cl /clang:-I", "cl /analyze:log", "gcc -Xlinker --out-implib=", "link /OUT:", "llvm-objcopy --add-gnu-debuglink=" })
         {
             string line = prefix + @".\sr";
             engine.Complete(new(line, line.Length, 0), out var hint);
@@ -138,6 +138,9 @@ public static class StaticRules
         Check(Offers("lld -flavor link /machine:ar", "ARM64"), "LLD did not select the COFF linker");
         Check(!Offers("cl app.cpp /link /std:c++2", "c++20"), "Compiler options leaked into the linker");
         Check(!Offers("lld -flavor bad /machine:ar", "ARM64"), "An invalid LLD flavor selected a linker");
+        Check(Offers("gcc -Xlinker --gc-sections -std=c1", "c17"), "Linker arguments captured later compiler flags");
+        Check(Offers("clang-cl /clang:-O2 /std:c++2", "c++20"), "Clang arguments captured later CL flags");
+        Check(!Offers("gcc -Xlinker -std=c1", "c17"), "Compiler options leaked into -Xlinker");
         var savedPath = Environment.GetEnvironmentVariable("PATH");
         var directory = Directory.CreateTempSubdirectory("SuperPwsh-Zig-");
         try
@@ -170,7 +173,15 @@ public static class StaticRules
             File.WriteAllText(Path.Join(bin, "zig.exe"), "");
             Environment.SetEnvironmentVariable("PATH", $"{bin}{Path.PathSeparator}{native}");
             engine = NewPrompt();
-            Check(Offers("zig any set-ad-hoc-version ma", "master"), "Anyzig in a BIN directory was missed");
+            Check(Offers("zig any set-ad-hoc", "set-ad-hoc-version"), "Anyzig in a BIN directory was missed");
+            Check(!Offers("zig any set-ad-hoc-version ma", "master"), "Ad-hoc versions must be concrete");
+            string zlsWrapper = directory.CreateSubdirectory("AnyZls").FullName;
+            File.WriteAllText(Path.Join(zlsWrapper, "zls.exe"), "");
+            File.WriteAllText(Path.Join(native, "zls.exe"), "");
+            Environment.SetEnvironmentVariable("PATH", $"{zlsWrapper}{Path.PathSeparator}{bin}{Path.PathSeparator}{native}");
+            engine = NewPrompt();
+            Check(Offers("zls any v", "version") && Offers("zls 0.14.1 --log-level de", "debug") &&
+                  !Offers($"& '{native}\\zls.exe' any v", "version"), "Anyzls resolution ignored PATH or an explicit executable");
             Check(Offers("zig master c++ -std=c++2", "c++20") && Offers("zig 2024.10.0-mach build --su", "--summary"),
                 "Version prefixes lost nested tools or Zig build options");
             Environment.SetEnvironmentVariable("PATH", wrapper);

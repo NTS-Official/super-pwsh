@@ -10,6 +10,11 @@ public static class LanguageFeatures
     {
         VerifyDecorations();
         VerifyRenameEdits();
+        var keys = LanguageNavigation.DataKeys("sample.psd1", "@{ Target = 'private'; Nested = @{ Target = 1 } }", "tar").ToArray();
+        Check(keys.Length == 1 && keys[0].Label == "1:4  Target" && keys[0].Detail == "sample.psd1" && !keys[0].Range.HasValue,
+            "Data-file search should expose matching top-level keys only");
+        Check(!LanguageNavigation.DataKeys("sample.psd1", "@{ Target = 1 }; Get-Date", "").Any(),
+            "A script was treated as a PowerShell data file");
         VerifyPowerShellQueries();
         VerifySignatureContext();
         VerifyProtocol();
@@ -103,6 +108,9 @@ public static class LanguageFeatures
         Check(Rename(new() { [uri] = [Edit(3, 5)] })?.CompletionText == "abcreplacementxyz", "Valid UTF-16 rename rejected");
         Check(Rename(new() { [uri] = [Edit(0, 1)], ["file:///C:/another.ps1"] = [Edit(0, 1)] }) is null, "Cross-document edit accepted");
         Check(Rename(new() { [uri] = [Edit(0, 2), Edit(1, 3)] }) is null, "Overlapping edits accepted");
+        Check(Rename(new() { [uri] = [Edit(0, 0), Edit(0, 3)] })?.CompletionText == "replacementreplacement😀xyz",
+            "An insertion preceding a replacement at the same position was rejected");
+        Check(Rename(new() { [uri] = [Edit(0, 3), Edit(0, 0)] }) is null, "An insertion inside a consumed range was accepted");
         Check(Rename(new() { [uri] = [Edit(4, 5)] }) is null, "Edit splitting a surrogate pair accepted");
         var range = JsonSerializer.SerializeToElement(Edit(0, 3)).GetProperty("range");
         Check(LanguageActions.CanRename(range, document, 1)
@@ -134,7 +142,7 @@ public static class LanguageFeatures
         var target = LanguageActions.CommentTarget(function, 10).Value;
         foreach (var invalid in new[] { "null", """{"content":["<#","oops"]}""",
                      """{"content":["<#","#>","Write-Output 1","#>"]}""", """{"content":["<#","\u0007","#>"]}""",
-                     """{"content":["<#",42,"#>"]}""" })
+                     """{"content":["# heading","Write-Output 1","# end"]}""", """{"content":["<#",42,"#>"]}""" })
             Check(LanguageActions.CommentHelp(Parse(invalid), function, target) is null, "Invalid comment block was offered");
         Check(LanguageActions.CommentTarget(document, 1) is null, "A command was treated as a function definition");
         const string query = "Get-Date | Write-Output (Get-Item .)";

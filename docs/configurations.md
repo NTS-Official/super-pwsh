@@ -19,10 +19,16 @@ $global:SuperPwshConfigPath = "$HOME/.config/powershell/super-pwsh.yaml"
 
 设置按这个顺序生效，后面的值优先。编辑器默认值 → PSReadLine 历史偏好 → 启动时选中的 YAML → 当前会话里的手动设置。未写的字段保留原值，`null` 把该字段恢复为当前环境的默认值。数组和字典整项替换。启动时若 PSReadLine 使用 `SaveNothing`，历史模式会先设成 `MemoryOnly`。模板把 `mode` 留作注释，显式指定 `File` 会重新允许写盘。
 
-### 修改后重新加载
+### 检查配置和重新加载
+
+保存 YAML 后运行 `Test-SuperPwshConfiguration`。它默认检查本次导入时选中的文件，也可用 `-Path` 指定另一份 YAML。命令按当前会话选项合并并检查字段、取值和适配器名称，成功返回 `$true`，出错时会提示原因。检查不会改动会话、注册规则或运行脚本，也不会检查启动脚本和自定义规则文件的内容。
+
+下面的写法只在检查通过后加载设置。
 
 ```powershell
-Set-SuperPwshOption -Path (Get-SuperPwshStatus).ConfigPath
+if (Test-SuperPwshConfiguration) {
+    Set-SuperPwshOption -Path (Get-SuperPwshStatus).ConfigPath
+}
 Get-SuperPwshOption
 ```
 
@@ -52,6 +58,10 @@ lsp:
   inlineValues: false
   autoSignatureHelp: true
   hoverDelay: 250
+  formatTabSize: 2
+  formatInsertSpaces: true
+  blockCommentHelp: false
+  renameParameterAlias: true
 
 panel:
   layoutMode: StackedSections
@@ -283,6 +293,10 @@ Set-SuperPwshOption @{
 | `lsp.autoSignatureHelp` | `AutoSignatureHelp` | 布尔值 | 开 | 随输入和光标移动自动提示参数，关闭后可用 `F1` 展开查看 |
 | `lsp.inlayHints` | `InlayHints` | 布尔值 | 开 | 显示服务器返回的参数名或类型提示 |
 | `lsp.inlineValues` | `InlineValues` | 布尔值 | 开 | 有调试暂停帧且服务器支持时显示变量值 |
+| `lsp.formatTabSize` | `FormatTabSize` | 整数 | `4` | 格式化的缩进宽度，范围 1–16 |
+| `lsp.formatInsertSpaces` | `FormatInsertSpaces` | 布尔值 | 开 | 格式化时用空格缩进，关闭后用制表符 |
+| `lsp.blockCommentHelp` | `BlockCommentHelp` | 布尔值 | 开 | `Ctrl+F2` 生成块注释，关闭后生成逐行注释 |
+| `lsp.renameParameterAlias` | `RenameParameterAlias` | 布尔值 | 关 | `F3` 重命名函数参数时，向 PSES 请求为旧名添加 `[Alias(...)]` |
 | `lsp.hoverDelay` | `HoverDelay` | 整数 | `0` | 悬浮提示延迟 0–10000 毫秒，0 表示不额外等待 |
 
 关闭 `lsp.enabled` 会释放已启动的服务，`Get-SuperPwshStatus` 的 `LanguageServer` 变成 `Disabled`。重新开启后，下一次编辑时按需启动。服务器能返回哪些信息取决于它支持的功能，详见[语言服务](language.md)。

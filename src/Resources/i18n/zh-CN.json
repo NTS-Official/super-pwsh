@@ -65,6 +65,7 @@
   "NoMatches": "无匹配项",
   "NoRename": "光标处没有可重命名的符号",
   "LanguageServerDisabled": "PowerShell 语言服务已关闭。",
+  "YamlFile": "请选择 .yml 或 .yaml 配置文件。",
   "OptionFile": "请选择 .json、.psd1、.yml 或 .yaml 配置文件。",
   "OptionRange": "{0} 的范围为 {1} 到 {2}。",
   "OptionsObject": "配置必须是 JSON 对象。",

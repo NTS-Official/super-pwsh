@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "anyzls",
+  "description": "按 Zig 版本运行兼容的 Zig 语言服务器",
+  "descriptions": { "zh-CN": "按 Zig 版本运行兼容的 Zig 语言服务器", "en-US": "Run a Zig language server compatible with the selected Zig version" },
+  "positionals": [
+    { "value": "text", "description": "选择用于匹配 ZLS 的 Zig 版本", "descriptions": { "zh-CN": "选择用于匹配 ZLS 的 Zig 版本", "en-US": "Choose the Zig version used to select a compatible ZLS" } }
+  ],
+  "subcommands": [
+    { "name": "update", "description": "检查并安装与当前 Zig 版本兼容的新版 ZLS", "descriptions": { "zh-CN": "检查并安装与当前 Zig 版本兼容的新版 ZLS", "en-US": "Check for and install a newer ZLS compatible with the selected Zig version" } },
+    {
+      "name": "any",
+      "description": "查看 Anyzls 信息或管理项目外使用的 Zig 版本",
+      "descriptions": { "zh-CN": "查看 Anyzls 信息或管理项目外使用的 Zig 版本", "en-US": "Inspect Anyzls or manage the Zig version used outside projects" },
+      "subcommands": [
+        { "name": "version", "description": "显示 Anyzls 自身的版本", "descriptions": { "zh-CN": "显示 Anyzls 自身的版本", "en-US": "Print the version of Anyzls itself" } },
+        { "name": "list-installed", "description": "列出已安装的 ZLS 版本和路径", "descriptions": { "zh-CN": "列出已安装的 ZLS 版本和路径", "en-US": "List installed ZLS versions and their paths" } },
+        {
+          "name": "set-ad-hoc-version",
+          "description": "设置项目外使用的 Zig 版本，省略版本号可清除设置",
+          "descriptions": { "zh-CN": "设置项目外使用的 Zig 版本，省略版本号可清除设置", "en-US": "Set the Zig version for use outside projects, or omit the version to clear it" },
+          "positionals": [
+            { "value": "text", "description": "指定用于选择 ZLS 的具体 Zig 版本", "descriptions": { "zh-CN": "指定用于选择 ZLS 的具体 Zig 版本", "en-US": "Specify the Zig version for selecting ZLS outside projects" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

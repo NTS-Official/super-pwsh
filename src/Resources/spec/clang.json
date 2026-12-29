@@ -8,7 +8,15 @@
   },
   "aliases": [
     "clang++",
-    "clang-cpp"
+    "clang-cpp",
+    "x86_64-w64-mingw32-clang",
+    "x86_64-w64-mingw32-clang++",
+    "i686-w64-mingw32-clang",
+    "i686-w64-mingw32-clang++",
+    "aarch64-w64-mingw32-clang",
+    "aarch64-w64-mingw32-clang++",
+    "armv7-w64-mingw32-clang",
+    "armv7-w64-mingw32-clang++"
   ],
   "positionals": [
     { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
@@ -43,14 +51,14 @@
     { "name": "-###", "description": "显示将执行的编译命令", "descriptions": { "zh-CN": "显示将执行的编译命令", "en-US": "Print planned compiler commands without executing them" } },
     { "name": "--help-hidden", "description": "显示含隐藏选项的帮助", "descriptions": { "zh-CN": "显示含隐藏选项的帮助", "en-US": "Show help including hidden options" } },
     { "name": "--config=", "value": "path", "description": "从文件读取驱动配置", "descriptions": { "zh-CN": "从文件读取驱动配置", "en-US": "Read driver options from a configuration file" } },
-    { "name": "--target=", "aliases": ["-target"],"value": "text", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Set the target triple" } },
+    { "name": "--target=", "aliases": ["-target"],"choices": ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc", "aarch64-pc-windows-msvc", "arm64ec-pc-windows-msvc", "x86_64-w64-windows-gnu", "i686-w64-windows-gnu", "aarch64-w64-windows-gnu", "x86_64-w64-mingw32", "i686-w64-mingw32", "aarch64-w64-mingw32", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "wasm32-wasi", "wasm32-unknown-unknown"], "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Set the target triple" } },
     { "name": "-march=", "value": "text", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Set the target architecture" } },
     { "name": "-mcpu=", "value": "text", "description": "指定目标处理器", "descriptions": { "zh-CN": "指定目标处理器", "en-US": "Set the target processor" } },
     { "name": "-mtune=", "value": "text", "description": "指定调优时采用的处理器", "descriptions": { "zh-CN": "指定调优时采用的处理器", "en-US": "Tune code for the selected processor" } },
     { "name": "--sysroot=", "value": "path", "description": "指定目标系统的根目录", "descriptions": { "zh-CN": "指定目标系统的根目录", "en-US": "Set the target system root directory" } },
     { "name": "-isysroot", "value": "path", "description": "指定头文件搜索使用的系统根目录", "descriptions": { "zh-CN": "指定头文件搜索使用的系统根目录", "en-US": "Set the root directory for system headers" } },
     { "name": "-B", "value": "path", "description": "指定辅助程序及文件的搜索前缀", "descriptions": { "zh-CN": "指定辅助程序及文件的搜索前缀", "en-US": "Set a search prefix for tools and support files" },"joined": true },
-    { "name": "-fuse-ld=", "value": "text", "description": "选择要调用的链接器", "descriptions": { "zh-CN": "选择要调用的链接器", "en-US": "Select the linker to invoke" } },
+    { "name": "-fuse-ld=", "choices": ["lld", "bfd", "gold", "mold", "link"], "description": "选择要调用的链接器", "descriptions": { "zh-CN": "选择要调用的链接器", "en-US": "Select the linker to invoke" } },
     { "name": "-L", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" },"joined": true },
     { "name": "-l", "value": "text", "description": "按名称链接库", "descriptions": { "zh-CN": "按名称链接库", "en-US": "Link a library by name" },"joined": true },
     { "name": "-Xlinker", "value": "text", "description": "向链接器传递一个参数", "descriptions": { "zh-CN": "向链接器传递一个参数", "en-US": "Pass one argument to the linker" } },
@@ -63,6 +71,9 @@
     { "name": "-fopenmp-targets=", "value": "text", "description": "指定 OpenMP 卸载目标列表", "descriptions": { "zh-CN": "指定 OpenMP 卸载目标列表", "en-US": "Set the list of OpenMP offload targets" } },
     { "name": "--offload-arch=", "value": "text", "description": "选择设备端架构", "descriptions": { "zh-CN": "选择设备端架构", "en-US": "Set the device offload architecture" } },
     { "name": "-mllvm", "value": "text", "description": "向 LLVM 传递一个参数", "descriptions": { "zh-CN": "向 LLVM 传递一个参数", "en-US": "Pass an argument directly to LLVM" } },
+    {"name": "-mwindows", "description": "链接为 Windows 图形界面程序", "descriptions": {"zh-CN": "链接为 Windows 图形界面程序", "en-US": "Link a Windows GUI application"}},
+    {"name": "-mconsole", "description": "链接为 Windows 控制台程序", "descriptions": {"zh-CN": "链接为 Windows 控制台程序", "en-US": "Link a Windows console application"}},
+    {"name": "-municode", "description": "使用支持 Unicode 的 MinGW 启动代码", "descriptions": {"zh-CN": "使用支持 Unicode 的 MinGW 启动代码", "en-US": "Select Unicode-capable MinGW startup code"}},
     { "name": "-m32", "description": "生成 32 位目标代码", "descriptions": { "zh-CN": "生成 32 位目标代码", "en-US": "Generate 32-bit target code" } },
     { "name": "-m64", "description": "生成 64 位目标代码", "descriptions": { "zh-CN": "生成 64 位目标代码", "en-US": "Generate 64-bit target code" } },
     { "name": "-pipe", "description": "尽可能用管道连接各编译阶段", "descriptions": { "zh-CN": "尽可能用管道连接各编译阶段", "en-US": "Use pipes between compiler stages when possible" } },

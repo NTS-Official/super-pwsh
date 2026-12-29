@@ -32,6 +32,11 @@ type private CliScope(root: CliSpec) =
         elif node.Positionals.Length > 0 && (Array.last node.Positionals).Repeatable then Array.last node.Positionals
         else null
 
+    member _.IsBuiltIn =
+        match SpecCatalog.builtIns.Value.TryGetValue(spec.Name) with
+        | true, original -> spec = original
+        | _ -> false
+
     member _.ParseFlag(word: string) =
         // Check exact flags and delimiters before shorter prefixes such as /I and -o.
         let joined () =
@@ -44,7 +49,8 @@ type private CliScope(root: CliSpec) =
             else
                 let delimiter = word[index]
                 match node.Flags.TryGetValue(word.Substring(0, index)) with
-                | true, flag when (if flag.AttachedOnly then flag.Spelling.EndsWith(delimiter)
+                | true, flag when flag.Option.TakesValue &&
+                                  (if flag.AttachedOnly then flag.Spelling.EndsWith(delimiter)
                                    elif delimiter = ':' then flag.Spelling[0] = '/'
                                    else flag.Spelling[0] = '-') -> struct (flag, index + 1)
                 | _ -> find (index + 1)
@@ -66,10 +72,6 @@ type private CliScope(root: CliSpec) =
 
     member this.Accept(word: string, specs: IReadOnlyDictionary<string, CliSpec>) =
         let mutable child = null
-        let builtIn () =
-            match SpecCatalog.builtIns.Value.TryGetValue(spec.Name) with
-            | true, original -> spec = original
-            | _ -> false
         let enter (target: CliSpec) =
             spec <- target
             node <- target
@@ -85,8 +87,8 @@ type private CliScope(root: CliSpec) =
             let spelling = pending.Spelling
             pending <- null
             match spec.Name, spelling with
-            | "python", "-m" when builtIn () -> pythonTools.Contains(word) && forward word
-            | "lld", "-flavor" when builtIn () ->
+            | "python", "-m" when this.IsBuiltIn -> pythonTools.Contains(word) && forward word
+            | "lld", "-flavor" when this.IsBuiltIn ->
                 match lldFlavors.TryGetValue(word) with
                 | true, driver -> forward driver
                 | _ -> false
@@ -97,15 +99,16 @@ type private CliScope(root: CliSpec) =
         elif this.RecognizesOptions && position = 0 && node.Children.TryGetValue(word, &child) then
             let mutable tool = null
             if node = spec && zigTools.TryGetValue(word, &tool) &&
-               (not (isNull spec.VersionTarget) || (spec.Name = "zig" && builtIn ())) then forward tool
+               (not (isNull spec.VersionTarget) || (spec.Name = "zig" && this.IsBuiltIn)) then forward tool
             else
                 node <- child
                 true
-        elif not ended && position = 0 && node = spec && not (isNull spec.VersionTarget) && ZigToolchain.isVersion word then
+        elif not ended && position = 0 && node = spec && not (isNull spec.VersionTarget) && ZigToolchain.isVersion word &&
+             (word <> "master" || spec.VersionTarget.Name = "zig") then
             enter spec.VersionTarget
         else
             let struct (flag, valueStart) = if this.RecognizesOptions then this.ParseFlag(word) else struct (null, -1)
-            if not (isNull flag) && flag.Option.Name = "/link" && builtIn () then
+            if not (isNull flag) && flag.Option.Name = "/link" && this.IsBuiltIn then
                 match spec.Name with
                 | "cl" | "ml" | "ml64" -> forward "link"
                 | "clang-cl" -> forward "lld-link"
@@ -250,15 +253,33 @@ module internal SpecCompletion =
                 match specs.TryGetValue(tool) with
                 | true, root when not root.ExecutableOnly || executable ->
                     let root =
-                        if name = leaf || not (tool.Equals("zig", StringComparison.OrdinalIgnoreCase)) then root
+                        let key = tool.ToLowerInvariant()
+                        if name = leaf || (key <> "zig" && key <> "zls") then root
                         else
-                            match specs.TryGetValue("anyzig") with
+                            match specs.TryGetValue("any" + key) with
                             | true, wrapper when not (isNull wrapper.VersionTarget) && (root = wrapper || root = wrapper.VersionTarget) ->
-                                if ZigToolchain.isAnyzigPath name then wrapper else wrapper.VersionTarget
+                                if ZigToolchain.isWrapperPath key name then wrapper else wrapper.VersionTarget
                             | _ -> root
                     let scope = CliScope(root)
                     match arguments scope specs command cursor with
-                    | Some(raw, offset) -> completeSlot scope items ui raw offset (cursor - offset)
+                    | Some(raw, offset) ->
+                        // Only the current argument is forwarded. Subsequent flags still belong to the driver.
+                        let target, skip =
+                            if not scope.IsBuiltIn || not scope.RecognizesOptions then "", 0
+                            elif not (isNull scope.Pending) && scope.Pending.Spelling = "-Xlinker" then
+                                match scope.Spec.Name with
+                                | "gcc" | "g++" | "gfortran" -> "ld", 0
+                                | "clang" when raw.StartsWith('/') -> "lld-link", 0
+                                | "clang" -> "ld.lld", 0
+                                | _ -> "", 0
+                            elif scope.Spec.Name = "clang-cl" && isNull scope.Pending &&
+                                 (raw.StartsWith("/clang:", StringComparison.Ordinal) || raw.StartsWith("-clang:", StringComparison.Ordinal)) then
+                                "clang", 7
+                            else "", 0
+                        match specs.TryGetValue(target) with
+                        | true, nested when cursor >= offset + skip ->
+                            completeSlot (CliScope(nested)) items ui (raw.Substring(skip)) (offset + skip) (cursor - offset - skip)
+                        | _ -> completeSlot scope items ui raw offset (cursor - offset)
                     | None -> Native
                 | _ -> Native
 

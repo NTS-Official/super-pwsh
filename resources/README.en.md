@@ -30,7 +30,11 @@ Open a new PowerShell tab and run `Get-SuperPwshStatus`. Look for `Enabled` set 
 | Accept a gray history suggestion at the end of the line | `→` for the whole suggestion or `Ctrl+→` for one word |
 | Insert a line break or toggle the shortcut bar | `Ctrl+J` or `Ctrl+\` |
 
-The first interactive session creates [`~/.config/super-pwsh.yml`](examples/super-pwsh.yml) with comments in Chinese. Set `panel.maxRows` to `5` for a shorter menu, then run `Set-SuperPwshOption -Path (Get-SuperPwshStatus).ConfigPath`. To choose another YAML file, set `$global:SuperPwshConfigPath` before the managed block in `$PROFILE`. Only use trusted startup scripts. See the [configuration guide](../docs/configurations.md) for defaults and examples.
+The first interactive session creates [`~/.config/super-pwsh.yml`](examples/super-pwsh.yml) with comments in Chinese. Set `panel.maxRows` to `5` for a shorter menu, validate the YAML with `Test-SuperPwshConfiguration`, then run `Set-SuperPwshOption -Path (Get-SuperPwshStatus).ConfigPath`. To choose another YAML file, set `$global:SuperPwshConfigPath` before the managed block in `$PROFILE`. Only use trusted startup scripts. See the [configuration guide](../docs/configurations.md) for defaults and examples.
+
+Try `cl /analyze:qu`, `clang-cl /clang:-std=c++2` or `i686-w64-mingw32-g++ -Xlinker --subsystem=wi`. Keep the relevant compiler and linker definitions enabled when filtering `completion.builtInSpecs`. Static completion does not invoke the compiler.
+
+Under `lsp`, set `formatTabSize: 2` for two-space indentation or `formatInsertSpaces: false` for tabs (`Shift+F8`). Use `blockCommentHelp: false` for line comments (`Ctrl+F2`) and `renameParameterAlias: true` to ask PSES to keep an old parameter name as an alias (`F3`). Review each edit before accepting it.
 
 Try `Set-SuperPwshOption @{ MaxRows = 5 }` for a session-only change. Use `Set-SuperPwshOption -Reset` to restore the defaults. Switch back to your previous line reader with `Disable-SuperPwsh` and return with `Enable-SuperPwsh`.
 

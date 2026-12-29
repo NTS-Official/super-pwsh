@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "zls",
+  "description": "启动或查询 Zig 语言服务器",
+  "descriptions": { "zh-CN": "启动或查询 Zig 语言服务器", "en-US": "Start or inspect the Zig language server" },
+  "subcommands": [
+    { "name": "help", "description": "显示 ZLS 帮助", "descriptions": { "zh-CN": "显示 ZLS 帮助", "en-US": "Show ZLS help" } },
+    { "name": "version", "description": "显示 ZLS 版本", "descriptions": { "zh-CN": "显示 ZLS 版本", "en-US": "Print the ZLS version" } },
+    { "name": "env", "description": "显示配置路径、日志路径和版本", "descriptions": { "zh-CN": "显示配置路径、日志路径和版本", "en-US": "Show configuration and log paths and the server version" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示 ZLS 帮助", "descriptions": { "zh-CN": "显示 ZLS 帮助", "en-US": "Show ZLS help" } },
+    { "name": "--version", "description": "显示 ZLS 版本", "descriptions": { "zh-CN": "显示 ZLS 版本", "en-US": "Print the ZLS version" } },
+    { "name": "--config-path", "value": "path", "description": "指定 zls.json 配置文件", "descriptions": { "zh-CN": "指定 zls.json 配置文件", "en-US": "Set the path to the zls.json configuration file" } },
+    { "name": "--log-file", "value": "path", "description": "指定 ZLS 日志文件", "descriptions": { "zh-CN": "指定 ZLS 日志文件", "en-US": "Set the path to the ZLS log file" } },
+    { "name": "--log-level", "choices": ["err", "warn", "info", "debug"], "description": "设置日志级别", "descriptions": { "zh-CN": "设置日志级别", "en-US": "Set the logging level" } },
+    { "name": "--enable-stderr-logs", "description": "将日志写入标准错误流", "descriptions": { "zh-CN": "将日志写入标准错误流", "en-US": "Write logs to standard error" } },
+    { "name": "--disable-lsp-logs", "description": "停止向客户端发送 LSP 日志消息", "descriptions": { "zh-CN": "停止向客户端发送 LSP 日志消息", "en-US": "Disable LSP log messages to the client" } }
+  ]
+}

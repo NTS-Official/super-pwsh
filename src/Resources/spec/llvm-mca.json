@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "llvm-mca",
+  "description": "估算汇编代码在目标 CPU 上的吞吐量与延迟",
+  "descriptions": { "zh-CN": "估算汇编代码在目标 CPU 上的吞吐量与延迟", "en-US": "Estimate assembly throughput and latency on a target CPU" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "--march", "aliases": ["-march"], "description": "选择目标架构", "descriptions": { "zh-CN": "选择目标架构", "en-US": "Select the target architecture" }, "value": "text" },
+    { "name": "--mcpu", "aliases": ["-mcpu"], "description": "设置目标 CPU 型号", "descriptions": { "zh-CN": "设置目标 CPU 型号", "en-US": "Select the target CPU model" }, "value": "text" },
+    { "name": "--mattr", "aliases": ["-mattr"], "description": "设置目标处理器特性", "descriptions": { "zh-CN": "设置目标处理器特性", "en-US": "Set target CPU features" }, "value": "text" },
+    { "name": "--mtriple", "aliases": ["-mtriple"], "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Specify the target triple" }, "value": "text" },
+    { "name": "--iterations", "aliases": ["-iterations"], "description": "设置模拟迭代次数", "descriptions": { "zh-CN": "设置模拟迭代次数", "en-US": "Set the number of simulated iterations" }, "value": "text" },
+    { "name": "--timeline", "aliases": ["-timeline"], "description": "显示逐周期执行时间线", "descriptions": { "zh-CN": "显示逐周期执行时间线", "en-US": "Show the execution timeline by cycle" } },
+    { "name": "--timeline-max-cycles", "description": "限制时间线周期数", "descriptions": { "zh-CN": "限制时间线周期数", "en-US": "Limit the number of displayed cycles" }, "value": "text" },
+    { "name": "--timeline-max-iterations", "description": "限制时间线迭代数", "descriptions": { "zh-CN": "限制时间线迭代数", "en-US": "Limit the number of displayed iterations" }, "value": "text" },
+    { "name": "--all-stats", "description": "显示全部硬件统计", "descriptions": { "zh-CN": "显示全部硬件统计", "en-US": "Show all hardware statistics" } },
+    { "name": "--all-views", "description": "显示全部分析视图", "descriptions": { "zh-CN": "显示全部分析视图", "en-US": "Show every analysis view" } },
+    { "name": "--bottleneck-analysis", "description": "分析性能瓶颈", "descriptions": { "zh-CN": "分析性能瓶颈", "en-US": "Analyze performance bottlenecks" } },
+    { "name": "--instruction-tables", "description": "显示指令表", "descriptions": { "zh-CN": "显示指令表", "en-US": "Show instruction tables" } },
+    { "name": "--dispatch", "description": "设置处理器分派宽度", "descriptions": { "zh-CN": "设置处理器分派宽度", "en-US": "Set the processor dispatch width" }, "value": "text" },
+    { "name": "--resource-pressure", "description": "显示执行资源压力", "descriptions": { "zh-CN": "显示执行资源压力", "en-US": "Show execution resource pressure" } },
+    { "name": "--json", "description": "输出 JSON 报告", "descriptions": { "zh-CN": "输出 JSON 报告", "en-US": "Write a JSON report" } },
+    { "name": "--noalias", "description": "假定读写地址互不重叠", "descriptions": { "zh-CN": "假定读写地址互不重叠", "en-US": "Assume loads and stores do not alias" } },
+    { "name": "-o", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+    { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"], "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

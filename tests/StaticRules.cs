@@ -25,11 +25,19 @@ public static class StaticRules
             .SelectMany(path => JsonSerializer.Deserialize<Example[]>(File.ReadAllText(path), serializer)
                 ?? throw new InvalidDataException($"Missing static completion examples in {path}.")).ToArray();
 
-        Check(SpecRegistry.BuiltIns.Count >= 70, "Expected original and mobile/agent built-ins");
-        var covered = examples.Select(example => example.Line.Split(' ', 2)[0].ToLowerInvariant())
+        var specDirectory = Path.Join(Path.GetDirectoryName(examplesPath), "..", "src", "Resources", "spec");
+        var resources = Directory.EnumerateFiles(specDirectory, "*.json")
+            .Select(Path.GetFileNameWithoutExtension).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Check(resources.SetEquals(SpecRegistry.BuiltIns.Keys), "Built-in command names differ from the spec files");
+        foreach (var spec in SpecRegistry.BuiltIns.Values)
+            VerifyDescriptions(spec, spec.Name);
+        // An argument dumper accepts arbitrary text. Its meaningful completion is the command itself.
+        var covered = examples.Select(example => example.Line.Contains(' ') ? example.Line.Split(' ', 2)[0] : example.Expected)
+            .Select(command => command.ToLowerInvariant())
             .Select(command => Path.GetExtension(command) is ".exe" or ".cmd" or ".ps1" or ".bat" ? command[..^4] : command)
             .ToHashSet(StringComparer.Ordinal);
-        Check(SpecRegistry.BuiltIns.Keys.All(covered.Contains), "A built-in tool is missing its static completion example");
+        var missing = SpecRegistry.BuiltIns.Keys.Where(name => !covered.Contains(name.ToLowerInvariant())).ToArray();
+        Check(missing.Length == 0, $"Missing static examples for {string.Join(", ", missing)}");
 
         foreach (var example in examples)
         {
@@ -39,12 +47,161 @@ public static class StaticRules
         }
 
         CompletionSnapshot Complete(string line) => completion.Complete(new(line, line.Length, 2), out _);
+        foreach (var name in new[] { "bazel", "buck2", "meson", "pipenv", "poetry", "deno" })
+            Check(Complete(name[..^1]).Items.Any(item => item.ListItemText == name), $"Missing command {name}");
+        foreach (var prefix in new[] { "bazel --bazelrc ", "buck2 build --config-file ", "meson setup ",
+            "pipenv install --requirements ", "poetry build --output ", "deno run --config=", "deno run --allow-net " })
+        {
+            string line = prefix + @".\sr";
+            completion.Complete(new(line, line.Length, 2), out var hint);
+            Check(hint.Equals(NativePathHint.NewLookup(@".\sr", new(prefix.Length, 4))), $"Wrong path range for {line}");
+        }
+        Check(Complete("deno run main.ts --allow-n").Items.Count == 0, "Runtime flags leaked into script arguments");
         Check(Complete("sc query ").Items.Count == 0 && Complete("sc.exe qu").Items.Any(item => item.ListItemText == "query"), "sc.exe rules claimed an alias");
         Check(Complete("python -m pip install --").Items.Any(item => item.ListItemText == "--upgrade"), "Python module scope was not selected");
         Check(Complete("docker compose up --").Items.Any(item => item.ListItemText == "--detach"), "Nested command scope was not selected");
+        registry.Register("""
+            {"version":1,"name":"legacy","description":"Legacy tool","options":[
+                {"name":"--simple","description":"Plain description"},
+                {"name":"--partial","description":"Base description","descriptions":{"en-US":"English fallback"}}
+            ]}
+            """, false);
+        foreach (string language in new[] { "zh-CN", "en-US" })
+        {
+            var localized = new EditorOptions { Language = language, HistoryCompletion = false };
+            var engine = new FastCompletion(history, localized, registry.Snapshot(localized));
+            const string line = "bazel bu";
+            var build = engine.Complete(new(line, line.Length, 3), out _).Items.Single(item => item.ListItemText == "build");
+            Check(build.ToolTip == (language == "zh-CN" ? "构建指定目标" : "Build the specified targets"),
+                $"Wrong {language} tooltip from the shared spec catalog");
+            var flags = engine.Complete(new("legacy --", 9, 4), out _).Items;
+            Check(flags.Single(item => item.ListItemText == "--simple").ToolTip == "Plain description" &&
+                  flags.Single(item => item.ListItemText == "--partial").ToolTip == "English fallback",
+                $"Wrong v1 description fallback for {language}");
+            foreach (var (input, candidate, owner, option) in new[]
+            {
+                ("cl /std:c++2", "c++20", "cl", "/std:"),
+                ("clang++ -std=c++2", "c++20", "clang", "-std="),
+                ("x86_64-w64-mingw32-g++ -std=c++2", "c++20", "g++", "-std="),
+                ("anyzig 0.14.1 build --su", "--summary", "zig", "--summary")
+            })
+            {
+                var spec = SpecRegistry.BuiltIns[owner];
+                var node = owner == "zig" ? spec.Subcommands.Single(child => child.Name == "build") : spec;
+                var expected = node.Options.Single(flag => flag.Name == option).Descriptions[language];
+                var item = engine.Complete(new(input, input.Length, 5), out _).Items.Single(i => i.ListItemText == candidate);
+                Check(item.ToolTip == expected, $"Wrong {language} tooltip for {input}");
+            }
+            const string management = "anyzig any list-";
+            var list = engine.Complete(new(management, management.Length, 6), out _).Items.Single();
+            Check(list.ToolTip == SpecRegistry.BuiltIns["anyzig"].Subcommands.Single().Subcommands
+                .Single(child => child.Name == "list-installed").Descriptions[language], $"Wrong {language} Anyzig tooltip");
+        }
         ReplayGrammar();
+        ReplayToolchains();
         return [$"Static coverage for {SpecRegistry.BuiltIns.Count} tools with {examples.Length} examples",
             "Static syntax, saved command aliases, inherited options and precise edit ranges"];
+    }
+
+    private static void ReplayToolchains()
+    {
+        var options = new EditorOptions { HistoryCompletion = false, HistoryMode = HistoryMode.Disabled };
+        var history = new HistoryStore(options: options);
+        var registry = new SpecRegistry();
+        FastCompletion NewPrompt() => new(history, options, registry.Snapshot(options));
+        var engine = NewPrompt();
+        CompletionSnapshot Complete(string line) => engine.Complete(new(line, line.Length, 0), out _);
+        bool Offers(string line, string label) => Complete(line).Items.Any(item => item.ListItemText == label);
+
+        foreach (string name in new[] { "clang++", "g++", "x86_64-w64-mingw32-gcc", "llvm-objdump", "anyzig" })
+            Check(Offers(name[..^1], name), $"Missing command or alias {name}");
+        foreach (string prefix in new[] { "g++ -std=", "clang++ -std=", "cl /std:", "clang-cl /std:" })
+        {
+            string line = prefix + "c++2 file.cpp";
+            var snapshot = engine.Complete(new(line, prefix.Length + 4, 0), out _);
+            var item = snapshot.Items.Single(i => i.ListItemText == "c++20");
+            Check(item.CompletionText == "c++20" && snapshot.RangeOf(item).Equals(new EditRange(prefix.Length, 4)),
+                $"Wrong C++ standard insertion or edit range for {line}");
+        }
+        foreach (string prefix in new[] { "clang++ -I", "gcc -I", "cl /Fo", "cl -Fo", "cl /I", "cl /FI", "cl /external:I",
+                                         "ml64 /Fo", "clang-cl /I", "link /OUT:", "llvm-objcopy --add-gnu-debuglink=" })
+        {
+            string line = prefix + @".\sr";
+            engine.Complete(new(line, line.Length, 0), out var hint);
+            Check(hint.Equals(NativePathHint.NewLookup(@".\sr", new(prefix.Length, 4))), $"Wrong toolchain path range for {line}");
+        }
+        Check(Offers("g++ -Iinclude -DDEBUG=1 -std=c++2", "c++20"), "Joined GCC options consumed the next switch");
+        Check(Offers("cl /Foout.obj /DDEBUG /std:c++2", "c++20"), "Joined MSVC options consumed the next switch");
+        Check(Offers("zig c++ -std=c++2", "c++20"), "Zig C++ lost the Clang command grammar");
+        Check(Offers("cl app.cpp /link /MACHINE:AR", "ARM64"), "CL did not forward linker options");
+        Check(Offers("clang-cl app.cpp /link /subsystem:win", "WINDOWS"), "clang-cl did not forward linker options");
+        Check(Offers("lld -flavor link /machine:ar", "ARM64"), "LLD did not select the COFF linker");
+        Check(!Offers("cl app.cpp /link /std:c++2", "c++20"), "Compiler options leaked into the linker");
+        Check(!Offers("lld -flavor bad /machine:ar", "ARM64"), "An invalid LLD flavor selected a linker");
+        var savedPath = Environment.GetEnvironmentVariable("PATH");
+        var directory = Directory.CreateTempSubdirectory("SuperPwsh-Zig-");
+        try
+        {
+            string wrapper = directory.CreateSubdirectory("AnyZig").FullName;
+            string native = directory.CreateSubdirectory("zig").FullName;
+            foreach (string folder in new[] { wrapper, native })
+                File.WriteAllText(Path.Join(folder, "zig.exe"), "");
+            Environment.SetEnvironmentVariable("PATH", $"\"{wrapper}\"{Path.PathSeparator}{native}");
+            engine = NewPrompt();
+            Check(Offers("zig a", "any") && Offers("zig.exe any list", "list-installed"), "Anyzig was not selected first");
+            Check(Offers("zig build --sum", "--summary") && Offers("zig master build --sum", "--summary") &&
+                  Offers("zig 0.14.1 build --sum", "--summary") && Offers("zig 0.17.0-dev.123+abc fmt --ch", "--check"),
+                "Anyzig did not forward Zig commands");
+            Check(!Offers("zig 0.14.1 a", "any") && !Offers($"& '{native}\\zig.exe' a", "any"),
+                "Versioned or explicitly native Zig offered wrapper commands");
+            Environment.SetEnvironmentVariable("PATH", $"{native}{Path.PathSeparator}{wrapper}");
+            engine = NewPrompt();
+            Check(!Offers("zig a", "any") && !Offers("zig.exe any l", "list-installed") && Offers("zig build --sum", "--summary"),
+                "Changing PATH did not restore native Zig");
+            Check(Offers("anyzig any v", "version") && Offers($"& '{wrapper}\\zig.exe' any v", "version"),
+                "Explicit Anyzig should not depend on PATH precedence");
+            string standalone = directory.CreateSubdirectory("standalone").FullName;
+            File.WriteAllText(Path.Join(standalone, "anyzig.exe"), "");
+            Environment.SetEnvironmentVariable("PATH", $"{standalone}{Path.PathSeparator}{native}");
+            engine = NewPrompt();
+            Check(!Offers("zig a", "any") && Offers("anyzig any v", "version"),
+                "An unrelated anyzig.exe took precedence over a native zig.exe");
+            string bin = Directory.CreateDirectory(Path.Join(wrapper, "BIN")).FullName;
+            File.WriteAllText(Path.Join(bin, "zig.exe"), "");
+            Environment.SetEnvironmentVariable("PATH", $"{bin}{Path.PathSeparator}{native}");
+            engine = NewPrompt();
+            Check(Offers("zig any set-ad-hoc-version ma", "master"), "Anyzig in a BIN directory was missed");
+            Check(Offers("zig master c++ -std=c++2", "c++20") && Offers("zig 2024.10.0-mach build --su", "--summary"),
+                "Version prefixes lost nested tools or Zig build options");
+            Environment.SetEnvironmentVariable("PATH", wrapper);
+            registry.Register("""{"version":1,"name":"zig","subcommands":[{"name":"custom"}]}""", true);
+            engine = NewPrompt();
+            Check(Offers("zig cu", "custom") && !Offers("zig a", "any"), "Anyzig masked a session override");
+            registry.Remove("zig");
+            options.BuiltInSpecs = ["zig"];
+            engine = NewPrompt();
+            Check(!Offers("zig a", "any") && !Offers("anyzig any v", "version"), "Disabled Anyzig rules were used");
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("PATH", savedPath);
+            directory.Delete(true);
+        }
+    }
+
+    private static void VerifyDescriptions(CliNode node, string path)
+    {
+        void CheckText(CliDescription item, string location)
+        {
+            Check(!string.IsNullOrWhiteSpace(item.Description), $"Missing base description for {location}");
+            foreach (string locale in new[] { "zh-CN", "en-US" })
+                Check(item.Descriptions.TryGetValue(locale, out var text) && !string.IsNullOrWhiteSpace(text),
+                    $"Missing {locale} description for {location}");
+        }
+        CheckText(node, path);
+        foreach (var option in node.Options) CheckText(option, $"{path} {option.Name}");
+        for (int i = 0; i < node.Positionals.Length; i++) CheckText(node.Positionals[i], $"{path} argument {i}");
+        foreach (var child in node.Subcommands) VerifyDescriptions(child, $"{path} {child.Name}");
     }
 
     public static void ReplayGrammar()

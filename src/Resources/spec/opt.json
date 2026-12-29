@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "opt",
+  "description": "运行 LLVM IR 优化与分析",
+  "descriptions": {
+    "zh-CN": "运行 LLVM IR 优化与分析",
+    "en-US": "Run analyses and optimizations on LLVM IR"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入 LLVM IR 文件（.ll 或 .bc）", "descriptions": { "zh-CN": "输入 LLVM IR 文件（.ll 或 .bc）", "en-US": "Input LLVM IR file (.ll or .bc)" } }
+  ],
+  "options": [
+    { "name": "-passes", "aliases": ["--passes"],"value": "text", "description": "运行指定的优化或分析流水线，使用逗号分隔各阶段", "descriptions": { "zh-CN": "运行指定的优化或分析流水线，使用逗号分隔各阶段", "en-US": "Run a comma-separated pipeline of optimization or analysis passes" } },
+    { "name": "-print-passes", "aliases": ["--print-passes"],"description": "列出可用的优化和分析阶段", "descriptions": { "zh-CN": "列出可用的优化和分析阶段", "en-US": "List available optimization and analysis passes" } },
+    { "name": "-verify-each", "aliases": ["--verify-each"],"description": "每个优化阶段结束后验证模块", "descriptions": { "zh-CN": "每个优化阶段结束后验证模块", "en-US": "Verify the module after every transformation" } },
+    { "name": "-disable-output", "aliases": ["--disable-output"],"description": "运行流水线但不写出结果", "descriptions": { "zh-CN": "运行流水线但不写出结果", "en-US": "Run the pipeline without emitting its result" } },
+    { "name": "-strip-debug", "aliases": ["--strip-debug"],"description": "运行流水线前先移除调试信息", "descriptions": { "zh-CN": "运行流水线前先移除调试信息", "en-US": "Remove debug information before running the pipeline" } },
+    { "name": "-strip-named-metadata", "aliases": ["--strip-named-metadata"],"description": "移除模块级命名元数据", "descriptions": { "zh-CN": "移除模块级命名元数据", "en-US": "Remove named metadata at module scope" } },
+    { "name": "-load-pass-plugin", "aliases": ["--load-pass-plugin"],"value": "path", "description": "加载新版优化管理器的插件", "descriptions": { "zh-CN": "加载新版优化管理器的插件", "en-US": "Load a plugin for the new pass manager" } },
+    { "name": "-load", "aliases": ["--load"],"value": "path", "description": "加载共享库以注册额外选项或优化阶段", "descriptions": { "zh-CN": "加载共享库以注册额外选项或优化阶段", "en-US": "Load a shared library that registers additional options or passes" } },
+    { "name": "-module-summary", "aliases": ["--module-summary"],"description": "写出供 ThinLTO 使用的模块摘要索引", "descriptions": { "zh-CN": "写出供 ThinLTO 使用的模块摘要索引", "en-US": "Write a module summary index for ThinLTO" } },
+    { "name": "-module-hash", "aliases": ["--module-hash"],"description": "在位码中写入模块哈希", "descriptions": { "zh-CN": "在位码中写入模块哈希", "en-US": "Include a module hash in the bitcode" } },
+    { "name": "-thin-link-bitcode-file", "aliases": ["--thin-link-bitcode-file"],"value": "path", "description": "指定仅供 ThinLTO 索引链接使用的精简位码文件", "descriptions": { "zh-CN": "指定仅供 ThinLTO 索引链接使用的精简位码文件", "en-US": "Write minimized bitcode for the ThinLTO indexing link" } },
+    { "name": "-pass-remarks-output", "aliases": ["--pass-remarks-output"],"value": "path", "description": "保存优化诊断记录", "descriptions": { "zh-CN": "保存优化诊断记录", "en-US": "Save optimization remarks to a file" } },
+    { "name": "-pass-remarks-filter", "aliases": ["--pass-remarks-filter"],"value": "text", "description": "按正则表达式筛选产生诊断记录的优化阶段", "descriptions": { "zh-CN": "按正则表达式筛选产生诊断记录的优化阶段", "en-US": "Filter optimization remarks by pass name regex" } },
+    { "name": "-time-trace", "aliases": ["--time-trace"],"description": "记录优化过程的时间跟踪", "descriptions": { "zh-CN": "记录优化过程的时间跟踪", "en-US": "Record a time trace for optimization" } },
+    { "name": "-time-trace-file", "aliases": ["--time-trace-file"],"value": "path", "description": "指定时间跟踪文件的保存位置", "descriptions": { "zh-CN": "指定时间跟踪文件的保存位置", "en-US": "Choose the time trace output file" } },
+    { "name": "-data-layout", "aliases": ["--data-layout"],"value": "text", "description": "覆盖模块的数据布局字符串", "descriptions": { "zh-CN": "覆盖模块的数据布局字符串", "en-US": "Override the module data layout string" } },
+    { "name": "--save-stats=", "aliases": ["-save-stats="],"choices": ["cwd", "obj"],"description": "将统计数据保存到当前目录或输出文件所在目录", "descriptions": { "zh-CN": "将统计数据保存到当前目录或输出文件所在目录", "en-US": "Save statistics in the current or output directory" } },
+    { "name": "-O0", "description": "使用无优化流水线", "descriptions": { "zh-CN": "使用无优化流水线", "en-US": "Run the unoptimized pipeline" } },
+    { "name": "-O1", "description": "使用基本优化流水线", "descriptions": { "zh-CN": "使用基本优化流水线", "en-US": "Run the basic optimization pipeline" } },
+    { "name": "-O2", "description": "使用常规优化流水线", "descriptions": { "zh-CN": "使用常规优化流水线", "en-US": "Run the standard optimization pipeline" } },
+    { "name": "-O3", "description": "使用更激进的优化流水线", "descriptions": { "zh-CN": "使用更激进的优化流水线", "en-US": "Run the aggressive optimization pipeline" } },
+    { "name": "-Os", "description": "优化时兼顾代码大小", "descriptions": { "zh-CN": "优化时兼顾代码大小", "en-US": "Run the size-conscious optimization pipeline" } },
+    { "name": "-Oz", "description": "优先减小代码大小", "descriptions": { "zh-CN": "优先减小代码大小", "en-US": "Run the minimum-size optimization pipeline" } },
+    { "name": "-march", "aliases": ["--march"],"value": "text", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Select the target architecture" } },
+    { "name": "-mtriple", "aliases": ["--mtriple"],"value": "text", "description": "覆盖模块的目标三元组", "descriptions": { "zh-CN": "覆盖模块的目标三元组", "en-US": "Override the module target triple" } },
+    { "name": "-mcpu", "aliases": ["--mcpu"],"value": "text", "description": "指定目标处理器", "descriptions": { "zh-CN": "指定目标处理器", "en-US": "Select the target processor" } },
+    { "name": "-mattr", "aliases": ["--mattr"],"value": "text", "description": "启用或禁用指定的目标处理器特性", "descriptions": { "zh-CN": "启用或禁用指定的目标处理器特性", "en-US": "Enable or disable target CPU features" } },
+    { "name": "-mtune", "aliases": ["--mtune"],"value": "text", "description": "按指定的微架构调整优化", "descriptions": { "zh-CN": "按指定的微架构调整优化", "en-US": "Tune optimization for the given microarchitecture" } },
+    { "name": "-stats", "aliases": ["--stats"],"description": "显示各编译阶段收集的统计数据", "descriptions": { "zh-CN": "显示各编译阶段收集的统计数据", "en-US": "Print statistics collected by passes" } },
+    { "name": "-time-passes", "aliases": ["--time-passes"],"description": "统计各编译阶段的耗时", "descriptions": { "zh-CN": "统计各编译阶段的耗时", "en-US": "Report the time spent in each pass" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-f", "description": "允许向终端写入二进制位码", "descriptions": { "zh-CN": "允许向终端写入二进制位码", "en-US": "Allow binary bitcode output to a terminal" } },
+    { "name": "-S", "description": "输出可读的 LLVM IR 文本", "descriptions": { "zh-CN": "输出可读的 LLVM IR 文本", "en-US": "Write textual LLVM IR" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "clang-repl",
+  "description": "交互式编译并运行 C++ 代码",
+  "descriptions": {
+    "zh-CN": "交互式编译并运行 C++ 代码",
+    "en-US": "Compile and run C++ code interactively"
+  },
+  "positionals": [
+    { "value": "text", "repeatable": true,"description": "要执行的代码或 REPL 指令", "descriptions": { "zh-CN": "要执行的代码或 REPL 指令", "en-US": "Source code or REPL commands to execute" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--Xcc=", "value": "text", "description": "向 Clang 驱动传递参数", "descriptions": { "zh-CN": "向 Clang 驱动传递参数", "en-US": "Pass an argument to the Clang driver" } }
+  ]
+}

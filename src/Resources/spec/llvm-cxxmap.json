@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "llvm-cxxmap",
+  "description": "映射不同构建之间的 C++ 修饰名",
+  "descriptions": {
+    "zh-CN": "映射不同构建之间的 C++ 修饰名",
+    "en-US": "Map mangled C++ names across builds"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "原始符号名列表", "descriptions": { "zh-CN": "原始符号名列表", "en-US": "Original symbol list" } },
+    { "value": "path", "description": "目标符号名列表", "descriptions": { "zh-CN": "目标符号名列表", "en-US": "New symbol list" } }
+  ],
+  "options": [
+    { "name": "-remapping-file=", "aliases": ["-r="],"value": "path", "description": "读取名称重映射规则", "descriptions": { "zh-CN": "读取名称重映射规则", "en-US": "Read name remapping rules from a file" } },
+    { "name": "-output=", "aliases": ["-o="],"value": "path", "description": "指定映射表的输出文件", "descriptions": { "zh-CN": "指定映射表的输出文件", "en-US": "Choose the output mapping file" } },
+    { "name": "-Wambiguous", "description": "对映射不明确的名称发出警告", "descriptions": { "zh-CN": "对映射不明确的名称发出警告", "en-US": "Warn about ambiguous name mappings" } },
+    { "name": "-Wincomplete", "description": "对缺少映射的名称发出警告", "descriptions": { "zh-CN": "对缺少映射的名称发出警告", "en-US": "Warn about missing name mappings" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

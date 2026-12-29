@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "llvm-bcanalyzer",
+  "description": "查看 LLVM 位码的二进制结构和统计数据",
+  "descriptions": {
+    "zh-CN": "查看 LLVM 位码的二进制结构和统计数据",
+    "en-US": "Inspect LLVM bitcode encoding and statistics"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入 LLVM 位码文件", "descriptions": { "zh-CN": "输入 LLVM 位码文件", "en-US": "Input LLVM bitcode file" } }
+  ],
+  "options": [
+    { "name": "--dump", "aliases": ["-dump"],"description": "以文本显示位码的底层块和记录", "descriptions": { "zh-CN": "以文本显示位码的底层块和记录", "en-US": "Dump low-level bitcode blocks and records" } },
+    { "name": "--dump-blockinfo", "aliases": ["-dump-blockinfo"],"description": "转储时附上 BLOCKINFO 块的详细信息", "descriptions": { "zh-CN": "转储时附上 BLOCKINFO 块的详细信息", "en-US": "Include BLOCKINFO details in the low-level dump" } },
+    { "name": "--disable-histogram", "aliases": ["-disable-histogram"],"description": "跳过各记录编码的频次统计", "descriptions": { "zh-CN": "跳过各记录编码的频次统计", "en-US": "Omit the frequency histogram for record codes" } },
+    { "name": "--non-symbolic", "aliases": ["-non-symbolic"],"description": "在转储中用数字表示记录与块的编号", "descriptions": { "zh-CN": "在转储中用数字表示记录与块的编号", "en-US": "Use numeric IDs for blocks and records in the dump" } },
+    { "name": "--block-info", "aliases": ["-block-info"],"value": "path", "description": "读取另一个位码文件的块信息", "descriptions": { "zh-CN": "读取另一个位码文件的块信息", "en-US": "Read block information from another bitcode file" } },
+    { "name": "--show-binary-blobs", "aliases": ["-show-binary-blobs"],"description": "用十六进制转义显示二进制数据块", "descriptions": { "zh-CN": "用十六进制转义显示二进制数据块", "en-US": "Print binary blobs as hexadecimal escapes" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

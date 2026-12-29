@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "llvm-libtool-darwin",
+  "description": "生成 Darwin 静态库",
+  "descriptions": {
+    "zh-CN": "生成 Darwin 静态库",
+    "en-US": "Build static libraries for Darwin"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "-arch_only", "choices": ["arm64", "arm64e", "x86_64", "x86_64h", "i386", "armv7"],"description": "仅处理指定架构", "descriptions": { "zh-CN": "仅处理指定架构", "en-US": "Restrict processing to an architecture" } },
+    { "name": "-D", "description": "生成可复现的归档", "descriptions": { "zh-CN": "生成可复现的归档", "en-US": "Write a deterministic archive" } },
+    { "name": "-filelist", "value": "path", "description": "从清单读取要归档的文件", "descriptions": { "zh-CN": "从清单读取要归档的文件", "en-US": "Read archive members from a file list" } },
+    { "name": "-L", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" } },
+    { "name": "-l", "value": "text", "description": "按名称查找库", "descriptions": { "zh-CN": "按名称查找库", "en-US": "Find a library by name" } },
+    { "name": "-no_warning_for_no_symbols", "description": "忽略缺少符号的警告", "descriptions": { "zh-CN": "忽略缺少符号的警告", "en-US": "Suppress warnings about objects without symbols" } },
+    { "name": "-warnings_as_errors", "description": "将警告视为错误", "descriptions": { "zh-CN": "将警告视为错误", "en-US": "Treat warnings as errors" } },
+    { "name": "-static", "description": "创建静态库", "descriptions": { "zh-CN": "创建静态库", "en-US": "Create a static library" } },
+    { "name": "-version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-help", "aliases": ["-h"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show usage" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } }
+  ]
+}

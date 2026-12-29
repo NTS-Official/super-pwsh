@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "windres",
+  "description": "编译和转换 Windows 资源文件",
+  "descriptions": {"zh-CN":"编译和转换 Windows 资源文件","en-US":"Compile and convert Windows resource files"},
+  "aliases": ["x86_64-w64-mingw32-windres","i686-w64-mingw32-windres"],
+  "positionals": [
+    { "description": "资源输入文件", "descriptions": {"zh-CN": "资源输入文件", "en-US": "Resource input file"},"value": "path" },
+    { "description": "转换后的资源输出", "descriptions": {"zh-CN": "转换后的资源输出", "en-US": "Converted resource output"},"value": "path" }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--input", "aliases": ["-i"],"description": "指定 Windows 资源输入文件", "descriptions": {"zh-CN": "指定 Windows 资源输入文件", "en-US": "Set the Windows resource input file"},"value": "path", "joined": true },
+    { "name": "--output", "aliases": ["-o"],"description": "指定转换结果的输出文件", "descriptions": {"zh-CN": "指定转换结果的输出文件", "en-US": "Set the resource output file"},"value": "path", "joined": true },
+    { "name": "--input-format", "aliases": ["-J"],"description": "选择资源输入格式", "descriptions": {"zh-CN": "选择资源输入格式", "en-US": "Select the resource input format"},"choices": ["rc", "res", "coff"] },
+    { "name": "--output-format", "aliases": ["-O"],"description": "选择资源输出格式", "descriptions": {"zh-CN": "选择资源输出格式", "en-US": "Select the resource output format"},"choices": ["rc", "res", "coff"] },
+    { "name": "--target", "aliases": ["-F"],"description": "选择 COFF 的 BFD 目标格式", "descriptions": {"zh-CN": "选择 COFF 的 BFD 目标格式", "en-US": "Select the COFF BFD target format"},"choices": ["pe-i386", "pe-x86-64", "pei-i386", "pei-x86-64"] },
+    { "name": "--include-dir", "aliases": ["-I"],"description": "添加头文件和资源文件搜索目录", "descriptions": {"zh-CN": "添加头文件和资源文件搜索目录", "en-US": "Add a directory for headers and resource files"},"value": "path", "joined": true },
+    { "name": "--define", "aliases": ["-D"],"description": "向预处理器传入宏定义", "descriptions": {"zh-CN": "向预处理器传入宏定义", "en-US": "Pass a macro definition to the preprocessor"},"value": "text", "joined": true },
+    { "name": "--undefine", "aliases": ["-U"],"description": "取消预处理器中的宏定义", "descriptions": {"zh-CN": "取消预处理器中的宏定义", "en-US": "Undefine a preprocessor macro"},"value": "text", "joined": true },
+    { "name": "--preprocessor", "description": "指定要运行的预处理器", "descriptions": {"zh-CN": "指定要运行的预处理器", "en-US": "Select the preprocessor executable"},"value": "path" },
+    { "name": "--preprocessor-arg", "description": "向预处理器传入额外参数", "descriptions": {"zh-CN": "向预处理器传入额外参数", "en-US": "Pass an extra argument to the preprocessor"},"value": "text" },
+    { "name": "--codepage", "aliases": ["-c"],"description": "指定读取资源脚本所用的默认代码页", "descriptions": {"zh-CN": "指定读取资源脚本所用的默认代码页", "en-US": "Set the default code page for resource scripts"},"value": "text" },
+    { "name": "--language", "aliases": ["-l"],"description": "指定默认的十六进制 Windows 语言标识", "descriptions": {"zh-CN": "指定默认的十六进制 Windows 语言标识", "en-US": "Set the default hexadecimal Windows language identifier"},"value": "text" },
+    { "name": "--use-temp-file", "description": "将预处理结果写入临时文件", "descriptions": {"zh-CN": "将预处理结果写入临时文件", "en-US": "Use a temporary file for preprocessor output"} },
+    { "name": "--no-use-temp-file", "description": "通过管道读取预处理结果", "descriptions": {"zh-CN": "通过管道读取预处理结果", "en-US": "Read preprocessor output through a pipe"} },
+    { "name": "--verbose", "aliases": ["-v"],"description": "显示资源转换和预处理信息", "descriptions": {"zh-CN": "显示资源转换和预处理信息", "en-US": "Show resource conversion and preprocessing details"} }
+  ]
+}

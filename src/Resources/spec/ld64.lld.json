@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "ld64.lld",
+  "description": "链接适用于 Apple 平台的 Mach-O 文件",
+  "descriptions": {
+    "zh-CN": "链接适用于 Apple 平台的 Mach-O 文件",
+    "en-US": "Link Mach-O files for Apple platforms"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要链接的目标文件和库", "descriptions": { "zh-CN": "要链接的目标文件和库", "en-US": "Object files and libraries to link" } }
+  ],
+  "options": [
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-help", "description": "显示链接器帮助", "descriptions": { "zh-CN": "显示链接器帮助", "en-US": "Show linker help" } },
+    { "name": "-v", "description": "显示链接器版本", "descriptions": { "zh-CN": "显示链接器版本", "en-US": "Show the linker version" } },
+    { "name": "-arch", "choices": ["arm64", "arm64e", "x86_64", "x86_64h"],"description": "选择 CPU 架构", "descriptions": { "zh-CN": "选择 CPU 架构", "en-US": "Select the CPU architecture" } },
+    { "name": "-platform_version", "choices": ["macos", "ios", "ios-simulator", "tvos", "tvos-simulator", "watchos", "watchos-simulator", "mac-catalyst", "xros", "xros-simulator"],"description": "指定平台及最低系统版本和 SDK 版本", "descriptions": { "zh-CN": "指定平台及最低系统版本和 SDK 版本", "en-US": "Set the platform, then supply minimum OS and SDK versions" } },
+    { "name": "-dylib", "description": "生成动态库", "descriptions": { "zh-CN": "生成动态库", "en-US": "Create a dynamic library" } },
+    { "name": "-bundle", "description": "生成可加载的 Mach-O 包", "descriptions": { "zh-CN": "生成可加载的 Mach-O 包", "en-US": "Create a loadable Mach-O bundle" } },
+    { "name": "-execute", "description": "生成可执行文件", "descriptions": { "zh-CN": "生成可执行文件", "en-US": "Create an executable" } },
+    { "name": "-e", "value": "text", "description": "指定程序入口符号", "descriptions": { "zh-CN": "指定程序入口符号", "en-US": "Set the entry point symbol" } },
+    { "name": "-L", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" } },
+    { "name": "-l", "value": "text", "description": "按名称链接库", "descriptions": { "zh-CN": "按名称链接库", "en-US": "Link a library by name" } },
+    { "name": "-F", "value": "path", "description": "添加框架搜索目录", "descriptions": { "zh-CN": "添加框架搜索目录", "en-US": "Add a framework search directory" } },
+    { "name": "-framework", "value": "text", "description": "按名称链接 Apple 框架", "descriptions": { "zh-CN": "按名称链接 Apple 框架", "en-US": "Link an Apple framework by name" } },
+    { "name": "-weak_framework", "value": "text", "description": "对框架使用弱链接", "descriptions": { "zh-CN": "对框架使用弱链接", "en-US": "Weakly link an Apple framework" } },
+    { "name": "-syslibroot", "value": "path", "description": "指定系统库的根目录", "descriptions": { "zh-CN": "指定系统库的根目录", "en-US": "Set a root directory for system libraries" } },
+    { "name": "-filelist", "value": "path", "description": "从清单文件读取输入文件路径", "descriptions": { "zh-CN": "从清单文件读取输入文件路径", "en-US": "Read input paths from a file list" } },
+    { "name": "-force_load", "value": "path", "description": "链接指定静态库中的全部成员", "descriptions": { "zh-CN": "链接指定静态库中的全部成员", "en-US": "Link all members from the specified archive" } },
+    { "name": "-all_load", "description": "链接每个静态库的全部成员", "descriptions": { "zh-CN": "链接每个静态库的全部成员", "en-US": "Link all members of all static archives" } },
+    { "name": "-ObjC", "description": "从静态库加载实现 Objective-C 类或类别的成员", "descriptions": { "zh-CN": "从静态库加载实现 Objective-C 类或类别的成员", "en-US": "Load archives containing Objective-C classes or categories" } },
+    { "name": "-dead_strip", "description": "移除不可达的代码和数据", "descriptions": { "zh-CN": "移除不可达的代码和数据", "en-US": "Remove dead code and data" } },
+    { "name": "-install_name", "value": "path", "description": "设置动态库的安装名称", "descriptions": { "zh-CN": "设置动态库的安装名称", "en-US": "Set the install name of a dynamic library" } },
+    { "name": "-rpath", "value": "path", "description": "添加运行时库搜索路径", "descriptions": { "zh-CN": "添加运行时库搜索路径", "en-US": "Add a runtime library search path" } },
+    { "name": "-map", "value": "path", "description": "将链接映射写到文件", "descriptions": { "zh-CN": "将链接映射写到文件", "en-US": "Write a link map to a file" } },
+    { "name": "-exported_symbols_list", "value": "path", "description": "从文件读取应导出的符号列表", "descriptions": { "zh-CN": "从文件读取应导出的符号列表", "en-US": "Read the list of exported symbols from a file" } },
+    { "name": "-undefined", "choices": ["error", "warning", "suppress", "dynamic_lookup"],"description": "指定未定义符号的处理方式", "descriptions": { "zh-CN": "指定未定义符号的处理方式", "en-US": "Set how undefined symbols are handled" } },
+    { "name": "-S", "description": "忽略调试信息", "descriptions": { "zh-CN": "忽略调试信息", "en-US": "Strip debug information" } }
+  ]
+}

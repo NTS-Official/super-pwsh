@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "sptdump",
+  "description": "查看采样分析跟踪中的事件和字符串",
+  "descriptions": {
+    "zh-CN": "查看采样分析跟踪中的事件和字符串",
+    "en-US": "Inspect events and strings in a sample profile trace"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入 SPT 文件", "descriptions": {"zh-CN": "输入 SPT 文件", "en-US": "Input SPT file"}}
+  ],
+  "options": [
+    {"name": "/help", "description": "显示跟踪转储帮助", "descriptions": {"zh-CN": "显示跟踪转储帮助", "en-US": "Show sample profile trace dump help"}},
+    {"name": "/all", "description": "显示跟踪文件的所有内容", "descriptions": {"zh-CN": "显示跟踪文件的所有内容", "en-US": "Show all trace information"}},
+    {"name": "/header", "description": "显示跟踪文件标头", "descriptions": {"zh-CN": "显示跟踪文件标头", "en-US": "Show the trace header"}},
+    {"name": "/progid", "description": "显示程序 ID", "descriptions": {"zh-CN": "显示程序 ID", "en-US": "Show program IDs"}},
+    {"name": "/strtab", "description": "显示字符串表", "descriptions": {"zh-CN": "显示字符串表", "en-US": "Show the string table"}},
+    {"name": "/event", "description": "显示采样事件", "descriptions": {"zh-CN": "显示采样事件", "en-US": "Show sampled events"}}
+  ]
+}

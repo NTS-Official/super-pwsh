@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "nm",
+  "description": "列出目标文件及库的符号",
+  "descriptions": {"zh-CN":"列出目标文件及库的符号","en-US":"List symbols from objects and libraries"},
+  "aliases": ["x86_64-w64-mingw32-nm","i686-w64-mingw32-nm"],
+  "positionals": [
+    { "description": "目标文件、库或可执行文件", "descriptions": {"zh-CN": "目标文件、库或可执行文件", "en-US": "Objects, libraries, or executables"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--demangle", "aliases": ["-C"],"description": "将修饰的符号名称解码为原名", "descriptions": {"zh-CN": "将修饰的符号名称解码为原名", "en-US": "Demangle encoded symbol names"} },
+    { "name": "--debug-syms", "aliases": ["-a"],"description": "列出调试器使用的符号", "descriptions": {"zh-CN": "列出调试器使用的符号", "en-US": "List debugger symbols"} },
+    { "name": "--dynamic", "aliases": ["-D"],"description": "列出动态符号", "descriptions": {"zh-CN": "列出动态符号", "en-US": "List dynamic symbols"} },
+    { "name": "--defined-only", "description": "只列出已定义的符号", "descriptions": {"zh-CN": "只列出已定义的符号", "en-US": "List only defined symbols"} },
+    { "name": "--undefined-only", "aliases": ["-u"],"description": "只列出未定义的符号", "descriptions": {"zh-CN": "只列出未定义的符号", "en-US": "List only undefined symbols"} },
+    { "name": "--extern-only", "aliases": ["-g"],"description": "只显示外部符号", "descriptions": {"zh-CN": "只显示外部符号", "en-US": "List only external symbols"} },
+    { "name": "--print-file-name", "aliases": ["-A", "-o"],"description": "在符号前显示文件或档案成员名称", "descriptions": {"zh-CN": "在符号前显示文件或档案成员名称", "en-US": "Prefix symbols with the file or archive member name"} },
+    { "name": "--print-size", "aliases": ["-S"],"description": "输出符号大小", "descriptions": {"zh-CN": "输出符号大小", "en-US": "Print symbol sizes"} },
+    { "name": "--numeric-sort", "aliases": ["-n", "-v"],"description": "按地址排序", "descriptions": {"zh-CN": "按地址排序", "en-US": "Sort symbols by address"} },
+    { "name": "--size-sort", "description": "按符号大小排序", "descriptions": {"zh-CN": "按符号大小排序", "en-US": "Sort symbols by size"} },
+    { "name": "--no-sort", "aliases": ["-p"],"description": "保留符号原顺序", "descriptions": {"zh-CN": "保留符号原顺序", "en-US": "Preserve symbol order"} },
+    { "name": "--reverse-sort", "aliases": ["-r"],"description": "反转排序", "descriptions": {"zh-CN": "反转排序", "en-US": "Reverse the sort order"} },
+    { "name": "--format", "aliases": ["-f"],"description": "选择输出格式", "descriptions": {"zh-CN": "选择输出格式", "en-US": "Select the output format"},"choices": ["bsd", "sysv", "posix", "just-symbols"] },
+    { "name": "--radix", "aliases": ["-t"],"description": "设置数值进制", "descriptions": {"zh-CN": "设置数值进制", "en-US": "Set the numeric radix"},"choices": ["d", "o", "x"] },
+    { "name": "--line-numbers", "aliases": ["-l"],"description": "显示符号对应的源文件行号", "descriptions": {"zh-CN": "显示符号对应的源文件行号", "en-US": "Print the source line for each symbol"} },
+    { "name": "--target", "description": "指定输入文件的 BFD 格式", "descriptions": {"zh-CN": "指定输入文件的 BFD 格式", "en-US": "Set the input BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--plugin", "description": "加载处理特殊目标文件格式的插件", "descriptions": {"zh-CN": "加载处理特殊目标文件格式的插件", "en-US": "Load a plugin for special object formats"},"value": "path" }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "name": "apksigner",
+  "options": [
+    {
+      "name": "--help",
+      "description": "查看 APK 签名工具的用法",
+      "descriptions": {
+        "zh-CN": "查看 APK 签名工具的用法",
+        "en-US": "Show APK signing tool usage"
+      }
+    }
+  ],
+  "description": "签名和验证 Android APK",
+  "descriptions": {
+    "zh-CN": "签名和验证 Android APK",
+    "en-US": "Sign and verify Android APKs"
+  },
+  "subcommands": [
+    {
+      "name": "sign",
+      "description": "为 APK 生成签名",
+      "descriptions": {
+        "zh-CN": "为 APK 生成签名",
+        "en-US": "Sign an APK"
+      },
+      "options": [
+        {
+          "name": "--ks",
+          "description": "指定包含签名密钥的密钥库",
+          "descriptions": {
+            "zh-CN": "指定包含签名密钥的密钥库",
+            "en-US": "Set the keystore containing the signing key"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--key",
+          "description": "指定签名私钥文件",
+          "descriptions": {
+            "zh-CN": "指定签名私钥文件",
+            "en-US": "Set the signing private key file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--cert",
+          "description": "指定与私钥对应的证书文件",
+          "descriptions": {
+            "zh-CN": "指定与私钥对应的证书文件",
+            "en-US": "Set the certificate file for the private key"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--out",
+          "description": "指定签名后的 APK 输出路径",
+          "descriptions": {
+            "zh-CN": "指定签名后的 APK 输出路径",
+            "en-US": "Set the output path for the signed APK"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--in",
+          "description": "指定待签名的 APK 路径",
+          "descriptions": {
+            "zh-CN": "指定待签名的 APK 路径",
+            "en-US": "Set the input APK to sign"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--lineage",
+          "description": "指定签名密钥轮换记录",
+          "descriptions": {
+            "zh-CN": "指定签名密钥轮换记录",
+            "en-US": "Supply the signing key rotation lineage"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--ks-key-alias",
+          "description": "选择密钥库中的私钥条目",
+          "descriptions": {
+            "zh-CN": "选择密钥库中的私钥条目",
+            "en-US": "Select the private key entry in the keystore"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--ks-pass",
+          "description": "指定密钥库密码来源",
+          "descriptions": {
+            "zh-CN": "指定密钥库密码来源",
+            "en-US": "Set the keystore password source"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--key-pass",
+          "description": "指定私钥密码来源",
+          "descriptions": {
+            "zh-CN": "指定私钥密码来源",
+            "en-US": "Set the private key password source"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--min-sdk-version",
+          "description": "设置需要支持的最低 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置需要支持的最低 Android API 级别",
+            "en-US": "Set the earliest Android API level to support"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--max-sdk-version",
+          "description": "设置需要支持的最高 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置需要支持的最高 Android API 级别",
+            "en-US": "Set the latest Android API level to support"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--v1-signing-enabled",
+          "description": "启用或关闭 v1 JAR 签名",
+          "descriptions": {
+            "zh-CN": "启用或关闭 v1 JAR 签名",
+            "en-US": "Enable or disable v1 JAR signing"
+          },
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--v2-signing-enabled",
+          "description": "启用或关闭 APK v2 签名",
+          "descriptions": {
+            "zh-CN": "启用或关闭 APK v2 签名",
+            "en-US": "Enable or disable APK Signature Scheme v2"
+          },
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--v3-signing-enabled",
+          "description": "启用或关闭支持密钥轮换的 v3 签名",
+          "descriptions": {
+            "zh-CN": "启用或关闭支持密钥轮换的 v3 签名",
+            "en-US": "Enable or disable v3 signing with key rotation support"
+          },
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--v4-signing-enabled",
+          "description": "启用或关闭用于增量安装的 v4 签名",
+          "descriptions": {
+            "zh-CN": "启用或关闭用于增量安装的 v4 签名",
+            "en-US": "Enable or disable v4 signing for incremental installation"
+          },
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--verbose",
+          "description": "显示签名处理详情",
+          "descriptions": {
+            "zh-CN": "显示签名处理详情",
+            "en-US": "Show detailed signing output"
+          }
+        },
+        {
+          "name": "--next-signer",
+          "description": "开始指定下一位签名者",
+          "descriptions": {
+            "zh-CN": "开始指定下一位签名者",
+            "en-US": "Start configuring another signer"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要签名的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要签名的 APK 文件",
+            "en-US": "APK file to sign"
+          }
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "description": "验证 APK 的签名",
+      "descriptions": {
+        "zh-CN": "验证 APK 的签名",
+        "en-US": "Verify an APK's signatures"
+      },
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "显示签名验证详情",
+          "descriptions": {
+            "zh-CN": "显示签名验证详情",
+            "en-US": "Show detailed signature verification output"
+          }
+        },
+        {
+          "name": "--print-certs",
+          "description": "显示签名证书信息",
+          "descriptions": {
+            "zh-CN": "显示签名证书信息",
+            "en-US": "Print signing certificate details"
+          }
+        },
+        {
+          "name": "-Werr",
+          "description": "将验证警告视为错误",
+          "descriptions": {
+            "zh-CN": "将验证警告视为错误",
+            "en-US": "Treat verification warnings as errors"
+          }
+        },
+        {
+          "name": "--min-sdk-version",
+          "description": "设置需要支持的最低 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置需要支持的最低 Android API 级别",
+            "en-US": "Set the earliest Android API level to support"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--max-sdk-version",
+          "description": "设置需要支持的最高 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置需要支持的最高 Android API 级别",
+            "en-US": "Set the latest Android API level to support"
+          },
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要验证的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要验证的 APK 文件",
+            "en-US": "APK file to verify"
+          }
+        }
+      ]
+    },
+    {
+      "name": "rotate",
+      "description": "为旧密钥和新密钥生成签名轮换记录",
+      "descriptions": {
+        "zh-CN": "为旧密钥和新密钥生成签名轮换记录",
+        "en-US": "Record a rotation from an old signing key to a new one"
+      },
+      "options": [
+        {
+          "name": "--out",
+          "description": "写出更新后的签名密钥轮换记录",
+          "descriptions": {
+            "zh-CN": "写出更新后的签名密钥轮换记录",
+            "en-US": "Write the updated signing key lineage"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--in",
+          "description": "读取现有签名密钥轮换记录",
+          "descriptions": {
+            "zh-CN": "读取现有签名密钥轮换记录",
+            "en-US": "Read an existing signing key lineage"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--old-signer",
+          "description": "开始指定原签名密钥及证书",
+          "descriptions": {
+            "zh-CN": "开始指定原签名密钥及证书",
+            "en-US": "Start configuring the existing signer"
+          }
+        },
+        {
+          "name": "--new-signer",
+          "description": "开始指定新签名密钥及证书",
+          "descriptions": {
+            "zh-CN": "开始指定新签名密钥及证书",
+            "en-US": "Start configuring the replacement signer"
+          }
+        },
+        {
+          "name": "--verbose",
+          "description": "显示签名轮换详情",
+          "descriptions": {
+            "zh-CN": "显示签名轮换详情",
+            "en-US": "Show detailed signing key rotation output"
+          }
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "显示 apksigner 版本",
+      "descriptions": {
+        "zh-CN": "显示 apksigner 版本",
+        "en-US": "Show the apksigner version"
+      }
+    },
+    {
+      "name": "help",
+      "description": "查看子命令及其选项",
+      "descriptions": {
+        "zh-CN": "查看子命令及其选项",
+        "en-US": "Show subcommand usage and options"
+      }
+    }
+  ],
+  "aliases": [
+    "apksigner.bat",
+    "apksigner.cmd"
+  ]
+}

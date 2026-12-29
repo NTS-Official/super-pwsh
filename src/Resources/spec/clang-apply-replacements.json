@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "clang-apply-replacements",
+  "description": "将 YAML 中记录的 Clang 替换内容应用到源文件",
+  "descriptions": {
+    "zh-CN": "将 YAML 中记录的 Clang 替换内容应用到源文件",
+    "en-US": "Apply Clang replacements from YAML files to source files"
+  },
+  "positionals": [
+    { "value": "path", "description": "查找替换描述文件的根目录", "descriptions": { "zh-CN": "查找替换描述文件的根目录", "en-US": "Root directory to search for replacement descriptions" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--style=", "aliases": ["-style="],"choices": ["file", "LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit"],"description": "选择代码格式风格", "descriptions": { "zh-CN": "选择代码格式风格", "en-US": "Select a formatting style" } },
+    { "name": "--format", "description": "格式化应用替换后发生变化的代码", "descriptions": { "zh-CN": "格式化应用替换后发生变化的代码", "en-US": "Format code changed by the replacements" } },
+    { "name": "--style-config=", "value": "path", "description": "指定含 .clang-format 文件的目录", "descriptions": { "zh-CN": "指定含 .clang-format 文件的目录", "en-US": "Set the directory containing .clang-format" } },
+    { "name": "--ignore-insert-conflict", "description": "遇到插入冲突时继续处理", "descriptions": { "zh-CN": "遇到插入冲突时继续处理", "en-US": "Continue applying replacements after insertion conflicts" } },
+    { "name": "--remove-change-desc-files", "description": "处理后删除描述替换的文件", "descriptions": { "zh-CN": "处理后删除描述替换的文件", "en-US": "Remove the change description files after processing" } }
+  ]
+}

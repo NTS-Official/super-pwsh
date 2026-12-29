@@ -12,7 +12,14 @@ if (-not ($ChildRun -or $ConsoleChild -or $ResizeDrag)) {
     return
 }
 
-Import-Module (Join-Path $repoRoot 'bin/Release/SuperPwsh/SuperPwsh.psd1')
+# Replays below assert English labels. Keep them independent of the host's UI culture.
+[Globalization.CultureInfo]::CurrentUICulture = 'en-US'
+$global:SuperPwshConfigPath = Join-Path $repoRoot ".tmp/editor-$([guid]::NewGuid()).yml"
+$null = [IO.Directory]::CreateDirectory((Split-Path -Parent $global:SuperPwshConfigPath))
+try {
+    [IO.File]::WriteAllText($global:SuperPwshConfigPath, '{}')
+    Import-Module (Join-Path $repoRoot 'bin/Release/SuperPwsh/SuperPwsh.psd1')
+} finally { [IO.File]::Delete($global:SuperPwshConfigPath) }
 Set-SuperPwshOption @{ AutoLoadNativeCompleters = $true }
 $testDll = Join-Path $PSScriptRoot 'bin/Release/net10.0/SuperPwsh.Tests.dll'
 # Host loads the implementation from bytes; resolve the friend/test assembly in that same context.
@@ -163,6 +170,8 @@ if ($ConsoleChild) {
 [SuperPwsh.Tests.Phase1B]::Replay() | ForEach-Object { "PASS $_" }
 [SuperPwsh.Tests.Phase2]::Replay() | ForEach-Object { "PASS $_" }
 [SuperPwsh.Tests.Phase3]::Replay() | ForEach-Object { "PASS $_" }
+[SuperPwsh.Tests.LanguageFeatures]::Verify()
+'PASS language capabilities, UTF-16 decorations, signature help and cancellation'
 [SuperPwsh.Tests.ActionMenuTests]::Replay() | ForEach-Object { "PASS $_" }
 [SuperPwsh.Tests.StaticRules]::Replay((Join-Path $PSScriptRoot 'SpecExamples.json')) | ForEach-Object { "PASS $_" }
 

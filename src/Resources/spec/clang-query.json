@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "clang-query",
+  "description": "用 AST 匹配器查询 Clang 解析的源文件",
+  "descriptions": {
+    "zh-CN": "用 AST 匹配器查询 Clang 解析的源文件",
+    "en-US": "Query Clang source trees with AST matchers"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "-c", "value": "text", "description": "执行指定的查询命令", "descriptions": { "zh-CN": "执行指定的查询命令", "en-US": "Run the specified query command" } },
+    { "name": "-f", "value": "path", "description": "从文件读取并执行查询命令", "descriptions": { "zh-CN": "从文件读取并执行查询命令", "en-US": "Read and run queries from a file" } },
+    { "name": "--preload=", "value": "path", "description": "执行文件中的命令后进入交互模式", "descriptions": { "zh-CN": "执行文件中的命令后进入交互模式", "en-US": "Run queries from a file before entering interactive mode" } },
+    { "name": "--use-color", "description": "为语法树详细输出使用颜色", "descriptions": { "zh-CN": "为语法树详细输出使用颜色", "en-US": "Color detailed AST output" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

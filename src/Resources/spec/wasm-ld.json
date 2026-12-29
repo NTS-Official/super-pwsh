@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "name": "wasm-ld",
+  "description": "链接 WebAssembly 目标文件和位码",
+  "descriptions": {
+    "zh-CN": "链接 WebAssembly 目标文件和位码",
+    "en-US": "Link WebAssembly object files and bitcode"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要链接的目标文件和库", "descriptions": { "zh-CN": "要链接的目标文件和库", "en-US": "Object files and libraries to link" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--gc-sections", "description": "移除未使用的节", "descriptions": { "zh-CN": "移除未使用的节", "en-US": "Remove unused sections" } },
+    { "name": "--no-gc-sections", "description": "保留未使用的节", "descriptions": { "zh-CN": "保留未使用的节", "en-US": "Keep unused sections" } },
+    { "name": "--strip-all", "aliases": ["-s"],"description": "移除所有符号和调试信息", "descriptions": { "zh-CN": "移除所有符号和调试信息", "en-US": "Strip symbols and debugging information" } },
+    { "name": "--strip-debug", "aliases": ["-S"],"description": "移除调试符号", "descriptions": { "zh-CN": "移除调试符号", "en-US": "Strip debugging symbols" } },
+    { "name": "--shared", "description": "生成共享对象", "descriptions": { "zh-CN": "生成共享对象", "en-US": "Build a shared object" } },
+    { "name": "--relocatable", "aliases": ["-r"],"description": "生成仍可重定位的目标文件", "descriptions": { "zh-CN": "生成仍可重定位的目标文件", "en-US": "Produce a relocatable object" } },
+    { "name": "--whole-archive", "description": "链接后续静态库中的全部成员", "descriptions": { "zh-CN": "链接后续静态库中的全部成员", "en-US": "Include all members from subsequent archives" } },
+    { "name": "--no-whole-archive", "description": "恢复按引用提取后续静态库成员", "descriptions": { "zh-CN": "恢复按引用提取后续静态库成员", "en-US": "Resume linking archive members on demand" } },
+    { "name": "--Map=", "aliases": ["-Map="],"value": "path", "description": "将链接映射写入指定文件", "descriptions": { "zh-CN": "将链接映射写入指定文件", "en-US": "Write a link map to the specified file" } },
+    { "name": "--reproduce=", "value": "path", "description": "将链接输入和命令打包到归档文件", "descriptions": { "zh-CN": "将链接输入和命令打包到归档文件", "en-US": "Archive the linker inputs and command" } },
+    { "name": "--thinlto-cache-dir=", "value": "path", "description": "指定 ThinLTO 缓存目录", "descriptions": { "zh-CN": "指定 ThinLTO 缓存目录", "en-US": "Set the ThinLTO cache directory" } },
+    { "name": "--thinlto-jobs=", "value": "text", "description": "设置 ThinLTO 的并行任务数", "descriptions": { "zh-CN": "设置 ThinLTO 的并行任务数", "en-US": "Set the number of ThinLTO jobs" } },
+    { "name": "--threads=", "value": "text", "description": "设置链接线程数", "descriptions": { "zh-CN": "设置链接线程数", "en-US": "Set the number of link threads" } },
+    { "name": "-L", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" },"joined": true },
+    { "name": "-l", "value": "text", "description": "按名称链接库", "descriptions": { "zh-CN": "按名称链接库", "en-US": "Link a library by name" },"joined": true },
+    { "name": "--entry", "aliases": ["-e"],"value": "text", "description": "指定模块的入口函数", "descriptions": { "zh-CN": "指定模块的入口函数", "en-US": "Set the module entry function" } },
+    { "name": "--no-entry", "description": "生成无需入口函数的模块", "descriptions": { "zh-CN": "生成无需入口函数的模块", "en-US": "Do not require an entry function" } },
+    { "name": "--export=", "value": "text", "description": "强制导出指定符号", "descriptions": { "zh-CN": "强制导出指定符号", "en-US": "Force a symbol to be exported" } },
+    { "name": "--export-if-defined=", "value": "text", "description": "仅在符号有定义时导出", "descriptions": { "zh-CN": "仅在符号有定义时导出", "en-US": "Export the symbol if defined" } },
+    { "name": "--export-all", "description": "导出所有保留的符号", "descriptions": { "zh-CN": "导出所有保留的符号", "en-US": "Export all retained symbols" } },
+    { "name": "--export-memory", "description": "以默认名称导出线性内存", "descriptions": { "zh-CN": "以默认名称导出线性内存", "en-US": "Export linear memory under the default name" } },
+    { "name": "--export-table", "description": "将函数表导出到宿主环境", "descriptions": { "zh-CN": "将函数表导出到宿主环境", "en-US": "Export the function table to the host" } },
+    { "name": "--import-memory", "description": "从默认的宿主模块导入线性内存", "descriptions": { "zh-CN": "从默认的宿主模块导入线性内存", "en-US": "Import linear memory from the default host module" } },
+    { "name": "--import-table", "description": "从宿主环境导入函数表", "descriptions": { "zh-CN": "从宿主环境导入函数表", "en-US": "Import the function table from the host" } },
+    { "name": "--shared-memory", "description": "使用可共享的线性内存", "descriptions": { "zh-CN": "使用可共享的线性内存", "en-US": "Use shared linear memory" } },
+    { "name": "--initial-memory=", "value": "text", "description": "指定线性内存的初始字节数", "descriptions": { "zh-CN": "指定线性内存的初始字节数", "en-US": "Set the initial size of linear memory in bytes" } },
+    { "name": "--max-memory=", "value": "text", "description": "指定线性内存的最大字节数", "descriptions": { "zh-CN": "指定线性内存的最大字节数", "en-US": "Set the maximum size of linear memory in bytes" } },
+    { "name": "--global-base=", "value": "text", "description": "指定全局数据的起始地址", "descriptions": { "zh-CN": "指定全局数据的起始地址", "en-US": "Set the starting address for global data" } },
+    { "name": "--stack-first", "description": "将栈放在线性内存起始处", "descriptions": { "zh-CN": "将栈放在线性内存起始处", "en-US": "Place the stack at the start of linear memory" } },
+    { "name": "--allow-undefined", "description": "允许未定义符号", "descriptions": { "zh-CN": "允许未定义符号", "en-US": "Allow undefined symbols" } },
+    { "name": "--allow-undefined-file=", "value": "path", "description": "从文件读取允许未定义的符号", "descriptions": { "zh-CN": "从文件读取允许未定义的符号", "en-US": "Read permitted undefined symbols from a file" } },
+    { "name": "--unresolved-symbols=", "choices": ["report-all", "ignore-all", "import-dynamic"],"description": "指定未解析符号的处理方式", "descriptions": { "zh-CN": "指定未解析符号的处理方式", "en-US": "Select how to handle unresolved symbols" } },
+    { "name": "--compress-relocations", "description": "调整指令编码以压缩重定位", "descriptions": { "zh-CN": "调整指令编码以压缩重定位", "en-US": "Compress relocations by shrinking instruction encodings" } },
+    { "name": "--no-check-features", "description": "跳过输入文件间的特性兼容性检查", "descriptions": { "zh-CN": "跳过输入文件间的特性兼容性检查", "en-US": "Skip feature compatibility checks between inputs" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "addr2line",
+  "description": "将二进制文件中的地址转换成源文件行号",
+  "descriptions": {"zh-CN":"将二进制文件中的地址转换成源文件行号","en-US":"Translate binary addresses to source file locations"},
+  "aliases": ["x86_64-w64-mingw32-addr2line","i686-w64-mingw32-addr2line"],
+  "positionals": [
+    { "description": "地址或符号名，可带偏移", "descriptions": {"zh-CN": "地址或符号名，可带偏移", "en-US": "Addresses or symbols with optional offsets"},"value": "text", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--demangle", "aliases": ["-C"],"description": "将修饰的符号名称解码为原名", "descriptions": {"zh-CN": "将修饰的符号名称解码为原名", "en-US": "Demangle encoded symbol names"} },
+    { "name": "--exe", "aliases": ["-e"],"description": "读取指定可执行文件或目标文件中的符号", "descriptions": {"zh-CN": "读取指定可执行文件或目标文件中的符号", "en-US": "Read symbols from an executable or object"},"value": "path" },
+    { "name": "--addresses", "aliases": ["-a"],"description": "在定位结果前显示地址", "descriptions": {"zh-CN": "在定位结果前显示地址", "en-US": "Print addresses before source locations"} },
+    { "name": "--functions", "aliases": ["-f"],"description": "显示地址所在的函数", "descriptions": {"zh-CN": "显示地址所在的函数", "en-US": "Print the function containing each address"} },
+    { "name": "--basenames", "aliases": ["-s"],"description": "只输出源文件名", "descriptions": {"zh-CN": "只输出源文件名", "en-US": "Print source basenames only"} },
+    { "name": "--inlines", "aliases": ["-i"],"description": "显示内联调用链", "descriptions": {"zh-CN": "显示内联调用链", "en-US": "Print inline call chains"} },
+    { "name": "--pretty-print", "aliases": ["-p"],"description": "将每个定位结果显示在一行", "descriptions": {"zh-CN": "将每个定位结果显示在一行", "en-US": "Print each location on a single line"} },
+    { "name": "--section", "aliases": ["-j"],"description": "将地址视为指定段内的偏移", "descriptions": {"zh-CN": "将地址视为指定段内的偏移", "en-US": "Treat addresses as offsets within a section"},"value": "text" },
+    { "name": "--target", "aliases": ["-b"],"description": "指定输入文件的 BFD 格式", "descriptions": {"zh-CN": "指定输入文件的 BFD 格式", "en-US": "Set the input BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] }
+  ]
+}

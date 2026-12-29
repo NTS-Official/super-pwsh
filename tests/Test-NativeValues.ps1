@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot/../module/NativeAdapterWorker.ps1"
-. "$PSScriptRoot/../module/NativeValues.ps1"
+. "$PSScriptRoot/../resources/module/NativeAdapterWorker.ps1"
+. "$PSScriptRoot/../resources/module/NativeValues.ps1"
 
 function Assert-NativeValue($Condition, [string]$Message) {
     if (!$Condition) { throw $Message }

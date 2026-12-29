@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "gnatbind",
+  "description": "检查 Ada 单元一致性并生成绑定代码",
+  "descriptions": {"zh-CN":"检查 Ada 单元一致性并生成绑定代码","en-US":"Check Ada unit consistency and generate binder code"},
+  "positionals": [
+    { "description": "主单元的 Ada 库信息文件", "descriptions": {"zh-CN": "主单元的 Ada 库信息文件", "en-US": "Ada library information file for the main unit"},"value": "path" }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+    { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+    { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+    { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+    { "name": "--RTS=", "description": "指定 Ada 运行库位置", "descriptions": {"zh-CN": "指定 Ada 运行库位置", "en-US": "Select the Ada runtime location"},"value": "path" },
+    { "name": "-a", "description": "将 adainit 标记为链接器调用的初始化函数", "descriptions": {"zh-CN": "将 adainit 标记为链接器调用的初始化函数", "en-US": "Mark adainit as a linker constructor"} },
+    { "name": "-b", "description": "生成简短错误消息", "descriptions": {"zh-CN": "生成简短错误消息", "en-US": "Print brief error messages"} },
+    { "name": "-c", "description": "只检查单元绑定，跳过文件生成", "descriptions": {"zh-CN": "只检查单元绑定，跳过文件生成", "en-US": "Check unit binding without writing a binder file"} },
+    { "name": "-n", "description": "绑定没有 Ada 主程序的单元", "descriptions": {"zh-CN": "绑定没有 Ada 主程序的单元", "en-US": "Bind units without an Ada main program"} },
+    { "name": "-z", "description": "生成不包含主子程序的绑定文件", "descriptions": {"zh-CN": "生成不包含主子程序的绑定文件", "en-US": "Generate a binder file without a main subprogram"} },
+    { "name": "-o", "description": "指定绑定文件的输出路径", "descriptions": {"zh-CN": "指定绑定文件的输出路径", "en-US": "Set the binder output path"},"value": "path" },
+    { "name": "-A=", "description": "将 Ada 库信息文件列表写入指定文件", "descriptions": {"zh-CN": "将 Ada 库信息文件列表写入指定文件", "en-US": "Write a list of Ada library information files"},"value": "path" },
+    { "name": "-O=", "description": "将相关目标文件的列表写入指定文件", "descriptions": {"zh-CN": "将相关目标文件的列表写入指定文件", "en-US": "Write a list of relevant object files"},"value": "path" },
+    { "name": "-d", "description": "设置任务的默认栈大小", "descriptions": {"zh-CN": "设置任务的默认栈大小", "en-US": "Set the default task stack size"},"value": "text", "joined": true },
+    { "name": "-D", "description": "设置辅助栈的默认大小", "descriptions": {"zh-CN": "设置辅助栈的默认大小", "en-US": "Set the default secondary stack size"},"value": "text", "joined": true },
+    { "name": "-t", "description": "容许时间戳或其他一致性错误", "descriptions": {"zh-CN": "容许时间戳或其他一致性错误", "en-US": "Tolerate timestamps and other consistency errors"} },
+    { "name": "-static", "description": "链接静态 Ada 运行库", "descriptions": {"zh-CN": "链接静态 Ada 运行库", "en-US": "Link the Ada runtime statically"} },
+    { "name": "-shared", "description": "可用时链接共享 Ada 运行库", "descriptions": {"zh-CN": "可用时链接共享 Ada 运行库", "en-US": "Link a shared Ada runtime when available"} }
+  ]
+}

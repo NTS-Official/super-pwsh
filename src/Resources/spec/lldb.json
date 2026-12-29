@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "lldb",
+  "description": "调试程序或检查崩溃转储",
+  "descriptions": {
+    "zh-CN": "调试程序或检查崩溃转储",
+    "en-US": "Debug programs or inspect crash dumps"
+  },
+  "positionals": [
+    { "value": "path", "description": "要调试的可执行文件", "descriptions": { "zh-CN": "要调试的可执行文件", "en-US": "Executable to debug" } },
+    { "value": "native", "repeatable": true,"description": "传给被调试程序的参数", "descriptions": { "zh-CN": "传给被调试程序的参数", "en-US": "Arguments for the debugged program" } }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示调试器用法", "descriptions": { "zh-CN": "显示调试器用法", "en-US": "Show debugger help" } },
+    { "name": "--version", "aliases": ["-v"],"description": "显示调试器版本", "descriptions": { "zh-CN": "显示调试器版本", "en-US": "Show the debugger version" } },
+    { "name": "--file", "aliases": ["-f"],"value": "path", "description": "指定要调试的程序", "descriptions": { "zh-CN": "指定要调试的程序", "en-US": "Set the program to debug" } },
+    { "name": "--core", "aliases": ["-c"],"value": "path", "description": "读取崩溃转储文件", "descriptions": { "zh-CN": "读取崩溃转储文件", "en-US": "Load a core dump" } },
+    { "name": "--arch", "aliases": ["-a"],"value": "text", "description": "指定调试目标的架构", "descriptions": { "zh-CN": "指定调试目标的架构", "en-US": "Set the target architecture" } },
+    { "name": "--attach-name", "aliases": ["-n"],"value": "text", "description": "按名称附加到进程", "descriptions": { "zh-CN": "按名称附加到进程", "en-US": "Attach to a process by name" } },
+    { "name": "--attach-pid", "aliases": ["-p"],"value": "text", "description": "按 PID 附加到进程", "descriptions": { "zh-CN": "按 PID 附加到进程", "en-US": "Attach to a process by PID" } },
+    { "name": "--wait-for", "aliases": ["-w"],"description": "等待指定名称的进程启动", "descriptions": { "zh-CN": "等待指定名称的进程启动", "en-US": "Wait for a named process to launch" } },
+    { "name": "--batch", "aliases": ["-b"],"description": "执行所给命令后退出", "descriptions": { "zh-CN": "执行所给命令后退出", "en-US": "Run supplied commands and exit" } },
+    { "name": "--one-line", "aliases": ["-o"],"value": "text", "description": "加载目标后执行一条调试命令", "descriptions": { "zh-CN": "加载目标后执行一条调试命令", "en-US": "Run one debugger command after loading the target" } },
+    { "name": "--one-line-before-file", "aliases": ["-O"],"value": "text", "description": "加载目标前执行一条调试命令", "descriptions": { "zh-CN": "加载目标前执行一条调试命令", "en-US": "Run one debugger command before loading the target" } },
+    { "name": "--one-line-on-crash", "aliases": ["-k"],"value": "text", "description": "进程崩溃时执行一条调试命令", "descriptions": { "zh-CN": "进程崩溃时执行一条调试命令", "en-US": "Run one debugger command if the process crashes" } },
+    { "name": "--source", "aliases": ["-s"],"value": "path", "description": "加载目标后执行命令文件", "descriptions": { "zh-CN": "加载目标后执行命令文件", "en-US": "Run debugger commands from a file after loading the target" } },
+    { "name": "--source-before-file", "aliases": ["-S"],"value": "path", "description": "加载目标前执行命令文件", "descriptions": { "zh-CN": "加载目标前执行命令文件", "en-US": "Run debugger commands from a file before loading the target" } },
+    { "name": "--source-on-crash", "aliases": ["-K"],"value": "path", "description": "进程崩溃时执行命令文件", "descriptions": { "zh-CN": "进程崩溃时执行命令文件", "en-US": "Run debugger commands from a file on a crash" } },
+    { "name": "--source-quietly", "aliases": ["-Q"],"description": "执行调试命令时不回显命令", "descriptions": { "zh-CN": "执行调试命令时不回显命令", "en-US": "Do not echo commands from scripts or one-line options" } },
+    { "name": "--no-lldbinit", "aliases": ["-x"],"description": "跳过 .lldbinit 初始化脚本", "descriptions": { "zh-CN": "跳过 .lldbinit 初始化脚本", "en-US": "Skip .lldbinit startup scripts" } },
+    { "name": "--local-lldbinit", "description": "允许读取当前目录的 .lldbinit", "descriptions": { "zh-CN": "允许读取当前目录的 .lldbinit", "en-US": "Allow loading .lldbinit from the current directory" } },
+    { "name": "--no-use-colors", "aliases": ["-X"],"description": "关闭彩色输出", "descriptions": { "zh-CN": "关闭彩色输出", "en-US": "Disable color output" } },
+    { "name": "--script-language", "aliases": ["-l"],"choices": ["python", "lua", "none"],"description": "选择脚本语言", "descriptions": { "zh-CN": "选择脚本语言", "en-US": "Select the scripting language" } },
+    { "name": "--python-path", "aliases": ["-P"],"description": "显示 LLDB 的 Python 模块路径", "descriptions": { "zh-CN": "显示 LLDB 的 Python 模块路径", "en-US": "Print the LLDB Python module path" } },
+    { "name": "--repl", "aliases": ["-r"],"description": "以交互式语言求值模式运行", "descriptions": { "zh-CN": "以交互式语言求值模式运行", "en-US": "Run in interactive language REPL mode" } },
+    { "name": "--repl-language", "aliases": ["-R"],"value": "text", "description": "选择 REPL 的表达式语言", "descriptions": { "zh-CN": "选择 REPL 的表达式语言", "en-US": "Select the language for the REPL" } }
+  ]
+}

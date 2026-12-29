@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "dxc",
+  "description": "将 HLSL 编译为 DXIL 或 SPIR-V",
+  "descriptions": {
+    "zh-CN": "将 HLSL 编译为 DXIL 或 SPIR-V",
+    "en-US": "Compile HLSL into DXIL or SPIR-V"
+  },
+  "positionals": [
+    {"value": "path", "description": "输入 HLSL 文件", "descriptions": {"zh-CN": "输入 HLSL 文件", "en-US": "Input HLSL file"}}
+  ],
+  "options": [
+    {"name": "-help", "description": "显示着色器编译器帮助", "descriptions": {"zh-CN": "显示着色器编译器帮助", "en-US": "Show shader compiler help"}, "aliases": ["-?"]},
+    {"name": "-E", "description": "指定着色器入口函数", "descriptions": {"zh-CN": "指定着色器入口函数", "en-US": "Set the shader entry point"}, "value": "text"},
+    {"name": "-T", "description": "选择着色器阶段和版本", "descriptions": {"zh-CN": "选择着色器阶段和版本", "en-US": "Select the shader stage and model"}, "choices": ["vs_6_0", "vs_6_6", "ps_6_0", "ps_6_6", "cs_6_0", "cs_6_6", "gs_6_0", "hs_6_0", "ds_6_0", "lib_6_3", "lib_6_6", "ms_6_5", "as_6_5"]},
+    {"name": "-Fo", "description": "指定着色器二进制输出文件", "descriptions": {"zh-CN": "指定着色器二进制输出文件", "en-US": "Set the compiled shader output file"}, "value": "path"},
+    {"name": "-Fc", "description": "指定汇编清单的输出文件", "descriptions": {"zh-CN": "指定汇编清单的输出文件", "en-US": "Set the assembly listing output file"}, "value": "path"},
+    {"name": "-Fh", "description": "指定生成的 C 头文件", "descriptions": {"zh-CN": "指定生成的 C 头文件", "en-US": "Set the generated C header path"}, "value": "path"},
+    {"name": "-Fd", "description": "指定调试信息输出路径", "descriptions": {"zh-CN": "指定调试信息输出路径", "en-US": "Set the debug information output path"}, "value": "path"},
+    {"name": "-I", "description": "添加头文件搜索目录", "descriptions": {"zh-CN": "添加头文件搜索目录", "en-US": "Add an include search directory"}, "value": "path"},
+    {"name": "-D", "description": "定义预处理宏", "descriptions": {"zh-CN": "定义预处理宏", "en-US": "Define a preprocessor macro"}, "value": "text"},
+    {"name": "-Zi", "description": "生成着色器调试信息", "descriptions": {"zh-CN": "生成着色器调试信息", "en-US": "Generate shader debug information"}},
+    {"name": "-Od", "description": "关闭着色器优化", "descriptions": {"zh-CN": "关闭着色器优化", "en-US": "Disable shader optimizations"}},
+    {"name": "-O3", "description": "选择三级优化", "descriptions": {"zh-CN": "选择三级优化", "en-US": "Select optimization level 3"}},
+    {"name": "-WX", "description": "将警告视为错误", "descriptions": {"zh-CN": "将警告视为错误", "en-US": "Treat warnings as errors"}},
+    {"name": "-Qstrip_debug", "description": "移除输出中的调试信息", "descriptions": {"zh-CN": "移除输出中的调试信息", "en-US": "Strip debug information from the output"}},
+    {"name": "-Qstrip_reflect", "description": "移除输出中的反射信息", "descriptions": {"zh-CN": "移除输出中的反射信息", "en-US": "Strip reflection information from the output"}},
+    {"name": "-HV", "description": "选择 HLSL 语言版本", "descriptions": {"zh-CN": "选择 HLSL 语言版本", "en-US": "Select the HLSL language version"}, "choices": ["2016", "2017", "2018", "2021"]},
+    {"name": "-spirv", "description": "生成 SPIR-V 二进制文件", "descriptions": {"zh-CN": "生成 SPIR-V 二进制文件", "en-US": "Generate SPIR-V binaries"}},
+    {"name": "-fspv-target-env=", "description": "设置 Vulkan 目标环境", "descriptions": {"zh-CN": "设置 Vulkan 目标环境", "en-US": "Set the Vulkan target environment"}, "choices": ["vulkan1.0", "vulkan1.1", "vulkan1.2", "vulkan1.3"]},
+    {"name": "-Fre", "description": "将着色器反射数据写入文件", "descriptions": {"zh-CN": "将着色器反射数据写入文件", "en-US": "Write shader reflection data to a file"}, "value": "path"},
+    {"name": "-Qembed_debug", "description": "将调试信息嵌入输出文件", "descriptions": {"zh-CN": "将调试信息嵌入输出文件", "en-US": "Embed debug information in the output"}},
+    {"name": "-enable-16bit-types", "description": "启用本机 16 位标量类型", "descriptions": {"zh-CN": "启用本机 16 位标量类型", "en-US": "Enable native 16-bit scalar types"}},
+    {"name": "-dumpbin", "description": "转储已编译的着色器", "descriptions": {"zh-CN": "转储已编译的着色器", "en-US": "Dump a compiled shader"}}
+  ]
+}

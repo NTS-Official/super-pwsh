@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "lit",
+  "description": "运行 LLVM 测试套件",
+  "descriptions": {
+    "zh-CN": "运行 LLVM 测试套件",
+    "en-US": "Run LLVM test suites"
+  },
+  "showPathsOnEmpty": false,
+  "aliases": [
+    "llvm-lit"
+  ],
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "测试套件目录或测试文件", "descriptions": { "zh-CN": "测试套件目录或测试文件", "en-US": "Test suites or individual tests" } }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show usage" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--workers", "aliases": ["-j"],"value": "text", "description": "限制并行测试数", "descriptions": { "zh-CN": "限制并行测试数", "en-US": "Limit the number of parallel tests" } },
+    { "name": "--config-prefix", "value": "text", "description": "指定测试配置文件名前缀", "descriptions": { "zh-CN": "指定测试配置文件名前缀", "en-US": "Set the test configuration name prefix" } },
+    { "name": "--param", "aliases": ["-D"],"value": "text", "description": "设置测试参数", "descriptions": { "zh-CN": "设置测试参数", "en-US": "Set a test parameter" } },
+    { "name": "--quiet", "aliases": ["-q"],"description": "仅报告失败", "descriptions": { "zh-CN": "仅报告失败", "en-US": "Report failures only" } },
+    { "name": "--succinct", "aliases": ["-s"],"description": "简化测试进度输出", "descriptions": { "zh-CN": "简化测试进度输出", "en-US": "Show compact test progress" } },
+    { "name": "--verbose", "aliases": ["-v"],"description": "显示失败测试的详细输出", "descriptions": { "zh-CN": "显示失败测试的详细输出", "en-US": "Print details of failed tests" } },
+    { "name": "--show-all", "aliases": ["-a"],"description": "显示所有测试的输出", "descriptions": { "zh-CN": "显示所有测试的输出", "en-US": "Show output from all tests" } },
+    { "name": "--output", "aliases": ["-o"],"value": "path", "description": "将结果写入 JSON 文件", "descriptions": { "zh-CN": "将结果写入 JSON 文件", "en-US": "Write results to a JSON file" } },
+    { "name": "--show-unsupported", "description": "列出不支持的测试", "descriptions": { "zh-CN": "列出不支持的测试", "en-US": "List unsupported tests" } },
+    { "name": "--show-skipped", "description": "列出跳过的测试", "descriptions": { "zh-CN": "列出跳过的测试", "en-US": "List skipped tests" } },
+    { "name": "--no-execute", "description": "只列出要运行的测试", "descriptions": { "zh-CN": "只列出要运行的测试", "en-US": "Select tests without running them" } },
+    { "name": "--filter", "value": "text", "description": "用正则表达式筛选测试", "descriptions": { "zh-CN": "用正则表达式筛选测试", "en-US": "Select tests by regular expression" } },
+    { "name": "--timeout", "value": "text", "description": "限制单个测试的运行秒数", "descriptions": { "zh-CN": "限制单个测试的运行秒数", "en-US": "Limit the runtime of each test in seconds" } },
+    { "name": "--xunit-xml-output", "value": "path", "description": "将结果写为 xUnit XML 文件", "descriptions": { "zh-CN": "将结果写为 xUnit XML 文件", "en-US": "Write results in xUnit XML format" } }
+  ]
+}

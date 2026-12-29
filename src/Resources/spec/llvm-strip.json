@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "llvm-strip",
+  "description": "移除目标文件中的符号和调试数据",
+  "descriptions": { "zh-CN": "移除目标文件中的符号和调试数据", "en-US": "Remove symbols and debugging data from objects" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "--strip-all", "aliases": ["-s"], "description": "移除符号和调试信息", "descriptions": { "zh-CN": "移除符号和调试信息", "en-US": "Remove symbols and debug information" } },
+    { "name": "--strip-debug", "aliases": ["-g", "-S"], "description": "移除调试信息", "descriptions": { "zh-CN": "移除调试信息", "en-US": "Remove debug information" } },
+    { "name": "--strip-unneeded", "description": "移除重定位用不到的符号", "descriptions": { "zh-CN": "移除重定位用不到的符号", "en-US": "Remove symbols not required by relocations" } },
+    { "name": "--only-keep-debug", "description": "仅保留调试信息", "descriptions": { "zh-CN": "仅保留调试信息", "en-US": "Keep only debugging information" } },
+    { "name": "--strip-symbol=", "aliases": ["-N"], "description": "移除指定符号", "descriptions": { "zh-CN": "移除指定符号", "en-US": "Remove a named symbol" }, "value": "text" },
+    { "name": "--keep-symbol=", "aliases": ["-K"], "description": "保留指定符号", "descriptions": { "zh-CN": "保留指定符号", "en-US": "Keep a named symbol" }, "value": "text" },
+    { "name": "--keep-section=", "description": "保留指定节", "descriptions": { "zh-CN": "保留指定节", "en-US": "Keep a named section" }, "value": "text" },
+    { "name": "--remove-section=", "aliases": ["-R"], "description": "移除指定节", "descriptions": { "zh-CN": "移除指定节", "en-US": "Remove a named section" }, "value": "text" },
+    { "name": "--preserve-dates", "aliases": ["-p"], "description": "保留文件时间戳", "descriptions": { "zh-CN": "保留文件时间戳", "en-US": "Preserve file timestamps" } },
+    { "name": "--discard-all", "aliases": ["-x"], "description": "忽略全部局部符号", "descriptions": { "zh-CN": "忽略全部局部符号", "en-US": "Discard all local symbols" } },
+    { "name": "--discard-locals", "aliases": ["-X"], "description": "忽略临时局部符号", "descriptions": { "zh-CN": "忽略临时局部符号", "en-US": "Discard temporary local symbols" } },
+    { "name": "--wildcard", "aliases": ["-w"], "description": "允许用通配符匹配符号", "descriptions": { "zh-CN": "允许用通配符匹配符号", "en-US": "Match symbols using wildcards" } },
+    { "name": "--regex", "description": "用正则表达式匹配名称", "descriptions": { "zh-CN": "用正则表达式匹配名称", "en-US": "Match names with regular expressions" } },
+    { "name": "--enable-deterministic-archives", "aliases": ["-D"], "description": "生成可重复构建的归档", "descriptions": { "zh-CN": "生成可重复构建的归档", "en-US": "Produce deterministic archives" } },
+    { "name": "--disable-deterministic-archives", "aliases": ["-U"], "description": "保留归档成员的实际元数据", "descriptions": { "zh-CN": "保留归档成员的实际元数据", "en-US": "Keep original archive member metadata" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } },
+    { "name": "-o", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+    { "name": "--no-strip-all", "description": "保留符号表", "descriptions": { "zh-CN": "保留符号表", "en-US": "Keep the symbol table" } },
+    { "name": "--keep-undefined", "description": "保留未定义符号", "descriptions": { "zh-CN": "保留未定义符号", "en-US": "Keep undefined symbols" } },
+    { "name": "--verbose", "aliases": ["-v"], "description": "显示处理的文件", "descriptions": { "zh-CN": "显示处理的文件", "en-US": "Show files as they are processed" } }
+  ]
+}

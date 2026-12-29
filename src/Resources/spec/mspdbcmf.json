@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "mspdbcmf",
+  "description": "检查或转换 FASTLINK 程序数据库",
+  "descriptions": {
+    "zh-CN": "检查或转换 FASTLINK 程序数据库",
+    "en-US": "Check or convert a FASTLINK program database"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入 FASTLINK PDB 文件", "descriptions": {"zh-CN": "输入 FASTLINK PDB 文件", "en-US": "Input FASTLINK PDB file"}}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "/CHECK", "description": "检查生成完整 PDB 所需的依赖", "descriptions": {"zh-CN": "检查生成完整 PDB 所需的依赖", "en-US": "Check dependencies needed to generate a full PDB"}},
+    {"name": "/OUT:", "description": "指定完整 PDB 的输出文件", "descriptions": {"zh-CN": "指定完整 PDB 的输出文件", "en-US": "Set the full PDB output path"}, "value": "path"},
+    {"name": "/STATUS", "description": "显示转换进度", "descriptions": {"zh-CN": "显示转换进度", "en-US": "Show conversion progress"}},
+    {"name": "/WX", "description": "将警告视为错误", "descriptions": {"zh-CN": "将警告视为错误", "en-US": "Treat warnings as errors"}}
+  ]
+}

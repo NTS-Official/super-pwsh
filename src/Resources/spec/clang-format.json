@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "clang-format",
+  "description": "格式化 C、C++、C#、Java、JavaScript 等语言的源文件",
+  "descriptions": {
+    "zh-CN": "格式化 C、C++、C#、Java、JavaScript 等语言的源文件",
+    "en-US": "Format C, C++, C#, Java, JavaScript, and other source files"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--style=", "aliases": ["-style="],"choices": ["file", "LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit", "InheritParentConfig"],"description": "选择代码格式风格", "descriptions": { "zh-CN": "选择代码格式风格", "en-US": "Select a formatting style" } },
+    { "name": "-i", "description": "直接修改源文件", "descriptions": { "zh-CN": "直接修改源文件", "en-US": "Edit the source files in place" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--dry-run", "aliases": ["-n"],"description": "检查格式并保持文件原样", "descriptions": { "zh-CN": "检查格式并保持文件原样", "en-US": "Check formatting without modifying files" } },
+    { "name": "--Werror", "description": "将格式化警告视为错误", "descriptions": { "zh-CN": "将格式化警告视为错误", "en-US": "Treat formatting warnings as errors" } },
+    { "name": "--Wno-error=", "choices": ["unknown"],"description": "指定仍作为警告处理的问题类型", "descriptions": { "zh-CN": "指定仍作为警告处理的问题类型", "en-US": "Keep the specified warning type at warning severity" } },
+    { "name": "--assume-filename=", "value": "path", "description": "按这个文件名判断标准输入的语言并查找格式配置", "descriptions": { "zh-CN": "按这个文件名判断标准输入的语言并查找格式配置", "en-US": "Use this filename to infer the language and configuration for standard input" } },
+    { "name": "--fallback-style=", "choices": ["none", "LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit"],"description": "设置找不到配置文件时的风格", "descriptions": { "zh-CN": "设置找不到配置文件时的风格", "en-US": "Select the style to use when the configuration file is missing" } },
+    { "name": "--dump-config", "description": "输出当前格式配置", "descriptions": { "zh-CN": "输出当前格式配置", "en-US": "Print the current formatting configuration" } },
+    { "name": "--fail-on-incomplete-format", "description": "格式化未完成时返回失败", "descriptions": { "zh-CN": "格式化未完成时返回失败", "en-US": "Fail if formatting is incomplete" } },
+    { "name": "--ferror-limit=", "value": "text", "description": "设置格式错误的输出数量上限", "descriptions": { "zh-CN": "设置格式错误的输出数量上限", "en-US": "Limit the number of formatting errors reported" } },
+    { "name": "--files=", "value": "path", "description": "从每行一个路径的文件读入待格式化清单", "descriptions": { "zh-CN": "从每行一个路径的文件读入待格式化清单", "en-US": "Read the list of files to format from a file with one path per line" } },
+    { "name": "--lines=", "value": "text", "description": "设置格式化的行号范围", "descriptions": { "zh-CN": "设置格式化的行号范围", "en-US": "Set the range of lines to format" } },
+    { "name": "--offset=", "value": "text", "description": "设置格式化范围的起始字节偏移", "descriptions": { "zh-CN": "设置格式化范围的起始字节偏移", "en-US": "Set the starting byte offset of a formatting range" } },
+    { "name": "--length=", "value": "text", "description": "设置格式化范围的字节数", "descriptions": { "zh-CN": "设置格式化范围的字节数", "en-US": "Set the byte length of a formatting range" } },
+    { "name": "--cursor=", "value": "text", "description": "指定编辑器中的光标字节偏移", "descriptions": { "zh-CN": "指定编辑器中的光标字节偏移", "en-US": "Set the cursor byte offset for editor integration" } },
+    { "name": "--output-replacements-xml", "description": "以 XML 输出替换内容", "descriptions": { "zh-CN": "以 XML 输出替换内容", "en-US": "Output replacements as XML" } },
+    { "name": "--qualifier-alignment=", "choices": ["Leave", "Left", "Right"],"description": "调整类型限定符的位置", "descriptions": { "zh-CN": "调整类型限定符的位置", "en-US": "Override the type qualifier placement" } },
+    { "name": "--sort-includes", "description": "覆盖配置中的头文件排序设置", "descriptions": { "zh-CN": "覆盖配置中的头文件排序设置", "en-US": "Override the include sorting behavior" } },
+    { "name": "--verbose", "description": "列出已处理的文件", "descriptions": { "zh-CN": "列出已处理的文件", "en-US": "List the processed files" } }
+  ]
+}

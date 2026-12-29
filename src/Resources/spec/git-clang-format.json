@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "git-clang-format",
+  "aliases": ["git-clang-format.bat"],
+  "description": "用 clang-format 格式化 Git 改动涉及的代码",
+  "descriptions": { "zh-CN": "用 clang-format 格式化 Git 改动涉及的代码", "en-US": "Format code changed in Git with clang-format" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "--binary", "value": "path", "description": "指定 clang-format 程序的路径", "descriptions": { "zh-CN": "指定 clang-format 程序的路径", "en-US": "Set the path to the clang-format executable" } },
+    { "name": "--commit", "value": "text", "description": "指定未提供修订时使用的默认提交", "descriptions": { "zh-CN": "指定未提供修订时使用的默认提交", "en-US": "Set the default commit when no revision is given" } },
+    { "name": "--diff", "description": "输出格式化前后的差异", "descriptions": { "zh-CN": "输出格式化前后的差异", "en-US": "Print the formatting diff without applying it" } },
+    { "name": "--diffstat", "description": "只输出格式化改动的统计", "descriptions": { "zh-CN": "只输出格式化改动的统计", "en-US": "Print formatting change statistics without applying changes" } },
+    { "name": "--diff_from_common_commit", "description": "比较不同分支上的两个修订时从共同祖先计算差异", "descriptions": { "zh-CN": "比较不同分支上的两个修订时从共同祖先计算差异", "en-US": "Use the common ancestor for diffs between revisions on separate branches" } },
+    { "name": "--extensions", "value": "text", "description": "指定要格式化的扩展名，用逗号分隔，省略开头的点", "descriptions": { "zh-CN": "指定要格式化的扩展名，用逗号分隔，省略开头的点", "en-US": "Format only these comma-separated extensions, without leading dots" } },
+    { "name": "--force", "aliases": ["-f"], "description": "允许修改含未暂存改动的文件", "descriptions": { "zh-CN": "允许修改含未暂存改动的文件", "en-US": "Allow changes to files with unstaged edits" } },
+    { "name": "--patch", "aliases": ["-p"], "description": "交互选择要应用的改动区块", "descriptions": { "zh-CN": "交互选择要应用的改动区块", "en-US": "Select which hunks to apply interactively" } },
+    { "name": "--quiet", "aliases": ["-q"], "description": "减少输出信息", "descriptions": { "zh-CN": "减少输出信息", "en-US": "Print less information" } },
+    { "name": "--staged", "aliases": ["--cached"], "description": "格式化暂存区中的改动", "descriptions": { "zh-CN": "格式化暂存区中的改动", "en-US": "Format changes in the Git index" } },
+    { "name": "--style", "choices": ["file", "LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit"], "description": "指定传给 clang-format 的格式风格", "descriptions": { "zh-CN": "指定传给 clang-format 的格式风格", "en-US": "Set the style passed to clang-format" } },
+    { "name": "--verbose", "aliases": ["-v"], "description": "显示更多格式化信息", "descriptions": { "zh-CN": "显示更多格式化信息", "en-US": "Print more information about formatting" } },
+    { "name": "--whole-file", "description": "格式化有改动的整个文件", "descriptions": { "zh-CN": "格式化有改动的整个文件", "en-US": "Format entire changed files instead of only changed lines" } },
+    { "name": "--help", "aliases": ["-h"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

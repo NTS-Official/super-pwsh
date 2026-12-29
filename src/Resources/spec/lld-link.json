@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "lld-link",
+  "description": "使用与 MSVC 兼容的 LLD 链接 Windows PE/COFF 文件",
+  "descriptions": {
+    "zh-CN": "使用与 MSVC 兼容的 LLD 链接 Windows PE/COFF 文件",
+    "en-US": "Link Windows PE/COFF files with the MSVC-compatible LLD driver"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要链接的目标文件和库", "descriptions": { "zh-CN": "要链接的目标文件和库", "en-US": "Object files and libraries to link" } }
+  ],
+  "options": [
+    { "name": "/?", "aliases": ["/help"],"description": "显示链接器帮助", "descriptions": { "zh-CN": "显示链接器帮助", "en-US": "Show linker help" } },
+    { "name": "/out:", "value": "path", "description": "指定链接产物的输出路径", "descriptions": { "zh-CN": "指定链接产物的输出路径", "en-US": "Set the linked output file path" } },
+    { "name": "/libpath:", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" } },
+    { "name": "/defaultlib:", "value": "text", "description": "添加默认链接库", "descriptions": { "zh-CN": "添加默认链接库", "en-US": "Add a default library" } },
+    { "name": "/nodefaultlib:", "value": "text", "description": "禁用指定的默认库", "descriptions": { "zh-CN": "禁用指定的默认库", "en-US": "Ignore a specific default library" } },
+    { "name": "/wholearchive:", "value": "path", "description": "链接指定静态库中的全部成员", "descriptions": { "zh-CN": "链接指定静态库中的全部成员", "en-US": "Link all members from the specified archive" } },
+    { "name": "/machine:", "choices": ["X86", "X64", "ARM", "ARM64", "ARM64EC", "ARM64X"],"description": "选择目标机器类型", "descriptions": { "zh-CN": "选择目标机器类型", "en-US": "Select the target machine" } },
+    { "name": "/subsystem:", "choices": ["CONSOLE", "WINDOWS", "NATIVE", "POSIX", "EFI_APPLICATION", "EFI_BOOT_SERVICE_DRIVER", "EFI_RUNTIME_DRIVER", "EFI_ROM", "WINDOWS_BOOT_APPLICATION"],"description": "设置 Windows 子系统", "descriptions": { "zh-CN": "设置 Windows 子系统", "en-US": "Set the Windows subsystem" } },
+    { "name": "/entry:", "value": "text", "description": "指定程序入口符号", "descriptions": { "zh-CN": "指定程序入口符号", "en-US": "Set the entry point symbol" } },
+    { "name": "/export:", "value": "text", "description": "导出指定符号", "descriptions": { "zh-CN": "导出指定符号", "en-US": "Export a symbol" } },
+    { "name": "/include:", "value": "text", "description": "保留与指定符号关联的目标文件", "descriptions": { "zh-CN": "保留与指定符号关联的目标文件", "en-US": "Keep the object file that defines this symbol" } },
+    { "name": "/dll", "description": "生成动态链接库", "descriptions": { "zh-CN": "生成动态链接库", "en-US": "Build a dynamic-link library" } },
+    { "name": "/noentry", "description": "生成没有入口点的 DLL", "descriptions": { "zh-CN": "生成没有入口点的 DLL", "en-US": "Build a DLL without an entry point" } },
+    { "name": "/def:", "value": "path", "description": "读取模块定义文件", "descriptions": { "zh-CN": "读取模块定义文件", "en-US": "Read a module definition file" } },
+    { "name": "/implib:", "value": "path", "description": "指定导入库的输出路径", "descriptions": { "zh-CN": "指定导入库的输出路径", "en-US": "Set the import library output path" } },
+    { "name": "/debug:", "choices": ["FULL", "NONE", "GHASH", "DWARF", "SYMTAB"],"description": "指定生成调试信息的方式", "descriptions": { "zh-CN": "指定生成调试信息的方式", "en-US": "Select how to generate debug information" } },
+    { "name": "/pdb:", "value": "path", "description": "指定 PDB 文件的输出路径", "descriptions": { "zh-CN": "指定 PDB 文件的输出路径", "en-US": "Set the PDB output path" } },
+    { "name": "/pdbaltpath:", "value": "path", "description": "设置写入二进制文件的 PDB 路径", "descriptions": { "zh-CN": "设置写入二进制文件的 PDB 路径", "en-US": "Set the PDB path embedded in the binary" } },
+    { "name": "/map:", "value": "path", "description": "将链接映射写入指定文件", "descriptions": { "zh-CN": "将链接映射写入指定文件", "en-US": "Write a link map to the specified file" } },
+    { "name": "/manifest:", "choices": ["NO", "EMBED"],"description": "设置清单的生成方式", "descriptions": { "zh-CN": "设置清单的生成方式", "en-US": "Select how to generate the manifest" } },
+    { "name": "/manifestinput:", "value": "path", "description": "添加要合并的清单文件", "descriptions": { "zh-CN": "添加要合并的清单文件", "en-US": "Add an input manifest to merge" } },
+    { "name": "/manifestfile:", "value": "path", "description": "指定清单输出文件", "descriptions": { "zh-CN": "指定清单输出文件", "en-US": "Set the manifest output path" } },
+    { "name": "/opt:", "choices": ["REF", "NOREF", "ICF", "NOICF", "LBR", "NOLBR"],"description": "选择链接优化", "descriptions": { "zh-CN": "选择链接优化", "en-US": "Select linker optimizations" } },
+    { "name": "/lldltocache:", "value": "path", "description": "指定 ThinLTO 缓存目录", "descriptions": { "zh-CN": "指定 ThinLTO 缓存目录", "en-US": "Set the ThinLTO cache directory" } },
+    { "name": "/lldltocachepolicy:", "value": "text", "description": "设置 ThinLTO 缓存清理策略", "descriptions": { "zh-CN": "设置 ThinLTO 缓存清理策略", "en-US": "Set the ThinLTO cache pruning policy" } },
+    { "name": "/lldsavetemps", "description": "保存链接的中间文件", "descriptions": { "zh-CN": "保存链接的中间文件", "en-US": "Save intermediate link files" } },
+    { "name": "/reproduce:", "value": "path", "description": "将链接输入和命令写入归档文件", "descriptions": { "zh-CN": "将链接输入和命令写入归档文件", "en-US": "Archive the linker inputs and command" } },
+    { "name": "/stack:", "value": "text", "description": "指定栈的预留大小和提交大小", "descriptions": { "zh-CN": "指定栈的预留大小和提交大小", "en-US": "Set stack reserve and optional commit sizes" } },
+    { "name": "/heap:", "value": "text", "description": "指定堆的预留大小和提交大小", "descriptions": { "zh-CN": "指定堆的预留大小和提交大小", "en-US": "Set heap reserve and optional commit sizes" } },
+    { "name": "/Brepro", "description": "生成可重现的二进制文件", "descriptions": { "zh-CN": "生成可重现的二进制文件", "en-US": "Produce reproducible output" } },
+    { "name": "/verbose", "description": "显示详细链接信息", "descriptions": { "zh-CN": "显示详细链接信息", "en-US": "Show verbose link information" } },
+    { "name": "/WX", "description": "将链接警告视为错误", "descriptions": { "zh-CN": "将链接警告视为错误", "en-US": "Treat linker warnings as errors" } }
+  ]
+}

@@ -33,6 +33,11 @@ public static class Phase1A
             values.Select(v => new CompletionItem(v, v, v, CompletionResultType.Command)).ToArray()));
         return snap ?? throw new InvalidOperationException("Expected a pending request");
     }
+    internal static CompletionSnapshot Copy(this CompletionSnapshot source, string? inputText = null,
+        int? cursor = null, int? replacementIndex = null, int? replacementLength = null, IReadOnlyList<CompletionItem>? items = null) =>
+        new(source.Revision, inputText ?? source.InputText, cursor ?? source.Cursor,
+            replacementIndex ?? source.ReplacementIndex, replacementLength ?? source.ReplacementLength, items ?? source.Items, source.IsCodeAction);
+
     internal static void State(LineEditor e, string text, bool selected = false, int? cursor = null) =>
         Check(!e.Finished && e.Buffer.Text == text && e.Menu.HasSelection == selected && e.Buffer.Cursor == (cursor ?? text.Length),
             $"Expected editing '{text}' at {cursor ?? text.Length} selected={selected}; got '{e.Buffer.Text}' at {e.Buffer.Cursor}, {e.Menu.Mode}:{e.Menu.SelectedIndex}, submitted='{e.SubmittedLine}'");
@@ -53,7 +58,7 @@ public static class Phase1A
                 Type(e, "i"); Check(e.Menu.Mode == MenuMode.CompletionGrid && !e.Menu.HasSelection && e.AwaitingCompletion, "grid flashed closed during refresh");
                 Press(e, Tab); State(e, "Get-Chi");
                 var fresh = Pending(e, "Get-ChildItem");
-                Check(!e.Apply(old) && !e.Apply(fresh with { Cursor = 2 }) && !e.Apply(fresh with { InputText = "bad" }), "accepted a stale snapshot");
+                Check(!e.Apply(old) && !e.Apply(fresh.Copy(cursor: 2)) && !e.Apply(fresh.Copy(inputText: "bad")), "accepted a stale snapshot");
                 Check(e.Apply(fresh), "fresh result was lost"); State(e, "Get-ChildItem", true);
                 Press(e, Esc); State(e, "Get-Chi"); Press(e, Tab); State(e, "Get-ChildItem");
                 Press(e, Enter); Check(e.SubmittedLine == "Get-ChildItem", "single visible Tab didn't commit");
@@ -97,7 +102,7 @@ public static class Phase1A
             {
                 var e = Editor(h, "ab tail"); var old = Pending(e, "other"); e.Apply(old);
                 Press(e, 36); Press(e, Right); Press(e, Down); State(e, "ab tail", cursor: 1);
-                var fresh = Pending(e, "alpha") with { ReplacementLength = 2 };
+                var fresh = Pending(e, "alpha").Copy(replacementLength: 2);
                 Check(!e.Apply(old) && e.Apply(fresh), "cursor mismatch accepted"); State(e, "alpha tail", true, 5);
                 Press(e, Esc); State(e, "ab tail", cursor: 1);
             });
@@ -121,7 +126,7 @@ public static class Phase1A
             {
                 var e = Editor(h, "cd f"); var q = Pending(e);
                 var dir = new CompletionItem("foo", "foo", "foo", CompletionResultType.ProviderContainer);
-                e.Apply(q with { ReplacementIndex = 3, ReplacementLength = 1, Items = [dir] });
+                e.Apply(q.Copy(replacementIndex: 3, replacementLength: 1, items: [dir]));
                 Press(e, Tab); State(e, @"cd foo\"); Check(Pending(e).InputText == @"cd foo\", "children not requested");
             });
             Run("Quoted directory edits preserve the closing quote, suffix, caret and distinct edits", () =>
@@ -129,17 +134,18 @@ public static class Phase1A
                 foreach (char quote in new[]{'\'','"'})
                 {
                     string path = $"{quote}.\\two words{quote}", withSep = path.Insert(path.Length-1,"\\");
-                    var dir = new CompletionItem(path,"dir","",CompletionResultType.ProviderContainer);
+                    CompletionItem DirectoryItem(string text) => new(text, "dir", "", CompletionResultType.ProviderContainer);
+                    var dir = DirectoryItem(path);
                     Check(dir.Insertion(false)==(path,path.Length),"disabled separator moved caret");
-                    Check((dir with {CompletionText="& "+path}).Insertion(true)==("& "+withSep,2+withSep.Length-1),"command-position path lost invocation operator or caret");
+                    Check(DirectoryItem("& "+path).Insertion(true)==("& "+withSep,2+withSep.Length-1),"command-position path lost invocation operator or caret");
                     foreach (char sep in new[]{'\\','/'}) {
                         string ready = path.Insert(path.Length-1,sep.ToString());
-                        Check((dir with {CompletionText=ready}).Insertion(true)==(ready,ready.Length-1),"doubled quoted separator");
+                        Check(DirectoryItem(ready).Insertion(true)==(ready,ready.Length-1),"doubled quoted separator");
                     }
-                    var literal = dir with {CompletionText=withSep, ResultType=CompletionResultType.ParameterValue};
+                    var literal = new CompletionItem(withSep, "dir", "", CompletionResultType.ParameterValue);
                     var e=Editor(h,"cd f tail"); Press(e,36); for(int i=0;i<4;i++) Press(e,Right);
-                    var q=Pending(e) with {ReplacementIndex=3,ReplacementLength=1,Items=[dir]};
-                    Check(q.Append(q with {Items=[literal]},true).Items.Count==2,"same text, distinct caret collapsed");
+                    var q=Pending(e).Copy(replacementIndex: 3, replacementLength: 1, items: [dir]);
+                    Check(q.Append(q.WithItems([literal]),true).Items.Count==2,"same text, distinct caret collapsed");
                     e.Apply(q); Press(e,Down); State(e,"cd "+withSep+" tail",true,3+withSep.Length-1);
                     Press(e,Esc); State(e,"cd f tail",cursor:4); Press(e,Tab);
                     var child=Pending(e); Check(child.InputText=="cd "+withSep+" tail" && child.Cursor==3+withSep.Length-1,"children queried outside quote");
@@ -197,7 +203,7 @@ public static class Phase1A
                 Press(e, Left); Press(e, Left); State(e, "中中😀文", cursor: 2);
                 Press(e, Right); Press(e, 8); State(e, "中中文", cursor: 2);
                 Type(e, "😀"); var q = Pending(e, "x");
-                Check(e.Apply(q with { ReplacementIndex = 3, ReplacementLength = 1 }) &&
+                Check(e.Apply(q.Copy(replacementIndex: 3, replacementLength: 1)) &&
                     e.Menu.Mode == MenuMode.Hidden && !e.AwaitingCompletion, "bad surrogate range did not resolve as an empty result");
                 Press(e, Left); Press(e, 46); State(e, "中中文", cursor: 2);
             });

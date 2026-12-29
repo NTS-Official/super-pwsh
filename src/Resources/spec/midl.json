@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "midl",
+  "description": "从 IDL 接口定义生成 RPC 桩代码和 COM 类型库",
+  "descriptions": {
+    "zh-CN": "从 IDL 接口定义生成 RPC 桩代码和 COM 类型库",
+    "en-US": "Generate RPC stubs and COM type libraries from IDL interfaces"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入接口定义文件", "descriptions": {"zh-CN": "输入接口定义文件", "en-US": "Input interface definition file"}}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示接口定义语言编译器帮助", "descriptions": {"zh-CN": "显示接口定义语言编译器帮助", "en-US": "Show Interface Definition Language compiler help"}, "aliases": ["/help", "-?", "-help"]},
+    {"name": "/nologo", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}, "aliases": ["-nologo"]},
+    {"name": "/I", "description": "指定包含文件搜索目录", "descriptions": {"zh-CN": "指定包含文件搜索目录", "en-US": "Add an include directory"}, "value": "path", "aliases": ["-I"]},
+    {"name": "/D", "description": "定义传给 C 预处理器的宏", "descriptions": {"zh-CN": "定义传给 C 预处理器的宏", "en-US": "Define a macro for the C preprocessor"}, "value": "text", "aliases": ["-D"]},
+    {"name": "/U", "description": "取消 C 预处理宏的定义", "descriptions": {"zh-CN": "取消 C 预处理宏的定义", "en-US": "Undefine a C preprocessor macro"}, "value": "text", "aliases": ["-U"]},
+    {"name": "/acf", "description": "指定属性配置文件", "descriptions": {"zh-CN": "指定属性配置文件", "en-US": "Set the application configuration file"}, "value": "path", "aliases": ["-acf"]},
+    {"name": "/out", "description": "指定生成文件的输出目录", "descriptions": {"zh-CN": "指定生成文件的输出目录", "en-US": "Set the generated files' output directory"}, "value": "path", "aliases": ["-out"]},
+    {"name": "/h", "description": "指定生成的头文件路径", "descriptions": {"zh-CN": "指定生成的头文件路径", "en-US": "Set the generated header path"}, "value": "path", "aliases": ["-h", "/header", "-header"]},
+    {"name": "/tlb", "description": "指定生成的类型库路径", "descriptions": {"zh-CN": "指定生成的类型库路径", "en-US": "Set the generated type library path"}, "value": "path", "aliases": ["-tlb"]},
+    {"name": "/notlb", "description": "不生成类型库", "descriptions": {"zh-CN": "不生成类型库", "en-US": "Skip type library generation"}, "aliases": ["-notlb"]},
+    {"name": "/cstub", "description": "指定客户端桩文件名", "descriptions": {"zh-CN": "指定客户端桩文件名", "en-US": "Set the client stub filename"}, "value": "path", "aliases": ["-cstub"]},
+    {"name": "/sstub", "description": "指定服务端桩文件名", "descriptions": {"zh-CN": "指定服务端桩文件名", "en-US": "Set the server stub filename"}, "value": "path", "aliases": ["-sstub"]},
+    {"name": "/iid", "description": "指定生成的接口 UUID 文件名", "descriptions": {"zh-CN": "指定生成的接口 UUID 文件名", "en-US": "Set the generated interface UUID filename"}, "value": "path", "aliases": ["-iid"]},
+    {"name": "/proxy", "description": "指定生成的代理文件名", "descriptions": {"zh-CN": "指定生成的代理文件名", "en-US": "Set the generated proxy filename"}, "value": "path", "aliases": ["-proxy"]},
+    {"name": "/dlldata", "description": "指定生成的 DLL 数据文件名", "descriptions": {"zh-CN": "指定生成的 DLL 数据文件名", "en-US": "Set the generated DLL data filename"}, "value": "path", "aliases": ["-dlldata"]},
+    {"name": "/cpp_cmd", "description": "指定 C 预处理器的命令", "descriptions": {"zh-CN": "指定 C 预处理器的命令", "en-US": "Set the C preprocessor command"}, "value": "text", "aliases": ["-cpp_cmd"]},
+    {"name": "/cpp_opt", "description": "添加 C 预处理器参数", "descriptions": {"zh-CN": "添加 C 预处理器参数", "en-US": "Set additional C preprocessor options"}, "value": "text", "aliases": ["-cpp_opt"]},
+    {"name": "/no_cpp", "description": "关闭 C 预处理", "descriptions": {"zh-CN": "关闭 C 预处理", "en-US": "Disable C preprocessing"}, "aliases": ["/nocpp", "-no_cpp", "-nocpp"]},
+    {"name": "/client", "description": "选择生成的客户端文件", "descriptions": {"zh-CN": "选择生成的客户端文件", "en-US": "Choose which client files to generate"}, "choices": ["none", "stub"], "aliases": ["-client"]},
+    {"name": "/server", "description": "选择生成的服务端文件", "descriptions": {"zh-CN": "选择生成的服务端文件", "en-US": "Choose which server files to generate"}, "choices": ["none", "stub"], "aliases": ["-server"]},
+    {"name": "/env", "description": "选择生成代码的目标环境", "descriptions": {"zh-CN": "选择生成代码的目标环境", "en-US": "Select the target environment for generated code"}, "choices": ["win32", "ia64", "x64", "arm32", "arm64"], "aliases": ["-env"]},
+    {"name": "/protocol", "description": "选择 RPC 的 NDR 传输语法", "descriptions": {"zh-CN": "选择 RPC 的 NDR 传输语法", "en-US": "Select RPC's NDR transfer syntax"}, "choices": ["dce", "all", "ndr64"], "aliases": ["-protocol"]},
+    {"name": "/target", "description": "指定生成桩代码支持的最低系统版本", "descriptions": {"zh-CN": "指定生成桩代码支持的最低系统版本", "en-US": "Set the oldest system version supported by generated stubs"}, "value": "text", "aliases": ["-target"]},
+    {"name": "/char", "description": "设置生成的 C 代码所用的字符类型", "descriptions": {"zh-CN": "设置生成的 C 代码所用的字符类型", "en-US": "Choose the character type used in generated C code"}, "choices": ["signed", "unsigned", "ascii7"], "aliases": ["-char"]},
+    {"name": "/align", "description": "指定结构体的成员对齐", "descriptions": {"zh-CN": "指定结构体的成员对齐", "en-US": "Set the structure member packing"}, "choices": ["1", "2", "4", "8"], "aliases": ["/pack", "/Zp", "-align", "-pack", "-Zp"]},
+    {"name": "/robust", "description": "生成验证 RPC 参数的附加信息", "descriptions": {"zh-CN": "生成验证 RPC 参数的附加信息", "en-US": "Generate additional RPC parameter validation information"}, "aliases": ["-robust"]},
+    {"name": "/no_robust", "description": "关闭 32 位的附加 RPC 参数验证", "descriptions": {"zh-CN": "关闭 32 位的附加 RPC 参数验证", "en-US": "Disable additional RPC parameter validation for 32-bit targets"}, "aliases": ["-no_robust"]},
+    {"name": "/syntax_check", "description": "只检查 IDL 语法", "descriptions": {"zh-CN": "只检查 IDL 语法", "en-US": "Check IDL syntax without generating output"}, "aliases": ["/Zs", "-syntax_check", "-Zs"]},
+    {"name": "/W0", "description": "关闭编译警告", "descriptions": {"zh-CN": "关闭编译警告", "en-US": "Disable compiler warnings"}, "aliases": ["-W0"]},
+    {"name": "/W1", "description": "启用一级警告", "descriptions": {"zh-CN": "启用一级警告", "en-US": "Enable level 1 warnings"}, "aliases": ["-W1"]},
+    {"name": "/W2", "description": "启用二级及更严重的警告", "descriptions": {"zh-CN": "启用二级及更严重的警告", "en-US": "Enable warnings through level 2"}, "aliases": ["-W2"]},
+    {"name": "/W3", "description": "启用三级及更严重的警告", "descriptions": {"zh-CN": "启用三级及更严重的警告", "en-US": "Enable warnings through level 3"}, "aliases": ["-W3"]},
+    {"name": "/W4", "description": "启用四级及更严重的警告", "descriptions": {"zh-CN": "启用四级及更严重的警告", "en-US": "Enable warnings through level 4"}, "aliases": ["-W4"]},
+    {"name": "/WX", "description": "将警告视为错误", "descriptions": {"zh-CN": "将警告视为错误", "en-US": "Treat warnings as errors"}, "aliases": ["-WX"]},
+    {"name": "/o", "description": "将编译器诊断输出重定向到文件", "descriptions": {"zh-CN": "将编译器诊断输出重定向到文件", "en-US": "Redirect compiler diagnostics to a file"}, "value": "path", "aliases": ["-o"]},
+    {"name": "/no_def_idir", "description": "跳过当前目录和 INCLUDE 指定的目录", "descriptions": {"zh-CN": "跳过当前目录和 INCLUDE 指定的目录", "en-US": "Skip the current directory and directories from INCLUDE"}, "aliases": ["-no_def_idir"]},
+    {"name": "/Oicf", "description": "生成使用解释器和快速格式字符串的存根", "descriptions": {"zh-CN": "生成使用解释器和快速格式字符串的存根", "en-US": "Generate interpreter stubs with optimized format strings"}, "aliases": ["-Oicf"]},
+    {"name": "/error", "description": "选择存根的运行时错误检查", "descriptions": {"zh-CN": "选择存根的运行时错误检查", "en-US": "Select runtime error checking for generated stubs"}, "choices": ["all", "none", "allocation", "bounds_check", "enum", "ref", "stub_data"], "aliases": ["-error"]}
+  ]
+}

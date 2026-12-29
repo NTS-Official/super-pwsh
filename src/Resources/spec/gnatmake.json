@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "gnatmake",
+  "description": "自动编译、绑定并链接 Ada 程序",
+  "descriptions": {"zh-CN":"自动编译、绑定并链接 Ada 程序","en-US":"Compile, bind, and link an Ada program automatically"},
+  "positionals": [
+    { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+    { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+    { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+    { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+    { "name": "--RTS=", "description": "指定 Ada 运行库位置", "descriptions": {"zh-CN": "指定 Ada 运行库位置", "en-US": "Select the Ada runtime location"},"value": "path" },
+    { "name": "--GCC=", "description": "指定使用的编译器命令", "descriptions": {"zh-CN": "指定使用的编译器命令", "en-US": "Set the compiler command"},"value": "text" },
+    { "name": "--GNATBIND=", "description": "指定使用的绑定器命令", "descriptions": {"zh-CN": "指定使用的绑定器命令", "en-US": "Set the binder command"},"value": "text" },
+    { "name": "--GNATLINK=", "description": "指定使用的链接器命令", "descriptions": {"zh-CN": "指定使用的链接器命令", "en-US": "Set the linker command"},"value": "text" },
+    { "name": "-c", "description": "只编译，跳过绑定和链接", "descriptions": {"zh-CN": "只编译，跳过绑定和链接", "en-US": "Compile without binding or linking"} },
+    { "name": "-b", "description": "只运行绑定步骤", "descriptions": {"zh-CN": "只运行绑定步骤", "en-US": "Run the binder only"} },
+    { "name": "-l", "description": "只运行链接步骤", "descriptions": {"zh-CN": "只运行链接步骤", "en-US": "Run the linker only"} },
+    { "name": "-f", "description": "强制重新编译所需单元", "descriptions": {"zh-CN": "强制重新编译所需单元", "en-US": "Force recompilation of required units"} },
+    { "name": "-j", "description": "设置并行编译进程数", "descriptions": {"zh-CN": "设置并行编译进程数", "en-US": "Set the number of parallel compiler processes"},"value": "text", "joined": true },
+    { "name": "-k", "description": "出现编译错误后继续构建可处理的单元", "descriptions": {"zh-CN": "出现编译错误后继续构建可处理的单元", "en-US": "Continue building independent units after a compilation error"} },
+    { "name": "-m", "description": "忽略仅有注释或空白变化造成的重新编译", "descriptions": {"zh-CN": "忽略仅有注释或空白变化造成的重新编译", "en-US": "Avoid recompilation caused only by comment or whitespace changes"} },
+    { "name": "-n", "description": "显示需要编译的源文件", "descriptions": {"zh-CN": "显示需要编译的源文件", "en-US": "Show the sources that require compilation"} },
+    { "name": "-M", "description": "输出 GNU Make 格式的依赖关系", "descriptions": {"zh-CN": "输出 GNU Make 格式的依赖关系", "en-US": "Print dependencies in GNU Make format"} },
+    { "name": "-o", "description": "指定生成的可执行文件", "descriptions": {"zh-CN": "指定生成的可执行文件", "en-US": "Set the executable output path"},"value": "path" },
+    { "name": "-q", "description": "减少命令和构建状态输出", "descriptions": {"zh-CN": "减少命令和构建状态输出", "en-US": "Suppress command and build status output"} },
+    { "name": "-u", "description": "编译指定单元并检查其依赖", "descriptions": {"zh-CN": "编译指定单元并检查其依赖", "en-US": "Compile specified units and check their dependencies"} },
+    { "name": "-cargs", "description": "将后续参数传给编译器", "descriptions": {"zh-CN": "将后续参数传给编译器", "en-US": "Pass following arguments to the compiler"} },
+    { "name": "-bargs", "description": "将后续参数传给绑定器", "descriptions": {"zh-CN": "将后续参数传给绑定器", "en-US": "Pass following arguments to the binder"} },
+    { "name": "-largs", "description": "将后续参数传给链接器", "descriptions": {"zh-CN": "将后续参数传给链接器", "en-US": "Pass following arguments to the linker"} },
+    { "name": "-margs", "description": "将后续参数重新交给 gnatmake", "descriptions": {"zh-CN": "将后续参数重新交给 gnatmake", "en-US": "Read following arguments as gnatmake options again"} }
+  ]
+}

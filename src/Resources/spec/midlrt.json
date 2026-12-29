@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "midlrt",
+  "description": "从 IDL 接口定义生成 Windows 运行时元数据",
+  "descriptions": {
+    "zh-CN": "从 IDL 接口定义生成 Windows 运行时元数据",
+    "en-US": "Generate Windows Runtime metadata from IDL interfaces"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入 Windows 运行时接口定义文件", "descriptions": {"zh-CN": "输入 Windows 运行时接口定义文件", "en-US": "Input Windows Runtime interface definition file"}}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示 Windows 运行时 MIDL 编译器帮助", "descriptions": {"zh-CN": "显示 Windows 运行时 MIDL 编译器帮助", "en-US": "Show Windows Runtime MIDL compiler help"}, "aliases": ["/help", "-?", "-help"]},
+    {"name": "/nologo", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}, "aliases": ["-nologo"]},
+    {"name": "/I", "description": "添加 IDL 包含文件目录", "descriptions": {"zh-CN": "添加 IDL 包含文件目录", "en-US": "Add an IDL include directory"}, "value": "path", "aliases": ["-I"]},
+    {"name": "/out", "description": "设置输出目录", "descriptions": {"zh-CN": "设置输出目录", "en-US": "Set the output directory"}, "value": "path", "aliases": ["-out"]},
+    {"name": "/header", "description": "设置生成的头文件路径", "descriptions": {"zh-CN": "设置生成的头文件路径", "en-US": "Set the generated header path"}, "value": "path", "aliases": ["-header", "/h", "-h"]},
+    {"name": "/winmd", "description": "指定输出的 Windows 运行时元数据文件", "descriptions": {"zh-CN": "指定输出的 Windows 运行时元数据文件", "en-US": "Set the output Windows Runtime metadata file"}, "value": "path", "aliases": ["-winmd"]},
+    {"name": "/metadata_dir", "description": "指定 Windows 运行时元数据搜索目录", "descriptions": {"zh-CN": "指定 Windows 运行时元数据搜索目录", "en-US": "Set the Windows Runtime metadata search directory"}, "value": "path", "aliases": ["-metadata_dir"]},
+    {"name": "/reference", "description": "引用现有 Windows 运行时元数据文件", "descriptions": {"zh-CN": "引用现有 Windows 运行时元数据文件", "en-US": "Reference an existing Windows Runtime metadata file"}, "value": "path", "aliases": ["-reference"]},
+    {"name": "/env", "description": "选择目标系统架构", "descriptions": {"zh-CN": "选择目标系统架构", "en-US": "Select the target system architecture"}, "choices": ["win32", "x64", "arm32", "arm64"], "aliases": ["-env"]},
+    {"name": "/Zs", "description": "只检查语法", "descriptions": {"zh-CN": "只检查语法", "en-US": "Check syntax without generating output"}, "aliases": ["-Zs", "/syntax_check", "-syntax_check"]},
+    {"name": "/WX", "description": "将警告视为错误", "descriptions": {"zh-CN": "将警告视为错误", "en-US": "Treat warnings as errors"}, "aliases": ["-WX"]},
+    {"name": "/winrt", "description": "启用 Windows 运行时 IDL 语义", "descriptions": {"zh-CN": "启用 Windows 运行时 IDL 语义", "en-US": "Enable Windows Runtime IDL semantics"}, "aliases": ["-winrt"]},
+    {"name": "/nomidl", "description": "处理 Windows 运行时 IDL 后跳过调用 MIDL", "descriptions": {"zh-CN": "处理 Windows 运行时 IDL 后跳过调用 MIDL", "en-US": "Skip invoking MIDL after processing Windows Runtime IDL"}, "aliases": ["-nomidl"]},
+    {"name": "/nomd", "description": "处理 Windows 运行时 IDL 时不生成元数据", "descriptions": {"zh-CN": "处理 Windows 运行时 IDL 时不生成元数据", "en-US": "Skip metadata generation for Windows Runtime IDL"}, "aliases": ["-nomd"]},
+    {"name": "/ns_prefix", "description": "为生成的类型添加 ABI 命名空间前缀", "descriptions": {"zh-CN": "为生成的类型添加 ABI 命名空间前缀", "en-US": "Prefix generated types with the ABI namespace"}, "aliases": ["-ns_prefix"]},
+    {"name": "/enum_class", "description": "使用 C++ enum class 生成枚举", "descriptions": {"zh-CN": "使用 C++ enum class 生成枚举", "en-US": "Generate enumerations with the C++ enum class construct"}, "aliases": ["-enum_class"]},
+    {"name": "/enable_true_async", "description": "设置是否默认使用真正异步模式", "descriptions": {"zh-CN": "设置是否默认使用真正异步模式", "en-US": "Set whether true async is enabled by default"}, "choices": ["true", "false"], "aliases": ["-enable_true_async"]},
+    {"name": "/D", "description": "定义 IDL 预处理宏", "descriptions": {"zh-CN": "定义 IDL 预处理宏", "en-US": "Define an IDL preprocessor macro"}, "value": "text", "aliases": ["-D"]},
+    {"name": "/U", "description": "为 IDL 预处理取消宏定义", "descriptions": {"zh-CN": "为 IDL 预处理取消宏定义", "en-US": "Undefine an IDL preprocessor macro"}, "value": "text", "aliases": ["-U"]},
+    {"name": "/no_def_idir", "description": "跳过当前目录和 INCLUDE 指定的目录", "descriptions": {"zh-CN": "跳过当前目录和 INCLUDE 指定的目录", "en-US": "Skip the current directory and directories from INCLUDE"}, "aliases": ["-no_def_idir"]}
+  ]
+}

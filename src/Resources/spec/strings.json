@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "strings",
+  "description": "从文件中提取可打印的字符串",
+  "descriptions": {"zh-CN":"从文件中提取可打印的字符串","en-US":"Extract printable strings from files"},
+  "aliases": ["x86_64-w64-mingw32-strings","i686-w64-mingw32-strings"],
+  "positionals": [
+    { "description": "要处理的输入文件", "descriptions": {"zh-CN": "要处理的输入文件", "en-US": "Input files to process"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--all", "aliases": ["-a"],"description": "扫描整个文件", "descriptions": {"zh-CN": "扫描整个文件", "en-US": "Scan the entire file"} },
+    { "name": "--data", "aliases": ["-d"],"description": "仅扫描已初始化的可加载数据", "descriptions": {"zh-CN": "仅扫描已初始化的可加载数据", "en-US": "Scan only initialized loadable data"} },
+    { "name": "--bytes", "aliases": ["-n"],"description": "设置字符串的最小字符数", "descriptions": {"zh-CN": "设置字符串的最小字符数", "en-US": "Set the minimum string length"},"value": "text", "joined": true },
+    { "name": "--print-file-name", "aliases": ["-f"],"description": "在字符串前显示文件名", "descriptions": {"zh-CN": "在字符串前显示文件名", "en-US": "Prefix strings with the filename"} },
+    { "name": "--radix", "aliases": ["-t"],"description": "显示文件偏移并指定进制", "descriptions": {"zh-CN": "显示文件偏移并指定进制", "en-US": "Print file offsets in the specified radix"},"choices": ["o", "d", "x"] },
+    { "name": "-o", "description": "按八进制显示文件偏移", "descriptions": {"zh-CN": "按八进制显示文件偏移", "en-US": "Print file offsets in octal"} },
+    { "name": "--encoding", "aliases": ["-e"],"description": "指定要搜索的字符编码", "descriptions": {"zh-CN": "指定要搜索的字符编码", "en-US": "Select the character encoding to search"},"choices": ["s", "S", "b", "l", "B", "L"] },
+    { "name": "--unicode", "aliases": ["-U"],"description": "控制 UTF-8 字符的显示方式", "descriptions": {"zh-CN": "控制 UTF-8 字符的显示方式", "en-US": "Control how UTF-8 characters are displayed"},"choices": ["default", "invalid", "locale", "escape", "hex", "highlight"] },
+    { "name": "--include-all-whitespace", "aliases": ["-w"],"description": "让所有空白字符成为字符串的一部分", "descriptions": {"zh-CN": "让所有空白字符成为字符串的一部分", "en-US": "Include all whitespace in strings"} },
+    { "name": "--output-separator", "aliases": ["-s"],"description": "指定输出字符串之间的分隔符", "descriptions": {"zh-CN": "指定输出字符串之间的分隔符", "en-US": "Set the output string separator"},"value": "text" },
+    { "name": "--target", "aliases": ["-T"],"description": "指定输入文件的 BFD 格式", "descriptions": {"zh-CN": "指定输入文件的 BFD 格式", "en-US": "Set the input BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] }
+  ]
+}

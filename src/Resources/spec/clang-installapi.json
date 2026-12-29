@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "clang-installapi",
+  "description": "从头文件生成并验证 Darwin 动态库的文本存根",
+  "descriptions": {
+    "zh-CN": "从头文件生成并验证 Darwin 动态库的文本存根",
+    "en-US": "Generate and verify text stubs for Darwin libraries from headers"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "框架目录或头文件清单", "descriptions": { "zh-CN": "框架目录或头文件清单", "en-US": "Framework directory or header list" } }
+  ],
+  "options": [
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--filetype=", "choices": ["tbd-v4", "tbd-v5"],"description": "选择文本存根格式", "descriptions": { "zh-CN": "选择文本存根格式", "en-US": "Select the text stub format" } },
+    { "name": "--verify-against=", "aliases": ["-verify-against"],"value": "path", "description": "根据头文件校验动态库或框架", "descriptions": { "zh-CN": "根据头文件校验动态库或框架", "en-US": "Check a library or framework against its headers" } },
+    { "name": "--verify-mode=", "choices": ["ErrorsOnly", "ErrorsAndWarnings", "Pedantic"],"description": "设置接口校验的严格程度", "descriptions": { "zh-CN": "设置接口校验的严格程度", "en-US": "Set how strictly to check the interface" } },
+    { "name": "--demangle", "aliases": ["-demangle"],"description": "在诊断中还原符号名称", "descriptions": { "zh-CN": "在诊断中还原符号名称", "en-US": "Demangle symbols in diagnostics" } },
+    { "name": "--dsym=", "value": "path", "description": "指定诊断使用的 dSYM 包", "descriptions": { "zh-CN": "指定诊断使用的 dSYM 包", "en-US": "Select the dSYM bundle for diagnostics" } },
+    { "name": "--extra-public-header=", "aliases": ["-extra-public-header"],"value": "path", "description": "添加公开头文件", "descriptions": { "zh-CN": "添加公开头文件", "en-US": "Add a public header" } },
+    { "name": "--extra-private-header=", "aliases": ["-extra-private-header"],"value": "path", "description": "添加私有头文件", "descriptions": { "zh-CN": "添加私有头文件", "en-US": "Add a private header" } },
+    { "name": "--extra-project-header=", "aliases": ["-extra-project-header"],"value": "path", "description": "添加项目头文件", "descriptions": { "zh-CN": "添加项目头文件", "en-US": "Add a project header" } },
+    { "name": "--exclude-public-header=", "aliases": ["-exclude-public-header"],"value": "text", "description": "排除匹配的公开头文件", "descriptions": { "zh-CN": "排除匹配的公开头文件", "en-US": "Exclude matching public headers" } },
+    { "name": "--exclude-private-header=", "aliases": ["-exclude-private-header"],"value": "text", "description": "排除匹配的私有头文件", "descriptions": { "zh-CN": "排除匹配的私有头文件", "en-US": "Exclude matching private headers" } },
+    { "name": "--public-umbrella-header=", "aliases": ["-public-umbrella-header"],"value": "path", "description": "指定公开头文件的总入口", "descriptions": { "zh-CN": "指定公开头文件的总入口", "en-US": "Set the public umbrella header" } },
+    { "name": "-target", "value": "text", "description": "指定编译目标三元组", "descriptions": { "zh-CN": "指定编译目标三元组", "en-US": "Specify a target triple" } },
+    { "name": "-arch", "choices": ["arm64", "arm64e", "x86_64"],"description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Specify a target architecture" } },
+    { "name": "-install_name", "value": "text", "description": "指定动态库的安装名称", "descriptions": { "zh-CN": "指定动态库的安装名称", "en-US": "Set the install name of the library" } },
+    { "name": "-rpath", "value": "path", "description": "添加运行时库搜索路径", "descriptions": { "zh-CN": "添加运行时库搜索路径", "en-US": "Add a runtime library search path" } },
+    { "name": "-optionlist", "value": "path", "description": "从文件读取各组编译参数", "descriptions": { "zh-CN": "从文件读取各组编译参数", "en-US": "Read per-label compiler arguments from a file" } },
+    { "name": "-v", "description": "显示详细处理信息", "descriptions": { "zh-CN": "显示详细处理信息", "en-US": "Show detailed progress" } }
+  ]
+}

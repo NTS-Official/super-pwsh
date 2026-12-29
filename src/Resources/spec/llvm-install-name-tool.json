@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "llvm-install-name-tool",
+  "description": "修改 Mach-O 文件的动态库名称和搜索路径",
+  "descriptions": {
+    "zh-CN": "修改 Mach-O 文件的动态库名称和搜索路径",
+    "en-US": "Edit Mach-O install names and runpaths"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+  ],
+  "options": [
+    { "name": "-add_rpath", "value": "text", "description": "增加运行时库搜索路径", "descriptions": { "zh-CN": "增加运行时库搜索路径", "en-US": "Add a runtime search path" } },
+    { "name": "-change", "value": "text", "description": "替换依赖库的安装名称", "descriptions": { "zh-CN": "替换依赖库的安装名称", "en-US": "Replace the install name of a dependency" } },
+    { "name": "-delete_rpath", "value": "text", "description": "删除指定运行时搜索路径", "descriptions": { "zh-CN": "删除指定运行时搜索路径", "en-US": "Delete a specified runtime search path" } },
+    { "name": "-delete_all_rpaths", "description": "清空运行时库搜索路径", "descriptions": { "zh-CN": "清空运行时库搜索路径", "en-US": "Delete all runtime search paths" } },
+    { "name": "-id", "value": "text", "description": "设置当前动态库的安装名称", "descriptions": { "zh-CN": "设置当前动态库的安装名称", "en-US": "Set the install name of the library" } },
+    { "name": "-rpath", "value": "text", "description": "替换现有运行时库搜索路径", "descriptions": { "zh-CN": "替换现有运行时库搜索路径", "en-US": "Replace an existing runtime search path" } },
+    { "name": "--output", "aliases": ["-o"],"value": "path", "description": "设置输出文件", "descriptions": { "zh-CN": "设置输出文件", "en-US": "Set the output file" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

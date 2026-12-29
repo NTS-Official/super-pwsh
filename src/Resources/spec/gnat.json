@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "name": "gnat",
+  "description": "运行 GNAT 的构建和 Ada 源文件工具",
+  "descriptions": {"zh-CN":"运行 GNAT 的构建和 Ada 源文件工具","en-US":"Run GNAT build and Ada source tools"},
+  "subcommands": [
+    {
+      "name": "bind",
+      "description": "检查编译单元并生成绑定代码",
+      "descriptions": {"zh-CN":"检查编译单元并生成绑定代码","en-US":"Check compiled units and generate binder code"},
+      "positionals": [
+        { "description": "主单元的 Ada 库信息文件", "descriptions": {"zh-CN": "主单元的 Ada 库信息文件", "en-US": "Ada library information file for the main unit"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+        { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+        { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+        { "name": "--RTS=", "description": "指定 Ada 运行库位置", "descriptions": {"zh-CN": "指定 Ada 运行库位置", "en-US": "Select the Ada runtime location"},"value": "path" },
+        { "name": "-a", "description": "将 adainit 标记为链接器调用的初始化函数", "descriptions": {"zh-CN": "将 adainit 标记为链接器调用的初始化函数", "en-US": "Mark adainit as a linker constructor"} },
+        { "name": "-b", "description": "生成简短错误消息", "descriptions": {"zh-CN": "生成简短错误消息", "en-US": "Print brief error messages"} },
+        { "name": "-c", "description": "只检查单元绑定，跳过文件生成", "descriptions": {"zh-CN": "只检查单元绑定，跳过文件生成", "en-US": "Check unit binding without writing a binder file"} },
+        { "name": "-n", "description": "绑定没有 Ada 主程序的单元", "descriptions": {"zh-CN": "绑定没有 Ada 主程序的单元", "en-US": "Bind units without an Ada main program"} },
+        { "name": "-z", "description": "生成不包含主子程序的绑定文件", "descriptions": {"zh-CN": "生成不包含主子程序的绑定文件", "en-US": "Generate a binder file without a main subprogram"} },
+        { "name": "-o", "description": "指定绑定文件的输出路径", "descriptions": {"zh-CN": "指定绑定文件的输出路径", "en-US": "Set the binder output path"},"value": "path" },
+        { "name": "-A=", "description": "将 Ada 库信息文件列表写入指定文件", "descriptions": {"zh-CN": "将 Ada 库信息文件列表写入指定文件", "en-US": "Write a list of Ada library information files"},"value": "path" },
+        { "name": "-O=", "description": "将相关目标文件的列表写入指定文件", "descriptions": {"zh-CN": "将相关目标文件的列表写入指定文件", "en-US": "Write a list of relevant object files"},"value": "path" },
+        { "name": "-d", "description": "设置任务的默认栈大小", "descriptions": {"zh-CN": "设置任务的默认栈大小", "en-US": "Set the default task stack size"},"value": "text", "joined": true },
+        { "name": "-D", "description": "设置辅助栈的默认大小", "descriptions": {"zh-CN": "设置辅助栈的默认大小", "en-US": "Set the default secondary stack size"},"value": "text", "joined": true },
+        { "name": "-t", "description": "容许时间戳或其他一致性错误", "descriptions": {"zh-CN": "容许时间戳或其他一致性错误", "en-US": "Tolerate timestamps and other consistency errors"} },
+        { "name": "-static", "description": "链接静态 Ada 运行库", "descriptions": {"zh-CN": "链接静态 Ada 运行库", "en-US": "Link the Ada runtime statically"} },
+        { "name": "-shared", "description": "可用时链接共享 Ada 运行库", "descriptions": {"zh-CN": "可用时链接共享 Ada 运行库", "en-US": "Link a shared Ada runtime when available"} }
+      ]
+    },
+    {
+      "name": "chop",
+      "description": "按 Ada 单元拆分源文件",
+      "descriptions": {"zh-CN":"按 Ada 单元拆分源文件","en-US":"Split source files into Ada units"},
+      "positionals": [
+        { "description": "要拆分的源文件及可选输出目录", "descriptions": {"zh-CN": "要拆分的源文件及可选输出目录", "en-US": "Sources to split and an optional output directory"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-c", "description": "按 Ada 参考手册规则处理配置编译指示", "descriptions": {"zh-CN": "按 Ada 参考手册规则处理配置编译指示", "en-US": "Handle configuration pragmas under Ada reference manual rules"} },
+        { "name": "-p", "description": "保留输入文件的修改时间", "descriptions": {"zh-CN": "保留输入文件的修改时间", "en-US": "Preserve the input file modification time"} },
+        { "name": "-q", "description": "隐藏所生成的文件列表", "descriptions": {"zh-CN": "隐藏所生成的文件列表", "en-US": "Suppress the generated file list"} },
+        { "name": "-r", "description": "在输出中保留对原始文件的引用", "descriptions": {"zh-CN": "在输出中保留对原始文件的引用", "en-US": "Preserve references to the original source"} },
+        { "name": "-w", "description": "覆盖存在的目标文件", "descriptions": {"zh-CN": "覆盖存在的目标文件", "en-US": "Overwrite existing output files"} },
+        { "name": "-k", "description": "限制生成文件名的长度", "descriptions": {"zh-CN": "限制生成文件名的长度", "en-US": "Set the maximum generated filename length"},"value": "text", "joined": true },
+        { "name": "--GCC=", "description": "设置解析源文件所用的编译器", "descriptions": {"zh-CN": "设置解析源文件所用的编译器", "en-US": "Set the compiler used to parse source files"},"value": "text" }
+      ]
+    },
+    {
+      "name": "clean",
+      "description": "清理 Ada 构建产物",
+      "descriptions": {"zh-CN":"清理 Ada 构建产物","en-US":"Remove Ada build artifacts"},
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+        { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+        { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+        { "name": "-n", "description": "列出将要清理的文件", "descriptions": {"zh-CN": "列出将要清理的文件", "en-US": "List files that would be removed"} },
+        { "name": "-q", "description": "减少清理时的输出", "descriptions": {"zh-CN": "减少清理时的输出", "en-US": "Suppress routine cleanup messages"} },
+        { "name": "-c", "description": "仅清理编译和绑定生成的中间文件", "descriptions": {"zh-CN": "仅清理编译和绑定生成的中间文件", "en-US": "Remove compiler and binder intermediate files only"} }
+      ]
+    },
+    {
+      "name": "compile",
+      "description": "编译指定的 Ada 源文件",
+      "descriptions": {"zh-CN":"编译指定的 Ada 源文件","en-US":"Compile selected Ada sources"},
+      "aliases": ["comp"],
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+        { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+        { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+        { "name": "--RTS=", "description": "指定 Ada 运行库位置", "descriptions": {"zh-CN": "指定 Ada 运行库位置", "en-US": "Select the Ada runtime location"},"value": "path" },
+        { "name": "--GCC=", "description": "指定使用的编译器命令", "descriptions": {"zh-CN": "指定使用的编译器命令", "en-US": "Set the compiler command"},"value": "text" },
+        { "name": "--GNATBIND=", "description": "指定使用的绑定器命令", "descriptions": {"zh-CN": "指定使用的绑定器命令", "en-US": "Set the binder command"},"value": "text" },
+        { "name": "--GNATLINK=", "description": "指定使用的链接器命令", "descriptions": {"zh-CN": "指定使用的链接器命令", "en-US": "Set the linker command"},"value": "text" },
+        { "name": "-c", "description": "只编译，跳过绑定和链接", "descriptions": {"zh-CN": "只编译，跳过绑定和链接", "en-US": "Compile without binding or linking"} },
+        { "name": "-b", "description": "只运行绑定步骤", "descriptions": {"zh-CN": "只运行绑定步骤", "en-US": "Run the binder only"} },
+        { "name": "-l", "description": "只运行链接步骤", "descriptions": {"zh-CN": "只运行链接步骤", "en-US": "Run the linker only"} },
+        { "name": "-f", "description": "强制重新编译所需单元", "descriptions": {"zh-CN": "强制重新编译所需单元", "en-US": "Force recompilation of required units"} },
+        { "name": "-j", "description": "设置并行编译进程数", "descriptions": {"zh-CN": "设置并行编译进程数", "en-US": "Set the number of parallel compiler processes"},"value": "text", "joined": true },
+        { "name": "-k", "description": "出现编译错误后继续构建可处理的单元", "descriptions": {"zh-CN": "出现编译错误后继续构建可处理的单元", "en-US": "Continue building independent units after a compilation error"} },
+        { "name": "-m", "description": "忽略仅有注释或空白变化造成的重新编译", "descriptions": {"zh-CN": "忽略仅有注释或空白变化造成的重新编译", "en-US": "Avoid recompilation caused only by comment or whitespace changes"} },
+        { "name": "-n", "description": "显示需要编译的源文件", "descriptions": {"zh-CN": "显示需要编译的源文件", "en-US": "Show the sources that require compilation"} },
+        { "name": "-M", "description": "输出 GNU Make 格式的依赖关系", "descriptions": {"zh-CN": "输出 GNU Make 格式的依赖关系", "en-US": "Print dependencies in GNU Make format"} },
+        { "name": "-o", "description": "指定生成的可执行文件", "descriptions": {"zh-CN": "指定生成的可执行文件", "en-US": "Set the executable output path"},"value": "path" },
+        { "name": "-q", "description": "减少命令和构建状态输出", "descriptions": {"zh-CN": "减少命令和构建状态输出", "en-US": "Suppress command and build status output"} },
+        { "name": "-u", "description": "编译指定单元并检查其依赖", "descriptions": {"zh-CN": "编译指定单元并检查其依赖", "en-US": "Compile specified units and check their dependencies"} },
+        { "name": "-cargs", "description": "将后续参数传给编译器", "descriptions": {"zh-CN": "将后续参数传给编译器", "en-US": "Pass following arguments to the compiler"} },
+        { "name": "-bargs", "description": "将后续参数传给绑定器", "descriptions": {"zh-CN": "将后续参数传给绑定器", "en-US": "Pass following arguments to the binder"} },
+        { "name": "-largs", "description": "将后续参数传给链接器", "descriptions": {"zh-CN": "将后续参数传给链接器", "en-US": "Pass following arguments to the linker"} },
+        { "name": "-margs", "description": "将后续参数重新交给 gnatmake", "descriptions": {"zh-CN": "将后续参数重新交给 gnatmake", "en-US": "Read following arguments as gnatmake options again"} }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "按规则检查 Ada 源码",
+      "descriptions": {"zh-CN":"按规则检查 Ada 源码","en-US":"Check Ada source rules"},
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    },
+    {
+      "name": "elim",
+      "description": "分析 Ada 程序中未使用的子程序",
+      "descriptions": {"zh-CN":"分析 Ada 程序中未使用的子程序","en-US":"Analyze unused Ada subprograms"},
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    },
+    {
+      "name": "krunch",
+      "description": "将 Ada 文件名缩短到指定长度",
+      "descriptions": {"zh-CN":"将 Ada 文件名缩短到指定长度","en-US":"Shorten an Ada filename to a selected length"},
+      "aliases": ["kr"],
+      "positionals": [
+        { "description": "需要缩短的 Ada 文件名", "descriptions": {"zh-CN": "需要缩短的 Ada 文件名", "en-US": "Ada filename to shorten"},"value": "path" },
+        { "description": "文件名主体的最大字符数", "descriptions": {"zh-CN": "文件名主体的最大字符数", "en-US": "Maximum number of characters in the filename stem"},"value": "text" }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    },
+    {
+      "name": "link",
+      "description": "链接 Ada 程序",
+      "descriptions": {"zh-CN":"链接 Ada 程序","en-US":"Link an Ada program"},
+      "positionals": [
+        { "description": "主单元的 Ada 库信息文件", "descriptions": {"zh-CN": "主单元的 Ada 库信息文件", "en-US": "Ada library information file for the main unit"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "-B", "description": "把用于查找链接程序的目录传给 GCC", "descriptions": {"zh-CN": "把用于查找链接程序的目录传给 GCC", "en-US": "Pass a linker program search directory to GCC"},"value": "path", "joined": true },
+        { "name": "-f", "description": "将目标文件列表写入独立的链接参数文件", "descriptions": {"zh-CN": "将目标文件列表写入独立的链接参数文件", "en-US": "Write the object list into a separate linker response file"} },
+        { "name": "-g", "description": "保留绑定文件并生成其调试信息", "descriptions": {"zh-CN": "保留绑定文件并生成其调试信息", "en-US": "Keep binder files and generate debugging information for them"} },
+        { "name": "-n", "description": "跳过重新编译绑定器生成的文件", "descriptions": {"zh-CN": "跳过重新编译绑定器生成的文件", "en-US": "Skip recompiling the binder-generated file"} },
+        { "name": "-o", "description": "指定可执行文件的输出路径", "descriptions": {"zh-CN": "指定可执行文件的输出路径", "en-US": "Set the executable output path"},"value": "path" },
+        { "name": "--GCC=", "description": "指定编译绑定文件所用的编译器", "descriptions": {"zh-CN": "指定编译绑定文件所用的编译器", "en-US": "Set the compiler used for the binder file"},"value": "text" },
+        { "name": "--LINK=", "description": "指定要调用的链接程序", "descriptions": {"zh-CN": "指定要调用的链接程序", "en-US": "Set the linker command"},"value": "text" }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "列出 Ada 库及编译单元信息",
+      "descriptions": {"zh-CN":"列出 Ada 库及编译单元信息","en-US":"List Ada library and compilation unit information"},
+      "aliases": ["ls"],
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "--RTS=", "description": "指定 Ada 运行库位置", "descriptions": {"zh-CN": "指定 Ada 运行库位置", "en-US": "Select the Ada runtime location"},"value": "path" },
+        { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+        { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+        { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+        { "name": "-a", "description": "包含预定义库中的单元", "descriptions": {"zh-CN": "包含预定义库中的单元", "en-US": "Include units from the predefined library"} },
+        { "name": "-d", "description": "输出指定单元的源码依赖关系", "descriptions": {"zh-CN": "输出指定单元的源码依赖关系", "en-US": "Print source dependencies for specified units"} },
+        { "name": "-o", "description": "只显示目标文件信息", "descriptions": {"zh-CN": "只显示目标文件信息", "en-US": "Show object file information only"} },
+        { "name": "-s", "description": "只显示源文件信息", "descriptions": {"zh-CN": "只显示源文件信息", "en-US": "Show source file information only"} },
+        { "name": "-u", "description": "只显示单元信息", "descriptions": {"zh-CN": "只显示单元信息", "en-US": "Show unit information only"} },
+        { "name": "-files=", "description": "从文本文件读取待处理文件列表", "descriptions": {"zh-CN": "从文本文件读取待处理文件列表", "en-US": "Read input filenames from a text file"},"value": "path" }
+      ]
+    },
+    {
+      "name": "make",
+      "description": "构建 Ada 程序",
+      "descriptions": {"zh-CN":"构建 Ada 程序","en-US":"Build an Ada program"},
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+        { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+        { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+        { "name": "--RTS=", "description": "指定 Ada 运行库位置", "descriptions": {"zh-CN": "指定 Ada 运行库位置", "en-US": "Select the Ada runtime location"},"value": "path" },
+        { "name": "--GCC=", "description": "指定使用的编译器命令", "descriptions": {"zh-CN": "指定使用的编译器命令", "en-US": "Set the compiler command"},"value": "text" },
+        { "name": "--GNATBIND=", "description": "指定使用的绑定器命令", "descriptions": {"zh-CN": "指定使用的绑定器命令", "en-US": "Set the binder command"},"value": "text" },
+        { "name": "--GNATLINK=", "description": "指定使用的链接器命令", "descriptions": {"zh-CN": "指定使用的链接器命令", "en-US": "Set the linker command"},"value": "text" },
+        { "name": "-c", "description": "只编译，跳过绑定和链接", "descriptions": {"zh-CN": "只编译，跳过绑定和链接", "en-US": "Compile without binding or linking"} },
+        { "name": "-b", "description": "只运行绑定步骤", "descriptions": {"zh-CN": "只运行绑定步骤", "en-US": "Run the binder only"} },
+        { "name": "-l", "description": "只运行链接步骤", "descriptions": {"zh-CN": "只运行链接步骤", "en-US": "Run the linker only"} },
+        { "name": "-f", "description": "强制重新编译所需单元", "descriptions": {"zh-CN": "强制重新编译所需单元", "en-US": "Force recompilation of required units"} },
+        { "name": "-j", "description": "设置并行编译进程数", "descriptions": {"zh-CN": "设置并行编译进程数", "en-US": "Set the number of parallel compiler processes"},"value": "text", "joined": true },
+        { "name": "-k", "description": "出现编译错误后继续构建可处理的单元", "descriptions": {"zh-CN": "出现编译错误后继续构建可处理的单元", "en-US": "Continue building independent units after a compilation error"} },
+        { "name": "-m", "description": "忽略仅有注释或空白变化造成的重新编译", "descriptions": {"zh-CN": "忽略仅有注释或空白变化造成的重新编译", "en-US": "Avoid recompilation caused only by comment or whitespace changes"} },
+        { "name": "-n", "description": "显示需要编译的源文件", "descriptions": {"zh-CN": "显示需要编译的源文件", "en-US": "Show the sources that require compilation"} },
+        { "name": "-M", "description": "输出 GNU Make 格式的依赖关系", "descriptions": {"zh-CN": "输出 GNU Make 格式的依赖关系", "en-US": "Print dependencies in GNU Make format"} },
+        { "name": "-o", "description": "指定生成的可执行文件", "descriptions": {"zh-CN": "指定生成的可执行文件", "en-US": "Set the executable output path"},"value": "path" },
+        { "name": "-q", "description": "减少命令和构建状态输出", "descriptions": {"zh-CN": "减少命令和构建状态输出", "en-US": "Suppress command and build status output"} },
+        { "name": "-u", "description": "编译指定单元并检查其依赖", "descriptions": {"zh-CN": "编译指定单元并检查其依赖", "en-US": "Compile specified units and check their dependencies"} },
+        { "name": "-cargs", "description": "将后续参数传给编译器", "descriptions": {"zh-CN": "将后续参数传给编译器", "en-US": "Pass following arguments to the compiler"} },
+        { "name": "-bargs", "description": "将后续参数传给绑定器", "descriptions": {"zh-CN": "将后续参数传给绑定器", "en-US": "Pass following arguments to the binder"} },
+        { "name": "-largs", "description": "将后续参数传给链接器", "descriptions": {"zh-CN": "将后续参数传给链接器", "en-US": "Pass following arguments to the linker"} },
+        { "name": "-margs", "description": "将后续参数重新交给 gnatmake", "descriptions": {"zh-CN": "将后续参数重新交给 gnatmake", "en-US": "Read following arguments as gnatmake options again"} }
+      ]
+    },
+    {
+      "name": "metric",
+      "description": "统计 Ada 源码度量",
+      "descriptions": {"zh-CN":"统计 Ada 源码度量","en-US":"Measure Ada source code metrics"},
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    },
+    {
+      "name": "name",
+      "description": "生成 Ada 单元的源文件映射",
+      "descriptions": {"zh-CN":"生成 Ada 单元的源文件映射","en-US":"Generate source file mappings for Ada units"},
+      "positionals": [
+        { "description": "要匹配的 Ada 源文件名模式", "descriptions": {"zh-CN": "要匹配的 Ada 源文件名模式", "en-US": "Patterns matching Ada source filenames"},"value": "text", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "-c", "description": "写入指定的配置编译指示文件", "descriptions": {"zh-CN": "写入指定的配置编译指示文件", "en-US": "Write a configuration pragmas file"},"value": "path", "joined": true },
+        { "name": "-d", "description": "添加源文件所在目录", "descriptions": {"zh-CN": "添加源文件所在目录", "en-US": "Add a source directory"},"value": "path", "joined": true },
+        { "name": "-D", "description": "从文本文件读取源文件目录列表", "descriptions": {"zh-CN": "从文本文件读取源文件目录列表", "en-US": "Read source directories from a text file"},"value": "path", "joined": true },
+        { "name": "-P", "description": "创建或更新项目文件", "descriptions": {"zh-CN": "创建或更新项目文件", "en-US": "Create or update a project file"},"value": "path", "joined": true },
+        { "name": "-f", "description": "添加其他语言源文件的匹配模式", "descriptions": {"zh-CN": "添加其他语言源文件的匹配模式", "en-US": "Add a pattern for sources in other languages"},"value": "text", "joined": true },
+        { "name": "-x", "description": "按模式排除源文件", "descriptions": {"zh-CN": "按模式排除源文件", "en-US": "Exclude sources matching a pattern"},"value": "text", "joined": true },
+        { "name": "--and", "description": "开始另一组目录及文件匹配模式", "descriptions": {"zh-CN": "开始另一组目录及文件匹配模式", "en-US": "Begin another group of directories and patterns"} },
+        { "name": "--no-backup", "description": "更新项目文件时跳过备份", "descriptions": {"zh-CN": "更新项目文件时跳过备份", "en-US": "Skip the backup when updating a project file"} }
+      ]
+    },
+    {
+      "name": "preprocess",
+      "description": "预处理 Ada 源码",
+      "descriptions": {"zh-CN":"预处理 Ada 源码","en-US":"Preprocess Ada source"},
+      "aliases": ["prep"],
+      "positionals": [
+        { "description": "预处理的输入源文件", "descriptions": {"zh-CN": "预处理的输入源文件", "en-US": "Input source file"},"value": "path" },
+        { "description": "预处理后的输出文件", "descriptions": {"zh-CN": "预处理后的输出文件", "en-US": "Preprocessed output file"},"value": "path" },
+        { "description": "预处理符号定义文件", "descriptions": {"zh-CN": "预处理符号定义文件", "en-US": "Preprocessor symbol definitions"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+        { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "-b", "description": "用空行保留预处理前的行号", "descriptions": {"zh-CN": "用空行保留预处理前的行号", "en-US": "Use empty lines to preserve input line numbers"} },
+        { "name": "-c", "description": "将被预处理删除的行改为注释", "descriptions": {"zh-CN": "将被预处理删除的行改为注释", "en-US": "Keep discarded preprocessing lines as comments"} },
+        { "name": "-C", "description": "在注释中替换预处理符号", "descriptions": {"zh-CN": "在注释中替换预处理符号", "en-US": "Substitute preprocessor symbols in comments"} },
+        { "name": "-D", "description": "定义预处理符号及其可选值", "descriptions": {"zh-CN": "定义预处理符号及其可选值", "en-US": "Define a preprocessor symbol and its optional value"},"value": "text", "joined": true },
+        { "name": "-e", "description": "用空注释保留预处理前的行号", "descriptions": {"zh-CN": "用空注释保留预处理前的行号", "en-US": "Use empty comments to preserve input line numbers"} },
+        { "name": "-r", "description": "在输出中引用原始源文件", "descriptions": {"zh-CN": "在输出中引用原始源文件", "en-US": "Add an original source file reference to the output"} },
+        { "name": "-s", "description": "按名称排序并打印预处理符号", "descriptions": {"zh-CN": "按名称排序并打印预处理符号", "en-US": "Print sorted preprocessing symbols and values"} },
+        { "name": "-T", "description": "在输出文件中使用 LF 行尾", "descriptions": {"zh-CN": "在输出文件中使用 LF 行尾", "en-US": "Use LF line endings in output files"} },
+        { "name": "-u", "description": "在条件判断中将未定义符号视为 False", "descriptions": {"zh-CN": "在条件判断中将未定义符号视为 False", "en-US": "Treat undefined symbols as false in conditions"} }
+      ]
+    },
+    {
+      "name": "pretty",
+      "description": "格式化 Ada 源代码",
+      "descriptions": {"zh-CN":"格式化 Ada 源代码","en-US":"Format Ada source code"},
+      "aliases": ["pp"],
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    },
+    {
+      "name": "stack",
+      "description": "分析 Ada 程序的栈使用",
+      "descriptions": {"zh-CN":"分析 Ada 程序的栈使用","en-US":"Analyze Ada program stack usage"},
+      "positionals": [
+        { "description": "主单元的 Ada 库信息文件", "descriptions": {"zh-CN": "主单元的 Ada 库信息文件", "en-US": "Ada library information file for the main unit"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    },
+    {
+      "name": "stub",
+      "description": "为程序包规范生成 Ada 包体",
+      "descriptions": {"zh-CN":"为程序包规范生成 Ada 包体","en-US":"Generate Ada package bodies from package specifications"},
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "生成 Ada 单元测试框架",
+      "descriptions": {"zh-CN":"生成 Ada 单元测试框架","en-US":"Generate Ada unit test scaffolding"},
+      "positionals": [
+        { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+        { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--help-ada", "description": "显示 Ada 编译器开关", "descriptions": {"zh-CN": "显示 Ada 编译器开关", "en-US": "Show Ada compiler switches"} }
+  ]
+}

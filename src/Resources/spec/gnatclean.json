@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "gnatclean",
+  "description": "删除 GNAT 编译、绑定和链接产物",
+  "descriptions": {"zh-CN":"删除 GNAT 编译、绑定和链接产物","en-US":"Remove GNAT compiler, binder, and linker outputs"},
+  "positionals": [
+    { "description": "要处理的 Ada 源文件", "descriptions": {"zh-CN": "要处理的 Ada 源文件", "en-US": "Ada sources to process"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "-aI", "description": "添加 Ada 源文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件搜索目录", "en-US": "Add an Ada source search directory"},"value": "path", "joined": true },
+    { "name": "-aO", "description": "添加 Ada 库信息文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 库信息文件搜索目录", "en-US": "Add an Ada library information search directory"},"value": "path", "joined": true },
+    { "name": "-I", "description": "添加源文件和库信息文件搜索目录", "descriptions": {"zh-CN": "添加源文件和库信息文件搜索目录", "en-US": "Add a search directory for sources and library information files"},"value": "path", "joined": true },
+    { "name": "-n", "description": "列出将要清理的文件", "descriptions": {"zh-CN": "列出将要清理的文件", "en-US": "List files that would be removed"} },
+    { "name": "-q", "description": "减少清理时的输出", "descriptions": {"zh-CN": "减少清理时的输出", "en-US": "Suppress routine cleanup messages"} },
+    { "name": "-c", "description": "仅清理编译和绑定生成的中间文件", "descriptions": {"zh-CN": "仅清理编译和绑定生成的中间文件", "en-US": "Remove compiler and binder intermediate files only"} }
+  ]
+}

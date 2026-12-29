@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "name": "lldb-server",
+  "description": "提供 LLDB 的远程调试服务",
+  "descriptions": {
+    "zh-CN": "提供 LLDB 的远程调试服务",
+    "en-US": "Serve remote debugging sessions for LLDB"
+  },
+  "subcommands": [
+    {
+      "name": "version",
+      "description": "显示调试服务版本",
+      "descriptions": {
+        "zh-CN": "显示调试服务版本",
+        "en-US": "Print the debug server version"
+      },
+      "aliases": [
+        "v"
+      ]
+    },
+    {
+      "name": "platform",
+      "description": "提供远程平台的文件和进程服务",
+      "descriptions": {
+        "zh-CN": "提供远程平台的文件和进程服务",
+        "en-US": "Serve remote platform file and process operations"
+      },
+      "aliases": [
+        "p"
+      ],
+      "positionals": [
+        { "value": "native", "repeatable": true,"description": "传给所启动调试服务的参数", "descriptions": { "zh-CN": "传给所启动调试服务的参数", "en-US": "Arguments for spawned gdbserver instances" } }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--log-channels", "aliases": ["-c"],"value": "text", "description": "选择日志频道和类别", "descriptions": { "zh-CN": "选择日志频道和类别", "en-US": "Select log channels and categories" } },
+        { "name": "--log-file", "aliases": ["-l"],"value": "path", "description": "指定日志文件", "descriptions": { "zh-CN": "指定日志文件", "en-US": "Set the log file" } },
+        { "name": "--listen", "aliases": ["-L"],"value": "text", "description": "设置监听地址和端口", "descriptions": { "zh-CN": "设置监听地址和端口", "en-US": "Set the listening address and port" } },
+        { "name": "--gdbserver-port", "aliases": ["-P"],"value": "text", "description": "设置启动的调试服务所用的端口", "descriptions": { "zh-CN": "设置启动的调试服务所用的端口", "en-US": "Set the port used by spawned gdbserver instances" } },
+        { "name": "--socket-file", "aliases": ["-f"],"value": "path", "description": "将监听套接字信息写入文件", "descriptions": { "zh-CN": "将监听套接字信息写入文件", "en-US": "Write listening socket information to a file" } },
+        { "name": "--server", "description": "在客户端断开后继续接受连接", "descriptions": { "zh-CN": "在客户端断开后继续接受连接", "en-US": "Continue accepting connections after a client disconnects" } }
+      ]
+    },
+    {
+      "name": "gdbserver",
+      "description": "通过 GDB 远程协议调试进程",
+      "descriptions": {
+        "zh-CN": "通过 GDB 远程协议调试进程",
+        "en-US": "Debug a process using the GDB remote protocol"
+      },
+      "aliases": [
+        "g"
+      ],
+      "positionals": [
+        { "value": "text", "description": "主机地址和端口", "descriptions": { "zh-CN": "主机地址和端口", "en-US": "Host address and port" } },
+        { "value": "path", "description": "要在调试器中启动的程序", "descriptions": { "zh-CN": "要在调试器中启动的程序", "en-US": "Program to launch under the debugger" } },
+        { "value": "native", "repeatable": true,"description": "传给被调试程序的参数", "descriptions": { "zh-CN": "传给被调试程序的参数", "en-US": "Arguments for the debugged program" } }
+      ],
+      "options": [
+        { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--log-channels", "value": "text", "description": "选择要记录的日志频道和类别", "descriptions": { "zh-CN": "选择要记录的日志频道和类别", "en-US": "Select log channels and categories" } },
+        { "name": "--log-file", "value": "path", "description": "指定日志文件", "descriptions": { "zh-CN": "指定日志文件", "en-US": "Set the log file" } },
+        { "name": "--attach", "value": "text", "description": "按 PID 或名称附加到进程", "descriptions": { "zh-CN": "按 PID 或名称附加到进程", "en-US": "Attach to a process by PID or name" } },
+        { "name": "--fd", "value": "text", "description": "通过指定文件描述符与客户端通信", "descriptions": { "zh-CN": "通过指定文件描述符与客户端通信", "en-US": "Communicate over the given file descriptor" } },
+        { "name": "--named-pipe", "value": "text", "description": "将监听端口写入指定命名管道", "descriptions": { "zh-CN": "将监听端口写入指定命名管道", "en-US": "Write the listening port to a named pipe" } },
+        { "name": "--pipe", "value": "text", "description": "将监听端口写入指定文件描述符", "descriptions": { "zh-CN": "将监听端口写入指定文件描述符", "en-US": "Write the listening port to a file descriptor" } },
+        { "name": "--reverse-connect", "description": "主动连接到调试客户端", "descriptions": { "zh-CN": "主动连接到调试客户端", "en-US": "Connect to the debugger as a client" } },
+        { "name": "--setsid", "description": "在新会话中运行调试服务", "descriptions": { "zh-CN": "在新会话中运行调试服务", "en-US": "Run the debug server in a new session" } }
+      ]
+    }
+  ]
+}

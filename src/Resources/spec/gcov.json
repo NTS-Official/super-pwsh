@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "gcov",
+  "description": "根据编译和运行数据生成 GCC 覆盖率报告",
+  "descriptions": {"zh-CN":"根据编译和运行数据生成 GCC 覆盖率报告","en-US":"Report GCC coverage from compiler and runtime data"},
+  "positionals": [
+    { "description": "源文件或覆盖率数据文件", "descriptions": {"zh-CN": "源文件或覆盖率数据文件", "en-US": "Source files or coverage data files"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--all-blocks", "aliases": ["-a"],"description": "显示每个基本块的执行计数", "descriptions": {"zh-CN": "显示每个基本块的执行计数", "en-US": "Print execution counts for every basic block"} },
+    { "name": "--branch-probabilities", "aliases": ["-b"],"description": "在报告中加入分支覆盖情况", "descriptions": {"zh-CN": "在报告中加入分支覆盖情况", "en-US": "Include branch coverage in the report"} },
+    { "name": "--branch-counts", "aliases": ["-c"],"description": "用计数显示分支执行次数", "descriptions": {"zh-CN": "用计数显示分支执行次数", "en-US": "Use counts for branch execution frequency"} },
+    { "name": "--conditions", "aliases": ["-g"],"description": "统计条件对决策结果的独立影响", "descriptions": {"zh-CN": "统计条件对决策结果的独立影响", "en-US": "Report whether conditions independently affect decisions"} },
+    { "name": "--prime-paths", "aliases": ["-e"],"description": "统计素路径覆盖率", "descriptions": {"zh-CN": "统计素路径覆盖率", "en-US": "Report prime path coverage"} },
+    { "name": "--functions", "aliases": ["-f"],"description": "输出每个函数的覆盖率摘要", "descriptions": {"zh-CN": "输出每个函数的覆盖率摘要", "en-US": "Print a coverage summary for each function"} },
+    { "name": "--json-format", "aliases": ["-j"],"description": "输出压缩的 JSON 覆盖率数据", "descriptions": {"zh-CN": "输出压缩的 JSON 覆盖率数据", "en-US": "Write compressed JSON coverage data"} },
+    { "name": "--demangled-names", "aliases": ["-m"],"description": "显示解码后的 C++ 符号名称", "descriptions": {"zh-CN": "显示解码后的 C++ 符号名称", "en-US": "Print demangled C++ symbol names"} },
+    { "name": "--no-output", "aliases": ["-n"],"description": "仅显示统计，跳过报告文件生成", "descriptions": {"zh-CN": "仅显示统计，跳过报告文件生成", "en-US": "Print statistics without writing report files"} },
+    { "name": "--object-directory", "aliases": ["-o"],"description": "指定目标文件或记录数据所在目录", "descriptions": {"zh-CN": "指定目标文件或记录数据所在目录", "en-US": "Find the object or coverage data at the given path"},"value": "path" },
+    { "name": "--preserve-paths", "aliases": ["-p"],"description": "在报告文件名中保留源文件目录", "descriptions": {"zh-CN": "在报告文件名中保留源文件目录", "en-US": "Preserve source directory names in report filenames"} },
+    { "name": "--relative-only", "aliases": ["-r"],"description": "只处理使用相对路径的源文件", "descriptions": {"zh-CN": "只处理使用相对路径的源文件", "en-US": "Process only sources with relative paths"} },
+    { "name": "--source-prefix", "aliases": ["-s"],"description": "从报告的源路径中移除指定前缀", "descriptions": {"zh-CN": "从报告的源路径中移除指定前缀", "en-US": "Remove a prefix from reported source paths"},"value": "path" },
+    { "name": "--stdout", "aliases": ["-t"],"description": "将覆盖率报告写到标准输出", "descriptions": {"zh-CN": "将覆盖率报告写到标准输出", "en-US": "Write the coverage report to standard output"} },
+    { "name": "--unconditional-branches", "aliases": ["-u"],"description": "在分支报告中包含无条件分支", "descriptions": {"zh-CN": "在分支报告中包含无条件分支", "en-US": "Include unconditional branches in branch reports"} }
+  ]
+}

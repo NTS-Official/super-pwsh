@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "llvm-cxxfilt",
+  "description": "将编译器修饰的符号还原为可读名称",
+  "descriptions": { "zh-CN": "将编译器修饰的符号还原为可读名称", "en-US": "Demangle C++ symbols" },
+  "aliases": ["llvm-c++filt"],
+  "options": [
+    { "name": "--no-params", "aliases": ["-p"], "description": "省略函数参数和返回类型", "descriptions": { "zh-CN": "省略函数参数和返回类型", "en-US": "Omit function parameters and return types" } },
+    { "name": "--types", "aliases": ["-t"], "description": "尝试还原类型名称", "descriptions": { "zh-CN": "尝试还原类型名称", "en-US": "Try to demangle type names" } },
+    { "name": "--strip-underscore", "description": "去掉开头的下划线", "descriptions": { "zh-CN": "去掉开头的下划线", "en-US": "Remove one leading underscore" } },
+    { "name": "--no-strip-underscore", "aliases": ["-n"], "description": "保留开头的下划线", "descriptions": { "zh-CN": "保留开头的下划线", "en-US": "Keep the initial underscore" } },
+    { "name": "--quote", "description": "为还原的名称添加引号", "descriptions": { "zh-CN": "为还原的名称添加引号", "en-US": "Quote demangled names" } },
+    { "name": "--format=", "description": "选择符号修饰格式", "descriptions": { "zh-CN": "选择符号修饰格式", "en-US": "Choose the mangling scheme" }, "choices": ["gnu"] },
+    { "name": "--help", "aliases": ["-h"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

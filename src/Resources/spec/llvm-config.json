@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "llvm-config",
+  "description": "查询使用 LLVM 所需的编译和链接参数",
+  "descriptions": {
+    "zh-CN": "查询使用 LLVM 所需的编译和链接参数",
+    "en-US": "Query compiler and linker flags for using LLVM"
+  },
+  "positionals": [
+    { "choices": ["all", "backend", "engine", "native", "nativecodegen", "analysis", "bitreader", "bitwriter", "codegen", "core", "executionengine", "ipo", "irreader", "linker", "mc", "object", "orcjit", "passes", "support", "transformutils"],"repeatable": true,"description": "要查询的 LLVM 组件。运行 --components 可查看当前构建支持的完整列表", "descriptions": { "zh-CN": "要查询的 LLVM 组件。运行 --components 可查看当前构建支持的完整列表", "en-US": "LLVM component to query. Use --components for the full list in this build" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示 LLVM 版本号", "descriptions": { "zh-CN": "显示 LLVM 版本号", "en-US": "Print the LLVM version number" } },
+    { "name": "--assertion-mode", "description": "查看 LLVM 构建时是否启用断言", "descriptions": { "zh-CN": "查看 LLVM 构建时是否启用断言", "en-US": "Report whether the LLVM build has assertions enabled" } },
+    { "name": "--bindir", "description": "显示可执行文件的安装目录", "descriptions": { "zh-CN": "显示可执行文件的安装目录", "en-US": "Print the executable installation directory" } },
+    { "name": "--build-mode", "description": "显示构建模式，如 Debug 或 Release", "descriptions": { "zh-CN": "显示构建模式，如 Debug 或 Release", "en-US": "Print the build mode, such as Debug or Release" } },
+    { "name": "--build-system", "description": "显示构建 LLVM 使用的系统", "descriptions": { "zh-CN": "显示构建 LLVM 使用的系统", "en-US": "Print the build system used for LLVM" } },
+    { "name": "--cflags", "description": "显示使用 LLVM 头文件所需的 C 编译参数", "descriptions": { "zh-CN": "显示使用 LLVM 头文件所需的 C 编译参数", "en-US": "Print the C compiler flags for LLVM headers" } },
+    { "name": "--cmakedir", "description": "显示 LLVM CMake 模块的安装目录", "descriptions": { "zh-CN": "显示 LLVM CMake 模块的安装目录", "en-US": "Print the LLVM CMake module directory" } },
+    { "name": "--components", "description": "列出当前构建提供的组件", "descriptions": { "zh-CN": "列出当前构建提供的组件", "en-US": "List the components available in this build" } },
+    { "name": "--cppflags", "description": "显示使用 LLVM 头文件所需的 C 预处理参数", "descriptions": { "zh-CN": "显示使用 LLVM 头文件所需的 C 预处理参数", "en-US": "Print the C preprocessor flags for LLVM headers" } },
+    { "name": "--cxxflags", "description": "显示使用 LLVM 头文件所需的 C++ 编译参数", "descriptions": { "zh-CN": "显示使用 LLVM 头文件所需的 C++ 编译参数", "en-US": "Print the C++ compiler flags for LLVM headers" } },
+    { "name": "--has-rtti", "description": "查看 LLVM 构建时是否启用 RTTI", "descriptions": { "zh-CN": "查看 LLVM 构建时是否启用 RTTI", "en-US": "Report whether the LLVM build has RTTI" } },
+    { "name": "--host-target", "description": "显示 LLVM 配置使用的目标三元组", "descriptions": { "zh-CN": "显示 LLVM 配置使用的目标三元组", "en-US": "Print the target triple used to configure LLVM" } },
+    { "name": "--ignore-libllvm", "description": "使用独立组件库进行链接", "descriptions": { "zh-CN": "使用独立组件库进行链接", "en-US": "Use individual component libraries for linking" } },
+    { "name": "--includedir", "description": "显示头文件的安装目录", "descriptions": { "zh-CN": "显示头文件的安装目录", "en-US": "Print the include directory" } },
+    { "name": "--ldflags", "description": "显示链接 LLVM 所需的链接器参数", "descriptions": { "zh-CN": "显示链接 LLVM 所需的链接器参数", "en-US": "Print the linker flags for LLVM" } },
+    { "name": "--libdir", "description": "显示库文件的安装目录", "descriptions": { "zh-CN": "显示库文件的安装目录", "en-US": "Print the library installation directory" } },
+    { "name": "--libfiles", "description": "显示组件库及其依赖的绝对路径", "descriptions": { "zh-CN": "显示组件库及其依赖的绝对路径", "en-US": "Print absolute paths to component libraries and dependencies" } },
+    { "name": "--libnames", "description": "显示组件库及其依赖的文件名", "descriptions": { "zh-CN": "显示组件库及其依赖的文件名", "en-US": "Print filenames of component libraries and dependencies" } },
+    { "name": "--libs", "description": "显示链接所选组件及其依赖所需的库参数", "descriptions": { "zh-CN": "显示链接所选组件及其依赖所需的库参数", "en-US": "Print library flags for selected components and dependencies" } },
+    { "name": "--link-shared", "description": "查询指向共享库的链接参数", "descriptions": { "zh-CN": "查询指向共享库的链接参数", "en-US": "Request shared library linkage" } },
+    { "name": "--link-static", "description": "查询指向静态库的链接参数", "descriptions": { "zh-CN": "查询指向静态库的链接参数", "en-US": "Request static library linkage" } },
+    { "name": "--obj-root", "description": "显示 LLVM 的构建输出根目录", "descriptions": { "zh-CN": "显示 LLVM 的构建输出根目录", "en-US": "Print the LLVM build output root" } },
+    { "name": "--prefix", "description": "显示 LLVM 的安装前缀", "descriptions": { "zh-CN": "显示 LLVM 的安装前缀", "en-US": "Print the LLVM installation prefix" } },
+    { "name": "--quote-paths", "description": "给输出中需要转义的路径加引号", "descriptions": { "zh-CN": "给输出中需要转义的路径加引号", "en-US": "Quote and escape paths when needed" } },
+    { "name": "--shared-mode", "description": "显示所选组件可用的链接方式", "descriptions": { "zh-CN": "显示所选组件可用的链接方式", "en-US": "Report whether selected components can be linked statically or as shared libraries" } },
+    { "name": "--system-libs", "description": "显示所选组件依赖的系统库", "descriptions": { "zh-CN": "显示所选组件依赖的系统库", "en-US": "Print system library flags for selected components" } },
+    { "name": "--targets-built", "description": "列出当前 LLVM 支持的目标后端", "descriptions": { "zh-CN": "列出当前 LLVM 支持的目标后端", "en-US": "List the target backends available in this LLVM build" } }
+  ]
+}

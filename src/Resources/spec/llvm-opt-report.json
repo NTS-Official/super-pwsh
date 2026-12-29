@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "llvm-opt-report",
+  "description": "从优化记录生成源代码优化报告",
+  "descriptions": {
+    "zh-CN": "从优化记录生成源代码优化报告",
+    "en-US": "Annotate source with optimization records"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+  ],
+  "options": [
+    { "name": "--format=", "choices": ["yaml", "bitstream"],"description": "指定优化记录格式", "descriptions": { "zh-CN": "指定优化记录格式", "en-US": "Select the optimization record format" } },
+    { "name": "--no-demangle", "description": "保留符号的修饰名", "descriptions": { "zh-CN": "保留符号的修饰名", "en-US": "Keep symbol names mangled" } },
+    { "name": "-r=", "value": "path", "description": "指定输入相对路径的根目录", "descriptions": { "zh-CN": "指定输入相对路径的根目录", "en-US": "Set the root directory for relative input paths" } },
+    { "name": "-s", "description": "省略向量化倍数等细节", "descriptions": { "zh-CN": "省略向量化倍数等细节", "en-US": "Omit details such as vectorization factors" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

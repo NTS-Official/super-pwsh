@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "make",
+  "description": "按 Makefile 中的依赖关系执行 GNU Make 构建",
+  "descriptions": {"zh-CN":"按 Makefile 中的依赖关系执行 GNU Make 构建","en-US":"Build targets from Makefile dependency rules with GNU Make"},
+  "aliases": ["mingw32-make","gmake"],
+  "positionals": [
+    { "description": "Makefile 中的构建目标或命令行变量赋值", "descriptions": {"zh-CN": "Makefile 中的构建目标或命令行变量赋值", "en-US": "Build targets or command-line variable assignments"},"value": "text", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--file", "aliases": ["--makefile", "-f"],"description": "指定要读取的 Makefile", "descriptions": {"zh-CN": "指定要读取的 Makefile", "en-US": "Read the specified makefile"},"value": "path", "joined": true },
+    { "name": "--directory", "aliases": ["-C"],"description": "在读取 Makefile 之前切换目录", "descriptions": {"zh-CN": "在读取 Makefile 之前切换目录", "en-US": "Change directory before reading makefiles"},"value": "path", "joined": true },
+    { "name": "--include-dir", "aliases": ["-I"],"description": "添加被包含 Makefile 的搜索目录", "descriptions": {"zh-CN": "添加被包含 Makefile 的搜索目录", "en-US": "Add a search directory for included makefiles"},"value": "path", "joined": true },
+    { "name": "--jobs=", "aliases": ["-j"],"description": "设置同时执行的构建任务数", "descriptions": {"zh-CN": "设置同时执行的构建任务数", "en-US": "Set the number of concurrent build jobs"},"value": "text", "joined": true },
+    { "name": "--output-sync=", "aliases": ["-O"],"description": "按选择的粒度合并并行命令输出", "descriptions": {"zh-CN": "按选择的粒度合并并行命令输出", "en-US": "Group parallel command output at the selected level"},"choices": ["none", "line", "target", "recurse"],"joined": true },
+    { "name": "--load-average=", "aliases": ["--max-load=", "-l"],"description": "当系统负载超过上限时暂缓启动新任务", "descriptions": {"zh-CN": "当系统负载超过上限时暂缓启动新任务", "en-US": "Delay starting new jobs when the load limit is exceeded"},"value": "text", "joined": true },
+    { "name": "--always-make", "aliases": ["-B"],"description": "强制重新生成目标", "descriptions": {"zh-CN": "强制重新生成目标", "en-US": "Unconditionally remake targets"} },
+    { "name": "--dry-run", "aliases": ["--just-print", "--recon", "-n"],"description": "打印计划执行的规则", "descriptions": {"zh-CN": "打印计划执行的规则", "en-US": "Print the recipes that would normally run"} },
+    { "name": "--keep-going", "aliases": ["-k"],"description": "出错后继续处理可独立构建的目标", "descriptions": {"zh-CN": "出错后继续处理可独立构建的目标", "en-US": "Keep building independent targets after an error"} },
+    { "name": "--no-keep-going", "aliases": ["--stop", "-S"],"description": "遇到错误时停止构建", "descriptions": {"zh-CN": "遇到错误时停止构建", "en-US": "Stop the build after an error"} },
+    { "name": "--ignore-errors", "aliases": ["-i"],"description": "忽略命令返回的错误", "descriptions": {"zh-CN": "忽略命令返回的错误", "en-US": "Ignore errors returned by recipes"} },
+    { "name": "--silent", "aliases": ["--quiet", "-s"],"description": "执行规则时隐藏命令行", "descriptions": {"zh-CN": "执行规则时隐藏命令行", "en-US": "Suppress recipe command echoing"} },
+    { "name": "--print-directory", "aliases": ["-w"],"description": "显示构建时进入和离开的目录", "descriptions": {"zh-CN": "显示构建时进入和离开的目录", "en-US": "Print directories entered and left during the build"} },
+    { "name": "--no-print-directory", "description": "隐藏工作目录变化信息", "descriptions": {"zh-CN": "隐藏工作目录变化信息", "en-US": "Suppress working directory messages"} },
+    { "name": "--print-data-base", "aliases": ["-p"],"description": "打印读取到的规则和变量值", "descriptions": {"zh-CN": "打印读取到的规则和变量值", "en-US": "Print the parsed rules and variable values"} },
+    { "name": "--question", "aliases": ["-q"],"description": "使用退出状态报告目标是否需要更新", "descriptions": {"zh-CN": "使用退出状态报告目标是否需要更新", "en-US": "Report whether targets need updating via the exit status"} },
+    { "name": "--touch", "aliases": ["-t"],"description": "更新时间戳以标记目标为最新", "descriptions": {"zh-CN": "更新时间戳以标记目标为最新", "en-US": "Update timestamps to mark targets as current"} },
+    { "name": "--no-builtin-rules", "aliases": ["-r"],"description": "禁用内置隐式规则", "descriptions": {"zh-CN": "禁用内置隐式规则", "en-US": "Disable built-in implicit rules"} },
+    { "name": "--no-builtin-variables", "aliases": ["-R"],"description": "禁用内置变量和隐式规则", "descriptions": {"zh-CN": "禁用内置变量和隐式规则", "en-US": "Disable built-in variables and implicit rules"} },
+    { "name": "--environment-overrides", "aliases": ["-e"],"description": "让环境变量覆盖 Makefile 定义", "descriptions": {"zh-CN": "让环境变量覆盖 Makefile 定义", "en-US": "Give environment variables precedence over makefile definitions"} },
+    { "name": "--eval=", "aliases": ["-E"],"description": "解析指定字符串中的 Makefile 指令", "descriptions": {"zh-CN": "解析指定字符串中的 Makefile 指令", "en-US": "Evaluate the given string as makefile syntax"},"value": "text", "joined": true },
+    { "name": "--what-if", "aliases": ["--new-file", "--assume-new", "-W"],"description": "将指定文件视为刚刚更新", "descriptions": {"zh-CN": "将指定文件视为刚刚更新", "en-US": "Treat the given file as newly modified"},"value": "path", "joined": true },
+    { "name": "--old-file", "aliases": ["--assume-old", "-o"],"description": "将指定文件视为旧文件且跳过更新", "descriptions": {"zh-CN": "将指定文件视为旧文件且跳过更新", "en-US": "Treat the given file as old and skip remaking it"},"value": "path", "joined": true },
+    { "name": "--debug=", "description": "选择构建调试输出类别", "descriptions": {"zh-CN": "选择构建调试输出类别", "en-US": "Select a build debugging output category"},"choices": ["a", "b", "v", "i", "j", "m", "p", "w", "all", "basic", "verbose", "implicit", "jobs", "makefile", "print", "why"] },
+    { "name": "--trace", "description": "打印构建规则及其执行原因", "descriptions": {"zh-CN": "打印构建规则及其执行原因", "en-US": "Trace recipes and why they run"} },
+    { "name": "--warn-undefined-variables", "description": "在读取未定义变量时发出警告", "descriptions": {"zh-CN": "在读取未定义变量时发出警告", "en-US": "Warn when using undefined variables"} },
+    { "name": "--shuffle=", "description": "改变依赖任务的排序方式", "descriptions": {"zh-CN": "改变依赖任务的排序方式", "en-US": "Change the order of prerequisite processing"},"choices": ["random", "reverse", "none"] }
+  ]
+}

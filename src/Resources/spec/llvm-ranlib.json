@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "llvm-ranlib",
+  "description": "为静态库生成符号索引",
+  "descriptions": { "zh-CN": "为静态库生成符号索引", "en-US": "Build archive symbol indexes" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "-D", "description": "生成可重复的时间戳和标识", "descriptions": { "zh-CN": "生成可重复的时间戳和标识", "en-US": "Use deterministic timestamps and IDs" } },
+    { "name": "-U", "description": "保留实际时间戳和标识", "descriptions": { "zh-CN": "保留实际时间戳和标识", "en-US": "Keep actual timestamps and IDs" } },
+    { "name": "-X", "description": "指定 AIX 目标模式", "descriptions": { "zh-CN": "指定 AIX 目标模式", "en-US": "Set the AIX object mode" }, "joined": true, "choices": ["32", "64", "32_64", "any"] },
+    { "name": "--help", "aliases": ["-h"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-V"], "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

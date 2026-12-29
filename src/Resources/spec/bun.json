@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "name": "bun",
+  "description": "运行 JavaScript 和管理软件包",
+  "descriptions": {
+    "zh-CN": "运行 JavaScript 和管理软件包",
+    "en-US": "Run JavaScript and manage packages"
+  },
+  "argument": "path",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Bun help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the Bun version" } },
+    { "name": "--revision", "description": "显示 Bun 的构建提交", "descriptions": { "zh-CN": "显示 Bun 的构建提交", "en-US": "Show the Bun build revision" } },
+    { "name": "--cwd", "value": "path", "global": true, "description": "指定工作目录", "descriptions": { "zh-CN": "指定工作目录", "en-US": "Set the working directory" } },
+    { "name": "--hot", "description": "文件变动时热更新", "descriptions": { "zh-CN": "文件变动时热更新", "en-US": "Hot reload when files change" } },
+    { "name": "--watch", "description": "文件变动时重新启动进程", "descriptions": { "zh-CN": "文件变动时重新启动进程", "en-US": "Restart the process when files change" } }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "运行脚本或项目命令",
+      "descriptions": {
+        "zh-CN": "运行脚本或项目命令",
+        "en-US": "Run a script or package command"
+      },
+      "options": [
+        { "name": "--hot", "description": "文件变动时热更新", "descriptions": { "zh-CN": "文件变动时热更新", "en-US": "Hot reload when files change" } },
+        { "name": "--watch", "description": "文件变动时重新启动进程", "descriptions": { "zh-CN": "文件变动时重新启动进程", "en-US": "Restart the process when files change" } },
+        { "name": "--silent", "description": "运行脚本时不打印脚本命令", "descriptions": { "zh-CN": "运行脚本时不打印脚本命令", "en-US": "Suppress printing the script command" } },
+        { "name": "--bun", "description": "使用 Bun 执行脚本中的 Node.js 命令", "descriptions": { "zh-CN": "使用 Bun 执行脚本中的 Node.js 命令", "en-US": "Use Bun to run Node.js commands in scripts" } },
+        { "name": "--filter", "description": "使用过滤条件", "descriptions": { "zh-CN": "选择要运行脚本的工作区包", "en-US": "Select workspace packages in which to run the script" }, "value": "text" }
+      ],
+      "argument": "native",
+      "stopAtPositional": true
+    },
+    {
+      "name": "test",
+      "description": "使用 Bun 测试运行器执行测试",
+      "descriptions": {
+        "zh-CN": "使用 Bun 测试运行器执行测试",
+        "en-US": "Run tests with the Bun test runner"
+      },
+      "options": [
+        { "name": "--watch", "description": "文件变动时重新启动进程", "descriptions": { "zh-CN": "文件变动时重新启动进程", "en-US": "Restart the process when files change" } },
+        { "name": "--coverage", "description": "生成测试覆盖率报告", "descriptions": { "zh-CN": "生成测试覆盖率报告", "en-US": "Report test coverage" } },
+        { "name": "--bail", "description": "在测试失败后提前停止", "descriptions": { "zh-CN": "在测试失败后提前停止", "en-US": "Stop the test run early after failures" } },
+        { "name": "--only", "description": "只运行标记为 only 的测试", "descriptions": { "zh-CN": "只运行标记为 only 的测试", "en-US": "Run only tests marked as only" } },
+        { "name": "--pass-with-no-tests", "description": "没有匹配测试时返回成功", "descriptions": { "zh-CN": "没有匹配测试时返回成功", "en-US": "Succeed if no tests match" } },
+        { "name": "--timeout", "description": "设置单个测试的超时毫秒数", "descriptions": { "zh-CN": "设置单个测试的超时毫秒数", "en-US": "Set the per-test timeout in milliseconds" }, "value": "text" },
+        { "name": "--test-name-pattern", "description": "按名称模式过滤测试", "descriptions": { "zh-CN": "按名称模式过滤测试", "en-US": "Filter tests by name pattern" }, "value": "text" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "build",
+      "description": "打包 JavaScript 或 TypeScript 入口",
+      "descriptions": {
+        "zh-CN": "打包 JavaScript 或 TypeScript 入口",
+        "en-US": "Bundle JavaScript or TypeScript entry points"
+      },
+      "options": [
+        { "name": "--minify", "description": "压缩产物以减小文件大小", "descriptions": { "zh-CN": "压缩产物以减小文件大小", "en-US": "Minify the bundle to reduce its size" } },
+        { "name": "--splitting", "description": "将共享代码拆成单独的文件", "descriptions": { "zh-CN": "将共享代码拆成单独的文件", "en-US": "Split shared code into separate chunks" } },
+        { "name": "--compile", "description": "将应用编译成独立可执行文件", "descriptions": { "zh-CN": "将应用编译成独立可执行文件", "en-US": "Compile the app into a standalone executable" } },
+        { "name": "--watch", "description": "文件变动时重新启动进程", "descriptions": { "zh-CN": "文件变动时重新启动进程", "en-US": "Restart the process when files change" } },
+        { "name": "--external", "description": "将指定依赖排除在打包产物之外", "descriptions": { "zh-CN": "将指定依赖排除在打包产物之外", "en-US": "Keep selected dependencies external to the bundle" }, "value": "text" },
+        { "name": "--outdir", "description": "指定打包产物的输出目录", "descriptions": { "zh-CN": "指定打包产物的输出目录", "en-US": "Set the output directory for bundles" }, "value": "path" },
+        { "name": "--outfile", "description": "指定打包产物的输出文件", "descriptions": { "zh-CN": "指定打包产物的输出文件", "en-US": "Set the output bundle file" }, "value": "path" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择运行打包产物的环境", "en-US": "Select the runtime targeted by the bundle" }, "choices": ["browser", "bun", "node"] },
+        { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "选择输出的模块格式", "en-US": "Select the output module format" }, "choices": ["esm", "cjs", "iife"] },
+        { "name": "--sourcemap", "description": "选择源码映射的生成方式", "descriptions": { "zh-CN": "选择源码映射的生成方式", "en-US": "Select how to generate source maps" }, "choices": ["none", "inline", "linked", "external"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "install",
+      "description": "安装项目已有的依赖",
+      "descriptions": {
+        "zh-CN": "安装项目已有的依赖",
+        "en-US": "Install the project's declared dependencies"
+      },
+      "options": [
+        { "name": "--frozen-lockfile", "description": "要求依赖与锁文件一致，并禁止修改锁文件", "descriptions": { "zh-CN": "要求依赖与锁文件一致，并禁止修改锁文件", "en-US": "Require dependencies to match the lockfile and leave it untouched" } },
+        { "name": "--production", "description": "只安装生产环境所需依赖", "descriptions": { "zh-CN": "只安装生产环境所需依赖", "en-US": "Install only production dependencies" } },
+        { "name": "--ignore-scripts", "description": "安装时跳过依赖的生命周期脚本", "descriptions": { "zh-CN": "安装时跳过依赖的生命周期脚本", "en-US": "Skip dependency lifecycle scripts during installation" } },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览操作结果", "en-US": "Preview the operation without making changes" } },
+        { "name": "--filter", "description": "使用过滤条件", "descriptions": { "zh-CN": "选择要安装依赖的工作区包", "en-US": "Select workspace packages for dependency installation" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "添加并安装项目依赖",
+      "descriptions": {
+        "zh-CN": "添加并安装项目依赖",
+        "en-US": "Add and install project dependencies"
+      },
+      "options": [
+        { "name": "--dev", "description": "添加为开发依赖", "descriptions": { "zh-CN": "添加为开发依赖", "en-US": "Add as a development dependency" } },
+        { "name": "--optional", "description": "添加为可选依赖", "descriptions": { "zh-CN": "添加为可选依赖", "en-US": "Add as an optional dependency" } },
+        { "name": "--peer", "description": "添加为对等依赖", "descriptions": { "zh-CN": "添加为对等依赖", "en-US": "Add as a peer dependency" } },
+        { "name": "--exact", "description": "在清单中固定依赖的精确版本", "descriptions": { "zh-CN": "在清单中固定依赖的精确版本", "en-US": "Pin the exact dependency version in the manifest" } },
+        { "name": "--global", "description": "将包安装到全局位置", "descriptions": { "zh-CN": "将包安装到全局位置", "en-US": "Install the package globally" } },
+        { "name": "--ignore-scripts", "description": "安装时跳过依赖的生命周期脚本", "descriptions": { "zh-CN": "安装时跳过依赖的生命周期脚本", "en-US": "Skip dependency lifecycle scripts during installation" } }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "移除项目依赖",
+      "descriptions": {
+        "zh-CN": "移除项目依赖",
+        "en-US": "Remove project dependencies"
+      },
+      "options": [
+        { "name": "--global", "description": "移除全局安装的包", "descriptions": { "zh-CN": "移除全局安装的包", "en-US": "Remove a globally installed package" } }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新已安装的项目依赖",
+      "descriptions": {
+        "zh-CN": "更新已安装的项目依赖",
+        "en-US": "Update installed project dependencies"
+      },
+      "options": [
+        { "name": "--latest", "description": "更新到最新版，忽略清单中的版本范围", "descriptions": { "zh-CN": "更新到最新版，忽略清单中的版本范围", "en-US": "Update to the latest versions outside existing version ranges" } },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "交互选择要更新的依赖", "en-US": "Select dependencies to update interactively" } }
+      ]
+    },
+    {
+      "name": "pm",
+      "description": "查看和管理包管理器状态",
+      "descriptions": {
+        "zh-CN": "查看和管理包管理器状态",
+        "en-US": "Inspect and manage Bun package manager state"
+      },
+      "subcommands": [
+        { "name": "bin", "description": "显示已安装包的可执行文件目录", "descriptions": { "zh-CN": "显示已安装包的可执行文件目录", "en-US": "Show the directory for installed package executables" } },
+        { "name": "ls", "description": "列出项目已安装的包", "descriptions": { "zh-CN": "列出项目已安装的包", "en-US": "List installed packages in the project" } },
+        { "name": "hash", "description": "显示锁文件的哈希", "descriptions": { "zh-CN": "显示锁文件的哈希", "en-US": "Show the lockfile hash" } },
+        { "name": "cache", "description": "查看或清理包缓存", "descriptions": { "zh-CN": "查看或清理包缓存", "en-US": "Inspect or clear the package cache" } },
+        { "name": "migrate", "description": "将其他包管理器的锁文件转换为 Bun 格式", "descriptions": { "zh-CN": "将其他包管理器的锁文件转换为 Bun 格式", "en-US": "Convert another package manager's lockfile to Bun format" } },
+        { "name": "untrusted", "description": "列出因缺少信任而跳过安装脚本的依赖", "descriptions": { "zh-CN": "列出因缺少信任而跳过安装脚本的依赖", "en-US": "List dependencies whose install scripts were blocked" } },
+        { "name": "trust", "description": "信任指定依赖并允许运行安装脚本", "descriptions": { "zh-CN": "信任指定依赖并允许运行安装脚本", "en-US": "Trust dependencies and allow their install scripts" } }
+      ]
+    },
+    { "name": "x", "description": "运行包提供的命令，必要时安装包", "descriptions": { "zh-CN": "运行包提供的命令，必要时安装包", "en-US": "Run a package command and install the package if needed" } },
+    { "name": "repl", "description": "打开交互式 JavaScript 控制台", "descriptions": { "zh-CN": "打开交互式 JavaScript 控制台", "en-US": "Open an interactive JavaScript console" } },
+    { "name": "link", "description": "链接本地包以便开发调试", "descriptions": { "zh-CN": "链接本地包以便开发调试", "en-US": "Link a local package for development" } },
+    { "name": "unlink", "description": "移除本地包链接", "descriptions": { "zh-CN": "移除本地包链接", "en-US": "Remove a local package link" } },
+    { "name": "outdated", "description": "查找有可用更新的依赖", "descriptions": { "zh-CN": "查找有可用更新的依赖", "en-US": "Find dependencies with available updates" } },
+    { "name": "audit", "description": "检查项目依赖的已知漏洞", "descriptions": { "zh-CN": "检查项目依赖的已知漏洞", "en-US": "Check project dependencies for known vulnerabilities" } },
+    { "name": "publish", "description": "把包发布到软件包仓库", "descriptions": { "zh-CN": "把包发布到软件包仓库", "en-US": "Publish a package to a registry" } },
+    { "name": "create", "description": "从模板创建项目", "descriptions": { "zh-CN": "从模板创建项目", "en-US": "Create a project from a template" } },
+    { "name": "init", "description": "在当前目录初始化 Bun 项目", "descriptions": { "zh-CN": "在当前目录初始化 Bun 项目", "en-US": "Initialize a Bun project in the current directory" } },
+    { "name": "patch", "description": "准备可编辑的依赖副本以制作补丁", "descriptions": { "zh-CN": "准备可编辑的依赖副本以制作补丁", "en-US": "Prepare an editable dependency copy for patching" } },
+    { "name": "patch-commit", "description": "将本地依赖修改保存为补丁", "descriptions": { "zh-CN": "将本地依赖修改保存为补丁", "en-US": "Save local dependency changes as a patch" } },
+    { "name": "upgrade", "description": "更新 Bun 工具本身", "descriptions": { "zh-CN": "更新 Bun 工具本身", "en-US": "Update the Bun executable" } }
+  ]
+}

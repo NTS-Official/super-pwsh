@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "mc",
+  "description": "将消息定义和事件清单编译为 Windows 资源",
+  "descriptions": {
+    "zh-CN": "将消息定义和事件清单编译为 Windows 资源",
+    "en-US": "Compile message definitions and event manifests into Windows resources"
+  },
+  "positionals": [
+    {"value": "path", "description": "事件清单或消息定义文件", "descriptions": {"zh-CN": "事件清单或消息定义文件", "en-US": "Event manifests or a message definition file"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "-?", "description": "显示消息编译器帮助", "descriptions": {"zh-CN": "显示消息编译器帮助", "en-US": "Show Message Compiler help"}},
+    {"name": "-a", "description": "按系统 ANSI 代码页读取无 BOM 的消息文件", "descriptions": {"zh-CN": "按系统 ANSI 代码页读取无 BOM 的消息文件", "en-US": "Read message files without a BOM using the system ANSI code page"}},
+    {"name": "-u", "description": "按 UTF-16LE 读取无 BOM 的消息文件", "descriptions": {"zh-CN": "按 UTF-16LE 读取无 BOM 的消息文件", "en-US": "Read message files without a BOM as UTF-16LE"}},
+    {"name": "-U", "description": "使用 UTF-16LE 写入二进制消息表", "descriptions": {"zh-CN": "使用 UTF-16LE 写入二进制消息表", "en-US": "Write binary message tables as UTF-16LE"}},
+    {"name": "-U8", "description": "使用 UTF-8 写入二进制消息表", "descriptions": {"zh-CN": "使用 UTF-8 写入二进制消息表", "en-US": "Write binary message tables as UTF-8"}},
+    {"name": "-b", "description": "在二进制消息文件名中加入源文件名", "descriptions": {"zh-CN": "在二进制消息文件名中加入源文件名", "en-US": "Include the source filename in binary message filenames"}},
+    {"name": "-c", "description": "设置全部消息 ID 的用户位", "descriptions": {"zh-CN": "设置全部消息 ID 的用户位", "en-US": "Set the customer bit in all message IDs"}},
+    {"name": "-d", "description": "在头文件中用十进制输出类别和严重级别", "descriptions": {"zh-CN": "在头文件中用十进制输出类别和严重级别", "en-US": "Write facility and severity values in decimal in the header"}},
+    {"name": "-e", "description": "设置生成的 C 头文件扩展名", "descriptions": {"zh-CN": "设置生成的 C 头文件扩展名", "en-US": "Set the generated C header extension"}, "value": "text"},
+    {"name": "-h", "description": "指定生成的头文件目录", "descriptions": {"zh-CN": "指定生成的头文件目录", "en-US": "Set the generated header directory"}, "value": "path"},
+    {"name": "-r", "description": "指定资源脚本和二进制消息的输出目录", "descriptions": {"zh-CN": "指定资源脚本和二进制消息的输出目录", "en-US": "Set the output directory for resource scripts and binary messages"}, "value": "path"},
+    {"name": "-m", "description": "消息超过指定字符数时发出警告", "descriptions": {"zh-CN": "消息超过指定字符数时发出警告", "en-US": "Warn when a message exceeds a character limit"}, "value": "text"},
+    {"name": "-n", "description": "将消息表字符串用空字符终止", "descriptions": {"zh-CN": "将消息表字符串用空字符终止", "en-US": "Terminate message table strings with NUL"}},
+    {"name": "-o", "description": "生成使用 HRESULT 的头文件", "descriptions": {"zh-CN": "生成使用 HRESULT 的头文件", "en-US": "Generate a header that uses HRESULT values"}},
+    {"name": "-s", "description": "按事件提供程序生成二进制资源", "descriptions": {"zh-CN": "按事件提供程序生成二进制资源", "en-US": "Generate a binary resource for each event provider"}, "value": "path"},
+    {"name": "-t", "description": "用已有的基准资源验证清单", "descriptions": {"zh-CN": "用已有的基准资源验证清单", "en-US": "Validate the manifest against a baseline resource"}, "value": "path"},
+    {"name": "-v", "description": "显示详细编译信息", "descriptions": {"zh-CN": "显示详细编译信息", "en-US": "Show verbose compilation information"}},
+    {"name": "-w", "description": "指定自定义事件清单架构", "descriptions": {"zh-CN": "指定自定义事件清单架构", "en-US": "Set a custom event manifest schema"}, "value": "path"},
+    {"name": "-W", "description": "指定自定义 Windows 事件元数据 XML", "descriptions": {"zh-CN": "指定自定义 Windows 事件元数据 XML", "en-US": "Set a custom Windows event metadata XML file"}, "value": "path"},
+    {"name": "-x", "description": "指定消息 ID 调试头文件的输出目录", "descriptions": {"zh-CN": "指定消息 ID 调试头文件的输出目录", "en-US": "Set the output directory for the message-ID debug header"}, "value": "path"},
+    {"name": "-z", "description": "指定生成文件的基本名称", "descriptions": {"zh-CN": "指定生成文件的基本名称", "en-US": "Set the base name of generated files"}, "value": "text"},
+    {"name": "-cp", "description": "设置生成文本文件的字符编码", "descriptions": {"zh-CN": "设置生成文本文件的字符编码", "en-US": "Select the character encoding for generated text files"}, "choices": ["ansi", "utf-8", "utf-16"]},
+    {"name": "-um", "description": "生成用户模式 C 或 C++ 事件日志宏", "descriptions": {"zh-CN": "生成用户模式 C 或 C++ 事件日志宏", "en-US": "Generate user-mode C or C++ event logging macros"}},
+    {"name": "-km", "description": "生成支持活动 ID 的事件日志宏", "descriptions": {"zh-CN": "生成支持活动 ID 的事件日志宏", "en-US": "Generate event logging macros with activity IDs"}},
+    {"name": "-cs", "description": "生成指定命名空间下的 C# 日志类", "descriptions": {"zh-CN": "生成指定命名空间下的 C# 日志类", "en-US": "Generate a C# logging class in the named namespace"}, "value": "text"},
+    {"name": "-generateProjections", "description": "生成可用于 JavaScript 的事件日志接口", "descriptions": {"zh-CN": "生成可用于 JavaScript 的事件日志接口", "en-US": "Generate event logging interfaces for JavaScript projection"}},
+    {"name": "-p", "description": "设置生成的日志宏名称前缀", "descriptions": {"zh-CN": "设置生成的日志宏名称前缀", "en-US": "Set the prefix for generated logging macros"}, "value": "text"},
+    {"name": "-P", "description": "从事件符号开头去掉指定前缀", "descriptions": {"zh-CN": "从事件符号开头去掉指定前缀", "en-US": "Strip a prefix from event symbols before generating macro names"}, "value": "text"}
+  ]
+}

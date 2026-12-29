@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "name": "llvm-profdata",
+  "description": "合并和检查 LLVM 性能数据",
+  "descriptions": { "zh-CN": "合并和检查 LLVM 性能数据", "en-US": "Merge and inspect LLVM profiles" },
+  "subcommands": [
+    {
+      "name": "merge",
+      "description": "合并原始或索引性能数据",
+      "descriptions": { "zh-CN": "合并原始或索引性能数据", "en-US": "Merge raw or indexed profiles" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--sample", "aliases": ["-sample"], "description": "处理采样数据", "descriptions": { "zh-CN": "处理采样数据", "en-US": "Use sample profiles" } },
+        { "name": "--instr", "aliases": ["-instr"], "description": "处理插桩数据", "descriptions": { "zh-CN": "处理插桩数据", "en-US": "Use instrumentation profiles" } },
+        { "name": "--output", "aliases": ["-o"], "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--sparse", "aliases": ["-sparse"], "description": "忽略计数为零的函数", "descriptions": { "zh-CN": "忽略计数为零的函数", "en-US": "Omit functions with zero counts" } },
+        { "name": "--weighted-input", "description": "指定输入文件及其权重", "descriptions": { "zh-CN": "指定输入文件及其权重", "en-US": "Set the weight of an input file" }, "value": "text" },
+        { "name": "--input-files", "aliases": ["-f"], "description": "从列表读取输入路径", "descriptions": { "zh-CN": "从列表读取输入路径", "en-US": "Read input paths from a list" }, "value": "path" },
+        { "name": "--failure-mode=", "description": "指定无效输入的处理方式", "descriptions": { "zh-CN": "指定无效输入的处理方式", "en-US": "Set the policy for invalid inputs" }, "choices": ["any", "all", "warn"] },
+        { "name": "--num-threads", "aliases": ["-j"], "description": "指定并行线程数", "descriptions": { "zh-CN": "指定并行线程数", "en-US": "Set the worker count" }, "value": "text" },
+        { "name": "--remapping-file", "description": "读取名称映射规则", "descriptions": { "zh-CN": "读取名称映射规则", "en-US": "Read symbol remapping rules" }, "value": "path" },
+        { "name": "--binary", "description": "写入二进制数据", "descriptions": { "zh-CN": "写入二进制数据", "en-US": "Write binary profiles" } },
+        { "name": "--text", "description": "写入文本数据", "descriptions": { "zh-CN": "写入文本数据", "en-US": "Write text profiles" } }
+      ]
+    },
+    {
+      "name": "show",
+      "description": "检查性能计数和摘要",
+      "descriptions": { "zh-CN": "检查性能计数和摘要", "en-US": "Inspect counters and summary statistics" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--sample", "aliases": ["-sample"], "description": "处理采样数据", "descriptions": { "zh-CN": "处理采样数据", "en-US": "Use sample profiles" } },
+        { "name": "--instr", "aliases": ["-instr"], "description": "处理插桩数据", "descriptions": { "zh-CN": "处理插桩数据", "en-US": "Use instrumentation profiles" } },
+        { "name": "--output", "aliases": ["-o"], "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--function", "description": "只显示匹配的函数", "descriptions": { "zh-CN": "只显示匹配的函数", "en-US": "Show only matching functions" }, "value": "text" },
+        { "name": "--all-functions", "aliases": ["-all-functions"], "description": "列出所有函数", "descriptions": { "zh-CN": "列出所有函数", "en-US": "List all functions" } },
+        { "name": "--counts", "aliases": ["-counts"], "description": "显示计数器值", "descriptions": { "zh-CN": "显示计数器值", "en-US": "Show counter values" } },
+        { "name": "--binary-ids", "description": "显示二进制文件标识", "descriptions": { "zh-CN": "显示二进制文件标识", "en-US": "Show binary identifiers" } },
+        { "name": "--detailed-summary", "description": "显示详细分布统计", "descriptions": { "zh-CN": "显示详细分布统计", "en-US": "Show a detailed distribution" } },
+        { "name": "--show-format=", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Select the output format" }, "choices": ["text", "json", "yaml"] },
+        { "name": "--topn", "description": "显示计数最高的若干函数", "descriptions": { "zh-CN": "显示计数最高的若干函数", "en-US": "Show the most frequently executed functions" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "overlap",
+      "description": "计算两份数据的重叠程度",
+      "descriptions": { "zh-CN": "计算两份数据的重叠程度", "en-US": "Measure overlap between two profiles" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--sample", "aliases": ["-sample"], "description": "处理采样数据", "descriptions": { "zh-CN": "处理采样数据", "en-US": "Use sample profiles" } },
+        { "name": "--instr", "aliases": ["-instr"], "description": "处理插桩数据", "descriptions": { "zh-CN": "处理插桩数据", "en-US": "Use instrumentation profiles" } },
+        { "name": "--output", "aliases": ["-o"], "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--function", "description": "只显示匹配的函数", "descriptions": { "zh-CN": "只显示匹配的函数", "en-US": "Show only matching functions" }, "value": "text" },
+        { "name": "--similarity-cutoff", "description": "设置相似度阈值", "descriptions": { "zh-CN": "设置相似度阈值", "en-US": "Set the similarity cutoff" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "order",
+      "description": "计算减少缺页的函数排列顺序",
+      "descriptions": { "zh-CN": "计算减少缺页的函数排列顺序", "en-US": "Order functions to reduce page faults" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--output", "aliases": ["-o"], "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+        { "name": "--num-test-traces", "description": "指定用于评估的跟踪数量", "descriptions": { "zh-CN": "指定用于评估的跟踪数量", "en-US": "Set the number of evaluation traces" }, "value": "text" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"], "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

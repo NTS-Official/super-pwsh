@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "clang-linker-wrapper",
+  "description": "在主机链接之前收集和链接设备端代码",
+  "descriptions": {
+    "zh-CN": "在主机链接之前收集和链接设备端代码",
+    "en-US": "Collect and link device code before invoking the host linker"
+  },
+  "positionals": [
+    { "value": "native", "repeatable": true,"description": "传给主机链接器的参数", "descriptions": { "zh-CN": "传给主机链接器的参数", "en-US": "Arguments for the host linker" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--dry-run", "description": "显示生成的命令而不运行", "descriptions": { "zh-CN": "显示生成的命令而不运行", "en-US": "Print generated commands without running them" } },
+    { "name": "--save-temps", "description": "保留链接中间产物", "descriptions": { "zh-CN": "保留链接中间产物", "en-US": "Keep intermediate link products" } },
+    { "name": "-L", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" } },
+    { "name": "-l", "value": "text", "description": "按名称链接设备端库", "descriptions": { "zh-CN": "按名称链接设备端库", "en-US": "Link a device library by name" } },
+    { "name": "--linker-path=", "value": "path", "description": "指定主机链接器的可执行文件", "descriptions": { "zh-CN": "指定主机链接器的可执行文件", "en-US": "Set the host linker executable" } },
+    { "name": "--host-triple=", "value": "text", "description": "指定主机目标三元组", "descriptions": { "zh-CN": "指定主机目标三元组", "en-US": "Set the host target triple" } },
+    { "name": "--sysroot=", "value": "path", "description": "指定目标系统的根目录", "descriptions": { "zh-CN": "指定目标系统的根目录", "en-US": "Set the target system root" } },
+    { "name": "--cuda-path=", "value": "path", "description": "指定 CUDA 工具包目录", "descriptions": { "zh-CN": "指定 CUDA 工具包目录", "en-US": "Set the CUDA toolkit directory" } },
+    { "name": "--device-compiler=", "value": "text", "description": "为设备端编译器追加参数", "descriptions": { "zh-CN": "为设备端编译器追加参数", "en-US": "Pass arguments to the device compiler" } },
+    { "name": "--device-linker=", "value": "text", "description": "为设备端链接器追加参数", "descriptions": { "zh-CN": "为设备端链接器追加参数", "en-US": "Pass arguments to the device linker" } },
+    { "name": "--embed-bitcode", "description": "嵌入链接后的位码", "descriptions": { "zh-CN": "嵌入链接后的位码", "en-US": "Embed linked bitcode" } },
+    { "name": "--emit-fatbin-only", "description": "只生成设备端 fat binary", "descriptions": { "zh-CN": "只生成设备端 fat binary", "en-US": "Emit only a device fat binary" } },
+    { "name": "--compress", "description": "压缩打包的文件", "descriptions": { "zh-CN": "压缩打包的文件", "en-US": "Compress bundled files" } },
+    { "name": "--wrapper-jobs=", "value": "text", "description": "设置设备端链接的并发任务数", "descriptions": { "zh-CN": "设置设备端链接的并发任务数", "en-US": "Set parallel device link jobs" } },
+    { "name": "--wrapper-time-trace=", "value": "path", "description": "将各阶段耗时写入文件", "descriptions": { "zh-CN": "将各阶段耗时写入文件", "en-US": "Write a timing trace to the specified file" } },
+    { "name": "--wrapper-verbose", "description": "显示各辅助工具的详细输出", "descriptions": { "zh-CN": "显示各辅助工具的详细输出", "en-US": "Show verbose output from wrapped tools" } },
+    {"name":"--compression-level=","value":"text","description":"设置设备映像的压缩级别","descriptions":{"zh-CN":"设置设备映像的压缩级别","en-US":"Set the compression level for device images"}},
+    {"name":"--relocatable","description":"生成可重定位的设备端链接产物","descriptions":{"zh-CN":"生成可重定位的设备端链接产物","en-US":"Produce relocatable device code"}},
+    {"name":"--override-image=","value":"text","description":"用指定映像替换设备端链接结果","descriptions":{"zh-CN":"用指定映像替换设备端链接结果","en-US":"Substitute a device image for the device link result"}},
+    {"name":"--print-wrapped-module","description":"输出封装设备映像的 LLVM IR","descriptions":{"zh-CN":"输出封装设备映像的 LLVM IR","en-US":"Print the LLVM IR containing the wrapped device image"}},
+    {"name":"--wrapper-time-trace-granularity=","value":"text","description":"设置耗时记录的最小时间间隔","descriptions":{"zh-CN":"设置耗时记录的最小时间间隔","en-US":"Set the time trace granularity"}},
+    {"name":"-mllvm","value":"text","description":"将参数传给 LLVM","descriptions":{"zh-CN":"将参数传给 LLVM","en-US":"Forward an argument to LLVM"}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "lldb-mcp",
+  "description": "通过 MCP 提供 LLDB 调试会话",
+  "descriptions": {
+    "zh-CN": "通过 MCP 提供 LLDB 调试会话",
+    "en-US": "Provide LLDB debugging sessions over MCP"
+  },
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示 MCP 服务帮助", "descriptions": { "zh-CN": "显示 MCP 服务帮助", "en-US": "Show MCP server help" } },
+    { "name": "--version", "aliases": ["-v"],"description": "显示 MCP 服务及 LLDB 版本", "descriptions": { "zh-CN": "显示 MCP 服务及 LLDB 版本", "en-US": "Show the MCP server and LLDB versions" } }
+  ]
+}

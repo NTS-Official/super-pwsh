@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "zipalign",
+  "options": [
+    {
+      "name": "-c",
+      "description": "仅检查 APK 的对齐情况",
+      "descriptions": {
+        "zh-CN": "仅检查 APK 的对齐情况",
+        "en-US": "Check APK alignment without modifying the file"
+      }
+    },
+    {
+      "name": "-f",
+      "description": "覆盖已有的输出文件",
+      "descriptions": {
+        "zh-CN": "覆盖已有的输出文件",
+        "en-US": "Overwrite an existing output file"
+      }
+    },
+    {
+      "name": "-v",
+      "description": "显示详细输出",
+      "descriptions": {
+        "zh-CN": "显示详细输出",
+        "en-US": "Show verbose output"
+      }
+    },
+    {
+      "name": "-z",
+      "description": "用 Zopfli 重新压缩条目",
+      "descriptions": {
+        "zh-CN": "用 Zopfli 重新压缩条目",
+        "en-US": "Recompress entries using Zopfli"
+      }
+    },
+    {
+      "name": "-P",
+      "description": "指定共享库页对齐大小",
+      "descriptions": {
+        "zh-CN": "设置未压缩共享库的页对齐大小（KiB）",
+        "en-US": "Set the page alignment in KiB for uncompressed shared libraries"
+      },
+      "choices": [
+        "4",
+        "16",
+        "64"
+      ]
+    }
+  ],
+  "description": "对齐 APK ZIP 条目",
+  "descriptions": {
+    "zh-CN": "对齐 APK ZIP 条目",
+    "en-US": "Align uncompressed entries in APK archives"
+  },
+  "positionals": [
+    {
+      "choices": [
+        "4"
+      ],
+      "description": "设置其他未压缩条目的对齐字节数",
+      "descriptions": {
+        "zh-CN": "设置其他未压缩条目的对齐字节数",
+        "en-US": "Set the byte alignment for other uncompressed entries"
+      }
+    },
+    {
+      "value": "path",
+      "description": "指定要检查或对齐的输入 APK",
+      "descriptions": {
+        "zh-CN": "指定要检查或对齐的输入 APK",
+        "en-US": "Specify the input APK to check or align"
+      }
+    },
+    {
+      "value": "path",
+      "description": "指定对齐后的输出 APK",
+      "descriptions": {
+        "zh-CN": "指定对齐后的输出 APK",
+        "en-US": "Specify the output path for the aligned APK"
+      }
+    }
+  ]
+}

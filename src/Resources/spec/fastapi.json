@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "fastapi",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show the FastAPI CLI help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the FastAPI CLI version" } }
+  ],
+  "subcommands": [
+    {
+      "name": "dev",
+      "description": "启动用于本地开发的服务器",
+      "descriptions": {
+        "zh-CN": "启动用于本地开发的服务器",
+        "en-US": "Start the local development server"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show the FastAPI CLI help" } },
+        { "name": "--reload", "description": "代码变动时自动重启服务器", "descriptions": { "zh-CN": "代码变动时自动重启服务器", "en-US": "Reload the server when code changes" } },
+        { "name": "--no-reload", "description": "关闭代码变动时的自动重启", "descriptions": { "zh-CN": "关闭代码变动时的自动重启", "en-US": "Disable automatic reload on code changes" } },
+        { "name": "--host", "description": "指定主机", "descriptions": { "zh-CN": "设置监听地址", "en-US": "Set the bind address" }, "value": "text" },
+        { "name": "--port", "description": "指定端口", "descriptions": { "zh-CN": "设置监听端口", "en-US": "Set the port to listen on" }, "value": "text" },
+        { "name": "--app", "description": "指定 Python 模块中的 FastAPI 应用变量", "descriptions": { "zh-CN": "指定 Python 模块中的 FastAPI 应用变量", "en-US": "Select the FastAPI application variable in a Python module" }, "value": "text" },
+        { "name": "--entrypoint", "description": "用模块和变量名指定 FastAPI 应用入口", "descriptions": { "zh-CN": "用模块和变量名指定 FastAPI 应用入口", "en-US": "Set the FastAPI import entry point by module and variable name" }, "value": "text" },
+        { "name": "--root-path", "description": "设置反向代理前面的 URL 路径前缀", "descriptions": { "zh-CN": "设置反向代理前面的 URL 路径前缀", "en-US": "Set the URL path prefix stripped by the reverse proxy" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "以生产模式启动 FastAPI 服务器",
+      "descriptions": {
+        "zh-CN": "以生产模式启动 FastAPI 服务器",
+        "en-US": "Start the FastAPI server in production mode"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show the FastAPI CLI help" } },
+        { "name": "--reload", "description": "代码变动时自动重启服务器", "descriptions": { "zh-CN": "代码变动时自动重启服务器", "en-US": "Reload the server when code changes" } },
+        { "name": "--no-reload", "description": "关闭代码变动时的自动重启", "descriptions": { "zh-CN": "关闭代码变动时的自动重启", "en-US": "Disable automatic reload on code changes" } },
+        { "name": "--host", "description": "指定主机", "descriptions": { "zh-CN": "设置监听地址", "en-US": "Set the bind address" }, "value": "text" },
+        { "name": "--port", "description": "指定端口", "descriptions": { "zh-CN": "设置监听端口", "en-US": "Set the port to listen on" }, "value": "text" },
+        { "name": "--app", "description": "指定 Python 模块中的 FastAPI 应用变量", "descriptions": { "zh-CN": "指定 Python 模块中的 FastAPI 应用变量", "en-US": "Select the FastAPI application variable in a Python module" }, "value": "text" },
+        { "name": "--entrypoint", "description": "用模块和变量名指定 FastAPI 应用入口", "descriptions": { "zh-CN": "用模块和变量名指定 FastAPI 应用入口", "en-US": "Set the FastAPI import entry point by module and variable name" }, "value": "text" },
+        { "name": "--root-path", "description": "设置反向代理前面的 URL 路径前缀", "descriptions": { "zh-CN": "设置反向代理前面的 URL 路径前缀", "en-US": "Set the URL path prefix stripped by the reverse proxy" }, "value": "text" },
+        { "name": "--workers", "description": "设置服务进程数量", "descriptions": { "zh-CN": "设置服务进程数量", "en-US": "Set the number of server worker processes" }, "value": "text" }
+      ]
+    }
+  ],
+  "description": "启动 FastAPI 应用",
+  "descriptions": {
+    "zh-CN": "启动 FastAPI 应用",
+    "en-US": "Start a FastAPI application"
+  }
+}

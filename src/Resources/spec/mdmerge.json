@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "mdmerge",
+  "description": "合并和整理 Windows 运行时元数据",
+  "descriptions": {
+    "zh-CN": "合并和整理 Windows 运行时元数据",
+    "en-US": "Merge and organize Windows Runtime metadata"
+  },
+  "ignoreCase": true,
+  "options": [
+    {"name": "-?", "description": "显示元数据合并工具帮助", "descriptions": {"zh-CN": "显示元数据合并工具帮助", "en-US": "Show metadata merge help"}, "aliases": ["-h", "/?", "/h"]},
+    {"name": "-i", "description": "读取目录中的元数据文件", "descriptions": {"zh-CN": "读取目录中的元数据文件", "en-US": "Read metadata files from a directory"}, "value": "path", "aliases": ["/i"]},
+    {"name": "-o", "description": "指定元数据输出目录", "descriptions": {"zh-CN": "指定元数据输出目录", "en-US": "Set the metadata output directory"}, "value": "path", "aliases": ["/o"]},
+    {"name": "-metadata_dir", "description": "指定主 Windows 元数据目录", "descriptions": {"zh-CN": "指定主 Windows 元数据目录", "en-US": "Set the primary Windows metadata directory"}, "value": "path", "aliases": ["/metadata_dir"]},
+    {"name": "-partial", "description": "用参考元数据解析未解决的类型", "descriptions": {"zh-CN": "用参考元数据解析未解决的类型", "en-US": "Resolve missing types against reference metadata"}, "aliases": ["/partial"]},
+    {"name": "-v", "description": "验证元数据的类型引用", "descriptions": {"zh-CN": "验证元数据的类型引用", "en-US": "Validate type references in metadata"}, "aliases": ["/v"]},
+    {"name": "-n", "description": "限制组成元数据时的目录深度", "descriptions": {"zh-CN": "限制组成元数据时的目录深度", "en-US": "Set the metadata composition depth"}, "value": "text", "aliases": ["/n"]},
+    {"name": "-platform", "description": "为指定平台合并元数据", "descriptions": {"zh-CN": "为指定平台合并元数据", "en-US": "Compose metadata for the selected platform"}, "value": "text", "aliases": ["/platform"]},
+    {"name": "-platform_filter", "description": "指定筛选平台的 XML 文件", "descriptions": {"zh-CN": "指定筛选平台的 XML 文件", "en-US": "Set the platform filter XML file"}, "value": "path", "aliases": ["/platform_filter"]},
+    {"name": "-contracts", "description": "按 API 协定组织元数据", "descriptions": {"zh-CN": "按 API 协定组织元数据", "en-US": "Organize metadata into API contracts"}, "aliases": ["/contracts"]},
+    {"name": "-contractMap", "description": "指定 API 协定映射输出路径", "descriptions": {"zh-CN": "指定 API 协定映射输出路径", "en-US": "Set the API contract map output path"}, "value": "path", "aliases": ["/contractMap"]},
+    {"name": "-resFile", "description": "将编译后的资源嵌入元数据", "descriptions": {"zh-CN": "将编译后的资源嵌入元数据", "en-US": "Embed a compiled resource in the metadata"}, "value": "path", "aliases": ["/resFile"]},
+    {"name": "-rejectDuplicateTypes", "description": "拒绝输入中的重复类型定义", "descriptions": {"zh-CN": "拒绝输入中的重复类型定义", "en-US": "Reject duplicate type definitions in the input"}, "aliases": ["/rejectDuplicateTypes"]},
+    {"name": "-verbose", "description": "显示详细处理过程", "descriptions": {"zh-CN": "显示详细处理过程", "en-US": "Show verbose processing details"}, "aliases": ["/verbose"]}
+  ]
+}

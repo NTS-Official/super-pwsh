@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SuperPwsh.fsproj" />
+  <Project Path="tests/SuperPwsh.Tests.csproj" />
+</Solution>

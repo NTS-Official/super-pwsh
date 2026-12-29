@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "undname",
+  "description": "还原 MSVC 修饰的 C++ 符号",
+  "descriptions": {
+    "zh-CN": "还原 MSVC 修饰的 C++ 符号",
+    "en-US": "Decode decorated MSVC C++ symbols"
+  },
+  "positionals": [
+    {"value": "text", "description": "可选的数值标志及修饰符号", "descriptions": {"zh-CN": "可选的数值标志及修饰符号", "en-US": "Optional numeric flags and decorated symbols"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "-?", "description": "显示符号还原工具用法", "descriptions": {"zh-CN": "显示符号还原工具用法", "en-US": "Show undecorator usage"}}
+  ]
+}

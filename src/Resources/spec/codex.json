@@ -1,0 +1,754 @@
+{
+  "version": 1,
+  "name": "codex",
+  "description": "OpenAI Codex CLI",
+  "descriptions": {
+    "zh-CN": "在终端使用 OpenAI Codex 编程代理",
+    "en-US": "Use the OpenAI Codex coding agent in the terminal"
+  },
+  "aliases": ["codex.cmd", "codex.ps1"],
+  "argument": "native",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Codex command help" }, "aliases": ["-h"], "global": true },
+    { "name": "--config", "description": "覆盖配置项", "descriptions": { "zh-CN": "覆盖配置项", "en-US": "Override a configuration value" }, "value": "text", "aliases": ["-c"], "global": true },
+    { "name": "--enable", "description": "启用功能", "descriptions": { "zh-CN": "开启指定功能开关", "en-US": "Enable a feature flag" }, "value": "text", "global": true },
+    { "name": "--disable", "description": "停用功能", "descriptions": { "zh-CN": "关闭指定功能开关", "en-US": "Disable a feature flag" }, "value": "text", "global": true },
+    { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+    { "name": "--image", "description": "附加图片", "descriptions": { "zh-CN": "附加图片", "en-US": "Attach an image to the prompt" }, "value": "path", "aliases": ["-i"] },
+    { "name": "--cd", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path", "aliases": ["-C"] },
+    { "name": "--sandbox", "description": "选择沙箱策略", "descriptions": { "zh-CN": "选择沙箱策略", "en-US": "Choose the sandbox policy" }, "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+    { "name": "--ask-for-approval", "description": "选择审批策略", "descriptions": { "zh-CN": "选择审批策略", "en-US": "Choose when to request approval" }, "choices": ["on-request", "never"], "aliases": ["-a"] },
+    { "name": "--profile", "description": "加载配置档", "descriptions": { "zh-CN": "加载配置档", "en-US": "Load a named configuration profile" }, "value": "text", "aliases": ["-p"] },
+    { "name": "--add-dir", "description": "增加可写目录", "descriptions": { "zh-CN": "增加可写目录", "en-US": "Add a writable directory" }, "value": "path" },
+    { "name": "--oss", "description": "使用开源模型提供方", "descriptions": { "zh-CN": "使用开源模型提供方", "en-US": "Use an open-source model provider" } },
+    { "name": "--local-provider", "description": "选择本地模型提供方", "descriptions": { "zh-CN": "选择本地模型提供方", "en-US": "Choose the local model provider" }, "choices": ["lmstudio", "ollama"] },
+    { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+    { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+    { "name": "--search", "description": "启用实时搜索", "descriptions": { "zh-CN": "启用实时搜索", "en-US": "Enable live web search" } },
+    { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面", "descriptions": { "zh-CN": "在当前终端缓冲区显示界面", "en-US": "Display the interface in the current terminal buffer" } },
+    { "name": "--no-daemon", "description": "跳过共享后台服务", "descriptions": { "zh-CN": "跳过共享后台服务", "en-US": "Skip the shared background service" } },
+    { "name": "--strict-config", "description": "遇到未知配置项时退出", "descriptions": { "zh-CN": "遇到未知配置项时退出", "en-US": "Exit when the configuration contains an unknown key" } },
+    { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+    { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" },
+    { "name": "--worktree", "description": "在独立 Git worktree 中启动", "descriptions": { "zh-CN": "在独立的 Git 工作树中启动", "en-US": "Start in a separate Git worktree" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the Codex version" }, "aliases": ["-V"] },
+    { "name": "--approve-for-me", "description": "将审批请求交给自动审核", "descriptions": { "zh-CN": "将审批请求交给自动审核", "en-US": "Direct approval requests to the automated reviewer" } }
+  ],
+  "subcommands": [
+    {
+      "name": "exec",
+      "description": "非交互式运行 Codex",
+      "descriptions": {
+        "zh-CN": "非交互式运行 Codex",
+        "en-US": "Run Codex non-interactively"
+      },
+      "argument": "native",
+      "aliases": ["e"],
+      "options": [
+        { "name": "--json", "description": "以 JSONL 输出事件", "descriptions": { "zh-CN": "以 JSONL 输出事件", "en-US": "Output events as JSON Lines" } },
+        { "name": "--output-last-message", "description": "写入最后一条代理消息", "descriptions": { "zh-CN": "把代理的最后一条消息写入文件", "en-US": "Write the agent's final message to a file" }, "value": "path", "aliases": ["-o"] },
+        { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "descriptions": { "zh-CN": "使用 JSON Schema 校验最终输出", "en-US": "Validate final output against the given JSON Schema" }, "value": "path" },
+        { "name": "--ephemeral", "description": "以临时会话运行", "descriptions": { "zh-CN": "以临时会话运行", "en-US": "Run in a temporary session" } },
+        { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行", "descriptions": { "zh-CN": "允许在 Git 仓库之外运行", "en-US": "Allow the run to start outside a Git repository" } },
+        { "name": "--ignore-user-config", "description": "跳过用户配置", "descriptions": { "zh-CN": "跳过用户配置", "en-US": "Skip the user configuration" } },
+        { "name": "--ignore-rules", "description": "跳过规则文件", "descriptions": { "zh-CN": "跳过规则文件", "en-US": "Skip rule files" } },
+        { "name": "--reasoning-summary", "description": "选择推理摘要级别", "descriptions": { "zh-CN": "选择推理摘要级别", "en-US": "Choose the level of detail in the reasoning summary" }, "choices": ["auto", "concise", "detailed", "none"] },
+        { "name": "--verbosity", "description": "选择详细程度", "descriptions": { "zh-CN": "选择详细程度", "en-US": "Choose how detailed the response should be" }, "choices": ["low", "medium", "high"] },
+        { "name": "--effort", "description": "设置推理强度", "descriptions": { "zh-CN": "设置推理强度", "en-US": "Set the reasoning effort" }, "value": "text" },
+        { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+        { "name": "--image", "description": "附加图片", "descriptions": { "zh-CN": "附加图片", "en-US": "Attach an image to the prompt" }, "value": "path", "aliases": ["-i"] },
+        { "name": "--cd", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path", "aliases": ["-C"] },
+        { "name": "--sandbox", "description": "选择沙箱策略", "descriptions": { "zh-CN": "选择沙箱策略", "en-US": "Choose the sandbox policy" }, "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+        { "name": "--profile", "description": "加载配置档", "descriptions": { "zh-CN": "加载配置档", "en-US": "Load a named configuration profile" }, "value": "text", "aliases": ["-p"] },
+        { "name": "--add-dir", "description": "增加可写目录", "descriptions": { "zh-CN": "增加可写目录", "en-US": "Add a writable directory" }, "value": "path" },
+        { "name": "--oss", "description": "使用开源模型提供方", "descriptions": { "zh-CN": "使用开源模型提供方", "en-US": "Use an open-source model provider" } },
+        { "name": "--local-provider", "description": "选择本地模型提供方", "descriptions": { "zh-CN": "选择本地模型提供方", "en-US": "Choose the local model provider" }, "choices": ["lmstudio", "ollama"] },
+        { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+        { "name": "--strict-config", "description": "遇到未知配置项时退出", "descriptions": { "zh-CN": "遇到未知配置项时退出", "en-US": "Exit when the configuration contains an unknown key" } },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+        { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" },
+        { "name": "--worktree", "description": "在独立 Git worktree 中启动", "descriptions": { "zh-CN": "在独立的 Git 工作树中启动", "en-US": "Start in a separate Git worktree" } },
+        { "name": "--color", "description": "设置输出颜色", "descriptions": { "zh-CN": "设置输出颜色", "en-US": "Choose when to use color in output" }, "choices": ["always", "never", "auto"] },
+        { "name": "--web-search", "description": "控制网页搜索模式", "descriptions": { "zh-CN": "控制网页搜索模式", "en-US": "Choose the web search mode" }, "choices": ["disabled", "cached", "indexed", "live"] },
+        { "name": "--approvals-reviewer", "description": "选择审批方", "descriptions": { "zh-CN": "选择审批方", "en-US": "Choose who reviews approval requests" }, "choices": ["user", "auto-review", "auto_review"] },
+        { "name": "--service-tier", "description": "指定服务级别", "descriptions": { "zh-CN": "指定服务级别", "en-US": "Select the service tier" }, "value": "text" },
+        { "name": "--read-memories", "description": "启用记忆读取", "descriptions": { "zh-CN": "启用记忆读取", "en-US": "Allow Codex to read saved memories" } },
+        { "name": "--no-read-memories", "description": "停用记忆读取", "descriptions": { "zh-CN": "停用记忆读取", "en-US": "Disable use of saved memories" } },
+        { "name": "--subagents", "description": "启用子代理", "descriptions": { "zh-CN": "启用子代理", "en-US": "Enable subagents" } },
+        { "name": "--no-subagents", "description": "停用子代理", "descriptions": { "zh-CN": "停用子代理", "en-US": "Disable subagents" } },
+        { "name": "--trust", "description": "信任当前目录的项目配置", "descriptions": { "zh-CN": "信任当前目录的项目配置", "en-US": "Trust the project configuration in the current directory" } }
+      ],
+      "subcommands": [
+        {
+          "name": "resume",
+          "description": "非交互式继续会话",
+          "descriptions": {
+            "zh-CN": "非交互式继续会话",
+            "en-US": "Resume a session non-interactively"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--last", "description": "继续最近的会话", "descriptions": { "zh-CN": "继续最近的会话", "en-US": "Resume the most recent session" } },
+            { "name": "--all", "description": "显示其他目录的会话", "descriptions": { "zh-CN": "同时显示其他工作目录的会话", "en-US": "Include sessions from other working directories" } },
+            { "name": "--json", "description": "以 JSONL 输出事件", "descriptions": { "zh-CN": "以 JSONL 输出事件", "en-US": "Output events as JSON Lines" } },
+            { "name": "--output-last-message", "description": "写入最后一条代理消息", "descriptions": { "zh-CN": "把代理的最后一条消息写入文件", "en-US": "Write the agent's final message to a file" }, "value": "path", "aliases": ["-o"] },
+            { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "descriptions": { "zh-CN": "使用 JSON Schema 校验最终输出", "en-US": "Validate final output against the given JSON Schema" }, "value": "path" },
+            { "name": "--ephemeral", "description": "以临时会话运行", "descriptions": { "zh-CN": "以临时会话运行", "en-US": "Run in a temporary session" } },
+            { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行", "descriptions": { "zh-CN": "允许在 Git 仓库之外运行", "en-US": "Allow the run to start outside a Git repository" } },
+            { "name": "--ignore-user-config", "description": "跳过用户配置", "descriptions": { "zh-CN": "跳过用户配置", "en-US": "Skip the user configuration" } },
+            { "name": "--ignore-rules", "description": "跳过规则文件", "descriptions": { "zh-CN": "跳过规则文件", "en-US": "Skip rule files" } },
+            { "name": "--reasoning-summary", "description": "选择推理摘要级别", "descriptions": { "zh-CN": "选择推理摘要级别", "en-US": "Choose the level of detail in the reasoning summary" }, "choices": ["auto", "concise", "detailed", "none"] },
+            { "name": "--verbosity", "description": "选择详细程度", "descriptions": { "zh-CN": "选择详细程度", "en-US": "Choose how detailed the response should be" }, "choices": ["low", "medium", "high"] },
+            { "name": "--effort", "description": "设置推理强度", "descriptions": { "zh-CN": "设置推理强度", "en-US": "Set the reasoning effort" }, "value": "text" },
+            { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+            { "name": "--image", "description": "附加图片", "descriptions": { "zh-CN": "附加图片", "en-US": "Attach an image to the prompt" }, "value": "path", "aliases": ["-i"] },
+            { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+            { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+            { "name": "--strict-config", "description": "遇到未知配置项时退出", "descriptions": { "zh-CN": "遇到未知配置项时退出", "en-US": "Exit when the configuration contains an unknown key" } },
+            { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+            { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "fork",
+          "description": "非交互式分叉已有会话",
+          "descriptions": {
+            "zh-CN": "以已有会话为起点非交互式开启新会话",
+            "en-US": "Start a non-interactive session from an existing one"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSONL 输出事件", "descriptions": { "zh-CN": "以 JSONL 输出事件", "en-US": "Output events as JSON Lines" } },
+            { "name": "--output-last-message", "description": "写入最后一条代理消息", "descriptions": { "zh-CN": "把代理的最后一条消息写入文件", "en-US": "Write the agent's final message to a file" }, "value": "path", "aliases": ["-o"] },
+            { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "descriptions": { "zh-CN": "使用 JSON Schema 校验最终输出", "en-US": "Validate final output against the given JSON Schema" }, "value": "path" },
+            { "name": "--ephemeral", "description": "以临时会话运行", "descriptions": { "zh-CN": "以临时会话运行", "en-US": "Run in a temporary session" } },
+            { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行", "descriptions": { "zh-CN": "允许在 Git 仓库之外运行", "en-US": "Allow the run to start outside a Git repository" } },
+            { "name": "--ignore-user-config", "description": "跳过用户配置", "descriptions": { "zh-CN": "跳过用户配置", "en-US": "Skip the user configuration" } },
+            { "name": "--ignore-rules", "description": "跳过规则文件", "descriptions": { "zh-CN": "跳过规则文件", "en-US": "Skip rule files" } },
+            { "name": "--reasoning-summary", "description": "选择推理摘要级别", "descriptions": { "zh-CN": "选择推理摘要级别", "en-US": "Choose the level of detail in the reasoning summary" }, "choices": ["auto", "concise", "detailed", "none"] },
+            { "name": "--verbosity", "description": "选择详细程度", "descriptions": { "zh-CN": "选择详细程度", "en-US": "Choose how detailed the response should be" }, "choices": ["low", "medium", "high"] },
+            { "name": "--effort", "description": "设置推理强度", "descriptions": { "zh-CN": "设置推理强度", "en-US": "Set the reasoning effort" }, "value": "text" },
+            { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+            { "name": "--image", "description": "附加图片", "descriptions": { "zh-CN": "附加图片", "en-US": "Attach an image to the prompt" }, "value": "path", "aliases": ["-i"] },
+            { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+            { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+            { "name": "--strict-config", "description": "遇到未知配置项时退出", "descriptions": { "zh-CN": "遇到未知配置项时退出", "en-US": "Exit when the configuration contains an unknown key" } },
+            { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+            { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "review",
+          "description": "非交互式审查仓库",
+          "descriptions": {
+            "zh-CN": "非交互式审查仓库",
+            "en-US": "Review a Git repository non-interactively"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--uncommitted", "description": "审查未提交改动", "descriptions": { "zh-CN": "审查未提交改动", "en-US": "Review uncommitted changes" } },
+            { "name": "--base", "description": "与指定分支比较", "descriptions": { "zh-CN": "与指定分支比较", "en-US": "Review changes against the specified branch" }, "value": "text" },
+            { "name": "--commit", "description": "审查单个提交", "descriptions": { "zh-CN": "审查单个提交", "en-US": "Review the specified commit" }, "value": "text" },
+            { "name": "--title", "description": "设置审查标题", "descriptions": { "zh-CN": "设置审查标题", "en-US": "Set the review title" }, "value": "text" },
+            { "name": "--json", "description": "以 JSONL 输出事件", "descriptions": { "zh-CN": "以 JSONL 输出事件", "en-US": "Output events as JSON Lines" } },
+            { "name": "--output-last-message", "description": "写入最后一条代理消息", "descriptions": { "zh-CN": "把代理的最后一条消息写入文件", "en-US": "Write the agent's final message to a file" }, "value": "path", "aliases": ["-o"] },
+            { "name": "--output-schema", "description": "使用 JSON Schema 校验最终输出", "descriptions": { "zh-CN": "使用 JSON Schema 校验最终输出", "en-US": "Validate final output against the given JSON Schema" }, "value": "path" },
+            { "name": "--ephemeral", "description": "以临时会话运行", "descriptions": { "zh-CN": "以临时会话运行", "en-US": "Run in a temporary session" } },
+            { "name": "--skip-git-repo-check", "description": "允许在 Git 仓库之外运行", "descriptions": { "zh-CN": "允许在 Git 仓库之外运行", "en-US": "Allow the run to start outside a Git repository" } },
+            { "name": "--ignore-user-config", "description": "跳过用户配置", "descriptions": { "zh-CN": "跳过用户配置", "en-US": "Skip the user configuration" } },
+            { "name": "--ignore-rules", "description": "跳过规则文件", "descriptions": { "zh-CN": "跳过规则文件", "en-US": "Skip rule files" } },
+            { "name": "--reasoning-summary", "description": "选择推理摘要级别", "descriptions": { "zh-CN": "选择推理摘要级别", "en-US": "Choose the level of detail in the reasoning summary" }, "choices": ["auto", "concise", "detailed", "none"] },
+            { "name": "--verbosity", "description": "选择详细程度", "descriptions": { "zh-CN": "选择详细程度", "en-US": "Choose how detailed the response should be" }, "choices": ["low", "medium", "high"] },
+            { "name": "--effort", "description": "设置推理强度", "descriptions": { "zh-CN": "设置推理强度", "en-US": "Set the reasoning effort" }, "value": "text" },
+            { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+            { "name": "--image", "description": "附加图片", "descriptions": { "zh-CN": "附加图片", "en-US": "Attach an image to the prompt" }, "value": "path", "aliases": ["-i"] },
+            { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+            { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+            { "name": "--strict-config", "description": "遇到未知配置项时退出", "descriptions": { "zh-CN": "遇到未知配置项时退出", "en-US": "Exit when the configuration contains an unknown key" } },
+            { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+            { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "description": "审查当前仓库",
+      "descriptions": {
+        "zh-CN": "审查当前仓库",
+        "en-US": "Review changes in the current repository"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--uncommitted", "description": "审查未提交改动", "descriptions": { "zh-CN": "审查未提交改动", "en-US": "Review uncommitted changes" } },
+        { "name": "--base", "description": "与指定分支比较", "descriptions": { "zh-CN": "与指定分支比较", "en-US": "Review changes against the specified branch" }, "value": "text" },
+        { "name": "--commit", "description": "审查单个提交", "descriptions": { "zh-CN": "审查单个提交", "en-US": "Review the specified commit" }, "value": "text" },
+        { "name": "--title", "description": "设置审查标题", "descriptions": { "zh-CN": "设置审查标题", "en-US": "Set the review title" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "resume",
+      "description": "继续交互式会话",
+      "descriptions": {
+        "zh-CN": "继续交互式会话",
+        "en-US": "Resume an interactive session"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--last", "description": "继续最近的会话", "descriptions": { "zh-CN": "继续最近的交互式会话", "en-US": "Resume the most recent interactive session" } },
+        { "name": "--all", "description": "显示其他目录的会话", "descriptions": { "zh-CN": "同时显示其他工作目录的会话", "en-US": "Include sessions from other working directories" } },
+        { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+        { "name": "--image", "description": "附加图片", "descriptions": { "zh-CN": "附加图片", "en-US": "Attach an image to the prompt" }, "value": "path", "aliases": ["-i"] },
+        { "name": "--cd", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path", "aliases": ["-C"] },
+        { "name": "--sandbox", "description": "选择沙箱策略", "descriptions": { "zh-CN": "选择沙箱策略", "en-US": "Choose the sandbox policy" }, "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+        { "name": "--ask-for-approval", "description": "选择审批策略", "descriptions": { "zh-CN": "选择审批策略", "en-US": "Choose when to request approval" }, "choices": ["on-request", "never"], "aliases": ["-a"] },
+        { "name": "--profile", "description": "加载配置档", "descriptions": { "zh-CN": "加载配置档", "en-US": "Load a named configuration profile" }, "value": "text", "aliases": ["-p"] },
+        { "name": "--add-dir", "description": "增加可写目录", "descriptions": { "zh-CN": "增加可写目录", "en-US": "Add a writable directory" }, "value": "path" },
+        { "name": "--oss", "description": "使用开源模型提供方", "descriptions": { "zh-CN": "使用开源模型提供方", "en-US": "Use an open-source model provider" } },
+        { "name": "--local-provider", "description": "选择本地模型提供方", "descriptions": { "zh-CN": "选择本地模型提供方", "en-US": "Choose the local model provider" }, "choices": ["lmstudio", "ollama"] },
+        { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+        { "name": "--search", "description": "启用实时搜索", "descriptions": { "zh-CN": "启用实时搜索", "en-US": "Enable live web search" } },
+        { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面", "descriptions": { "zh-CN": "在当前终端缓冲区显示界面", "en-US": "Display the interface in the current terminal buffer" } },
+        { "name": "--no-daemon", "description": "跳过共享后台服务", "descriptions": { "zh-CN": "跳过共享后台服务", "en-US": "Skip the shared background service" } },
+        { "name": "--strict-config", "description": "遇到未知配置项时退出", "descriptions": { "zh-CN": "遇到未知配置项时退出", "en-US": "Exit when the configuration contains an unknown key" } },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+        { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" },
+        { "name": "--include-non-interactive", "description": "包含非交互式会话", "descriptions": { "zh-CN": "包含非交互式会话", "en-US": "Include sessions started in non-interactive mode" } }
+      ]
+    },
+    {
+      "name": "fork",
+      "description": "分叉已有的交互式会话",
+      "descriptions": {
+        "zh-CN": "以已有的交互式会话为起点开启新会话",
+        "en-US": "Start a new interactive session from an existing one"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--last", "description": "继续最近的会话", "descriptions": { "zh-CN": "用最近的交互式会话开启新会话", "en-US": "Start a new session from the most recent interactive session" } },
+        { "name": "--all", "description": "显示其他目录的会话", "descriptions": { "zh-CN": "同时显示其他工作目录的会话", "en-US": "Include sessions from other working directories" } },
+        { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+        { "name": "--image", "description": "附加图片", "descriptions": { "zh-CN": "附加图片", "en-US": "Attach an image to the prompt" }, "value": "path", "aliases": ["-i"] },
+        { "name": "--cd", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path", "aliases": ["-C"] },
+        { "name": "--sandbox", "description": "选择沙箱策略", "descriptions": { "zh-CN": "选择沙箱策略", "en-US": "Choose the sandbox policy" }, "choices": ["read-only", "workspace-write", "danger-full-access"], "aliases": ["-s"] },
+        { "name": "--ask-for-approval", "description": "选择审批策略", "descriptions": { "zh-CN": "选择审批策略", "en-US": "Choose when to request approval" }, "choices": ["on-request", "never"], "aliases": ["-a"] },
+        { "name": "--profile", "description": "加载配置档", "descriptions": { "zh-CN": "加载配置档", "en-US": "Load a named configuration profile" }, "value": "text", "aliases": ["-p"] },
+        { "name": "--add-dir", "description": "增加可写目录", "descriptions": { "zh-CN": "增加可写目录", "en-US": "Add a writable directory" }, "value": "path" },
+        { "name": "--oss", "description": "使用开源模型提供方", "descriptions": { "zh-CN": "使用开源模型提供方", "en-US": "Use an open-source model provider" } },
+        { "name": "--local-provider", "description": "选择本地模型提供方", "descriptions": { "zh-CN": "选择本地模型提供方", "en-US": "Choose the local model provider" }, "choices": ["lmstudio", "ollama"] },
+        { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+        { "name": "--search", "description": "启用实时搜索", "descriptions": { "zh-CN": "启用实时搜索", "en-US": "Enable live web search" } },
+        { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面", "descriptions": { "zh-CN": "在当前终端缓冲区显示界面", "en-US": "Display the interface in the current terminal buffer" } },
+        { "name": "--no-daemon", "description": "跳过共享后台服务", "descriptions": { "zh-CN": "跳过共享后台服务", "en-US": "Skip the shared background service" } },
+        { "name": "--strict-config", "description": "遇到未知配置项时退出", "descriptions": { "zh-CN": "遇到未知配置项时退出", "en-US": "Exit when the configuration contains an unknown key" } },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+        { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" },
+        { "name": "--worktree", "description": "在独立 Git worktree 中启动", "descriptions": { "zh-CN": "在独立的 Git 工作树中启动", "en-US": "Start in a separate Git worktree" } }
+      ]
+    },
+    {
+      "name": "agents",
+      "description": "打开会话管理界面",
+      "descriptions": {
+        "zh-CN": "打开会话管理界面",
+        "en-US": "Open the session management interface"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--cd", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path", "aliases": ["-C"] },
+        { "name": "--remote", "description": "连接远程 App Server", "descriptions": { "zh-CN": "连接远程 App Server", "en-US": "Connect to a remote App Server" }, "value": "text" },
+        { "name": "--remote-auth-token-env", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the remote access token" }, "value": "text" },
+        { "name": "--no-alt-screen", "description": "在当前终端缓冲区显示界面", "descriptions": { "zh-CN": "在当前终端缓冲区显示界面", "en-US": "Display the interface in the current terminal buffer" } },
+        { "name": "--no-daemon", "description": "跳过共享后台服务", "descriptions": { "zh-CN": "跳过共享后台服务", "en-US": "Skip the shared background service" } },
+        { "name": "--cloud", "description": "在 Codex Cloud 中打开会话", "descriptions": { "zh-CN": "在 Codex Cloud 中打开会话", "en-US": "Open a session in Codex Cloud" } },
+        { "name": "--env", "description": "指定 Cloud 环境", "descriptions": { "zh-CN": "指定 Cloud 环境", "en-US": "Select a Codex Cloud environment" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "生成 Shell 补全脚本",
+      "descriptions": {
+        "zh-CN": "生成 Shell 补全脚本",
+        "en-US": "Generate a shell completion script"
+      },
+      "argument": "native",
+      "positionals": [
+        { "choices": ["bash", "elvish", "fish", "powershell", "zsh"], "description": "目标 Shell", "descriptions": { "zh-CN": "目标 Shell", "en-US": "Shell for the completion script" } }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "登录 Codex",
+      "descriptions": {
+        "zh-CN": "登录 Codex",
+        "en-US": "Sign in to Codex"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--device-auth", "description": "使用设备验证码登录", "descriptions": { "zh-CN": "使用设备验证码登录", "en-US": "Sign in with a device code" } },
+        { "name": "--with-api-key", "description": "从标准输入读取 API 密钥", "descriptions": { "zh-CN": "从标准输入读取 API 密钥", "en-US": "Read the API key from standard input" } },
+        { "name": "--with-access-token", "description": "从标准输入读取访问令牌", "descriptions": { "zh-CN": "从标准输入读取访问令牌", "en-US": "Read the access token from standard input" } }
+      ],
+      "subcommands": [
+        {
+          "name": "status",
+          "description": "查看登录状态",
+          "descriptions": {
+            "zh-CN": "查看登录状态",
+            "en-US": "Show sign-in status"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "mcp",
+      "description": "管理 MCP 服务",
+      "descriptions": {
+        "zh-CN": "管理 MCP 服务",
+        "en-US": "Manage MCP servers"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出配置的服务",
+          "descriptions": {
+            "zh-CN": "列出已配置的 MCP 服务",
+            "en-US": "List configured MCP servers"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出", "en-US": "Print output as JSON" } }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "查看服务配置",
+          "descriptions": {
+            "zh-CN": "查看 MCP 服务配置",
+            "en-US": "Show an MCP server's configuration"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出", "en-US": "Print output as JSON" } }
+          ]
+        },
+        {
+          "name": "add",
+          "description": "新增 MCP 服务",
+          "descriptions": {
+            "zh-CN": "新增 MCP 服务",
+            "en-US": "Add an MCP server"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--url", "description": "指定服务地址", "descriptions": { "zh-CN": "指定服务地址", "en-US": "Set the server URL" }, "value": "text" },
+            { "name": "--env", "description": "设置服务的环境变量", "descriptions": { "zh-CN": "设置服务的环境变量", "en-US": "Set an environment variable for the server" }, "value": "text" },
+            { "name": "--bearer-token-env-var", "description": "指定令牌所在的环境变量名称", "descriptions": { "zh-CN": "指定令牌所在的环境变量名称", "en-US": "Name the environment variable that contains the bearer token" }, "value": "text" },
+            { "name": "--oauth-client-id", "description": "指定 OAuth 客户端 ID", "descriptions": { "zh-CN": "指定 OAuth 客户端 ID", "en-US": "Set the OAuth client ID" }, "value": "text" },
+            { "name": "--oauth-client-secret", "description": "指定 OAuth 客户端密钥", "descriptions": { "zh-CN": "指定 OAuth 客户端密钥", "en-US": "Set the OAuth client secret" }, "value": "text" },
+            { "name": "--oauth-client-registration", "description": "选择 OAuth 客户端注册方式", "descriptions": { "zh-CN": "选择 OAuth 客户端注册方式", "en-US": "Choose the OAuth client registration method" }, "choices": ["auto", "cimd", "dcr"] },
+            { "name": "--oauth-resource", "description": "指定 OAuth 资源标识", "descriptions": { "zh-CN": "指定 OAuth 资源标识", "en-US": "Set the OAuth resource identifier" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "移除 MCP 服务",
+          "descriptions": {
+            "zh-CN": "移除 MCP 服务",
+            "en-US": "Remove an MCP server"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "login",
+          "description": "完成 MCP 服务授权",
+          "descriptions": {
+            "zh-CN": "完成 MCP 服务授权",
+            "en-US": "Authorize access to an MCP server"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "移除 MCP 服务授权",
+          "descriptions": {
+            "zh-CN": "移除 MCP 服务授权",
+            "en-US": "Clear authorization for an MCP server"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "description": "管理插件",
+      "descriptions": {
+        "zh-CN": "管理插件",
+        "en-US": "Manage Codex plugins"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "添加插件",
+          "descriptions": {
+            "zh-CN": "添加插件",
+            "en-US": "Add a plugin"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "list",
+          "description": "查看插件",
+          "descriptions": {
+            "zh-CN": "查看插件",
+            "en-US": "List plugins"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "remove",
+          "description": "移除插件",
+          "descriptions": {
+            "zh-CN": "移除插件",
+            "en-US": "Remove a plugin"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "marketplace",
+          "description": "管理插件市场",
+          "descriptions": {
+            "zh-CN": "管理插件市场",
+            "en-US": "Manage plugin marketplaces"
+          },
+          "argument": "native",
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "添加插件市场",
+              "descriptions": {
+                "zh-CN": "添加插件市场",
+                "en-US": "Add a plugin marketplace"
+              },
+              "argument": "native"
+            },
+            {
+              "name": "list",
+              "description": "列出插件市场",
+              "descriptions": {
+                "zh-CN": "列出插件市场",
+                "en-US": "List plugin marketplaces"
+              },
+              "argument": "native"
+            },
+            {
+              "name": "upgrade",
+              "description": "刷新市场目录",
+              "descriptions": {
+                "zh-CN": "刷新市场目录",
+                "en-US": "Refresh the marketplace catalog"
+              },
+              "argument": "native"
+            },
+            {
+              "name": "remove",
+              "description": "移除插件市场",
+              "descriptions": {
+                "zh-CN": "移除插件市场",
+                "en-US": "Remove a plugin marketplace"
+              },
+              "argument": "native"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "app-server",
+      "description": "运行 Codex App Server",
+      "descriptions": {
+        "zh-CN": "运行 Codex App Server",
+        "en-US": "Run the Codex App Server"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--listen", "description": "设置监听地址", "descriptions": { "zh-CN": "设置监听地址", "en-US": "Set the listening address" }, "value": "text" },
+        { "name": "--log-dir", "description": "设置日志目录", "descriptions": { "zh-CN": "设置日志目录", "en-US": "Set the log directory" }, "value": "path" },
+        { "name": "--stdio", "description": "通过标准输入输出连接", "descriptions": { "zh-CN": "通过标准输入输出连接", "en-US": "Connect over standard input and output" } }
+      ],
+      "subcommands": [
+        {
+          "name": "daemon",
+          "description": "管理 App Server 后台进程",
+          "descriptions": {
+            "zh-CN": "管理 App Server 后台进程",
+            "en-US": "Manage App Server background processes"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "proxy",
+          "description": "转发 App Server 连接",
+          "descriptions": {
+            "zh-CN": "转发 App Server 连接",
+            "en-US": "Proxy App Server connections"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "generate-ts",
+          "description": "生成 TypeScript 接口",
+          "descriptions": {
+            "zh-CN": "生成 TypeScript 接口",
+            "en-US": "Generate TypeScript types for the App Server protocol"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--out", "description": "指定输出目录", "descriptions": { "zh-CN": "指定输出目录", "en-US": "Set the output directory" }, "value": "path", "aliases": ["-o"] }
+          ]
+        },
+        {
+          "name": "generate-json-schema",
+          "description": "生成 JSON Schema",
+          "descriptions": {
+            "zh-CN": "生成 JSON Schema",
+            "en-US": "Generate JSON Schema for the App Server protocol"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--out", "description": "指定输出目录", "descriptions": { "zh-CN": "指定输出目录", "en-US": "Set the output directory" }, "value": "path", "aliases": ["-o"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "features",
+      "description": "管理功能开关",
+      "descriptions": {
+        "zh-CN": "管理功能开关",
+        "en-US": "Manage feature flags"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出功能开关",
+          "descriptions": {
+            "zh-CN": "列出功能开关",
+            "en-US": "List feature flags"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "enable",
+          "description": "启用功能",
+          "descriptions": {
+            "zh-CN": "开启指定功能开关",
+            "en-US": "Enable a feature flag"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "disable",
+          "description": "停用功能",
+          "descriptions": {
+            "zh-CN": "关闭指定功能开关",
+            "en-US": "Disable a feature flag"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "注销当前登录",
+      "descriptions": {
+        "zh-CN": "注销当前登录",
+        "en-US": "Sign out of Codex"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "remote-control",
+      "description": "管理远程控制",
+      "descriptions": {
+        "zh-CN": "管理远程控制",
+        "en-US": "Manage remote control"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "app",
+      "description": "打开 Codex 桌面版",
+      "descriptions": {
+        "zh-CN": "打开 Codex 桌面版",
+        "en-US": "Open the Codex desktop app"
+      },
+      "argument": "native",
+      "positionals": [
+        { "value": "path", "description": "要在 Codex 桌面版中打开的项目目录", "descriptions": { "zh-CN": "要在 Codex 桌面版中打开的项目目录", "en-US": "Project directory to open in the Codex desktop app" } }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新 Codex",
+      "descriptions": {
+        "zh-CN": "更新 Codex",
+        "en-US": "Update Codex"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "doctor",
+      "description": "检查本机 Codex 状态",
+      "descriptions": {
+        "zh-CN": "检查本机 Codex 状态",
+        "en-US": "Check the local Codex installation"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出诊断结果", "en-US": "Output diagnostic results as JSON" } },
+        { "name": "--network-only", "description": "仅检查网络", "descriptions": { "zh-CN": "仅检查网络", "en-US": "Run only network checks" } },
+        { "name": "--summary", "description": "显示摘要", "descriptions": { "zh-CN": "显示摘要", "en-US": "Show a diagnostic summary" } },
+        { "name": "--all", "description": "运行全部检查", "descriptions": { "zh-CN": "运行全部检查", "en-US": "Run all diagnostic checks" } },
+        { "name": "--no-color", "description": "关闭输出颜色", "descriptions": { "zh-CN": "关闭输出颜色", "en-US": "Disable colored output" } },
+        { "name": "--ascii", "description": "使用 ASCII 输出", "descriptions": { "zh-CN": "使用 ASCII 输出", "en-US": "Use ASCII output" } }
+      ]
+    },
+    {
+      "name": "sandbox",
+      "description": "配置 Codex 沙箱",
+      "descriptions": {
+        "zh-CN": "配置 Codex 沙箱",
+        "en-US": "Configure the Codex sandbox"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--cd", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path", "aliases": ["-C"] },
+        { "name": "--permission-profile", "description": "选择权限配置档", "descriptions": { "zh-CN": "选择权限配置档", "en-US": "Choose a permissions profile" }, "value": "text", "aliases": ["-P"] },
+        { "name": "--profile", "description": "选择配置档", "descriptions": { "zh-CN": "选择配置档", "en-US": "Choose a configuration profile" }, "value": "text", "aliases": ["-p"] }
+      ]
+    },
+    {
+      "name": "debug",
+      "description": "查看调试信息",
+      "descriptions": {
+        "zh-CN": "查看调试信息",
+        "en-US": "Access Codex debugging commands"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "models",
+          "description": "查看模型信息",
+          "descriptions": {
+            "zh-CN": "查看模型信息",
+            "en-US": "Inspect model information"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "app-server",
+          "description": "调试 App Server",
+          "descriptions": {
+            "zh-CN": "调试 App Server",
+            "en-US": "Debug the App Server"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "prompt-input",
+          "description": "调试提示输入",
+          "descriptions": {
+            "zh-CN": "调试提示输入",
+            "en-US": "Debug prompt input"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "description": "向已有会话排队发送消息",
+      "descriptions": {
+        "zh-CN": "向已有会话排队发送消息",
+        "en-US": "Queue a message for an existing session"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--thread", "description": "指定会话", "descriptions": { "zh-CN": "指定会话", "en-US": "Select the session to receive the message" }, "value": "text" },
+        { "name": "--message", "description": "指定消息", "descriptions": { "zh-CN": "指定消息", "en-US": "Set the message to queue" }, "value": "text" },
+        { "name": "--resume", "description": "继续指定会话", "descriptions": { "zh-CN": "继续指定会话", "en-US": "Resume the selected session" } }
+      ]
+    },
+    {
+      "name": "archive",
+      "description": "归档会话",
+      "descriptions": {
+        "zh-CN": "归档会话",
+        "en-US": "Archive a session"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "unarchive",
+      "description": "取消会话归档",
+      "descriptions": {
+        "zh-CN": "取消会话归档",
+        "en-US": "Unarchive a session"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "delete",
+      "description": "删除已保存的会话",
+      "descriptions": {
+        "zh-CN": "删除已保存的会话",
+        "en-US": "Delete a saved session"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "migrate-rollouts",
+      "description": "迁移旧版会话历史",
+      "descriptions": {
+        "zh-CN": "迁移旧版会话历史",
+        "en-US": "Migrate legacy session history"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "migrate-nfs-db",
+      "description": "迁移 SQLite 数据库模式",
+      "descriptions": {
+        "zh-CN": "迁移 SQLite 数据库模式",
+        "en-US": "Migrate the SQLite database schema"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "exec-server",
+      "description": "运行独立的执行服务",
+      "descriptions": {
+        "zh-CN": "运行独立的执行服务",
+        "en-US": "Run a standalone execution server"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "help",
+      "description": "显示子命令帮助",
+      "descriptions": {
+        "zh-CN": "显示子命令帮助",
+        "en-US": "Show help for a subcommand"
+      },
+      "argument": "native"
+    }
+  ]
+}

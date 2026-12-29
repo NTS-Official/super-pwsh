@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "ctrpp",
+  "description": "从性能计数器清单生成头文件和资源",
+  "descriptions": {
+    "zh-CN": "从性能计数器清单生成头文件和资源",
+    "en-US": "Generate headers and resources from a performance counter manifest"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入性能计数器清单", "descriptions": {"zh-CN": "输入性能计数器清单", "en-US": "Input performance counter manifest"}}
+  ],
+  "options": [
+    {"name": "-NotificationCallback", "description": "生成通知回调的代码模板", "descriptions": {"zh-CN": "生成通知回调的代码模板", "en-US": "Generate a notification callback template"}},
+    {"name": "-MemoryRoutines", "description": "生成分配和释放内存的代码模板", "descriptions": {"zh-CN": "生成分配和释放内存的代码模板", "en-US": "Generate memory allocation and free templates"}},
+    {"name": "-Legacy", "description": "采用旧版工具的文件输出方式", "descriptions": {"zh-CN": "采用旧版工具的文件输出方式", "en-US": "Use the legacy output file layout"}},
+    {"name": "-o", "description": "指定性能计数器提供程序的头文件", "descriptions": {"zh-CN": "指定性能计数器提供程序的头文件", "en-US": "Set the provider header path"}, "value": "path"},
+    {"name": "-ch", "description": "指定计数器名称和 ID 的头文件", "descriptions": {"zh-CN": "指定计数器名称和 ID 的头文件", "en-US": "Set the header for counter names and IDs"}, "value": "path"},
+    {"name": "-rc", "description": "指定生成的资源源文件", "descriptions": {"zh-CN": "指定生成的资源源文件", "en-US": "Set the generated resource source path"}, "value": "path"},
+    {"name": "-migrate", "description": "将清单转换到较新的架构并写入文件", "descriptions": {"zh-CN": "将清单转换到较新的架构并写入文件", "en-US": "Write a manifest upgraded to the newer schema"}, "value": "path"},
+    {"name": "-prefix", "description": "为生成的函数和变量添加前缀", "descriptions": {"zh-CN": "为生成的函数和变量添加前缀", "en-US": "Set a prefix for generated functions and variables"}, "value": "text"},
+    {"name": "-backcompat", "description": "生成向后兼容旧版 Windows 的代码", "descriptions": {"zh-CN": "生成向后兼容旧版 Windows 的代码", "en-US": "Generate code compatible with older Windows versions"}}
+  ]
+}

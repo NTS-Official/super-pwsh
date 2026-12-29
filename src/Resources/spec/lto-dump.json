@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "lto-dump",
+  "description": "查看 GCC 链接时优化文件中的符号和中间代码",
+  "descriptions": {"zh-CN":"查看 GCC 链接时优化文件中的符号和中间代码","en-US":"Inspect symbols and intermediate code in GCC LTO files"},
+  "positionals": [
+    { "description": "要检查的 LTO 目标文件", "descriptions": {"zh-CN": "要检查的 LTO 目标文件", "en-US": "LTO object files to inspect"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "-help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "-list", "description": "列出 LTO 文件中的符号", "descriptions": {"zh-CN": "列出 LTO 文件中的符号", "en-US": "List symbols in LTO files"} },
+    { "name": "-defined-only", "description": "仅列出已定义的符号", "descriptions": {"zh-CN": "仅列出已定义的符号", "en-US": "List only defined symbols"} },
+    { "name": "-demangle", "description": "将修饰的符号名称解码为原名", "descriptions": {"zh-CN": "将修饰的符号名称解码为原名", "en-US": "Demangle encoded symbol names"} },
+    { "name": "-name-sort", "description": "按符号名称排序", "descriptions": {"zh-CN": "按符号名称排序", "en-US": "Sort symbols by name"} },
+    { "name": "-size-sort", "description": "按符号大小排序", "descriptions": {"zh-CN": "按符号大小排序", "en-US": "Sort symbols by size"} },
+    { "name": "-reverse-sort", "description": "反转符号的输出顺序", "descriptions": {"zh-CN": "反转符号的输出顺序", "en-US": "Reverse the symbol output order"} },
+    { "name": "-no-sort", "description": "按符号的原有顺序输出", "descriptions": {"zh-CN": "按符号的原有顺序输出", "en-US": "Print symbols in their original order"} },
+    { "name": "-print-value", "description": "显示变量初始值", "descriptions": {"zh-CN": "显示变量初始值", "en-US": "Print variable initial values"} },
+    { "name": "-objects", "description": "查看 LTO 目标文件详情", "descriptions": {"zh-CN": "查看 LTO 目标文件详情", "en-US": "Display LTO object details"} },
+    { "name": "-type-stats", "description": "统计树类型", "descriptions": {"zh-CN": "统计树类型", "en-US": "Report tree type statistics"} },
+    { "name": "-tree-stats", "description": "统计语法树", "descriptions": {"zh-CN": "统计语法树", "en-US": "Report tree statistics"} },
+    { "name": "-gimple-stats", "description": "统计 GIMPLE 语句", "descriptions": {"zh-CN": "统计 GIMPLE 语句", "en-US": "Report GIMPLE statement statistics"} },
+    { "name": "-symbol=", "description": "查看指定符号的详情", "descriptions": {"zh-CN": "查看指定符号的详情", "en-US": "Print details about the selected symbol"},"value": "text" },
+    { "name": "-dump-level=", "description": "选择中间代码的输出详细程度", "descriptions": {"zh-CN": "选择中间代码的输出详细程度", "en-US": "Select the level of intermediate code detail"},"choices": ["none", "slim", "blocks", "vops"] },
+    { "name": "-dump-body=", "description": "输出指定函数的中间代码", "descriptions": {"zh-CN": "输出指定函数的中间代码", "en-US": "Dump intermediate code for a function"},"value": "text" }
+  ]
+}

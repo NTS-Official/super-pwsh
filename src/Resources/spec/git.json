@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "name": "git",
+  "options": [
+    { "name": "--help", "description": "Show help", "descriptions": { "zh-CN": "显示 Git 帮助", "en-US": "Show Git help" }, "global": false },
+    { "name": "--version", "description": "Print the Git version", "descriptions": { "zh-CN": "显示 Git 版本", "en-US": "Show the Git version" }, "global": false },
+    { "name": "--no-pager", "global": true, "description": "Do not page output", "descriptions": { "zh-CN": "关闭分页输出", "en-US": "Disable paged output" } },
+    { "name": "--paginate", "description": "用分页器查看命令输出", "descriptions": { "zh-CN": "用分页器查看命令输出", "en-US": "Show command output in a pager" }, "global": true },
+    { "name": "-C", "value": "path", "global": true, "description": "Run as if started in this directory", "descriptions": { "zh-CN": "运行前切换到指定目录", "en-US": "Run Git from the given directory" }, "repeatable": true },
+    { "name": "-c", "value": "text", "global": true, "description": "Set a configuration variable", "descriptions": { "zh-CN": "为本次调用设置配置项", "en-US": "Set a configuration value for this invocation" }, "repeatable": true },
+    { "name": "--git-dir=", "value": "path", "global": true, "description": "Repository directory", "descriptions": { "zh-CN": "指定 Git 仓库目录", "en-US": "Set the Git repository directory" } },
+    { "name": "--work-tree=", "value": "path", "global": true, "description": "Working tree", "descriptions": { "zh-CN": "指定工作树路径", "en-US": "Set the working tree path" } }
+  ],
+  "subcommands": [
+    {
+      "name": "status",
+      "options": [
+        { "name": "--short", "aliases": ["-s"], "description": "Concise output", "descriptions": { "zh-CN": "以简洁格式输出状态", "en-US": "Show status in short format" } },
+        { "name": "--branch", "description": "Show branch information", "descriptions": { "zh-CN": "显示分支信息", "en-US": "Show branch information" }, "aliases": ["-b"] },
+        { "name": "--porcelain=", "choices": ["v1", "v2"], "description": "Machine-readable format", "descriptions": { "zh-CN": "选择便于脚本读取的状态格式", "en-US": "Choose a machine-readable status format" } },
+        { "name": "--ignored", "description": "同时显示忽略的文件", "descriptions": { "zh-CN": "同时显示忽略的文件", "en-US": "Also show ignored files" } },
+        { "name": "--untracked-files=", "choices": ["no", "normal", "all"], "description": "Untracked file reporting", "descriptions": { "zh-CN": "选择如何显示未跟踪文件", "en-US": "Choose how to show untracked files" } }
+      ],
+      "description": "Show working tree status",
+      "descriptions": {
+        "zh-CN": "查看工作树状态",
+        "en-US": "Show working tree status"
+      },
+      "argument": "path",
+      "showPathsOnEmpty": false
+    },
+    {
+      "name": "add",
+      "options": [
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "暂存新增、修改和删除的文件", "en-US": "Stage new, modified, and deleted files" }, "aliases": ["-A"] },
+        { "name": "--patch", "description": "交互式选择要暂存的改动块", "descriptions": { "zh-CN": "交互式选择要暂存的改动块", "en-US": "Interactively select hunks to stage" }, "aliases": ["-p"] },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览将加入暂存区的文件", "en-US": "Preview which files would be staged" }, "aliases": ["-n"] },
+        { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "允许暂存已忽略的文件", "en-US": "Allow ignored files to be staged" }, "aliases": ["-f"] }
+      ],
+      "description": "Add paths to the index",
+      "descriptions": {
+        "zh-CN": "将路径的改动加入暂存区",
+        "en-US": "Stage changes to the selected paths"
+      },
+      "argument": "path"
+    },
+    {
+      "name": "commit",
+      "description": "提交暂存区中的改动",
+      "descriptions": {
+        "zh-CN": "提交暂存区中的改动",
+        "en-US": "Commit the staged changes"
+      },
+      "options": [
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "提交前暂存已跟踪文件的修改和删除", "en-US": "Stage modifications and removals of tracked files before committing" }, "aliases": ["-a"] },
+        { "name": "--amend", "description": "用更新后的内容替换最近一次提交", "descriptions": { "zh-CN": "用更新后的内容替换最近一次提交", "en-US": "Replace the latest commit with an updated one" } },
+        { "name": "--no-edit", "description": "沿用提交信息并跳过编辑器", "descriptions": { "zh-CN": "沿用提交信息并跳过编辑器", "en-US": "Reuse the commit message without opening an editor" } },
+        { "name": "--signoff", "description": "在提交信息中加入 Signed-off-by", "descriptions": { "zh-CN": "在提交信息中加入 Signed-off-by", "en-US": "Add a Signed-off-by trailer to the commit message" }, "aliases": ["-s"] },
+        { "name": "--message", "description": "指定提交信息", "descriptions": { "zh-CN": "指定提交信息", "en-US": "Set the commit message" }, "value": "text", "aliases": ["-m"] },
+        { "name": "--file", "description": "指定文件", "descriptions": { "zh-CN": "从指定文件读取提交信息", "en-US": "Read the commit message from a file" }, "value": "path", "aliases": ["-F"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "diff",
+      "options": [
+        { "name": "--cached", "description": "比较暂存区与当前提交", "descriptions": { "zh-CN": "比较暂存区与当前提交", "en-US": "Compare staged changes with the current commit" } },
+        { "name": "--staged", "description": "比较暂存区与当前提交", "descriptions": { "zh-CN": "比较暂存区与当前提交", "en-US": "Compare staged changes with the current commit" } },
+        { "name": "--stat", "description": "显示改动统计", "descriptions": { "zh-CN": "显示改动统计", "en-US": "Show a summary of changes by file" } },
+        { "name": "--name-only", "description": "只显示改动文件名", "descriptions": { "zh-CN": "只显示改动文件名", "en-US": "Show only the names of changed files" } },
+        { "name": "--name-status", "description": "显示改动文件名和状态", "descriptions": { "zh-CN": "显示改动文件名和状态", "en-US": "Show changed file names and their status" } },
+        { "name": "--check", "description": "只检查", "descriptions": { "zh-CN": "检查空白字符错误和残留的冲突标记", "en-US": "Check for whitespace errors and leftover conflict markers" } }
+      ],
+      "description": "Show changes",
+      "descriptions": {
+        "zh-CN": "查看改动差异",
+        "en-US": "Show changes"
+      }
+    },
+    {
+      "name": "log",
+      "options": [
+        { "name": "--oneline", "description": "每行显示一条精简的提交记录", "descriptions": { "zh-CN": "每行显示一条精简的提交记录", "en-US": "Show an abbreviated commit on each line" } },
+        { "name": "--graph", "description": "画出提交历史中的分支和合并关系", "descriptions": { "zh-CN": "画出提交历史中的分支和合并关系", "en-US": "Draw branches and merges in the commit history" } },
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "从所有引用和 HEAD 开始显示提交历史", "en-US": "Show commits reachable from all refs and HEAD" } },
+        { "name": "--decorate", "description": "显示提交对应的分支和标签", "descriptions": { "zh-CN": "显示提交对应的分支和标签", "en-US": "Show branch and tag names alongside commits" } },
+        { "name": "--max-count", "description": "限制显示的提交数量", "descriptions": { "zh-CN": "限制显示的提交数量", "en-US": "Limit the number of commits to show" }, "value": "text", "aliases": ["-n"] },
+        { "name": "--author", "description": "按作者筛选提交", "descriptions": { "zh-CN": "按作者筛选提交", "en-US": "Filter commits by author" }, "value": "text" },
+        { "name": "--since", "description": "筛选晚于指定时间的提交", "descriptions": { "zh-CN": "筛选晚于指定时间的提交", "en-US": "Show commits newer than the specified date" }, "value": "text" },
+        { "name": "--until", "description": "筛选早于指定时间的提交", "descriptions": { "zh-CN": "筛选早于指定时间的提交", "en-US": "Show commits older than the specified date" }, "value": "text" },
+        { "name": "--stat", "description": "随提交记录显示文件改动统计", "descriptions": { "zh-CN": "随提交记录显示文件改动统计", "en-US": "Show file change statistics for each commit" } }
+      ],
+      "description": "Show commit history",
+      "descriptions": {
+        "zh-CN": "查看提交历史",
+        "en-US": "Show commit history"
+      }
+    },
+    {
+      "name": "clone",
+      "description": "把仓库克隆到本地",
+      "descriptions": {
+        "zh-CN": "把仓库克隆到本地",
+        "en-US": "Clone a repository locally"
+      },
+      "options": [
+        { "name": "--bare", "description": "克隆为裸仓库", "descriptions": { "zh-CN": "克隆为裸仓库", "en-US": "Clone into a bare repository" } },
+        { "name": "--mirror", "description": "镜像克隆仓库及其全部引用", "descriptions": { "zh-CN": "镜像克隆仓库及其全部引用", "en-US": "Clone a mirror of the repository and all refs" } },
+        { "name": "--recursive", "description": "递归处理", "descriptions": { "zh-CN": "克隆并初始化嵌套子模块", "en-US": "Clone and initialize nested submodules" } },
+        { "name": "--branch", "description": "指定分支", "descriptions": { "zh-CN": "指定克隆后要检出的分支或标签", "en-US": "Select the branch or tag to check out after cloning" }, "value": "text", "aliases": ["-b"] },
+        { "name": "--depth", "description": "限制克隆的提交历史深度", "descriptions": { "zh-CN": "限制克隆的提交历史深度", "en-US": "Limit the depth of cloned commit history" }, "value": "text" },
+        { "name": "--origin", "description": "指定克隆后远程仓库的名称", "descriptions": { "zh-CN": "指定克隆后远程仓库的名称", "en-US": "Set the name of the cloned remote" }, "value": "text", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "fetch",
+      "description": "获取远程仓库的对象和引用",
+      "descriptions": {
+        "zh-CN": "获取远程仓库的对象和引用",
+        "en-US": "Fetch objects and refs from a remote"
+      },
+      "options": [
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "从所有启用了批量获取的远程仓库获取更新", "en-US": "Fetch from all remotes eligible for fetch-all" } },
+        { "name": "--prune", "description": "移除远程已删除分支的本地跟踪引用", "descriptions": { "zh-CN": "移除远程已删除分支的本地跟踪引用", "en-US": "Remove local tracking refs whose remote branches are gone" }, "aliases": ["-p"] },
+        { "name": "--tags", "description": "获取远程仓库的全部标签", "descriptions": { "zh-CN": "获取远程仓库的全部标签", "en-US": "Fetch all tags from the remote" } },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览将获取的远程改动", "en-US": "Preview remote updates to fetch" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "pull",
+      "description": "获取并整合远程改动",
+      "descriptions": {
+        "zh-CN": "获取并整合远程改动",
+        "en-US": "Fetch and integrate remote changes"
+      },
+      "options": [
+        { "name": "--rebase", "description": "获取远程改动后变基本地提交", "descriptions": { "zh-CN": "获取远程改动后变基本地提交", "en-US": "Rebase local commits after fetching remote changes" } },
+        { "name": "--ff-only", "description": "只允许快进更新", "descriptions": { "zh-CN": "只允许快进更新", "en-US": "Update only when a fast-forward is possible" } },
+        { "name": "--no-rebase", "description": "通过合并整合远程改动", "descriptions": { "zh-CN": "通过合并整合远程改动", "en-US": "Integrate remote changes by merging" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "push",
+      "description": "将本地引用和提交推送到远程仓库",
+      "descriptions": {
+        "zh-CN": "将本地引用和提交推送到远程仓库",
+        "en-US": "Push local refs and commits to a remote"
+      },
+      "options": [
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "推送所有本地分支", "en-US": "Push all local branches" } },
+        { "name": "--tags", "description": "将所有本地标签推送到远程仓库", "descriptions": { "zh-CN": "将所有本地标签推送到远程仓库", "en-US": "Push all local tags to the remote" } },
+        { "name": "--force-with-lease", "description": "仅在远程引用符合预期时强制推送", "descriptions": { "zh-CN": "仅在远程引用符合预期时强制推送", "en-US": "Force-push only if the remote ref has its expected value" } },
+        { "name": "--set-upstream", "description": "为推送的分支设置上游分支", "descriptions": { "zh-CN": "为推送的分支设置上游分支", "en-US": "Set the upstream branch for the branch being pushed" }, "aliases": ["-u"] },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览将推送的改动", "en-US": "Preview what would be pushed" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "branch",
+      "description": "列出、创建或删除分支",
+      "descriptions": {
+        "zh-CN": "列出、创建或删除分支",
+        "en-US": "List, create, or delete branches"
+      },
+      "options": [
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "列出本地分支和远程跟踪分支", "en-US": "List local and remote-tracking branches" }, "aliases": ["-a"] },
+        { "name": "--delete", "description": "删除已合并的分支", "descriptions": { "zh-CN": "删除已合并的分支", "en-US": "Delete a merged branch" }, "aliases": ["-d"] },
+        { "name": "-D", "description": "强制删除分支", "descriptions": { "zh-CN": "强制删除分支", "en-US": "Force-delete a branch" } },
+        { "name": "--list", "description": "列出可用项目", "descriptions": { "zh-CN": "列出分支", "en-US": "List branches" } },
+        { "name": "--show-current", "description": "显示当前分支名", "descriptions": { "zh-CN": "显示当前分支名", "en-US": "Show the current branch name" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "switch",
+      "description": "切换分支",
+      "descriptions": {
+        "zh-CN": "切换分支",
+        "en-US": "Switch branches"
+      },
+      "options": [
+        { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "切换到指定提交并分离 HEAD", "en-US": "Switch to a commit with a detached HEAD" } },
+        { "name": "--create", "description": "创建并切换到新分支", "descriptions": { "zh-CN": "创建并切换到新分支", "en-US": "Create and switch to a new branch" }, "value": "text", "aliases": ["-c"] },
+        { "name": "-C", "description": "创建或重置指定分支并切换过去", "descriptions": { "zh-CN": "创建或重置指定分支并切换过去", "en-US": "Create or reset the specified branch and switch to it" }, "value": "path" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "checkout",
+      "description": "切换分支或检出指定文件",
+      "descriptions": {
+        "zh-CN": "切换分支或检出指定文件",
+        "en-US": "Switch branches or check out files"
+      },
+      "options": [
+        { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "检出指定提交并分离 HEAD", "en-US": "Check out a commit with a detached HEAD" } },
+        { "name": "-b", "description": "创建并检出新分支", "descriptions": { "zh-CN": "创建并检出新分支", "en-US": "Create and check out a new branch" }, "value": "text" },
+        { "name": "-B", "description": "创建或重置指定分支并检出", "descriptions": { "zh-CN": "创建或重置指定分支并检出", "en-US": "Create or reset a branch and check it out" }, "value": "text" },
+        { "name": "--force", "description": "强制切换分支", "descriptions": { "zh-CN": "强制检出，允许丢弃冲突的本地改动", "en-US": "Force checkout and allow conflicting local changes to be discarded" }, "aliases": ["-f"] },
+        { "name": "--ours", "description": "检出冲突文件在索引中的我方版本", "descriptions": { "zh-CN": "检出冲突文件在索引中的我方版本", "en-US": "Check out the index's ours version of a conflicted file" } },
+        { "name": "--theirs", "description": "检出冲突文件在索引中的对方版本", "descriptions": { "zh-CN": "检出冲突文件在索引中的对方版本", "en-US": "Check out the index's theirs version of a conflicted file" } },
+        { "name": "--ignore-skip-worktree-bits", "description": "检出稀疏检出规则之外的匹配文件", "descriptions": { "zh-CN": "检出稀疏检出规则之外的匹配文件", "en-US": "Check out matching paths outside the sparse checkout selection" } },
+        { "name": "--recurse-submodules", "description": "同时更新活动子模块", "descriptions": { "zh-CN": "同时更新活动子模块", "en-US": "Also update active submodules" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "restore",
+      "description": "从索引或指定引用还原文件",
+      "descriptions": {
+        "zh-CN": "从索引或指定引用还原文件",
+        "en-US": "Restore files from the index or a selected ref"
+      },
+      "options": [
+        { "name": "--staged", "description": "还原暂存区中的文件", "descriptions": { "zh-CN": "还原暂存区中的文件", "en-US": "Restore files in the index" } },
+        { "name": "--worktree", "description": "还原工作树中的文件", "descriptions": { "zh-CN": "还原工作树中的文件", "en-US": "Restore files in the working tree" } },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定用于还原文件的源引用", "en-US": "Select the source ref for restored files" }, "value": "text", "aliases": ["-s"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "remote",
+      "options": [
+        { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "同时显示远程仓库地址", "en-US": "Also show remote URLs" }, "aliases": ["-v"] }
+      ],
+      "subcommands": [
+        { "name": "add", "description": "添加远程仓库", "descriptions": { "zh-CN": "添加远程仓库", "en-US": "Add a remote" }, "argument": "native" },
+        { "name": "remove", "description": "删除远程仓库配置", "descriptions": { "zh-CN": "删除远程仓库配置", "en-US": "Remove a remote from the configuration" }, "argument": "native" },
+        { "name": "rename", "description": "重命名远程仓库", "descriptions": { "zh-CN": "重命名远程仓库", "en-US": "Rename a remote" }, "argument": "native" },
+        { "name": "show", "description": "显示远程仓库详情", "descriptions": { "zh-CN": "显示远程仓库详情", "en-US": "Show remote details" }, "argument": "native" },
+        { "name": "get-url", "description": "读取远程仓库地址", "descriptions": { "zh-CN": "读取远程仓库地址", "en-US": "Show a remote URL" }, "argument": "native" },
+        { "name": "set-url", "description": "更新远程仓库地址", "descriptions": { "zh-CN": "更新远程仓库地址", "en-US": "Update a remote URL" }, "argument": "native" }
+      ],
+      "description": "Manage remotes",
+      "descriptions": {
+        "zh-CN": "管理远程仓库",
+        "en-US": "Manage remotes"
+      }
+    },
+    {
+      "name": "stash",
+      "subcommands": [
+        {
+          "name": "push",
+          "description": "保存当前改动到贮藏列表",
+          "descriptions": {
+            "zh-CN": "保存当前改动到贮藏列表",
+            "en-US": "Save current changes to a new stash entry"
+          },
+          "options": [
+            { "name": "--include-untracked", "description": "同时贮藏未跟踪文件", "descriptions": { "zh-CN": "同时贮藏未跟踪文件", "en-US": "Include untracked files in the stash" }, "aliases": ["-u"] },
+            { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "同时贮藏忽略及未跟踪的文件", "en-US": "Stash ignored and untracked files as well" }, "aliases": ["-a"] },
+            { "name": "--message", "description": "指定贮藏项的说明", "descriptions": { "zh-CN": "指定贮藏项的说明", "en-US": "Set the stash entry message" }, "value": "text", "aliases": ["-m"] }
+          ]
+        },
+        {
+          "name": "pop",
+          "description": "应用并在成功后移除贮藏项",
+          "descriptions": {
+            "zh-CN": "应用并在成功后移除贮藏项",
+            "en-US": "Apply a stash and remove it if successful"
+          },
+          "options": [
+            { "name": "--index", "description": "同时恢复暂存区中的改动", "descriptions": { "zh-CN": "同时恢复暂存区中的改动", "en-US": "Also restore the changes staged in the index" } }
+          ]
+        },
+        { "name": "list", "description": "列出贮藏项", "descriptions": { "zh-CN": "列出贮藏项", "en-US": "List stash entries" } },
+        {
+          "name": "apply",
+          "description": "应用指定贮藏项并保留它",
+          "descriptions": {
+            "zh-CN": "应用指定贮藏项并保留它",
+            "en-US": "Apply a stash entry and keep it in the list"
+          },
+          "options": [
+            { "name": "--index", "description": "同时恢复暂存区中的改动", "descriptions": { "zh-CN": "同时恢复暂存区中的改动", "en-US": "Also restore the changes staged in the index" } }
+          ]
+        },
+        { "name": "show", "description": "查看贮藏的改动", "descriptions": { "zh-CN": "查看贮藏的改动", "en-US": "Show changes recorded in a stash entry" } }
+      ],
+      "description": "Stash working tree changes",
+      "descriptions": {
+        "zh-CN": "临时保存工作树中的改动",
+        "en-US": "Stash working tree changes"
+      }
+    },
+    { "name": "show", "description": "查看提交、标签或其他 Git 对象", "descriptions": { "zh-CN": "查看提交、标签或其他 Git 对象", "en-US": "Show a commit, tag, or other Git object" }, "argument": "native" },
+    { "name": "tag", "description": "列出、创建或删除标签", "descriptions": { "zh-CN": "列出、创建或删除标签", "en-US": "List, create, or delete tags" }, "argument": "native" },
+    { "name": "init", "description": "初始化 Git 仓库", "descriptions": { "zh-CN": "初始化 Git 仓库", "en-US": "Initialize a Git repository" }, "argument": "path" }
+  ],
+  "description": "Git 版本控制",
+  "descriptions": {
+    "zh-CN": "Git 版本控制",
+    "en-US": "Track and manage changes with Git"
+  }
+}

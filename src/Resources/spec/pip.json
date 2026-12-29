@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "name": "pip",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-V"] },
+    { "name": "--isolated", "description": "忽略环境变量和用户配置", "descriptions": { "zh-CN": "忽略环境变量和用户配置", "en-US": "Ignore environment variables and user configuration" } },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "增加输出详情", "en-US": "Increase output verbosity" }, "aliases": ["-v"] },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" }, "aliases": ["-q"] },
+    { "name": "--no-input", "description": "关闭交互提示", "descriptions": { "zh-CN": "关闭交互提示", "en-US": "Disable interactive prompts" } },
+    { "name": "--disable-pip-version-check", "description": "跳过 pip 更新检查", "descriptions": { "zh-CN": "跳过 pip 更新检查", "en-US": "Skip the pip update check" } },
+    { "name": "--python", "description": "使用指定的 Python 解释器或环境", "descriptions": { "zh-CN": "使用指定的 Python 解释器或环境", "en-US": "Use the specified Python interpreter or environment" }, "value": "text" },
+    { "name": "--proxy", "description": "指定连接代理的地址", "descriptions": { "zh-CN": "指定连接代理的地址", "en-US": "Set the proxy address" }, "value": "text" },
+    { "name": "--timeout", "description": "设置网络套接字超时（秒）", "descriptions": { "zh-CN": "设置网络套接字超时（秒）", "en-US": "Set the socket timeout in seconds" }, "value": "text" },
+    { "name": "--retries", "description": "设置连接重试次数", "descriptions": { "zh-CN": "设置连接重试次数", "en-US": "Set the number of connection retries" }, "value": "text" },
+    { "name": "--log", "description": "将详细日志追加到指定文件", "descriptions": { "zh-CN": "将详细日志追加到指定文件", "en-US": "Append verbose logs to the specified file" }, "value": "path" }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "安装指定的 Python 软件包",
+      "descriptions": {
+        "zh-CN": "安装指定的 Python 软件包",
+        "en-US": "Install the specified Python packages"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--upgrade", "description": "将指定的软件包升级到可用版本", "descriptions": { "zh-CN": "将指定的软件包升级到可用版本", "en-US": "Upgrade the specified packages to available versions" }, "aliases": ["-U"] },
+        { "name": "--user", "description": "安装到当前用户的 Python 软件包目录", "descriptions": { "zh-CN": "安装到当前用户的 Python 软件包目录", "en-US": "Install into the current user's Python package directory" } },
+        { "name": "--no-deps", "description": "跳过软件包依赖", "descriptions": { "zh-CN": "跳过软件包依赖", "en-US": "Skip package dependencies" } },
+        { "name": "--pre", "description": "允许预发布版和开发版", "descriptions": { "zh-CN": "允许预发布版和开发版", "en-US": "Allow prerelease and development versions" } },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览要安装的软件包", "en-US": "Preview the packages that would be installed" } },
+        { "name": "--force-reinstall", "description": "重装软件包，包括版本未变的软件包", "descriptions": { "zh-CN": "重装软件包，包括版本未变的软件包", "en-US": "Reinstall packages even if their versions are unchanged" } },
+        { "name": "--requirement", "description": "读取依赖文件", "descriptions": { "zh-CN": "从依赖文件读取软件包列表", "en-US": "Read the package list from a requirements file" }, "value": "path", "aliases": ["-r"] },
+        { "name": "--constraint", "description": "从约束文件读取版本限制", "descriptions": { "zh-CN": "从约束文件读取版本限制", "en-US": "Read version limits from a constraints file" }, "value": "path", "aliases": ["-c"] },
+        { "name": "--editable", "description": "以可编辑模式安装", "descriptions": { "zh-CN": "以可编辑模式安装本地项目或版本库", "en-US": "Install a local project or repository in editable mode" }, "value": "text", "aliases": ["-e"] },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "将软件包安装到指定目录", "en-US": "Install packages into the specified directory" }, "value": "path", "aliases": ["-t"] },
+        { "name": "--index-url", "description": "指定主软件包索引的 URL", "descriptions": { "zh-CN": "指定主软件包索引的 URL", "en-US": "Set the primary package index URL" }, "value": "text", "aliases": ["-i"] },
+        { "name": "--extra-index-url", "description": "添加额外的软件包索引", "descriptions": { "zh-CN": "添加额外的软件包索引", "en-US": "Add a secondary package index" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "卸载指定的软件包",
+      "descriptions": {
+        "zh-CN": "卸载指定的软件包",
+        "en-US": "Uninstall the specified packages"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--yes", "description": "跳过卸载确认", "descriptions": { "zh-CN": "跳过卸载确认", "en-US": "Skip the uninstall confirmation" }, "aliases": ["-y"] },
+        { "name": "--requirement", "description": "读取依赖文件", "descriptions": { "zh-CN": "从依赖文件读取软件包列表", "en-US": "Read the package list from a requirements file" }, "value": "path", "aliases": ["-r"] }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "列出已安装的软件包",
+      "descriptions": {
+        "zh-CN": "列出已安装的软件包",
+        "en-US": "List installed packages"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--outdated", "description": "只列出有更新的软件包", "descriptions": { "zh-CN": "只列出有更新的软件包", "en-US": "List only packages with updates" } },
+        { "name": "--editable", "description": "以可编辑模式安装", "descriptions": { "zh-CN": "只列出以可编辑模式安装的项目", "en-US": "List only editable installs" } },
+        { "name": "--local", "description": "在虚拟环境中排除全局软件包", "descriptions": { "zh-CN": "在虚拟环境中排除全局软件包", "en-US": "Exclude global packages from the virtual environment listing" } },
+        { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "选择列表输出格式", "en-US": "Select the listing format" }, "choices": ["columns", "freeze", "json"] }
+      ]
+    },
+    {
+      "name": "freeze",
+      "description": "以依赖文件格式列出已安装的软件包",
+      "descriptions": {
+        "zh-CN": "以依赖文件格式列出已安装的软件包",
+        "en-US": "List installed packages in requirements-file format"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "包含默认省略的引导工具包", "en-US": "Include bootstrap packages that are normally omitted" } },
+        { "name": "--local", "description": "在虚拟环境中排除全局软件包", "descriptions": { "zh-CN": "在虚拟环境中排除全局软件包", "en-US": "Exclude global packages from the virtual environment listing" } }
+      ]
+    },
+    {
+      "name": "show",
+      "description": "显示已安装软件包的详细信息",
+      "descriptions": {
+        "zh-CN": "显示已安装软件包的详细信息",
+        "en-US": "Show details for installed packages"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--files", "description": "列出软件包安装的文件", "descriptions": { "zh-CN": "列出软件包安装的文件", "en-US": "List files installed by the package" }, "aliases": ["-f"] }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "检查已安装的软件包是否满足依赖要求",
+      "descriptions": {
+        "zh-CN": "检查已安装的软件包是否满足依赖要求",
+        "en-US": "Check that installed packages meet dependency requirements"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "download",
+      "description": "下载软件包和依赖",
+      "descriptions": {
+        "zh-CN": "下载软件包和依赖",
+        "en-US": "Download packages and their dependencies"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--no-deps", "description": "跳过软件包依赖", "descriptions": { "zh-CN": "跳过软件包依赖", "en-US": "Skip package dependencies" } },
+        { "name": "--dest", "description": "指定下载目录", "descriptions": { "zh-CN": "指定下载目录", "en-US": "Set the download directory" }, "value": "path", "aliases": ["-d"] },
+        { "name": "--requirement", "description": "读取依赖文件", "descriptions": { "zh-CN": "从依赖文件读取软件包列表", "en-US": "Read the package list from a requirements file" }, "value": "path", "aliases": ["-r"] },
+        { "name": "--index-url", "description": "指定主软件包索引的 URL", "descriptions": { "zh-CN": "指定主软件包索引的 URL", "en-US": "Set the primary package index URL" }, "value": "text", "aliases": ["-i"] }
+      ]
+    },
+    {
+      "name": "cache",
+      "description": "查看和管理 pip 缓存",
+      "descriptions": {
+        "zh-CN": "查看和管理 pip 缓存",
+        "en-US": "Inspect and manage the pip cache"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        { "name": "dir", "description": "显示缓存目录路径", "descriptions": { "zh-CN": "显示缓存目录路径", "en-US": "Show the cache directory path" } },
+        { "name": "info", "description": "显示缓存的大小和位置", "descriptions": { "zh-CN": "显示缓存的大小和位置", "en-US": "Show the cache size and location" } },
+        { "name": "list", "description": "列出缓存中的 wheel 软件包", "descriptions": { "zh-CN": "列出缓存中的 wheel 软件包", "en-US": "List cached wheels" } },
+        { "name": "purge", "description": "清空下载和 wheel 缓存", "descriptions": { "zh-CN": "清空下载和 wheel 缓存", "en-US": "Clear the download and wheel caches" } },
+        { "name": "remove", "description": "移除匹配的缓存 wheel", "descriptions": { "zh-CN": "移除匹配的缓存 wheel", "en-US": "Remove matching cached wheels" } }
+      ]
+    }
+  ],
+  "description": "管理 Python 软件包",
+  "descriptions": {
+    "zh-CN": "管理 Python 软件包",
+    "en-US": "Manage Python packages"
+  },
+  "aliases": ["pip3"]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "llvm-ar",
+  "description": "创建、修改和提取静态库",
+  "descriptions": { "zh-CN": "创建、修改和提取静态库", "en-US": "Create, update, and extract static archives" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "choices": ["r", "rcs", "rc", "rcD", "rcsD", "rcsT", "q", "qc", "s", "t", "tv", "x", "xv", "d", "m", "p"], "description": "选择归档操作和修饰符", "descriptions": { "zh-CN": "选择归档操作和修饰符", "en-US": "Select an archive operation and modifiers" } }
+  ],
+  "options": [
+    { "name": "--format", "description": "选择归档格式", "descriptions": { "zh-CN": "选择归档格式", "en-US": "Select the archive format" }, "choices": ["default", "gnu", "darwin", "bsd", "bigarchive", "zos", "coff"] },
+    { "name": "--thin", "description": "创建只引用成员文件的归档", "descriptions": { "zh-CN": "创建只引用成员文件的归档", "en-US": "Reference member files in a thin archive" } },
+    { "name": "--output", "description": "指定提取目录", "descriptions": { "zh-CN": "指定提取目录", "en-US": "Select the extraction directory" }, "value": "path" },
+    { "name": "--rsp-quoting", "description": "选择响应文件的引号规则", "descriptions": { "zh-CN": "选择响应文件的引号规则", "en-US": "Select the quoting rules for response files" }, "choices": ["posix", "windows"] },
+    { "name": "-M", "description": "从标准输入读取 MRI 脚本", "descriptions": { "zh-CN": "从标准输入读取 MRI 脚本", "en-US": "Read an MRI script from standard input" } },
+    { "name": "-X", "description": "指定 AIX 目标模式", "descriptions": { "zh-CN": "指定 AIX 目标模式", "en-US": "Set the AIX object mode" }, "joined": true, "choices": ["32", "64", "32_64", "any"] },
+    { "name": "--help", "aliases": ["-h"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "clang-scan-deps",
+  "description": "扫描编译任务的头文件和模块依赖",
+  "descriptions": {
+    "zh-CN": "扫描编译任务的头文件和模块依赖",
+    "en-US": "Scan compilation tasks for header and module dependencies"
+  },
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-o", "value": "path", "description": "指定主要依赖信息的输出文件", "descriptions": { "zh-CN": "指定主要依赖信息的输出文件", "en-US": "Set the primary dependency output file" } },
+    { "name": "-compilation-database=", "aliases": ["--compilation-database="], "value": "path", "description": "读取编译命令数据库", "descriptions": { "zh-CN": "读取编译命令数据库", "en-US": "Read a compilation database" } },
+    { "name": "-format=", "aliases": ["--format="], "choices": ["make", "p1689", "experimental-full"], "description": "选择依赖信息的输出格式", "descriptions": { "zh-CN": "选择依赖信息的输出格式", "en-US": "Select the dependency output format" } },
+    { "name": "-mode=", "aliases": ["--mode="], "choices": ["preprocess", "preprocess-dependency-directives"], "description": "指定扫描依赖所用的预处理模式", "descriptions": { "zh-CN": "指定扫描依赖所用的预处理模式", "en-US": "Select the preprocessing mode used to scan dependencies" } },
+    { "name": "-module-files-dir=", "value": "path", "description": "指定构建模块所用的目录", "descriptions": { "zh-CN": "指定构建模块所用的目录", "en-US": "Set the build directory for modules" } },
+    { "name": "-module-names=", "value": "text", "description": "指定要扫描的模块名称列表", "descriptions": { "zh-CN": "指定要扫描的模块名称列表", "en-US": "Set the list of modules to scan" } },
+    { "name": "-dependency-target=", "value": "text", "description": "指定依赖规则的目标名", "descriptions": { "zh-CN": "指定依赖规则的目标名", "en-US": "Set target names in the dependency file" } },
+    { "name": "-tu-buffer-path=", "value": "path", "description": "设置待扫描翻译单元的路径", "descriptions": { "zh-CN": "设置待扫描翻译单元的路径", "en-US": "Set the translation unit path for scanning" } },
+    { "name": "-j", "value": "text", "description": "设置扫描线程数", "descriptions": { "zh-CN": "设置扫描线程数", "en-US": "Set the number of scanning workers" } },
+    { "name": "-async-scan-modules", "description": "异步扫描模块依赖", "descriptions": { "zh-CN": "异步扫描模块依赖", "en-US": "Scan module dependencies asynchronously" } },
+    { "name": "-cache-negative-stats", "description": "缓存找不到文件等文件状态查询失败的结果", "descriptions": { "zh-CN": "缓存找不到文件等文件状态查询失败的结果", "en-US": "Cache failed filesystem status lookups" } },
+    { "name": "-eager-load-pcm", "description": "提前加载 PCM 模块文件", "descriptions": { "zh-CN": "提前加载 PCM 模块文件", "en-US": "Load PCM module files eagerly" } },
+    { "name": "-emit-visible-modules", "description": "在结果中列出可见的模块", "descriptions": { "zh-CN": "在结果中列出可见的模块", "en-US": "List visible modules in the primary output" } },
+    { "name": "-no-flush-module-cache", "description": "扫描结束时不将内存中的模块缓存写入磁盘", "descriptions": { "zh-CN": "扫描结束时不将内存中的模块缓存写入磁盘", "en-US": "Keep the module cache in memory at the end of the scan" } },
+    { "name": "-optimize-args=", "choices": ["none", "all", "header-search", "system-warnings", "vfs"], "description": "选择要优化的模块编译参数类别，可用逗号分隔多项", "descriptions": { "zh-CN": "选择要优化的模块编译参数类别，可用逗号分隔多项", "en-US": "Select module compiler argument categories to optimize, separated by commas" } },
+    { "name": "-resource-dir-recipe=", "choices": ["modify-compiler-path", "invoke-compiler"], "description": "选择编译命令未指定资源目录时的查找方法", "descriptions": { "zh-CN": "选择编译命令未指定资源目录时的查找方法", "en-US": "Select how to obtain the resource directory when a compiler command omits it" } },
+    { "name": "-round-trip-args", "description": "重新解析并输出编译参数，检查拼法是否规范", "descriptions": { "zh-CN": "重新解析并输出编译参数，检查拼法是否规范", "en-US": "Parse and reserialize compiler arguments to verify canonical spelling" } },
+    { "name": "-verbatim-args", "description": "将原始编译命令直接交给扫描器", "descriptions": { "zh-CN": "将原始编译命令直接交给扫描器", "en-US": "Pass compiler commands verbatim to the scanner" } },
+    { "name": "-print-timing", "description": "输出扫描耗时", "descriptions": { "zh-CN": "输出扫描耗时", "en-US": "Print scan timings" } },
+    { "name": "-v", "description": "显示详细扫描信息", "descriptions": { "zh-CN": "显示详细扫描信息", "en-US": "Show verbose scanning information" } }
+  ]
+}

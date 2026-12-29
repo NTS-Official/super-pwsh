@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "llvm-ifs",
+  "description": "生成共享库的接口存根",
+  "descriptions": {
+    "zh-CN": "生成共享库的接口存根",
+    "en-US": "Generate shared library interface stubs"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "--input-format=", "choices": ["IFS", "ELF"],"description": "指定输入格式", "descriptions": { "zh-CN": "指定输入格式", "en-US": "Select the input format" } },
+    { "name": "--output-elf=", "value": "path", "description": "输出可链接的 ELF 存根", "descriptions": { "zh-CN": "输出可链接的 ELF 存根", "en-US": "Write a linkable ELF stub" } },
+    { "name": "--output-ifs=", "value": "path", "description": "输出文本格式的 IFS 文件", "descriptions": { "zh-CN": "输出文本格式的 IFS 文件", "en-US": "Write a text IFS file" } },
+    { "name": "--output-ifs-version=", "choices": ["auto", "minimal", "latest"],"description": "指定 IFS 输出版本", "descriptions": { "zh-CN": "指定 IFS 输出版本", "en-US": "Choose the IFS output version" } },
+    { "name": "--output-tbd=", "value": "path", "description": "输出 Apple 文本存根", "descriptions": { "zh-CN": "输出 Apple 文本存根", "en-US": "Write an Apple text stub" } },
+    { "name": "--arch=", "value": "text", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Set the target architecture" } },
+    { "name": "--endianness=", "choices": ["little", "big"],"description": "指定字节序", "descriptions": { "zh-CN": "指定字节序", "en-US": "Choose the byte order" } },
+    { "name": "--bitwidth=", "choices": ["32", "64"],"description": "设置目标位数", "descriptions": { "zh-CN": "设置目标位数", "en-US": "Set the target bit width" } },
+    { "name": "--target=", "value": "text", "description": "设置目标三元组", "descriptions": { "zh-CN": "设置目标三元组", "en-US": "Specify the target triple" } },
+    { "name": "--strip-ifs-target", "description": "从 IFS 中移除目标信息", "descriptions": { "zh-CN": "从 IFS 中移除目标信息", "en-US": "Omit target details from IFS output" } },
+    { "name": "--write-if-changed", "description": "仅在文件内容变化时写入", "descriptions": { "zh-CN": "仅在文件内容变化时写入", "en-US": "Write only changed output" } },
+    { "name": "--strip-size", "description": "移除符号大小信息", "descriptions": { "zh-CN": "移除符号大小信息", "en-US": "Remove symbol sizes" } }
+  ]
+}

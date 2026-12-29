@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "clang-sycl-linker",
+  "description": "链接 SYCL 设备端位码并生成 SPIR-V",
+  "descriptions": {
+    "zh-CN": "链接 SYCL 设备端位码并生成 SPIR-V",
+    "en-US": "Link SYCL device bitcode and generate SPIR-V"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "-help", "description": "显示工具帮助", "descriptions": { "zh-CN": "显示工具帮助", "en-US": "Show tool help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--dry-run", "description": "显示生成的命令而不运行", "descriptions": { "zh-CN": "显示生成的命令而不运行", "en-US": "Print generated commands without running them" } },
+    { "name": "--save-temps", "description": "保留链接中间产物", "descriptions": { "zh-CN": "保留链接中间产物", "en-US": "Keep intermediate link products" } },
+    { "name": "-L", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" } },
+    { "name": "-l", "value": "text", "description": "按名称链接设备端库", "descriptions": { "zh-CN": "按名称链接设备端库", "en-US": "Link a device library by name" } },
+    { "name": "--triple=", "value": "text", "description": "指定设备端目标三元组", "descriptions": { "zh-CN": "指定设备端目标三元组", "en-US": "Set the device target triple" } },
+    { "name": "--arch=", "value": "text", "description": "指定设备端架构", "descriptions": { "zh-CN": "指定设备端架构", "en-US": "Set the device architecture" } },
+    { "name": "--module-split-mode=", "choices": ["translation_unit", "kernel", "link_unit"],"description": "选择设备端位码的模块拆分方式", "descriptions": { "zh-CN": "选择设备端位码的模块拆分方式", "en-US": "Select how to split device code modules" } },
+    { "name": "--spirv-dump-device-code=", "value": "path", "description": "设置 SPIR-V 设备端代码的输出目录", "descriptions": { "zh-CN": "设置 SPIR-V 设备端代码的输出目录", "en-US": "Set the directory for dumped SPIR-V device code" } },
+    { "name": "--whole-archive", "description": "链接后续归档中的全部成员", "descriptions": { "zh-CN": "链接后续归档中的全部成员", "en-US": "Include all members of subsequent archives" } },
+    { "name": "--no-whole-archive", "description": "按需链接归档成员", "descriptions": { "zh-CN": "按需链接归档成员", "en-US": "Extract archive members on demand" } },
+    { "name": "--ocloc-options=", "value": "text", "description": "向 Intel GPU 的 ocloc 编译器传递参数", "descriptions": { "zh-CN": "向 Intel GPU 的 ocloc 编译器传递参数", "en-US": "Pass options to ocloc for Intel GPU compilation" } },
+    { "name": "--opencl-aot-options=", "value": "text", "description": "向 Intel CPU 的 opencl-aot 编译器传递参数", "descriptions": { "zh-CN": "向 Intel CPU 的 opencl-aot 编译器传递参数", "en-US": "Pass options to opencl-aot for Intel CPU compilation" } },
+    { "name": "--print-linked-module", "description": "输出链接后的 LLVM IR", "descriptions": { "zh-CN": "输出链接后的 LLVM IR", "en-US": "Print the linked LLVM IR" } },
+    {"name":"-v","description":"显示详细链接日志","descriptions":{"zh-CN":"显示详细链接日志","en-US":"Show verbose link diagnostics"}},
+    {"name":"-u","value":"text","description":"强制保留未定义符号","descriptions":{"zh-CN":"强制保留未定义符号","en-US":"Force an undefined symbol"}}
+  ]
+}

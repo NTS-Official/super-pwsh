@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "gnatchop",
+  "description": "把 Ada 源文件按单元拆成独立文件",
+  "descriptions": {"zh-CN":"把 Ada 源文件按单元拆成独立文件","en-US":"Split Ada source into per-unit files"},
+  "positionals": [
+    { "description": "要拆分的源文件及可选输出目录", "descriptions": {"zh-CN": "要拆分的源文件及可选输出目录", "en-US": "Sources to split and an optional output directory"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "-c", "description": "按 Ada 参考手册规则处理配置编译指示", "descriptions": {"zh-CN": "按 Ada 参考手册规则处理配置编译指示", "en-US": "Handle configuration pragmas under Ada reference manual rules"} },
+    { "name": "-p", "description": "保留输入文件的修改时间", "descriptions": {"zh-CN": "保留输入文件的修改时间", "en-US": "Preserve the input file modification time"} },
+    { "name": "-q", "description": "隐藏所生成的文件列表", "descriptions": {"zh-CN": "隐藏所生成的文件列表", "en-US": "Suppress the generated file list"} },
+    { "name": "-r", "description": "在输出中保留对原始文件的引用", "descriptions": {"zh-CN": "在输出中保留对原始文件的引用", "en-US": "Preserve references to the original source"} },
+    { "name": "-w", "description": "覆盖存在的目标文件", "descriptions": {"zh-CN": "覆盖存在的目标文件", "en-US": "Overwrite existing output files"} },
+    { "name": "-k", "description": "限制生成文件名的长度", "descriptions": {"zh-CN": "限制生成文件名的长度", "en-US": "Set the maximum generated filename length"},"value": "text", "joined": true },
+    { "name": "--GCC=", "description": "设置解析源文件所用的编译器", "descriptions": {"zh-CN": "设置解析源文件所用的编译器", "en-US": "Set the compiler used to parse source files"},"value": "text" }
+  ]
+}

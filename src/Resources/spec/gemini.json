@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "name": "gemini",
+  "description": "Google Gemini CLI",
+  "descriptions": {
+    "zh-CN": "在终端使用 Google Gemini 编程代理",
+    "en-US": "Use the Google Gemini coding agent in the terminal"
+  },
+  "aliases": ["gemini.cmd", "gemini.ps1"],
+  "argument": "native",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Gemini CLI help" }, "aliases": ["-h"], "global": true },
+    { "name": "--debug", "description": "输出调试日志", "descriptions": { "zh-CN": "输出调试日志", "en-US": "Write debug logs" }, "aliases": ["-d"], "global": true },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the Gemini CLI version" }, "aliases": ["-v"] },
+    { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text", "aliases": ["-m"] },
+    { "name": "--prompt", "description": "以非交互式模式发送提示词", "descriptions": { "zh-CN": "以非交互式模式发送提示词", "en-US": "Send a prompt in non-interactive mode" }, "value": "text", "aliases": ["-p"] },
+    { "name": "--prompt-interactive", "description": "发送提示词后进入交互界面", "descriptions": { "zh-CN": "发送提示词后进入交互界面", "en-US": "Send a prompt and enter interactive mode" }, "value": "text", "aliases": ["-i"] },
+    { "name": "--sandbox", "description": "启用沙箱", "descriptions": { "zh-CN": "启用沙箱", "en-US": "Run with sandboxing enabled" }, "aliases": ["-s"] },
+    { "name": "--approval-mode", "description": "选择工具审批模式", "descriptions": { "zh-CN": "选择工具审批模式", "en-US": "Choose how tool use is approved" }, "choices": ["default", "auto_edit", "yolo", "plan"] },
+    { "name": "--output-format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Choose the output format" }, "choices": ["text", "json", "stream-json"], "aliases": ["-o"] },
+    { "name": "--worktree", "description": "在独立 Git worktree 中启动", "descriptions": { "zh-CN": "在独立的 Git 工作树中启动", "en-US": "Start in a separate Git worktree" }, "aliases": ["-w"] },
+    { "name": "--resume", "description": "继续现有会话", "descriptions": { "zh-CN": "继续现有会话", "en-US": "Resume an existing session" }, "aliases": ["-r"] },
+    { "name": "--list-sessions", "description": "列出当前项目的会话", "descriptions": { "zh-CN": "列出当前项目的会话", "en-US": "List sessions for the current project" } },
+    { "name": "--delete-session", "description": "删除指定会话", "descriptions": { "zh-CN": "删除指定会话", "en-US": "Delete the specified session" }, "value": "text" },
+    { "name": "--list-extensions", "description": "列出可用扩展", "descriptions": { "zh-CN": "列出可用扩展", "en-US": "List available extensions" }, "aliases": ["-l"] },
+    { "name": "--extensions", "description": "指定启用的扩展", "descriptions": { "zh-CN": "指定启用的扩展", "en-US": "Select the extensions to enable" }, "value": "text", "aliases": ["-e"] },
+    { "name": "--include-directories", "description": "添加工作目录", "descriptions": { "zh-CN": "添加工作目录", "en-US": "Add directories to the workspace" }, "value": "path" },
+    { "name": "--allowed-mcp-server-names", "description": "指定允许的 MCP 服务", "descriptions": { "zh-CN": "指定允许连接的 MCP 服务", "en-US": "Specify which MCP servers are allowed" }, "value": "text" },
+    { "name": "--screen-reader", "description": "启用屏幕阅读器模式", "descriptions": { "zh-CN": "启用屏幕阅读器模式", "en-US": "Enable screen reader mode" } },
+    { "name": "--experimental-acp", "description": "启用 ACP 模式", "descriptions": { "zh-CN": "启用 ACP 模式", "en-US": "Enable experimental Agent Client Protocol mode" } }
+  ],
+  "subcommands": [
+    {
+      "name": "mcp",
+      "description": "管理 MCP 服务",
+      "descriptions": {
+        "zh-CN": "管理 MCP 服务",
+        "en-US": "Manage MCP servers"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "添加 MCP 服务",
+          "descriptions": {
+            "zh-CN": "添加 MCP 服务",
+            "en-US": "Add an MCP server"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "descriptions": { "zh-CN": "选择配置作用域", "en-US": "Select the configuration scope" }, "choices": ["user", "project"], "aliases": ["-s"] },
+            { "name": "--transport", "description": "选择 MCP 传输方式", "descriptions": { "zh-CN": "选择 MCP 传输方式", "en-US": "Select the MCP transport" }, "choices": ["stdio", "sse", "http"], "aliases": ["-t"] },
+            { "name": "--env", "description": "设置环境变量", "descriptions": { "zh-CN": "设置环境变量", "en-US": "Set an environment variable for the server" }, "value": "text" },
+            { "name": "--include-tools", "description": "指定包含的工具", "descriptions": { "zh-CN": "指定包含的工具", "en-US": "Specify which server tools to include" }, "value": "text" },
+            { "name": "--exclude-tools", "description": "指定排除的工具", "descriptions": { "zh-CN": "指定排除的工具", "en-US": "Specify which server tools to exclude" }, "value": "text" },
+            { "name": "--header", "description": "设置请求头", "descriptions": { "zh-CN": "设置请求头", "en-US": "Add a request header" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "移除 MCP 服务",
+          "descriptions": {
+            "zh-CN": "移除 MCP 服务",
+            "en-US": "Remove an MCP server"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "descriptions": { "zh-CN": "选择配置作用域", "en-US": "Select the configuration scope" }, "choices": ["user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出 MCP 服务",
+          "descriptions": {
+            "zh-CN": "列出 MCP 服务",
+            "en-US": "List configured MCP servers"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "extensions",
+      "description": "管理 Gemini CLI 扩展",
+      "descriptions": {
+        "zh-CN": "管理 Gemini CLI 扩展",
+        "en-US": "Manage Gemini CLI extensions"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装扩展",
+          "descriptions": {
+            "zh-CN": "安装扩展",
+            "en-US": "Install an extension"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "要安装的扩展所在的目录或 Git 仓库地址", "descriptions": { "zh-CN": "要安装的扩展所在的目录或 Git 仓库地址", "en-US": "Directory or Git repository URL of the extension to install" } }
+          ],
+          "options": [
+            { "name": "--ref", "description": "选择 Git 分支、标签或提交", "descriptions": { "zh-CN": "选择 Git 分支、标签或提交", "en-US": "Select a Git branch, tag, or commit" }, "value": "text" },
+            { "name": "--auto-update", "description": "启用自动更新", "descriptions": { "zh-CN": "启用自动更新", "en-US": "Enable automatic updates for the extension" } }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出已安装的扩展",
+          "descriptions": {
+            "zh-CN": "列出已安装的扩展",
+            "en-US": "List installed extensions"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "update",
+          "description": "更新扩展",
+          "descriptions": {
+            "zh-CN": "更新扩展",
+            "en-US": "Update an installed extension"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--all", "description": "更新全部扩展", "descriptions": { "zh-CN": "更新全部扩展", "en-US": "Update all installed extensions" } }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "卸载扩展",
+          "descriptions": {
+            "zh-CN": "卸载扩展",
+            "en-US": "Uninstall an extension"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "enable",
+          "description": "启用扩展",
+          "descriptions": {
+            "zh-CN": "启用扩展",
+            "en-US": "Enable an extension"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "disable",
+          "description": "停用扩展",
+          "descriptions": {
+            "zh-CN": "停用扩展",
+            "en-US": "Disable an extension"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "link",
+          "description": "链接本地扩展",
+          "descriptions": {
+            "zh-CN": "链接本地扩展",
+            "en-US": "Link a local extension"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "要链接的本地扩展目录", "descriptions": { "zh-CN": "要链接的本地扩展目录", "en-US": "Directory of the local extension to link" } }
+          ]
+        },
+        {
+          "name": "new",
+          "description": "创建扩展",
+          "descriptions": {
+            "zh-CN": "创建扩展",
+            "en-US": "Create a new extension"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "新扩展的目标目录", "descriptions": { "zh-CN": "新扩展的目标目录", "en-US": "Destination directory for the new extension" } }
+          ]
+        },
+        {
+          "name": "validate",
+          "description": "验证扩展",
+          "descriptions": {
+            "zh-CN": "验证扩展",
+            "en-US": "Validate an extension"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "要验证的扩展目录", "descriptions": { "zh-CN": "要验证的扩展目录", "en-US": "Directory of the extension to validate" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "skills",
+      "description": "管理代理技能",
+      "descriptions": {
+        "zh-CN": "管理代理技能",
+        "en-US": "Manage agent skills"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出发现的技能",
+          "descriptions": {
+            "zh-CN": "列出发现的技能",
+            "en-US": "List discovered agent skills"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "install",
+          "description": "安装技能",
+          "descriptions": {
+            "zh-CN": "安装技能",
+            "en-US": "Install an agent skill"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "技能来源，可以是目录、归档或 Git 仓库地址", "descriptions": { "zh-CN": "技能来源，可以是目录、归档或 Git 仓库地址", "en-US": "Skill source directory, archive, or Git repository URL" } }
+          ]
+        },
+        {
+          "name": "link",
+          "description": "链接本地技能",
+          "descriptions": {
+            "zh-CN": "链接本地技能",
+            "en-US": "Link a local skill"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "要链接的本地技能目录", "descriptions": { "zh-CN": "要链接的本地技能目录", "en-US": "Directory of the local skill to link" } }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "卸载技能",
+          "descriptions": {
+            "zh-CN": "卸载技能",
+            "en-US": "Uninstall an agent skill"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "enable",
+          "description": "启用技能",
+          "descriptions": {
+            "zh-CN": "启用技能",
+            "en-US": "Enable an agent skill"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--all", "description": "启用全部技能", "descriptions": { "zh-CN": "启用全部技能", "en-US": "Enable all agent skills" } }
+          ]
+        },
+        {
+          "name": "disable",
+          "description": "停用技能",
+          "descriptions": {
+            "zh-CN": "停用技能",
+            "en-US": "Disable an agent skill"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--all", "description": "停用全部技能", "descriptions": { "zh-CN": "停用全部技能", "en-US": "Disable all agent skills" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新 Gemini CLI",
+      "descriptions": {
+        "zh-CN": "更新 Gemini CLI",
+        "en-US": "Update Gemini CLI"
+      },
+      "argument": "native"
+    }
+  ]
+}

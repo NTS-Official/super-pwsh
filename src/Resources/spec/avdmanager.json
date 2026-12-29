@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "name": "avdmanager",
+  "options": [
+    {
+      "name": "--help",
+      "description": "查看虚拟设备管理命令的用法",
+      "descriptions": {
+        "zh-CN": "查看虚拟设备管理命令的用法",
+        "en-US": "Show virtual device management commands"
+      },
+      "aliases": [
+        "-h"
+      ]
+    },
+    {
+      "name": "--verbose",
+      "description": "显示详细输出",
+      "descriptions": {
+        "zh-CN": "显示详细输出",
+        "en-US": "Show detailed output"
+      },
+      "aliases": [
+        "-v"
+      ]
+    },
+    {
+      "name": "--silent",
+      "description": "仅显示错误信息",
+      "descriptions": {
+        "zh-CN": "仅显示错误信息",
+        "en-US": "Show errors only"
+      },
+      "aliases": [
+        "-s"
+      ]
+    }
+  ],
+  "description": "管理 Android 虚拟设备",
+  "descriptions": {
+    "zh-CN": "管理 Android 虚拟设备",
+    "en-US": "Manage Android virtual devices"
+  },
+  "subcommands": [
+    {
+      "name": "list",
+      "description": "查看虚拟设备、目标平台和硬件配置",
+      "descriptions": {
+        "zh-CN": "查看虚拟设备、目标平台和硬件配置",
+        "en-US": "List virtual devices, target platforms, and hardware profiles"
+      },
+      "options": [
+        {
+          "name": "-c",
+          "description": "以简洁格式列出条目",
+          "descriptions": {
+            "zh-CN": "以简洁格式列出条目",
+            "en-US": "List entries in a compact format"
+          }
+        },
+        {
+          "name": "-0",
+          "description": "为简洁输出改用空字符分隔条目",
+          "descriptions": {
+            "zh-CN": "为简洁输出改用空字符分隔条目",
+            "en-US": "Terminate compact output entries with a null byte"
+          }
+        }
+      ],
+      "subcommands": [
+        {
+          "name": "avd",
+          "description": "列出本机配置的虚拟设备",
+          "descriptions": {
+            "zh-CN": "列出本机配置的虚拟设备",
+            "en-US": "List configured Android virtual devices"
+          }
+        },
+        {
+          "name": "target",
+          "description": "列出已安装的 Android 目标平台",
+          "descriptions": {
+            "zh-CN": "列出已安装的 Android 目标平台",
+            "en-US": "List installed Android target platforms"
+          }
+        },
+        {
+          "name": "device",
+          "description": "列出可用的设备硬件配置",
+          "descriptions": {
+            "zh-CN": "列出可用的设备硬件配置",
+            "en-US": "List available device hardware profiles"
+          }
+        }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "创建虚拟设备配置",
+      "descriptions": {
+        "zh-CN": "创建虚拟设备配置",
+        "en-US": "Create a virtual device configuration"
+      },
+      "subcommands": [
+        {
+          "name": "avd",
+          "description": "用系统镜像创建 Android 虚拟设备",
+          "descriptions": {
+            "zh-CN": "用系统镜像创建 Android 虚拟设备",
+            "en-US": "Create an Android virtual device from a system image"
+          },
+          "options": [
+            {
+              "name": "--name",
+              "description": "选择虚拟设备",
+              "descriptions": {
+                "zh-CN": "为新虚拟设备命名",
+                "en-US": "Name the new virtual device"
+              },
+              "value": "native",
+              "aliases": [
+                "-n"
+              ]
+            },
+            {
+              "name": "--package",
+              "description": "选择已安装的系统镜像",
+              "descriptions": {
+                "zh-CN": "选择已安装的系统镜像",
+                "en-US": "Select an installed system image"
+              },
+              "value": "native",
+              "aliases": [
+                "-k"
+              ]
+            },
+            {
+              "name": "--device",
+              "description": "选择设备型号",
+              "descriptions": {
+                "zh-CN": "选择设备型号",
+                "en-US": "Select a device hardware profile"
+              },
+              "value": "native",
+              "aliases": [
+                "-d"
+              ]
+            },
+            {
+              "name": "--path",
+              "description": "AVD 存储目录",
+              "descriptions": {
+                "zh-CN": "AVD 存储目录",
+                "en-US": "Set the AVD storage directory"
+              },
+              "value": "path",
+              "aliases": [
+                "-p"
+              ]
+            },
+            {
+              "name": "--sdcard",
+              "description": "选择 SD 卡镜像",
+              "descriptions": {
+                "zh-CN": "选择 SD 卡镜像",
+                "en-US": "Select an SD card image"
+              },
+              "value": "path",
+              "aliases": [
+                "-c"
+              ]
+            },
+            {
+              "name": "--force",
+              "description": "覆盖同名虚拟设备",
+              "descriptions": {
+                "zh-CN": "覆盖同名虚拟设备",
+                "en-US": "Overwrite an existing AVD with the same name"
+              },
+              "aliases": [
+                "-f"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "description": "删除虚拟设备配置",
+      "descriptions": {
+        "zh-CN": "删除虚拟设备配置",
+        "en-US": "Delete a virtual device configuration"
+      },
+      "subcommands": [
+        {
+          "name": "avd",
+          "description": "删除指定的 Android 虚拟设备",
+          "descriptions": {
+            "zh-CN": "删除指定的 Android 虚拟设备",
+            "en-US": "Delete the specified Android virtual device"
+          },
+          "options": [
+            {
+              "name": "--name",
+              "description": "选择虚拟设备",
+              "descriptions": {
+                "zh-CN": "选择要删除的虚拟设备",
+                "en-US": "Select the virtual device to delete"
+              },
+              "value": "native",
+              "aliases": [
+                "-n"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "move",
+      "description": "移动或重命名虚拟设备",
+      "descriptions": {
+        "zh-CN": "移动或重命名虚拟设备",
+        "en-US": "Move or rename a virtual device"
+      },
+      "subcommands": [
+        {
+          "name": "avd",
+          "description": "修改 Android 虚拟设备的路径或名称",
+          "descriptions": {
+            "zh-CN": "修改 Android 虚拟设备的路径或名称",
+            "en-US": "Change the path or name of an Android virtual device"
+          },
+          "options": [
+            {
+              "name": "--name",
+              "description": "选择虚拟设备",
+              "descriptions": {
+                "zh-CN": "选择要移动的虚拟设备",
+                "en-US": "Select the virtual device to move"
+              },
+              "value": "native",
+              "aliases": [
+                "-n"
+              ]
+            },
+            {
+              "name": "--rename",
+              "description": "指定新名称",
+              "descriptions": {
+                "zh-CN": "指定新名称",
+                "en-US": "Set the new name"
+              },
+              "value": "text",
+              "aliases": [
+                "-r"
+              ]
+            },
+            {
+              "name": "--path",
+              "description": "指定存储路径",
+              "descriptions": {
+                "zh-CN": "指定存储路径",
+                "en-US": "Set the new storage path"
+              },
+              "value": "path",
+              "aliases": [
+                "-p"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "avdmanager.bat",
+    "avdmanager.cmd"
+  ]
+}

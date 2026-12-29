@@ -1,0 +1,590 @@
+{
+  "version": 1,
+  "name": "docker",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the Docker CLI version" } },
+    { "name": "-v", "description": "显示 Docker CLI 版本", "descriptions": { "zh-CN": "显示 Docker CLI 版本", "en-US": "Show the Docker CLI version" } },
+    { "name": "--debug", "description": "启用调试输出", "descriptions": { "zh-CN": "启用调试输出", "en-US": "Enable debug output" }, "aliases": ["-D"] },
+    { "name": "--tls", "description": "通过 TLS 连接 Docker 守护进程", "descriptions": { "zh-CN": "通过 TLS 连接 Docker 守护进程", "en-US": "Use TLS to connect to the Docker daemon" } },
+    { "name": "--tlsverify", "description": "启用 TLS 并验证对端证书", "descriptions": { "zh-CN": "启用 TLS 并验证对端证书", "en-US": "Use TLS and verify the peer certificate" } },
+    { "name": "--config", "description": "指定配置文件或目录", "descriptions": { "zh-CN": "指定 Docker CLI 配置目录", "en-US": "Set the Docker CLI configuration directory" }, "value": "path" },
+    { "name": "--context", "description": "指定 Docker context", "descriptions": { "zh-CN": "选择 Docker 连接上下文", "en-US": "Select the Docker context" }, "value": "text", "aliases": ["-c"] },
+    { "name": "--host", "description": "指定主机", "descriptions": { "zh-CN": "指定 Docker 守护进程地址", "en-US": "Set the Docker daemon endpoint" }, "value": "text", "aliases": ["-H"] },
+    { "name": "--log-level", "description": "设置日志级别", "descriptions": { "zh-CN": "设置日志级别", "en-US": "Set the log level" }, "value": "text", "aliases": ["-l"] },
+    { "name": "--tlscacert", "description": "指定用于验证证书的 CA 文件", "descriptions": { "zh-CN": "指定用于验证证书的 CA 文件", "en-US": "Set the CA file used to verify certificates" }, "value": "text" },
+    { "name": "--tlscert", "description": "指定 TLS 客户端证书文件", "descriptions": { "zh-CN": "指定 TLS 客户端证书文件", "en-US": "Set the TLS client certificate file" }, "value": "text" },
+    { "name": "--tlskey", "description": "指定 TLS 客户端私钥文件", "descriptions": { "zh-CN": "指定 TLS 客户端私钥文件", "en-US": "Set the TLS client private key file" }, "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "从 Dockerfile 构建镜像",
+      "descriptions": {
+        "zh-CN": "从 Dockerfile 构建镜像",
+        "en-US": "Build an image from a Dockerfile"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--no-cache", "description": "禁用缓存", "descriptions": { "zh-CN": "禁用缓存", "en-US": "Disable the build cache" } },
+        { "name": "--pull", "description": "构建前尝试拉取更新的基础镜像", "descriptions": { "zh-CN": "构建前尝试拉取更新的基础镜像", "en-US": "Try to pull newer base images before building" } },
+        { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "只输出构建出的镜像 ID", "en-US": "Print only the image ID after building" }, "aliases": ["-q"] },
+        { "name": "--tag", "description": "为构建出的镜像设置名称和标签", "descriptions": { "zh-CN": "为构建出的镜像设置名称和标签", "en-US": "Name and tag the built image" }, "value": "text", "aliases": ["-t"] },
+        { "name": "--file", "description": "指定文件", "descriptions": { "zh-CN": "选择用于构建的 Dockerfile", "en-US": "Select the Dockerfile to build" }, "value": "path", "aliases": ["-f"] },
+        { "name": "--build-arg", "description": "向 Dockerfile 传入构建参数", "descriptions": { "zh-CN": "向 Dockerfile 传入构建参数", "en-US": "Pass a build argument to the Dockerfile" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "构建到指定的 Dockerfile 阶段", "en-US": "Build up to a named Dockerfile stage" }, "value": "text" },
+        { "name": "--platform", "description": "选择镜像的目标操作系统和架构", "descriptions": { "zh-CN": "选择镜像的目标操作系统和架构", "en-US": "Select the target operating system and architecture" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "从镜像创建并启动容器",
+      "descriptions": {
+        "zh-CN": "从镜像创建并启动容器",
+        "en-US": "Create and start a container from an image"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "在后台运行并返回终端", "en-US": "Run in the background and return control to the terminal" }, "aliases": ["-d"] },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "保持容器标准输入打开", "en-US": "Keep the container's standard input open" }, "aliases": ["-i"] },
+        { "name": "--tty", "description": "分配终端", "descriptions": { "zh-CN": "分配伪终端", "en-US": "Allocate a pseudo-terminal" }, "aliases": ["-t"] },
+        { "name": "--rm", "description": "退出后移除容器", "descriptions": { "zh-CN": "容器退出时自动删除", "en-US": "Automatically remove the container when it exits" } },
+        { "name": "--privileged", "description": "为容器授予扩展的主机权限", "descriptions": { "zh-CN": "为容器授予扩展的主机权限", "en-US": "Grant the container extended host privileges" } },
+        { "name": "--name", "description": "为新容器命名", "descriptions": { "zh-CN": "为新容器命名", "en-US": "Name the new container" }, "value": "text" },
+        { "name": "--publish", "description": "发布端口", "descriptions": { "zh-CN": "将容器端口映射到主机", "en-US": "Map a container port to a host port" }, "value": "text", "aliases": ["-p"] },
+        { "name": "--volume", "description": "把卷或主机路径挂载到容器", "descriptions": { "zh-CN": "把卷或主机路径挂载到容器", "en-US": "Mount a volume or host path into the container" }, "value": "text", "aliases": ["-v"] },
+        { "name": "--env", "description": "设置环境变量", "descriptions": { "zh-CN": "为容器设置环境变量", "en-US": "Set an environment variable in the container" }, "value": "text", "aliases": ["-e"] },
+        { "name": "--env-file", "description": "从文件加载环境变量", "descriptions": { "zh-CN": "从文件加载环境变量", "en-US": "Load environment variables from a file" }, "value": "path" },
+        { "name": "--network", "description": "将容器接入指定的网络", "descriptions": { "zh-CN": "将容器接入指定的网络", "en-US": "Connect the container to a network" }, "value": "text" },
+        { "name": "--workdir", "description": "指定容器内的工作目录", "descriptions": { "zh-CN": "指定容器内的工作目录", "en-US": "Set the working directory inside the container" }, "value": "text", "aliases": ["-w"] },
+        { "name": "--user", "description": "指定容器内执行命令的用户", "descriptions": { "zh-CN": "指定容器内执行命令的用户", "en-US": "Set the user for the command inside the container" }, "value": "text", "aliases": ["-u"] },
+        { "name": "--entrypoint", "description": "覆盖镜像默认的入口命令", "descriptions": { "zh-CN": "覆盖镜像默认的入口命令", "en-US": "Override the image's default entry point" }, "value": "text" },
+        { "name": "--restart", "description": "设置容器退出后的重启策略", "descriptions": { "zh-CN": "设置容器退出后的重启策略", "en-US": "Set the restart policy for the container" }, "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "exec",
+      "description": "在运行中的容器里执行命令",
+      "descriptions": {
+        "zh-CN": "在运行中的容器里执行命令",
+        "en-US": "Run a command in a running container"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "在后台运行并返回终端", "en-US": "Run in the background and return control to the terminal" }, "aliases": ["-d"] },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "保持容器标准输入打开", "en-US": "Keep the container's standard input open" }, "aliases": ["-i"] },
+        { "name": "--tty", "description": "分配终端", "descriptions": { "zh-CN": "分配伪终端", "en-US": "Allocate a pseudo-terminal" }, "aliases": ["-t"] },
+        { "name": "--privileged", "description": "以扩展权限执行容器内命令", "descriptions": { "zh-CN": "以扩展权限执行容器内命令", "en-US": "Run the command with extended privileges inside the container" } },
+        { "name": "--env", "description": "设置环境变量", "descriptions": { "zh-CN": "为容器设置环境变量", "en-US": "Set an environment variable in the container" }, "value": "text", "aliases": ["-e"] },
+        { "name": "--env-file", "description": "从文件加载环境变量", "descriptions": { "zh-CN": "从文件加载环境变量", "en-US": "Load environment variables from a file" }, "value": "path" },
+        { "name": "--workdir", "description": "指定容器内的工作目录", "descriptions": { "zh-CN": "指定容器内的工作目录", "en-US": "Set the working directory inside the container" }, "value": "text", "aliases": ["-w"] },
+        { "name": "--user", "description": "指定容器内执行命令的用户", "descriptions": { "zh-CN": "指定容器内执行命令的用户", "en-US": "Set the user for the command inside the container" }, "value": "text", "aliases": ["-u"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "ps",
+      "description": "列出容器及其状态",
+      "descriptions": {
+        "zh-CN": "列出容器及其状态",
+        "en-US": "List containers and their status"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "包含已经停止的容器", "en-US": "Include stopped containers" }, "aliases": ["-a"] },
+        { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "只显示容器 ID", "en-US": "Show container IDs only" }, "aliases": ["-q"] },
+        { "name": "--size", "description": "在容器列表中显示文件大小", "descriptions": { "zh-CN": "在容器列表中显示文件大小", "en-US": "Show container file sizes" }, "aliases": ["-s"] },
+        { "name": "--no-trunc", "description": "显示完整信息，保留长字段", "descriptions": { "zh-CN": "显示完整信息，保留长字段", "en-US": "Display full values without truncation" } },
+        { "name": "--filter", "description": "使用过滤条件", "descriptions": { "zh-CN": "按条件筛选输出条目", "en-US": "Filter the listed items" }, "value": "text", "aliases": ["-f"] },
+        { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" },
+        { "name": "--last", "description": "列出最近创建的指定数量的容器", "descriptions": { "zh-CN": "列出最近创建的指定数量的容器", "en-US": "Show a number of the most recently created containers" }, "value": "text" },
+        { "name": "-n", "description": "列出最近创建的指定数量的容器", "descriptions": { "zh-CN": "列出最近创建的指定数量的容器", "en-US": "Show a number of the most recently created containers" }, "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "images",
+      "description": "列出本地镜像",
+      "descriptions": {
+        "zh-CN": "列出本地镜像",
+        "en-US": "List local images"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "显示中间镜像和无标签镜像", "en-US": "Include intermediate and untagged images" }, "aliases": ["-a"] },
+        { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "只显示镜像 ID", "en-US": "Show image IDs only" }, "aliases": ["-q"] },
+        { "name": "--digests", "description": "在镜像列表中显示摘要", "descriptions": { "zh-CN": "在镜像列表中显示摘要", "en-US": "Show image digests in the list" } },
+        { "name": "--no-trunc", "description": "显示完整信息，保留长字段", "descriptions": { "zh-CN": "显示完整信息，保留长字段", "en-US": "Display full values without truncation" } },
+        { "name": "--filter", "description": "使用过滤条件", "descriptions": { "zh-CN": "按条件筛选输出条目", "en-US": "Filter the listed items" }, "value": "text", "aliases": ["-f"] },
+        { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "pull",
+      "description": "从仓库下载镜像",
+      "descriptions": {
+        "zh-CN": "从仓库下载镜像",
+        "en-US": "Download an image from a registry"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--all-tags", "description": "下载该仓库中镜像的全部标签", "descriptions": { "zh-CN": "下载该仓库中镜像的全部标签", "en-US": "Download all tags for the image" } },
+        { "name": "-a", "description": "下载该仓库中镜像的全部标签", "descriptions": { "zh-CN": "下载该仓库中镜像的全部标签", "en-US": "Download all tags for the image" } },
+        { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "隐藏镜像下载进度", "en-US": "Suppress image download progress" }, "aliases": ["-q"] },
+        { "name": "--platform", "description": "选择镜像的目标操作系统和架构", "descriptions": { "zh-CN": "选择镜像的目标操作系统和架构", "en-US": "Select the target operating system and architecture" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "push",
+      "description": "将镜像上传到仓库",
+      "descriptions": {
+        "zh-CN": "将镜像上传到仓库",
+        "en-US": "Upload an image to a registry"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--all-tags", "description": "上传本地镜像的全部标签", "descriptions": { "zh-CN": "上传本地镜像的全部标签", "en-US": "Upload all tags for the local image" } },
+        { "name": "-a", "description": "上传本地镜像的全部标签", "descriptions": { "zh-CN": "上传本地镜像的全部标签", "en-US": "Upload all tags for the local image" } },
+        { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "隐藏镜像上传进度", "en-US": "Suppress image upload progress" }, "aliases": ["-q"] }
+      ]
+    },
+    {
+      "name": "logs",
+      "description": "查看容器的标准输出和错误日志",
+      "descriptions": {
+        "zh-CN": "查看容器的标准输出和错误日志",
+        "en-US": "Show a container's output and error logs"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--follow", "description": "持续输出新增日志", "descriptions": { "zh-CN": "持续输出新增日志", "en-US": "Stream new log entries as they arrive" }, "aliases": ["-f"] },
+        { "name": "--timestamps", "description": "在日志行前显示时间戳", "descriptions": { "zh-CN": "在日志行前显示时间戳", "en-US": "Print a timestamp for each log line" }, "aliases": ["-t"] },
+        { "name": "--details", "description": "在日志中显示附加属性", "descriptions": { "zh-CN": "在日志中显示附加属性", "en-US": "Include extra attributes in log output" } },
+        { "name": "--since", "description": "只显示给定时间以来的日志", "descriptions": { "zh-CN": "只显示给定时间以来的日志", "en-US": "Show logs since the given time" }, "value": "text" },
+        { "name": "--until", "description": "只显示给定时间之前的日志", "descriptions": { "zh-CN": "只显示给定时间之前的日志", "en-US": "Show logs before the given time" }, "value": "text" },
+        { "name": "--tail", "description": "显示日志末尾的指定行数", "descriptions": { "zh-CN": "显示日志末尾的指定行数", "en-US": "Show a number of lines from the end of the logs" }, "value": "text", "aliases": ["-n"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "inspect",
+      "description": "查看 Docker 对象的底层信息",
+      "descriptions": {
+        "zh-CN": "查看 Docker 对象的底层信息",
+        "en-US": "Show detailed information about Docker objects"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--size", "description": "显示镜像和可写层的字节数", "descriptions": { "zh-CN": "显示镜像和可写层的字节数", "en-US": "Show image and writable layer sizes in bytes" }, "aliases": ["-s"] },
+        { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" },
+        { "name": "-f", "description": "用 Go 模板设置输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" },
+        { "name": "--type", "description": "按指定对象类型查找", "descriptions": { "zh-CN": "按指定对象类型查找", "en-US": "Limit inspection to a specific object type" }, "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "stop",
+      "description": "停止运行中的容器",
+      "descriptions": {
+        "zh-CN": "停止运行中的容器",
+        "en-US": "Stop running containers"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--time", "description": "设置强制停止前的等待秒数", "descriptions": { "zh-CN": "设置强制停止前的等待秒数", "en-US": "Set the number of seconds to wait before forcibly stopping" }, "value": "text" },
+        { "name": "-t", "description": "设置强制停止前的等待秒数", "descriptions": { "zh-CN": "设置强制停止前的等待秒数", "en-US": "Set the number of seconds to wait before forcibly stopping" }, "value": "text" },
+        { "name": "--signal", "description": "指定停止容器时发送的信号", "descriptions": { "zh-CN": "指定停止容器时发送的信号", "en-US": "Set the signal sent to stop the container" }, "value": "text" },
+        { "name": "-s", "description": "指定停止容器时发送的信号", "descriptions": { "zh-CN": "指定停止容器时发送的信号", "en-US": "Set the signal sent to stop the container" }, "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "start",
+      "description": "启动已停止的容器",
+      "descriptions": {
+        "zh-CN": "启动已停止的容器",
+        "en-US": "Start stopped containers"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--attach", "description": "连接容器的输出并转发信号", "descriptions": { "zh-CN": "连接容器的输出并转发信号", "en-US": "Attach to container output and forward signals" } },
+        { "name": "-a", "description": "连接容器的输出并转发信号", "descriptions": { "zh-CN": "连接容器的输出并转发信号", "en-US": "Attach to container output and forward signals" } },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "保持容器标准输入打开", "en-US": "Keep the container's standard input open" }, "aliases": ["-i"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "restart",
+      "description": "重启容器",
+      "descriptions": {
+        "zh-CN": "重启容器",
+        "en-US": "Restart containers"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--time", "description": "设置强制停止前的等待秒数", "descriptions": { "zh-CN": "设置强制停止前的等待秒数", "en-US": "Set the number of seconds to wait before forcibly stopping" }, "value": "text" },
+        { "name": "-t", "description": "设置强制停止前的等待秒数", "descriptions": { "zh-CN": "设置强制停止前的等待秒数", "en-US": "Set the number of seconds to wait before forcibly stopping" }, "value": "text" },
+        { "name": "--signal", "description": "指定重启前用于停止容器的信号", "descriptions": { "zh-CN": "指定重启前用于停止容器的信号", "en-US": "Set the signal sent to stop the container before restart" }, "value": "text" },
+        { "name": "-s", "description": "指定重启前用于停止容器的信号", "descriptions": { "zh-CN": "指定重启前用于停止容器的信号", "en-US": "Set the signal sent to stop the container before restart" }, "value": "text" }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "rm",
+      "description": "删除容器及其可写层",
+      "descriptions": {
+        "zh-CN": "删除容器及其可写层",
+        "en-US": "Remove containers and their writable layers"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "强制删除正在运行的容器", "en-US": "Force removal of running containers" }, "aliases": ["-f"] },
+        { "name": "--volumes", "description": "删除容器关联的匿名卷", "descriptions": { "zh-CN": "删除容器关联的匿名卷", "en-US": "Remove anonymous volumes associated with the container" }, "aliases": ["-v"] }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "rmi",
+      "description": "移除本地镜像或标签",
+      "descriptions": {
+        "zh-CN": "移除本地镜像或标签",
+        "en-US": "Remove local images or tags"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "强制移除指定镜像或标签", "en-US": "Force removal of the selected images or tags" }, "aliases": ["-f"] },
+        { "name": "--no-prune", "description": "保留镜像的无标签父层", "descriptions": { "zh-CN": "保留镜像的无标签父层", "en-US": "Keep untagged parent images" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "info",
+      "description": "查看 Docker 主机和守护进程信息",
+      "descriptions": {
+        "zh-CN": "查看 Docker 主机和守护进程信息",
+        "en-US": "Show Docker host and daemon information"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" },
+        { "name": "-f", "description": "用 Go 模板设置输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "查看客户端和服务端的版本信息",
+      "descriptions": {
+        "zh-CN": "查看客户端和服务端的版本信息",
+        "en-US": "Show client and server version details"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" },
+        { "name": "-f", "description": "用 Go 模板设置输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "登录容器镜像仓库",
+      "descriptions": {
+        "zh-CN": "登录容器镜像仓库",
+        "en-US": "Sign in to a container image registry"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--password-stdin", "description": "从标准输入读取仓库密码", "descriptions": { "zh-CN": "从标准输入读取仓库密码", "en-US": "Read the registry password from standard input" } },
+        { "name": "--username", "description": "指定用户名", "descriptions": { "zh-CN": "指定仓库用户名", "en-US": "Set the registry username" }, "value": "text" },
+        { "name": "-u", "description": "指定仓库用户名", "descriptions": { "zh-CN": "指定仓库用户名", "en-US": "Set the registry username" }, "value": "text" },
+        { "name": "--password", "description": "指定仓库密码", "descriptions": { "zh-CN": "指定仓库密码", "en-US": "Set the registry password" }, "value": "text" },
+        { "name": "-p", "description": "指定仓库密码", "descriptions": { "zh-CN": "指定仓库密码", "en-US": "Set the registry password" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "退出容器镜像仓库登录",
+      "descriptions": {
+        "zh-CN": "退出容器镜像仓库登录",
+        "en-US": "Sign out of a container image registry"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } }
+      ]
+    },
+    {
+      "name": "compose",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览 Compose 将执行的操作", "en-US": "Preview the actions Compose would take" }, "global": true },
+        { "name": "--compatibility", "description": "开启 Compose 兼容模式", "descriptions": { "zh-CN": "开启 Compose 兼容模式", "en-US": "Enable Compose compatibility mode" }, "global": true },
+        { "name": "--all-resources", "description": "包含服务未引用的项目资源", "descriptions": { "zh-CN": "包含服务未引用的项目资源", "en-US": "Include project resources that no service uses" }, "global": true },
+        { "name": "--file", "description": "指定文件", "descriptions": { "zh-CN": "选择用于构建的 Dockerfile", "en-US": "Select the Dockerfile to build" }, "value": "path", "global": true, "aliases": ["-f"] },
+        { "name": "--project-name", "description": "指定 Compose 项目名称", "descriptions": { "zh-CN": "指定 Compose 项目名称", "en-US": "Set the Compose project name" }, "value": "text", "aliases": ["-p"], "global": true },
+        { "name": "--project-directory", "description": "指定 Compose 项目目录", "descriptions": { "zh-CN": "指定 Compose 项目目录", "en-US": "Set the Compose project directory" }, "value": "path", "global": true },
+        { "name": "--env-file", "description": "从文件加载环境变量", "descriptions": { "zh-CN": "从文件加载环境变量", "en-US": "Load environment variables from a file" }, "value": "path", "global": true },
+        { "name": "--profile", "description": "启用指定的服务配置组", "descriptions": { "zh-CN": "启用指定的服务配置组", "en-US": "Activate a Compose profile" }, "value": "text", "global": true },
+        { "name": "--parallel", "description": "限制同时执行的操作数量", "descriptions": { "zh-CN": "限制同时执行的操作数量", "en-US": "Limit the number of concurrent operations" }, "value": "text", "global": true },
+        { "name": "--ansi", "description": "控制 ANSI 控制字符输出", "descriptions": { "zh-CN": "控制 ANSI 控制字符输出", "en-US": "Control ANSI escape sequence output" }, "choices": ["auto", "always", "never"], "global": true },
+        { "name": "--progress", "description": "选择进度信息的显示方式", "descriptions": { "zh-CN": "选择进度信息的显示方式", "en-US": "Choose how progress is displayed" }, "choices": ["auto", "tty", "plain", "json", "quiet"], "global": true }
+      ],
+      "subcommands": [
+        {
+          "name": "up",
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "在后台运行并返回终端", "en-US": "Run in the background and return control to the terminal" }, "aliases": ["-d"], "repeatable": false },
+            { "name": "--build", "description": "启动服务前先构建镜像", "descriptions": { "zh-CN": "启动服务前先构建镜像", "en-US": "Build images before starting services" }, "repeatable": false, "excludes": ["--no-build"] },
+            { "name": "--no-build", "description": "跳过构建", "descriptions": { "zh-CN": "启动服务时跳过镜像构建", "en-US": "Skip building images when starting services" }, "repeatable": false, "excludes": ["--build"] },
+            { "name": "--no-deps", "description": "不启动服务依赖的容器", "descriptions": { "zh-CN": "不启动服务依赖的容器", "en-US": "Skip starting service dependencies" } },
+            { "name": "--force-recreate", "description": "即使配置未变也重建容器", "descriptions": { "zh-CN": "即使配置未变也重建容器", "en-US": "Recreate containers even if configuration is unchanged" } },
+            { "name": "--no-recreate", "description": "复用已有的容器", "descriptions": { "zh-CN": "复用已有的容器", "en-US": "Reuse existing containers" } },
+            { "name": "--remove-orphans", "description": "移除当前 Compose 配置中未定义的服务容器", "descriptions": { "zh-CN": "移除当前 Compose 配置中未定义的服务容器", "en-US": "Remove containers for services absent from the Compose configuration" } },
+            { "name": "--wait", "description": "等待服务进入运行或健康状态", "descriptions": { "zh-CN": "等待服务进入运行或健康状态", "en-US": "Wait for services to be running or healthy" } },
+            { "name": "--abort-on-container-exit", "description": "任一容器退出时停止所有服务", "descriptions": { "zh-CN": "任一容器退出时停止所有服务", "en-US": "Stop all services when any container exits" } },
+            { "name": "--scale", "description": "设置服务的容器副本数", "descriptions": { "zh-CN": "设置服务的容器副本数", "en-US": "Set the number of container replicas for a service" }, "value": "text" },
+            { "name": "--timeout", "description": "设置停止容器的等待秒数", "descriptions": { "zh-CN": "设置停止容器的等待秒数", "en-US": "Set the container shutdown timeout in seconds" }, "value": "text", "aliases": ["-t"] },
+            { "name": "--wait-timeout", "description": "限制等待服务就绪的时间", "descriptions": { "zh-CN": "限制等待服务就绪的时间", "en-US": "Limit how long to wait for services to become ready" }, "value": "text" },
+            { "name": "--exit-code-from", "description": "返回指定服务容器的退出码", "descriptions": { "zh-CN": "返回指定服务容器的退出码", "en-US": "Return the exit code of the selected service container" }, "value": "text" },
+            { "name": "--pull", "description": "选择启动服务前的镜像拉取策略", "descriptions": { "zh-CN": "选择启动服务前的镜像拉取策略", "en-US": "Set the pull policy before starting services" }, "choices": ["always", "missing", "never"] }
+          ],
+          "description": "创建并启动 Compose 服务",
+          "descriptions": {
+            "zh-CN": "创建并启动 Compose 服务",
+            "en-US": "Create and start Compose services"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "down",
+          "description": "停止服务并移除项目的容器和网络",
+          "descriptions": {
+            "zh-CN": "停止服务并移除项目的容器和网络",
+            "en-US": "Stop services and remove project containers and networks"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--volumes", "description": "同时删除项目的命名卷和容器匿名卷", "descriptions": { "zh-CN": "同时删除项目的命名卷和容器匿名卷", "en-US": "Also remove project named volumes and anonymous container volumes" }, "aliases": ["-v"] },
+            { "name": "--remove-orphans", "description": "移除当前 Compose 配置中未定义的服务容器", "descriptions": { "zh-CN": "移除当前 Compose 配置中未定义的服务容器", "en-US": "Remove containers for services absent from the Compose configuration" } },
+            { "name": "--rmi", "description": "选择关闭服务时要移除的镜像", "descriptions": { "zh-CN": "选择关闭服务时要移除的镜像", "en-US": "Select which images to remove when stopping services" }, "value": "text" },
+            { "name": "--timeout", "description": "设置停止容器的等待秒数", "descriptions": { "zh-CN": "设置停止容器的等待秒数", "en-US": "Set the container shutdown timeout in seconds" }, "value": "text", "aliases": ["-t"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "build",
+          "description": "构建或重建 Compose 服务镜像",
+          "descriptions": {
+            "zh-CN": "构建或重建 Compose 服务镜像",
+            "en-US": "Build or rebuild images for Compose services"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--no-cache", "description": "禁用缓存", "descriptions": { "zh-CN": "禁用缓存", "en-US": "Disable the build cache" } },
+            { "name": "--pull", "description": "构建前尝试拉取更新的基础镜像", "descriptions": { "zh-CN": "构建前尝试拉取更新的基础镜像", "en-US": "Try to pull newer base images before building" } },
+            { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "隐藏构建进度输出", "en-US": "Suppress build progress output" }, "aliases": ["-q"] },
+            { "name": "--build-arg", "description": "向 Dockerfile 传入构建参数", "descriptions": { "zh-CN": "向 Dockerfile 传入构建参数", "en-US": "Pass a build argument to the Dockerfile" }, "value": "text" },
+            { "name": "--builder", "description": "选择用于构建镜像的 Buildx 构建器", "descriptions": { "zh-CN": "选择用于构建镜像的 Buildx 构建器", "en-US": "Select the Buildx builder for service images" }, "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "ps",
+          "description": "列出 Compose 项目的容器",
+          "descriptions": {
+            "zh-CN": "列出 Compose 项目的容器",
+            "en-US": "List containers in the Compose project"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "包含已经停止的服务容器", "en-US": "Include stopped service containers" }, "aliases": ["-a"] },
+            { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "只显示容器 ID", "en-US": "Show container IDs only" }, "aliases": ["-q"] },
+            { "name": "--services", "description": "只输出服务名称", "descriptions": { "zh-CN": "只输出服务名称", "en-US": "Show only service names" } },
+            { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" },
+            { "name": "--filter", "description": "使用过滤条件", "descriptions": { "zh-CN": "按条件筛选输出条目", "en-US": "Filter the listed items" }, "value": "text" },
+            { "name": "--status", "description": "按容器状态筛选结果", "descriptions": { "zh-CN": "按容器状态筛选结果", "en-US": "Filter results by container status" }, "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "logs",
+          "description": "查看 Compose 服务的日志",
+          "descriptions": {
+            "zh-CN": "查看 Compose 服务的日志",
+            "en-US": "Show logs from Compose services"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--follow", "description": "持续输出新增日志", "descriptions": { "zh-CN": "持续输出新增日志", "en-US": "Stream new log entries as they arrive" }, "aliases": ["-f"] },
+            { "name": "--timestamps", "description": "在日志行前显示时间戳", "descriptions": { "zh-CN": "在日志行前显示时间戳", "en-US": "Print a timestamp for each log line" }, "aliases": ["-t"] },
+            { "name": "--no-color", "description": "关闭彩色输出", "descriptions": { "zh-CN": "关闭彩色输出", "en-US": "Disable colored log output" } },
+            { "name": "--tail", "description": "显示日志末尾的指定行数", "descriptions": { "zh-CN": "显示日志末尾的指定行数", "en-US": "Show a number of lines from the end of the logs" }, "value": "text", "aliases": ["-n"] },
+            { "name": "--since", "description": "只显示给定时间以来的日志", "descriptions": { "zh-CN": "只显示给定时间以来的日志", "en-US": "Show logs since the given time" }, "value": "text" },
+            { "name": "--until", "description": "只显示给定时间之前的日志", "descriptions": { "zh-CN": "只显示给定时间之前的日志", "en-US": "Show logs before the given time" }, "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "config",
+          "description": "解析并显示合并后的 Compose 配置",
+          "descriptions": {
+            "zh-CN": "解析并显示合并后的 Compose 配置",
+            "en-US": "Resolve and display the merged Compose configuration"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "仅验证配置并报告错误", "en-US": "Validate the configuration and report errors only" }, "aliases": ["-q"] },
+            { "name": "--services", "description": "列出配置中定义的服务名称", "descriptions": { "zh-CN": "列出配置中定义的服务名称", "en-US": "List service names defined in the configuration" } },
+            { "name": "--images", "description": "列出配置引用的镜像名称", "descriptions": { "zh-CN": "列出配置引用的镜像名称", "en-US": "List image names referenced by the configuration" } },
+            { "name": "--volumes", "description": "列出配置中定义的卷名称", "descriptions": { "zh-CN": "列出配置中定义的卷名称", "en-US": "List volume names defined in the configuration" } },
+            { "name": "--no-interpolate", "description": "保留配置中的变量引用", "descriptions": { "zh-CN": "保留配置中的变量引用", "en-US": "Keep variable references in the configuration" } },
+            { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" },
+            { "name": "--output", "description": "指定输出文件或目录", "descriptions": { "zh-CN": "将解析后的配置写入指定文件", "en-US": "Write the resolved configuration to a file" }, "value": "text", "aliases": ["-o"] }
+          ]
+        },
+        {
+          "name": "pull",
+          "description": "下载 Compose 服务使用的镜像",
+          "descriptions": {
+            "zh-CN": "下载 Compose 服务使用的镜像",
+            "en-US": "Download images used by Compose services"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "隐藏服务镜像下载进度", "en-US": "Suppress service image download progress" }, "aliases": ["-q"] },
+            { "name": "--ignore-pull-failures", "description": "部分镜像拉取失败时继续", "descriptions": { "zh-CN": "部分镜像拉取失败时继续", "en-US": "Continue if some service images fail to pull" } },
+            { "name": "--policy", "description": "设置服务镜像的拉取策略", "descriptions": { "zh-CN": "设置服务镜像的拉取策略", "en-US": "Set the pull policy for service images" }, "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "push",
+          "description": "上传 Compose 服务镜像到仓库",
+          "descriptions": {
+            "zh-CN": "上传 Compose 服务镜像到仓库",
+            "en-US": "Upload Compose service images to a registry"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "隐藏服务镜像上传进度", "en-US": "Suppress service image upload progress" }, "aliases": ["-q"] },
+            { "name": "--ignore-push-failures", "description": "部分镜像上传失败时继续", "descriptions": { "zh-CN": "部分镜像上传失败时继续", "en-US": "Continue if some service images fail to upload" } }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "start",
+          "description": "启动已有的服务容器",
+          "descriptions": {
+            "zh-CN": "启动已有的服务容器",
+            "en-US": "Start existing service containers"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--wait", "description": "等待服务进入运行或健康状态", "descriptions": { "zh-CN": "等待服务进入运行或健康状态", "en-US": "Wait for services to be running or healthy" } },
+            { "name": "--wait-timeout", "description": "限制等待服务就绪的时间", "descriptions": { "zh-CN": "限制等待服务就绪的时间", "en-US": "Limit how long to wait for services to become ready" }, "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "stop",
+          "description": "停止服务并保留容器",
+          "descriptions": {
+            "zh-CN": "停止服务并保留容器",
+            "en-US": "Stop services and keep their containers"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--timeout", "description": "设置停止容器的等待秒数", "descriptions": { "zh-CN": "设置停止容器的等待秒数", "en-US": "Set the container shutdown timeout in seconds" }, "value": "text", "aliases": ["-t"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "restart",
+          "description": "重启 Compose 服务容器",
+          "descriptions": {
+            "zh-CN": "重启 Compose 服务容器",
+            "en-US": "Restart Compose service containers"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--no-deps", "description": "不重启依赖的服务", "descriptions": { "zh-CN": "不重启依赖的服务", "en-US": "Skip restarting dependent services" } },
+            { "name": "--timeout", "description": "设置停止容器的等待秒数", "descriptions": { "zh-CN": "设置停止容器的等待秒数", "en-US": "Set the container shutdown timeout in seconds" }, "value": "text", "aliases": ["-t"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "exec",
+          "description": "在运行中的服务容器内执行命令",
+          "descriptions": {
+            "zh-CN": "在运行中的服务容器内执行命令",
+            "en-US": "Run a command in a running service container"
+          },
+          "stopAtPositional": true,
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "在后台运行并返回终端", "en-US": "Run in the background and return control to the terminal" }, "aliases": ["-d"] },
+            { "name": "-T", "description": "关闭伪终端分配", "descriptions": { "zh-CN": "关闭伪终端分配", "en-US": "Disable pseudo-terminal allocation" } },
+            { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "保持容器标准输入打开", "en-US": "Keep the container's standard input open" } },
+            { "name": "--env", "description": "设置环境变量", "descriptions": { "zh-CN": "为容器设置环境变量", "en-US": "Set an environment variable in the container" }, "value": "text", "aliases": ["-e"] },
+            { "name": "--index", "description": "按副本编号选择服务容器", "descriptions": { "zh-CN": "按副本编号选择服务容器", "en-US": "Select a service container by replica number" }, "value": "text" },
+            { "name": "--user", "description": "指定容器内执行命令的用户", "descriptions": { "zh-CN": "指定容器内执行命令的用户", "en-US": "Set the user for the command inside the container" }, "value": "text", "aliases": ["-u"] },
+            { "name": "--workdir", "description": "指定容器内的工作目录", "descriptions": { "zh-CN": "指定容器内的工作目录", "en-US": "Set the working directory inside the container" }, "value": "text", "aliases": ["-w"] }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "run",
+          "description": "以服务的配置启动一次性任务",
+          "descriptions": {
+            "zh-CN": "以服务的配置启动一次性任务",
+            "en-US": "Run a one-off task with a service's configuration"
+          },
+          "stopAtPositional": true,
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "在后台运行并返回终端", "en-US": "Run in the background and return control to the terminal" }, "aliases": ["-d"] },
+            { "name": "--rm", "description": "退出后移除容器", "descriptions": { "zh-CN": "容器退出时自动删除", "en-US": "Automatically remove the container when it exits" } },
+            { "name": "--no-deps", "description": "不启动依赖的服务", "descriptions": { "zh-CN": "不启动依赖的服务", "en-US": "Skip starting service dependencies" } },
+            { "name": "-T", "description": "关闭伪终端分配", "descriptions": { "zh-CN": "关闭伪终端分配", "en-US": "Disable pseudo-terminal allocation" } },
+            { "name": "--service-ports", "description": "为一次性容器发布服务配置中的端口", "descriptions": { "zh-CN": "为一次性容器发布服务配置中的端口", "en-US": "Publish the ports configured for the service" } },
+            { "name": "--build", "description": "运行前先构建服务镜像", "descriptions": { "zh-CN": "运行前先构建服务镜像", "en-US": "Build the service image before running" } },
+            { "name": "--name", "description": "为一次性容器命名", "descriptions": { "zh-CN": "为一次性容器命名", "en-US": "Name the one-off container" }, "value": "text" },
+            { "name": "--env", "description": "设置环境变量", "descriptions": { "zh-CN": "为容器设置环境变量", "en-US": "Set an environment variable in the container" }, "value": "text", "aliases": ["-e"] },
+            { "name": "--env-from-file", "description": "从文件读取一次性任务的环境变量", "descriptions": { "zh-CN": "从文件读取一次性任务的环境变量", "en-US": "Load environment variables for the one-off task from a file" }, "value": "path" },
+            { "name": "--publish", "description": "发布端口", "descriptions": { "zh-CN": "将一次性容器的端口映射到主机", "en-US": "Map a port from the one-off container to the host" }, "value": "text", "aliases": ["-p"] },
+            { "name": "--volume", "description": "在一次性容器中挂载卷或主机目录", "descriptions": { "zh-CN": "在一次性容器中挂载卷或主机目录", "en-US": "Mount a volume or host directory in the one-off container" }, "value": "text", "aliases": ["-v"] },
+            { "name": "--user", "description": "指定容器内执行命令的用户", "descriptions": { "zh-CN": "指定容器内执行命令的用户", "en-US": "Set the user for the command inside the container" }, "value": "text", "aliases": ["-u"] },
+            { "name": "--workdir", "description": "指定容器内的工作目录", "descriptions": { "zh-CN": "指定容器内的工作目录", "en-US": "Set the working directory inside the container" }, "value": "text", "aliases": ["-w"] },
+            { "name": "--entrypoint", "description": "覆盖一次性容器的入口命令", "descriptions": { "zh-CN": "覆盖一次性容器的入口命令", "en-US": "Override the one-off container's entry point" }, "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "version",
+          "description": "查看 Docker Compose 版本",
+          "descriptions": {
+            "zh-CN": "查看 Docker Compose 版本",
+            "en-US": "Show the Docker Compose version"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Docker help" } },
+            { "name": "--short", "description": "只输出 Compose 版本号", "descriptions": { "zh-CN": "只输出 Compose 版本号", "en-US": "Print only the Compose version number" } },
+            { "name": "--format", "description": "指定输出格式", "descriptions": { "zh-CN": "用 Go 模板设置输出格式", "en-US": "Format the output with a Go template" }, "value": "text" }
+          ]
+        }
+      ],
+      "description": "管理 Compose 应用",
+      "descriptions": {
+        "zh-CN": "管理 Compose 应用",
+        "en-US": "Manage Compose applications"
+      }
+    }
+  ],
+  "description": "管理容器和镜像",
+  "descriptions": {
+    "zh-CN": "管理容器和镜像",
+    "en-US": "Manage containers and images"
+  }
+}

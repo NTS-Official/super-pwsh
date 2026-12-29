@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "lli",
+  "description": "在本机解释或即时编译运行 LLVM IR",
+  "descriptions": {
+    "zh-CN": "在本机解释或即时编译运行 LLVM IR",
+    "en-US": "Execute LLVM IR on the host through interpretation or JIT compilation"
+  },
+  "showPathsOnEmpty": false,
+  "stopAtPositional": true,
+  "positionals": [
+    { "value": "path", "description": "输入 LLVM IR 文件（.ll 或 .bc）", "descriptions": { "zh-CN": "输入 LLVM IR 文件（.ll 或 .bc）", "en-US": "Input LLVM IR file (.ll or .bc)" } },
+    { "value": "text", "repeatable": true,"description": "传给程序自身的参数", "descriptions": { "zh-CN": "传给程序自身的参数", "en-US": "Arguments passed to the executed program" } }
+  ],
+  "options": [
+    { "name": "-jit-kind=", "aliases": ["--jit-kind="],"choices": ["mcjit", "orc", "orc-lazy"],"description": "选择即时编译引擎", "descriptions": { "zh-CN": "选择即时编译引擎", "en-US": "Choose the JIT engine" } },
+    { "name": "-jit-linker=", "aliases": ["--jit-linker="],"choices": ["default", "rtdyld", "jitlink"],"description": "选择即时编译使用的动态链接器", "descriptions": { "zh-CN": "选择即时编译使用的动态链接器", "en-US": "Choose the dynamic linker for JIT execution" } },
+    { "name": "-force-interpreter", "aliases": ["--force-interpreter"],"description": "强制使用解释器", "descriptions": { "zh-CN": "强制使用解释器", "en-US": "Force execution through the interpreter" } },
+    { "name": "-entry-function", "aliases": ["--entry-function"],"value": "text", "description": "指定程序的入口函数，默认是 main", "descriptions": { "zh-CN": "指定程序的入口函数，默认是 main", "en-US": "Choose the program entry point, which defaults to main" } },
+    { "name": "-fake-argv0", "aliases": ["--fake-argv0"],"value": "text", "description": "覆盖传给程序的 argv[0]", "descriptions": { "zh-CN": "覆盖传给程序的 argv[0]", "en-US": "Override the program's argv[0]" } },
+    { "name": "-extra-module", "aliases": ["--extra-module"],"value": "path", "description": "加载额外的 LLVM IR 模块", "descriptions": { "zh-CN": "加载额外的 LLVM IR 模块", "en-US": "Load an additional LLVM IR module" } },
+    { "name": "-extra-object", "aliases": ["--extra-object"],"value": "path", "description": "加载额外的目标文件", "descriptions": { "zh-CN": "加载额外的目标文件", "en-US": "Load an additional object file" } },
+    { "name": "-extra-archive", "aliases": ["--extra-archive"],"value": "path", "description": "加载额外的静态归档", "descriptions": { "zh-CN": "加载额外的静态归档", "en-US": "Load an additional static archive" } },
+    { "name": "-dlopen", "aliases": ["--dlopen"],"value": "path", "description": "链接前加载动态库", "descriptions": { "zh-CN": "链接前加载动态库", "en-US": "Load a dynamic library before linking" } },
+    { "name": "-orc-runtime", "aliases": ["--orc-runtime"],"value": "path", "description": "指定 ORC 运行时库的路径", "descriptions": { "zh-CN": "指定 ORC 运行时库的路径", "en-US": "Select the ORC runtime library file" } },
+    { "name": "-compile-threads", "aliases": ["--compile-threads"],"value": "text", "description": "设置惰性 ORC 即时编译的线程数", "descriptions": { "zh-CN": "设置惰性 ORC 即时编译的线程数", "en-US": "Set compilation threads for the lazy ORC JIT" } },
+    { "name": "-thread-entry", "aliases": ["--thread-entry"],"value": "text", "description": "在新线程上调用指定的惰性 ORC 入口", "descriptions": { "zh-CN": "在新线程上调用指定的惰性 ORC 入口", "en-US": "Call the named lazy ORC entry point on a new thread" } },
+    { "name": "-per-module-lazy", "aliases": ["--per-module-lazy"],"description": "让惰性编译以整个模块为单位", "descriptions": { "zh-CN": "让惰性编译以整个模块为单位", "en-US": "Make lazy compilation operate at module granularity" } },
+    { "name": "-host-jit-triple", "aliases": ["--host-jit-triple"],"description": "显示即时编译使用的本机目标三元组", "descriptions": { "zh-CN": "显示即时编译使用的本机目标三元组", "en-US": "Print the JIT host triple" } },
+    { "name": "-enable-cache-manager", "aliases": ["--enable-cache-manager"],"description": "启用目标文件缓存", "descriptions": { "zh-CN": "启用目标文件缓存", "en-US": "Enable the object cache" } },
+    { "name": "-object-cache-dir", "aliases": ["--object-cache-dir"],"value": "path", "description": "指定缓存目标文件的目录", "descriptions": { "zh-CN": "指定缓存目标文件的目录", "en-US": "Set the object cache directory" } },
+    { "name": "-remote-mcjit", "aliases": ["--remote-mcjit"],"description": "在单独的进程运行 MCJIT 生成的代码", "descriptions": { "zh-CN": "在单独的进程运行 MCJIT 生成的代码", "en-US": "Run MCJIT output in a separate process" } },
+    { "name": "-mcjit-remote-process", "aliases": ["--mcjit-remote-process"],"value": "path", "description": "指定用于远程 MCJIT 执行的子进程程序", "descriptions": { "zh-CN": "指定用于远程 MCJIT 执行的子进程程序", "en-US": "Select the child program for remote MCJIT execution" } },
+    { "name": "-soft-float", "aliases": ["--soft-float"],"description": "使用软件库执行浮点运算", "descriptions": { "zh-CN": "使用软件库执行浮点运算", "en-US": "Generate software floating-point calls" } },
+    { "name": "-O", "choices": ["0", "1", "2", "3"],"description": "设置即时编译优化级别", "descriptions": { "zh-CN": "设置即时编译优化级别", "en-US": "Set the JIT optimization level" },"joined": true },
+    { "name": "-march", "aliases": ["--march"],"value": "text", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Select the target architecture" } },
+    { "name": "-mtriple", "aliases": ["--mtriple"],"value": "text", "description": "覆盖模块的目标三元组", "descriptions": { "zh-CN": "覆盖模块的目标三元组", "en-US": "Override the module target triple" } },
+    { "name": "-mcpu", "aliases": ["--mcpu"],"value": "text", "description": "指定目标处理器", "descriptions": { "zh-CN": "指定目标处理器", "en-US": "Select the target processor" } },
+    { "name": "-mattr", "aliases": ["--mattr"],"value": "text", "description": "启用或禁用指定的目标处理器特性", "descriptions": { "zh-CN": "启用或禁用指定的目标处理器特性", "en-US": "Enable or disable target CPU features" } },
+    { "name": "--x86-asm-syntax=", "aliases": ["-x86-asm-syntax="],"choices": ["att", "intel"],"description": "选择 x86 汇编的 AT&T 或 Intel 语法", "descriptions": { "zh-CN": "选择 x86 汇编的 AT&T 或 Intel 语法", "en-US": "Select AT&T or Intel syntax for x86 assembly" } },
+    { "name": "--relocation-model=", "aliases": ["-relocation-model="],"choices": ["static", "pic", "dynamic-no-pic", "ropi", "rwpi", "ropi-rwpi"],"description": "选择代码的重定位模型", "descriptions": { "zh-CN": "选择代码的重定位模型", "en-US": "Select the relocation model" } },
+    { "name": "--code-model=", "aliases": ["-code-model="],"choices": ["tiny", "small", "kernel", "medium", "large"],"description": "选择代码和数据的地址范围模型", "descriptions": { "zh-CN": "选择代码和数据的地址范围模型", "en-US": "Select the addressing model for code and data" } },
+    { "name": "-stats", "aliases": ["--stats"],"description": "显示各编译阶段收集的统计数据", "descriptions": { "zh-CN": "显示各编译阶段收集的统计数据", "en-US": "Print statistics collected by passes" } },
+    { "name": "-time-passes", "aliases": ["--time-passes"],"description": "统计各编译阶段的耗时", "descriptions": { "zh-CN": "统计各编译阶段的耗时", "en-US": "Report the time spent in each pass" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

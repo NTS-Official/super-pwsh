@@ -1,7 +1,7 @@
 param([string]$ModulePath)
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot/../module/NativeAdapterWorker.ps1"
-. "$PSScriptRoot/../module/NativeValues.ps1"
+. "$PSScriptRoot/../resources/module/NativeAdapterWorker.ps1"
+. "$PSScriptRoot/../resources/module/NativeValues.ps1"
 
 function Assert-Completion([string]$Tool, [string[]]$Words, [string]$Expected, [string]$Excluded) {
     $values = @(Get-NativeValueCompletion $Tool '' $root (@($Tool) + $Words)).ListItemText

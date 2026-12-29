@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "ipconfig",
+  "options": [
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "/all", "description": "显示所有适配器的详细配置", "descriptions": { "zh-CN": "显示所有适配器的详细配置", "en-US": "Show detailed configuration for all adapters" } },
+    { "name": "/allcompartments", "description": "显示所有网络隔离区的配置", "descriptions": { "zh-CN": "显示所有网络隔离区的配置", "en-US": "Show configuration for all network compartments" } },
+    { "name": "/flushdns", "description": "清空 DNS 解析缓存", "descriptions": { "zh-CN": "清空 DNS 解析缓存", "en-US": "Flush the DNS resolver cache" } },
+    { "name": "/displaydns", "description": "显示 DNS 解析缓存", "descriptions": { "zh-CN": "显示 DNS 解析缓存", "en-US": "Show the DNS resolver cache" } },
+    { "name": "/registerdns", "description": "重新注册 DNS 名称并刷新 DHCP 租约", "descriptions": { "zh-CN": "重新注册 DNS 名称并刷新 DHCP 租约", "en-US": "Refresh DHCP leases and re-register DNS names" } },
+    { "name": "/renew", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "续租指定适配器或所有适配器的 IPv4 地址", "en-US": "Renew the IPv4 lease for the specified adapter or all adapters" } },
+    { "name": "/release", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "释放指定适配器或所有适配器的 IPv4 地址", "en-US": "Release the IPv4 lease for the specified adapter or all adapters" } },
+    { "name": "/renew6", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "续租指定适配器或所有适配器的 IPv6 地址", "en-US": "Renew the IPv6 lease for the specified adapter or all adapters" } },
+    { "name": "/release6", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "释放指定适配器或所有适配器的 IPv6 地址", "en-US": "Release the IPv6 lease for the specified adapter or all adapters" } },
+    { "name": "/showclassid", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "显示适配器可用的 DHCPv4 类别 ID", "en-US": "Show the available DHCPv4 class IDs for an adapter" } },
+    { "name": "/setclassid", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "设置适配器的 DHCPv4 类别 ID", "en-US": "Set the DHCPv4 class ID for an adapter" } },
+    { "name": "/showclassid6", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "显示适配器可用的 DHCPv6 类别 ID", "en-US": "Show the available DHCPv6 class IDs for an adapter" } },
+    { "name": "/setclassid6", "value": "native", "description": "可指定网络适配器名称", "descriptions": { "zh-CN": "设置适配器的 DHCPv6 类别 ID", "en-US": "Set the DHCPv6 class ID for an adapter" } }
+  ],
+  "description": "查看和管理 Windows 网络配置",
+  "descriptions": {
+    "zh-CN": "查看和管理 Windows 网络配置",
+    "en-US": "View and manage Windows network configuration"
+  },
+  "ignoreCase": true
+}

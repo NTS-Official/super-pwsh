@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "llvm-test-mustache-spec",
+  "description": "用 JSON 测试用例检查 LLVM Mustache 模板渲染",
+  "descriptions": {
+    "zh-CN": "用 JSON 测试用例检查 LLVM Mustache 模板渲染",
+    "en-US": "Check LLVM Mustache rendering against JSON test cases"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "Mustache 规范的 JSON 用例文件", "descriptions": { "zh-CN": "Mustache 规范的 JSON 用例文件", "en-US": "Mustache specification test files in JSON" } }
+  ]
+}

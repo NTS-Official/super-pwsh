@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "name": "clang-refactor",
+  "description": "对 C、C++ 和 Objective-C 源代码执行重构",
+  "descriptions": {
+    "zh-CN": "对 C、C++ 和 Objective-C 源代码执行重构",
+    "en-US": "Refactor C, C++, and Objective-C source code"
+  },
+  "subcommands": [
+    {
+      "name": "extract",
+      "description": "将选中的代码提取为新函数",
+      "descriptions": {
+        "zh-CN": "将选中的代码提取为新函数",
+        "en-US": "Extract selected code into a new function"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+      ],
+      "options": [
+        { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+        { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+        { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+        { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+        { "name": "-i", "description": "直接修改源文件", "descriptions": { "zh-CN": "直接修改源文件", "en-US": "Edit the source files in place" } },
+        { "name": "--selection=", "value": "text", "description": "用文件名、行号和列号指定重构范围", "descriptions": { "zh-CN": "用文件名、行号和列号指定重构范围", "en-US": "Set the refactoring range using a file, line, and column" } },
+        { "name": "-v", "description": "输出详细信息", "descriptions": { "zh-CN": "输出详细信息", "en-US": "Show verbose output" } },
+        { "name": "--name=", "value": "text", "description": "为提取的声明命名", "descriptions": { "zh-CN": "为提取的声明命名", "en-US": "Name the extracted declaration" } }
+      ]
+    },
+    {
+      "name": "local-rename",
+      "description": "重命名无需索引即可定位的符号",
+      "descriptions": {
+        "zh-CN": "重命名无需索引即可定位的符号",
+        "en-US": "Rename symbols that can be located without an index"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+      ],
+      "options": [
+        { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+        { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+        { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+        { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+        { "name": "-i", "description": "直接修改源文件", "descriptions": { "zh-CN": "直接修改源文件", "en-US": "Edit the source files in place" } },
+        { "name": "--selection=", "value": "text", "description": "用文件名、行号和列号指定重构范围", "descriptions": { "zh-CN": "用文件名、行号和列号指定重构范围", "en-US": "Set the refactoring range using a file, line, and column" } },
+        { "name": "-v", "description": "输出详细信息", "descriptions": { "zh-CN": "输出详细信息", "en-US": "Show verbose output" } },
+        { "name": "--new-name=", "value": "text", "description": "指定符号的新名称", "descriptions": { "zh-CN": "指定符号的新名称", "en-US": "Set the new symbol name" } }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

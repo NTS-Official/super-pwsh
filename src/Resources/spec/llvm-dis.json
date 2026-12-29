@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "llvm-dis",
+  "description": "将 LLVM 位码转换为可读的 IR 文本",
+  "descriptions": {
+    "zh-CN": "将 LLVM 位码转换为可读的 IR 文本",
+    "en-US": "Disassemble LLVM bitcode into human-readable IR"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入 LLVM 位码文件", "descriptions": { "zh-CN": "输入 LLVM 位码文件", "en-US": "Input LLVM bitcode file" },"repeatable": true }
+  ],
+  "options": [
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-f", "description": "允许向终端写入二进制位码", "descriptions": { "zh-CN": "允许向终端写入二进制位码", "en-US": "Allow binary bitcode output to a terminal" } },
+    { "name": "--show-annotations", "aliases": ["-show-annotations"],"description": "在输出中用注释附上调试位置和使用次数等信息", "descriptions": { "zh-CN": "在输出中用注释附上调试位置和使用次数等信息", "en-US": "Annotate IR with details such as debug locations and use counts" } },
+    { "name": "--materialize-metadata", "aliases": ["-materialize-metadata"],"description": "只展开并输出模块的元数据", "descriptions": { "zh-CN": "只展开并输出模块的元数据", "en-US": "Materialize and print only the module metadata" } },
+    { "name": "--print-thinlto-index-only", "aliases": ["-print-thinlto-index-only"],"description": "只读取和输出 ThinLTO 索引", "descriptions": { "zh-CN": "只读取和输出 ThinLTO 索引", "en-US": "Read and print only the ThinLTO index" } },
+    { "name": "--disable-output", "aliases": ["-disable-output"],"description": "读取位码但不写出 IR 文本", "descriptions": { "zh-CN": "读取位码但不写出 IR 文本", "en-US": "Read bitcode without writing textual IR" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

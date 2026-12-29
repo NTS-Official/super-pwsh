@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "llvm-mc",
+  "description": "汇编或反汇编机器指令并查看编码",
+  "descriptions": {
+    "zh-CN": "汇编或反汇编机器指令并查看编码",
+    "en-US": "Assemble or disassemble machine instructions and inspect encodings"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入汇编文件或保存十六进制字节的文件", "descriptions": { "zh-CN": "输入汇编文件或保存十六进制字节的文件", "en-US": "File containing assembly source or hexadecimal bytes" } }
+  ],
+  "options": [
+    { "name": "--filetype=", "aliases": ["-filetype="],"choices": ["asm", "obj", "null"],"description": "选择文本汇编、目标文件或不写输出", "descriptions": { "zh-CN": "选择文本汇编、目标文件或不写输出", "en-US": "Select assembly, object, or no output" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-I", "value": "path", "description": "追加汇编源文件的包含目录", "descriptions": { "zh-CN": "追加汇编源文件的包含目录", "en-US": "Add an assembly include directory" },"joined": true },
+    { "name": "--arch", "aliases": ["-arch"],"value": "text", "description": "为汇编器指定目标架构", "descriptions": { "zh-CN": "为汇编器指定目标架构", "en-US": "Select the assembler target architecture" } },
+    { "name": "--triple", "aliases": ["-triple"],"value": "text", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Set the target triple" } },
+    { "name": "--mcpu", "aliases": ["-mcpu"],"value": "text", "description": "选择目标处理器", "descriptions": { "zh-CN": "选择目标处理器", "en-US": "Select the target processor" } },
+    { "name": "--mattr", "aliases": ["-mattr"],"value": "text", "description": "启用或禁用指定的目标处理器特性", "descriptions": { "zh-CN": "启用或禁用指定的目标处理器特性", "en-US": "Enable or disable target CPU features" } },
+    { "name": "--assemble", "aliases": ["-assemble"],"description": "解析并重新输出汇编，或生成目标文件", "descriptions": { "zh-CN": "解析并重新输出汇编，或生成目标文件", "en-US": "Parse assembly and emit it again or produce an object" } },
+    { "name": "--disassemble", "aliases": ["-disassemble"],"description": "将输入的十六进制字节反汇编为指令", "descriptions": { "zh-CN": "将输入的十六进制字节反汇编为指令", "en-US": "Disassemble hexadecimal input into instructions" } },
+    { "name": "--mdis", "aliases": ["-mdis"],"description": "输出带标记的反汇编文本", "descriptions": { "zh-CN": "输出带标记的反汇编文本", "en-US": "Print disassembly with markup" } },
+    { "name": "--cdis", "aliases": ["-cdis"],"description": "用颜色标出反汇编文本的不同部分", "descriptions": { "zh-CN": "用颜色标出反汇编文本的不同部分", "en-US": "Colorize disassembly output" } },
+    { "name": "--as-lex", "aliases": ["-as-lex"],"description": "输出汇编器识别到的词法记号", "descriptions": { "zh-CN": "输出汇编器识别到的词法记号", "en-US": "Print tokens recognized by the assembler lexer" } },
+    { "name": "--hex", "aliases": ["-hex"],"description": "将输入当作连续的十六进制字节读取", "descriptions": { "zh-CN": "将输入当作连续的十六进制字节读取", "en-US": "Read a raw hexadecimal byte stream" } },
+    { "name": "--show-encoding", "aliases": ["-show-encoding"],"description": "在输出中显示指令编码", "descriptions": { "zh-CN": "在输出中显示指令编码", "en-US": "Show the encoding of each instruction" } },
+    { "name": "--show-inst", "aliases": ["-show-inst"],"description": "显示指令的内部表示", "descriptions": { "zh-CN": "显示指令的内部表示", "en-US": "Show the internal instruction representation" } },
+    { "name": "--show-inst-operands", "aliases": ["-show-inst-operands"],"description": "显示解析出的指令操作数", "descriptions": { "zh-CN": "显示解析出的指令操作数", "en-US": "Show parsed instruction operands" } },
+    { "name": "--output-asm-variant=", "aliases": ["-output-asm-variant="],"value": "text", "description": "选择汇编输出语法编号，x86 的 0 为 AT&T、1 为 Intel", "descriptions": { "zh-CN": "选择汇编输出语法编号，x86 的 0 为 AT&T、1 为 Intel", "en-US": "Select the output dialect number, with x86 using 0 for AT&T and 1 for Intel" } },
+    { "name": "--compress-debug-sections=", "aliases": ["-compress-debug-sections="],"choices": ["none", "zlib", "zstd"],"description": "选择 DWARF 节压缩格式", "descriptions": { "zh-CN": "选择 DWARF 节压缩格式", "en-US": "Select compression for DWARF sections" } },
+    { "name": "--split-dwarf-file", "aliases": ["-split-dwarf-file"],"value": "path", "description": "设置分离式 DWARF 的 DWO 输出路径", "descriptions": { "zh-CN": "设置分离式 DWARF 的 DWO 输出路径", "en-US": "Set the split DWARF output path" } },
+    { "name": "-g", "description": "为汇编源文件生成 DWARF 调试信息", "descriptions": { "zh-CN": "为汇编源文件生成 DWARF 调试信息", "en-US": "Emit DWARF debug information for assembly source" } },
+    { "name": "--save-temp-labels", "aliases": ["-save-temp-labels"],"description": "保留汇编中的临时标签", "descriptions": { "zh-CN": "保留汇编中的临时标签", "en-US": "Keep temporary assembly labels" } },
+    { "name": "--print-imm-hex", "aliases": ["-print-imm-hex"],"description": "优先以十六进制显示立即数", "descriptions": { "zh-CN": "优先以十六进制显示立即数", "en-US": "Prefer hexadecimal immediates" } },
+    { "name": "--preserve-comments", "aliases": ["-preserve-comments"],"description": "在输出汇编中保留注释", "descriptions": { "zh-CN": "在输出汇编中保留注释", "en-US": "Keep comments in assembly output" } },
+    { "name": "--main-file-name", "aliases": ["-main-file-name"],"value": "text", "description": "覆盖记录的主输入文件名", "descriptions": { "zh-CN": "覆盖记录的主输入文件名", "en-US": "Override the recorded main input filename" } },
+    { "name": "--masm-hexfloats", "aliases": ["-masm-hexfloats"],"description": "允许使用 MASM 的十六进制浮点初始值", "descriptions": { "zh-CN": "允许使用 MASM 的十六进制浮点初始值", "en-US": "Accept MASM hexadecimal floating-point initializers" } },
+    { "name": "--verify", "aliases": ["-verify"],"description": "用源文件里的注释指令检查汇编诊断", "descriptions": { "zh-CN": "用源文件里的注释指令检查汇编诊断", "en-US": "Check assembler diagnostics against source comments" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

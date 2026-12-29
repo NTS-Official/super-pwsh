@@ -1,0 +1,1160 @@
+{
+  "version": 1,
+  "name": "makeappx",
+  "description": "创建、解包和转换 MSIX 或 APPX 应用包",
+  "descriptions": {
+    "zh-CN": "创建、解包和转换 MSIX 或 APPX 应用包",
+    "en-US": "Create, extract, and convert MSIX or APPX app packages"
+  },
+  "ignoreCase": true,
+  "options": [
+    {
+      "name": "/?",
+      "description": "显示打包工具帮助",
+      "descriptions": {
+        "zh-CN": "显示打包工具帮助",
+        "en-US": "Show help for the packaging tool"
+      },
+      "aliases": [
+        "/help"
+      ],
+      "global": true
+    },
+    {
+      "name": "/v",
+      "description": "在控制台显示详细进度",
+      "descriptions": {
+        "zh-CN": "在控制台显示详细进度",
+        "en-US": "Show detailed progress in the console"
+      },
+      "aliases": [
+        "/verbose"
+      ],
+      "global": true
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "pack",
+      "description": "将应用文件打包为 MSIX 或 APPX",
+      "descriptions": {
+        "zh-CN": "将应用文件打包为 MSIX 或 APPX",
+        "en-US": "Build an MSIX or APPX package from app files"
+      },
+      "options": [
+        {
+          "name": "/d",
+          "description": "选取要打包的内容目录",
+          "descriptions": {
+            "zh-CN": "选取要打包的内容目录",
+            "en-US": "Select the content directory to package"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/f",
+          "description": "指定文件映射表",
+          "descriptions": {
+            "zh-CN": "指定文件映射表",
+            "en-US": "Set the file mapping list"
+          },
+          "value": "path",
+          "excludes": [
+            "/d"
+          ]
+        },
+        {
+          "name": "/p",
+          "description": "指定应用包输出文件",
+          "descriptions": {
+            "zh-CN": "指定应用包输出文件",
+            "en-US": "Set the output app package file"
+          },
+          "value": "path",
+          "excludes": [
+            "/ep"
+          ]
+        },
+        {
+          "name": "/ep",
+          "description": "指定加密应用包或捆绑包输出文件",
+          "descriptions": {
+            "zh-CN": "指定加密应用包或捆绑包输出文件",
+            "en-US": "Set the encrypted app package or bundle output file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/h",
+          "description": "选择生成块映射时使用的哈希算法",
+          "descriptions": {
+            "zh-CN": "选择生成块映射时使用的哈希算法",
+            "en-US": "Select the hash algorithm for the package block map"
+          },
+          "aliases": [
+            "/hashAlgorithm"
+          ],
+          "choices": [
+            "SHA256",
+            "SHA384",
+            "SHA512"
+          ]
+        },
+        {
+          "name": "/nv",
+          "description": "跳过应用包内容与清单的一致性检查",
+          "descriptions": {
+            "zh-CN": "跳过应用包内容与清单的一致性检查",
+            "en-US": "Skip validation of package contents against its manifest"
+          },
+          "aliases": [
+            "/noValidation"
+          ]
+        },
+        {
+          "name": "/nfv",
+          "description": "跳过对映射表中文件可访问性的检查",
+          "descriptions": {
+            "zh-CN": "跳过对映射表中文件可访问性的检查",
+            "en-US": "Skip the accessibility check for files in the mapping list"
+          },
+          "aliases": [
+            "/noFileValidation"
+          ]
+        },
+        {
+          "name": "/nc",
+          "description": "以未压缩形式存储包中文件",
+          "descriptions": {
+            "zh-CN": "以未压缩形式存储包中文件",
+            "en-US": "Store package files uncompressed"
+          },
+          "aliases": [
+            "/noCompress"
+          ]
+        },
+        {
+          "name": "/m",
+          "description": "选择输入应用清单",
+          "descriptions": {
+            "zh-CN": "选择输入应用清单",
+            "en-US": "Select the input app manifest"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/r",
+          "description": "根据指定清单生成资源包",
+          "descriptions": {
+            "zh-CN": "根据指定清单生成资源包",
+            "en-US": "Build a resource package from the selected manifest"
+          }
+        },
+        {
+          "name": "/cgm",
+          "description": "指定用于流式安装的内容组映射",
+          "descriptions": {
+            "zh-CN": "指定用于流式安装的内容组映射",
+            "en-US": "Set the content group map for streaming installation"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/pb",
+          "description": "添加发布者桥接信息以保留原应用包标识",
+          "descriptions": {
+            "zh-CN": "添加发布者桥接信息以保留原应用包标识",
+            "en-US": "Add publisher bridging entries to preserve the app package identity"
+          },
+          "aliases": [
+            "/publisherBridging"
+          ]
+        },
+        {
+          "name": "/mp",
+          "description": "指定同一包系列中的主应用包",
+          "descriptions": {
+            "zh-CN": "指定同一包系列中的主应用包",
+            "en-US": "Set the main package from the same package family"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/pri",
+          "description": "选择用于处理资源索引的 MakePRI 可执行文件",
+          "descriptions": {
+            "zh-CN": "选择用于处理资源索引的 MakePRI 可执行文件",
+            "en-US": "Select the MakePRI executable used for resource indexes"
+          },
+          "aliases": [
+            "/makepriExeFullPath"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/np",
+          "description": "按顺序处理构建任务",
+          "descriptions": {
+            "zh-CN": "按顺序处理构建任务",
+            "en-US": "Process build tasks sequentially"
+          },
+          "aliases": [
+            "/noParallel"
+          ]
+        },
+        {
+          "name": "/ml",
+          "description": "以字节为单位限制工具内存用量",
+          "descriptions": {
+            "zh-CN": "以字节为单位限制工具内存用量",
+            "en-US": "Set the memory limit in bytes"
+          },
+          "aliases": [
+            "/memoryLimit"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/kf",
+          "description": "选择加密或解密所用的密钥文件",
+          "descriptions": {
+            "zh-CN": "选择加密或解密所用的密钥文件",
+            "en-US": "Select the key file for encryption or decryption"
+          },
+          "value": "path",
+          "excludes": [
+            "/kt"
+          ]
+        },
+        {
+          "name": "/kt",
+          "description": "使用打包工具内置的测试密钥",
+          "descriptions": {
+            "zh-CN": "使用打包工具内置的测试密钥",
+            "en-US": "Use the built-in package testing key"
+          }
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unpack",
+      "description": "将应用包中的文件提取到磁盘",
+      "descriptions": {
+        "zh-CN": "将应用包中的文件提取到磁盘",
+        "en-US": "Extract application files from a package"
+      },
+      "options": [
+        {
+          "name": "/p",
+          "description": "指定输入应用包或捆绑包",
+          "descriptions": {
+            "zh-CN": "指定输入应用包或捆绑包",
+            "en-US": "Set the input app package or bundle"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/ep",
+          "description": "指定输入加密应用包或捆绑包",
+          "descriptions": {
+            "zh-CN": "指定输入加密应用包或捆绑包",
+            "en-US": "Set the encrypted input app package or bundle"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/d",
+          "description": "指定解包输出目录",
+          "descriptions": {
+            "zh-CN": "指定解包输出目录",
+            "en-US": "Set the extraction output directory"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/pfn",
+          "description": "在以包全名命名的子目录中解压",
+          "descriptions": {
+            "zh-CN": "在以包全名命名的子目录中解压",
+            "en-US": "Extract into a subfolder named after the package full name"
+          }
+        },
+        {
+          "name": "/nv",
+          "description": "跳过应用包内容与清单的一致性检查",
+          "descriptions": {
+            "zh-CN": "跳过应用包内容与清单的一致性检查",
+            "en-US": "Skip validation of package contents against its manifest"
+          },
+          "aliases": [
+            "/noValidation"
+          ]
+        },
+        {
+          "name": "/nd",
+          "description": "解包时保留加密状态",
+          "descriptions": {
+            "zh-CN": "解包时保留加密状态",
+            "en-US": "Unpack without decrypting"
+          }
+        },
+        {
+          "name": "/kf",
+          "description": "选择加密或解密所用的密钥文件",
+          "descriptions": {
+            "zh-CN": "选择加密或解密所用的密钥文件",
+            "en-US": "Select the key file for encryption or decryption"
+          },
+          "value": "path",
+          "excludes": [
+            "/kt"
+          ]
+        },
+        {
+          "name": "/kt",
+          "description": "使用打包工具内置的测试密钥",
+          "descriptions": {
+            "zh-CN": "使用打包工具内置的测试密钥",
+            "en-US": "Use the built-in package testing key"
+          }
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bundle",
+      "description": "将多个应用包合成同一捆绑包",
+      "descriptions": {
+        "zh-CN": "将多个应用包合成同一捆绑包",
+        "en-US": "Combine app packages into a single bundle"
+      },
+      "options": [
+        {
+          "name": "/d",
+          "description": "选取要打包的内容目录",
+          "descriptions": {
+            "zh-CN": "选取要打包的内容目录",
+            "en-US": "Select the content directory to package"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/f",
+          "description": "指定文件映射表",
+          "descriptions": {
+            "zh-CN": "指定文件映射表",
+            "en-US": "Set the file mapping list"
+          },
+          "value": "path",
+          "excludes": [
+            "/d"
+          ]
+        },
+        {
+          "name": "/p",
+          "description": "指定捆绑包输出文件",
+          "descriptions": {
+            "zh-CN": "指定捆绑包输出文件",
+            "en-US": "Set the output bundle file"
+          },
+          "value": "path",
+          "excludes": [
+            "/ep"
+          ]
+        },
+        {
+          "name": "/ep",
+          "description": "指定加密应用包或捆绑包输出文件",
+          "descriptions": {
+            "zh-CN": "指定加密应用包或捆绑包输出文件",
+            "en-US": "Set the encrypted app package or bundle output file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/bv",
+          "description": "指定四段式捆绑包版本",
+          "descriptions": {
+            "zh-CN": "指定四段式捆绑包版本",
+            "en-US": "Set the four-part bundle version"
+          },
+          "value": "text"
+        },
+        {
+          "name": "/mo",
+          "description": "只生成捆绑包的清单",
+          "descriptions": {
+            "zh-CN": "只生成捆绑包的清单",
+            "en-US": "Generate only the bundle manifest"
+          }
+        },
+        {
+          "name": "/fb",
+          "description": "生成引用外部应用包的稀疏捆绑包",
+          "descriptions": {
+            "zh-CN": "生成引用外部应用包的稀疏捆绑包",
+            "en-US": "Build a sparse bundle referencing external packages"
+          }
+        },
+        {
+          "name": "/pri",
+          "description": "选择用于处理资源索引的 MakePRI 可执行文件",
+          "descriptions": {
+            "zh-CN": "选择用于处理资源索引的 MakePRI 可执行文件",
+            "en-US": "Select the MakePRI executable used for resource indexes"
+          },
+          "aliases": [
+            "/makepriExeFullPath"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/kf",
+          "description": "选择加密或解密所用的密钥文件",
+          "descriptions": {
+            "zh-CN": "选择加密或解密所用的密钥文件",
+            "en-US": "Select the key file for encryption or decryption"
+          },
+          "value": "path",
+          "excludes": [
+            "/kt"
+          ]
+        },
+        {
+          "name": "/kt",
+          "description": "使用打包工具内置的测试密钥",
+          "descriptions": {
+            "zh-CN": "使用打包工具内置的测试密钥",
+            "en-US": "Use the built-in package testing key"
+          }
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unbundle",
+      "description": "从捆绑包中取出各个应用包",
+      "descriptions": {
+        "zh-CN": "从捆绑包中取出各个应用包",
+        "en-US": "Extract the app packages from a bundle"
+      },
+      "options": [
+        {
+          "name": "/p",
+          "description": "指定输入应用包或捆绑包",
+          "descriptions": {
+            "zh-CN": "指定输入应用包或捆绑包",
+            "en-US": "Set the input app package or bundle"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/ep",
+          "description": "指定输入加密应用包或捆绑包",
+          "descriptions": {
+            "zh-CN": "指定输入加密应用包或捆绑包",
+            "en-US": "Set the encrypted input app package or bundle"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/d",
+          "description": "指定解包输出目录",
+          "descriptions": {
+            "zh-CN": "指定解包输出目录",
+            "en-US": "Set the extraction output directory"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/pfn",
+          "description": "在以包全名命名的子目录中解压",
+          "descriptions": {
+            "zh-CN": "在以包全名命名的子目录中解压",
+            "en-US": "Extract into a subfolder named after the package full name"
+          }
+        },
+        {
+          "name": "/nd",
+          "description": "解包时保留加密状态",
+          "descriptions": {
+            "zh-CN": "解包时保留加密状态",
+            "en-US": "Unpack without decrypting"
+          }
+        },
+        {
+          "name": "/kf",
+          "description": "选择加密或解密所用的密钥文件",
+          "descriptions": {
+            "zh-CN": "选择加密或解密所用的密钥文件",
+            "en-US": "Select the key file for encryption or decryption"
+          },
+          "value": "path",
+          "excludes": [
+            "/kt"
+          ]
+        },
+        {
+          "name": "/kt",
+          "description": "使用打包工具内置的测试密钥",
+          "descriptions": {
+            "zh-CN": "使用打包工具内置的测试密钥",
+            "en-US": "Use the built-in package testing key"
+          }
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encrypt",
+      "description": "按指定密钥加密应用包或捆绑包",
+      "descriptions": {
+        "zh-CN": "按指定密钥加密应用包或捆绑包",
+        "en-US": "Encrypt an app package or bundle using the selected key"
+      },
+      "options": [
+        {
+          "name": "/p",
+          "description": "指定输入应用包或捆绑包",
+          "descriptions": {
+            "zh-CN": "指定输入应用包或捆绑包",
+            "en-US": "Set the input app package or bundle"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/ep",
+          "description": "指定加密应用包或捆绑包输出文件",
+          "descriptions": {
+            "zh-CN": "指定加密应用包或捆绑包输出文件",
+            "en-US": "Set the encrypted app package or bundle output file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/mp",
+          "description": "指定同一包系列中的主应用包",
+          "descriptions": {
+            "zh-CN": "指定同一包系列中的主应用包",
+            "en-US": "Set the main package from the same package family"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/pri",
+          "description": "选择用于处理资源索引的 MakePRI 可执行文件",
+          "descriptions": {
+            "zh-CN": "选择用于处理资源索引的 MakePRI 可执行文件",
+            "en-US": "Select the MakePRI executable used for resource indexes"
+          },
+          "aliases": [
+            "/makepriExeFullPath"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/np",
+          "description": "按顺序处理构建任务",
+          "descriptions": {
+            "zh-CN": "按顺序处理构建任务",
+            "en-US": "Process build tasks sequentially"
+          },
+          "aliases": [
+            "/noParallel"
+          ]
+        },
+        {
+          "name": "/ml",
+          "description": "以字节为单位限制工具内存用量",
+          "descriptions": {
+            "zh-CN": "以字节为单位限制工具内存用量",
+            "en-US": "Set the memory limit in bytes"
+          },
+          "aliases": [
+            "/memoryLimit"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/kf",
+          "description": "选择加密或解密所用的密钥文件",
+          "descriptions": {
+            "zh-CN": "选择加密或解密所用的密钥文件",
+            "en-US": "Select the key file for encryption or decryption"
+          },
+          "value": "path",
+          "excludes": [
+            "/kt"
+          ]
+        },
+        {
+          "name": "/kt",
+          "description": "使用打包工具内置的测试密钥",
+          "descriptions": {
+            "zh-CN": "使用打包工具内置的测试密钥",
+            "en-US": "Use the built-in package testing key"
+          }
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decrypt",
+      "description": "按指定密钥解密应用包或捆绑包",
+      "descriptions": {
+        "zh-CN": "按指定密钥解密应用包或捆绑包",
+        "en-US": "Decrypt an app package or bundle using the selected key"
+      },
+      "options": [
+        {
+          "name": "/ep",
+          "description": "指定输入加密应用包或捆绑包",
+          "descriptions": {
+            "zh-CN": "指定输入加密应用包或捆绑包",
+            "en-US": "Set the encrypted input app package or bundle"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/p",
+          "description": "指定解密后的输出文件",
+          "descriptions": {
+            "zh-CN": "指定解密后的输出文件",
+            "en-US": "Set the decrypted output file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/kf",
+          "description": "选择加密或解密所用的密钥文件",
+          "descriptions": {
+            "zh-CN": "选择加密或解密所用的密钥文件",
+            "en-US": "Select the key file for encryption or decryption"
+          },
+          "value": "path",
+          "excludes": [
+            "/kt"
+          ]
+        },
+        {
+          "name": "/kt",
+          "description": "使用打包工具内置的测试密钥",
+          "descriptions": {
+            "zh-CN": "使用打包工具内置的测试密钥",
+            "en-US": "Use the built-in package testing key"
+          }
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "convertCGM",
+      "description": "将源内容组映射转换为打包所用的最终 XML 文件",
+      "descriptions": {
+        "zh-CN": "将源内容组映射转换为打包所用的最终 XML 文件",
+        "en-US": "Convert a source content group map into the final XML used for packaging"
+      },
+      "options": [
+        {
+          "name": "/s",
+          "description": "指定源内容组映射",
+          "descriptions": {
+            "zh-CN": "指定源内容组映射",
+            "en-US": "Set the source content group map"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/f",
+          "description": "指定最终内容组映射的输出文件",
+          "descriptions": {
+            "zh-CN": "指定最终内容组映射的输出文件",
+            "en-US": "Set the output for the final content group map"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/d",
+          "description": "选取展开通配符时使用的内容目录",
+          "descriptions": {
+            "zh-CN": "选取展开通配符时使用的内容目录",
+            "en-US": "Select the content directory used to expand wildcards"
+          },
+          "value": "path",
+          "excludes": [
+            "/l"
+          ]
+        },
+        {
+          "name": "/l",
+          "description": "选择展开通配符时使用的布局文件",
+          "descriptions": {
+            "zh-CN": "选择展开通配符时使用的布局文件",
+            "en-US": "Select the layout file used to expand wildcards"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/r",
+          "description": "选取应用包的资源索引文件",
+          "descriptions": {
+            "zh-CN": "选取应用包的资源索引文件",
+            "en-US": "Select the package resource index file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "/pri",
+          "description": "选择用于处理资源索引的 MakePRI 可执行文件",
+          "descriptions": {
+            "zh-CN": "选择用于处理资源索引的 MakePRI 可执行文件",
+            "en-US": "Select the MakePRI executable used for resource indexes"
+          },
+          "aliases": [
+            "/makepriExeFullPath"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "description": "按照布局文件生成应用包和捆绑包",
+      "descriptions": {
+        "zh-CN": "按照布局文件生成应用包和捆绑包",
+        "en-US": "Build app packages and bundles using a packaging layout file"
+      },
+      "options": [
+        {
+          "name": "/f",
+          "description": "选择应用包的布局 XML 文件",
+          "descriptions": {
+            "zh-CN": "选择应用包的布局 XML 文件",
+            "en-US": "Select the packaging layout XML file"
+          },
+          "aliases": [
+            "/packagingLayout"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/ip",
+          "description": "指定存放已构建应用包的目录",
+          "descriptions": {
+            "zh-CN": "指定存放已构建应用包的目录",
+            "en-US": "Set the directory containing previously built packages"
+          },
+          "aliases": [
+            "/inputPackagesDir"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/op",
+          "description": "指定各个构建产物的存放目录",
+          "descriptions": {
+            "zh-CN": "指定各个构建产物的存放目录",
+            "en-US": "Set the output directory for built packages and bundles"
+          },
+          "aliases": [
+            "/outputPackagesDir"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/id",
+          "description": "指定要生成的包或包系列 ID，多个 ID 用逗号分隔",
+          "descriptions": {
+            "zh-CN": "指定要生成的包或包系列 ID，多个 ID 用逗号分隔",
+            "en-US": "Select package or package family IDs to build as a comma-separated list"
+          },
+          "value": "text"
+        },
+        {
+          "name": "/bc",
+          "description": "同时构建所选包的子项",
+          "descriptions": {
+            "zh-CN": "同时构建所选包的子项",
+            "en-US": "Build all children of the selected packages"
+          },
+          "aliases": [
+            "/buildChildren"
+          ]
+        },
+        {
+          "name": "/nbp",
+          "description": "跳过所选包的父项",
+          "descriptions": {
+            "zh-CN": "跳过所选包的父项",
+            "en-US": "Skip building parents of the selected packages"
+          },
+          "aliases": [
+            "/noBuildParents"
+          ]
+        },
+        {
+          "name": "/h",
+          "description": "选择生成块映射时使用的哈希算法",
+          "descriptions": {
+            "zh-CN": "选择生成块映射时使用的哈希算法",
+            "en-US": "Select the hash algorithm for the package block map"
+          },
+          "aliases": [
+            "/hashAlgorithm"
+          ],
+          "choices": [
+            "SHA256",
+            "SHA384",
+            "SHA512"
+          ]
+        },
+        {
+          "name": "/nv",
+          "description": "跳过应用包内容与清单的一致性检查",
+          "descriptions": {
+            "zh-CN": "跳过应用包内容与清单的一致性检查",
+            "en-US": "Skip validation of package contents against its manifest"
+          },
+          "aliases": [
+            "/noValidation"
+          ]
+        },
+        {
+          "name": "/bv",
+          "description": "指定四段式捆绑包版本",
+          "descriptions": {
+            "zh-CN": "指定四段式捆绑包版本",
+            "en-US": "Set the four-part bundle version"
+          },
+          "aliases": [
+            "/bundleVersion"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/pv",
+          "description": "指定四段式应用包版本",
+          "descriptions": {
+            "zh-CN": "指定四段式应用包版本",
+            "en-US": "Set the four-part package version"
+          },
+          "aliases": [
+            "/packageVersion"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/iv",
+          "description": "递增构建产物的版本号",
+          "descriptions": {
+            "zh-CN": "递增构建产物的版本号",
+            "en-US": "Increment version numbers for build outputs"
+          },
+          "aliases": [
+            "/incrementVersion"
+          ]
+        },
+        {
+          "name": "/ea",
+          "description": "为所有构建产物生成加密副本",
+          "descriptions": {
+            "zh-CN": "为所有构建产物生成加密副本",
+            "en-US": "Create encrypted copies of all build outputs"
+          },
+          "aliases": [
+            "/encryptAll"
+          ],
+          "excludes": [
+            "/en"
+          ]
+        },
+        {
+          "name": "/en",
+          "description": "跳过构建产物的加密副本",
+          "descriptions": {
+            "zh-CN": "跳过构建产物的加密副本",
+            "en-US": "Skip encrypted copies of build outputs"
+          },
+          "aliases": [
+            "/encryptNone"
+          ]
+        },
+        {
+          "name": "/ca",
+          "description": "压缩所有构建产物中的文件",
+          "descriptions": {
+            "zh-CN": "压缩所有构建产物中的文件",
+            "en-US": "Compress files in all build outputs"
+          },
+          "aliases": [
+            "/compressAll"
+          ],
+          "excludes": [
+            "/cn"
+          ]
+        },
+        {
+          "name": "/cn",
+          "description": "关闭所有构建产物的压缩",
+          "descriptions": {
+            "zh-CN": "关闭所有构建产物的压缩",
+            "en-US": "Disable compression in all build outputs"
+          },
+          "aliases": [
+            "/compressNone"
+          ]
+        },
+        {
+          "name": "/pri",
+          "description": "选择用于处理资源索引的 MakePRI 可执行文件",
+          "descriptions": {
+            "zh-CN": "选择用于处理资源索引的 MakePRI 可执行文件",
+            "en-US": "Select the MakePRI executable used for resource indexes"
+          },
+          "aliases": [
+            "/makepriExeFullPath"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/np",
+          "description": "按顺序处理构建任务",
+          "descriptions": {
+            "zh-CN": "按顺序处理构建任务",
+            "en-US": "Process build tasks sequentially"
+          },
+          "aliases": [
+            "/noParallel"
+          ]
+        },
+        {
+          "name": "/ml",
+          "description": "以字节为单位限制工具内存用量",
+          "descriptions": {
+            "zh-CN": "以字节为单位限制工具内存用量",
+            "en-US": "Set the memory limit in bytes"
+          },
+          "aliases": [
+            "/memoryLimit"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/kf",
+          "description": "选择加密或解密所用的密钥文件",
+          "descriptions": {
+            "zh-CN": "选择加密或解密所用的密钥文件",
+            "en-US": "Select the key file for encryption or decryption"
+          },
+          "value": "path",
+          "excludes": [
+            "/kt"
+          ]
+        },
+        {
+          "name": "/kt",
+          "description": "使用打包工具内置的测试密钥",
+          "descriptions": {
+            "zh-CN": "使用打包工具内置的测试密钥",
+            "en-US": "Use the built-in package testing key"
+          }
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite existing output files"
+          },
+          "aliases": [
+            "/overwrite"
+          ],
+          "excludes": [
+            "/no"
+          ]
+        },
+        {
+          "name": "/no",
+          "description": "保留已有同名文件",
+          "descriptions": {
+            "zh-CN": "保留已有同名文件",
+            "en-US": "Preserve existing output files"
+          },
+          "aliases": [
+            "/noOverwrite"
+          ]
+        }
+      ]
+    }
+  ]
+}

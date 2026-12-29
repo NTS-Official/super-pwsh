@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "llvm-extract-bundle-entry",
+  "description": "从卸载包中提取指定的设备映像",
+  "descriptions": {
+    "zh-CN": "从卸载包中提取指定的设备映像",
+    "en-US": "Extract a device image from an offload bundle"
+  },
+  "positionals": [
+    { "value": "text", "description": "定位包内条目的 URI", "descriptions": { "zh-CN": "定位包内条目的 URI", "en-US": "URI identifying a bundle entry" } }
+  ],
+  "options": [
+    { "name": "--version", "aliases": ["-V"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } },
+    { "name": "--help", "aliases": ["-h"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show usage" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } }
+  ]
+}

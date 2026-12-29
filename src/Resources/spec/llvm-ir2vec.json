@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "llvm-ir2vec",
+  "description": "从 LLVM IR 或机器 IR 生成向量表示",
+  "descriptions": {
+    "zh-CN": "从 LLVM IR 或机器 IR 生成向量表示",
+    "en-US": "Generate embeddings from LLVM or machine IR"
+  },
+  "subcommands": [
+    {
+      "name": "triplets",
+      "description": "生成训练用的关系三元组",
+      "descriptions": {
+        "zh-CN": "生成训练用的关系三元组",
+        "en-US": "Generate relation triplets for training"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+        { "name": "--mode=", "choices": ["llvm", "mir"],"description": "选择输入的中间表示", "descriptions": { "zh-CN": "选择输入的中间表示", "en-US": "Choose the input representation" } }
+      ]
+    },
+    {
+      "name": "entities",
+      "description": "生成实体和编号的映射",
+      "descriptions": {
+        "zh-CN": "生成实体和编号的映射",
+        "en-US": "Generate a map of entities to identifiers"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+        { "name": "--mode=", "choices": ["llvm", "mir"],"description": "选择输入的中间表示", "descriptions": { "zh-CN": "选择输入的中间表示", "en-US": "Choose the input representation" } },
+        { "name": "--max-arg-index=", "value": "text", "description": "设置最大参数下标", "descriptions": { "zh-CN": "设置最大参数下标", "en-US": "Set the maximum argument index" } }
+      ]
+    },
+    {
+      "name": "embeddings",
+      "description": "按指令、基本块或函数生成向量",
+      "descriptions": {
+        "zh-CN": "按指令、基本块或函数生成向量",
+        "en-US": "Generate embeddings for instructions, blocks or functions"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+        { "name": "--mode=", "choices": ["llvm", "mir"],"description": "选择输入的中间表示", "descriptions": { "zh-CN": "选择输入的中间表示", "en-US": "Choose the input representation" } },
+        { "name": "--level=", "choices": ["inst", "bb", "func"],"description": "选择生成向量的粒度", "descriptions": { "zh-CN": "选择生成向量的粒度", "en-US": "Select the embedding granularity" } },
+        { "name": "--function=", "value": "text", "description": "仅处理指定函数", "descriptions": { "zh-CN": "仅处理指定函数", "en-US": "Process only this function" } },
+        { "name": "--ir2vec-kind=", "choices": ["symbolic", "flow-aware"],"description": "选择 IR2Vec 表示方式", "descriptions": { "zh-CN": "选择 IR2Vec 表示方式", "en-US": "Choose the IR2Vec embedding method" } },
+        { "name": "--ir2vec-vocab-path=", "value": "path", "description": "指定 IR2Vec 词表", "descriptions": { "zh-CN": "指定 IR2Vec 词表", "en-US": "Select an IR2Vec vocabulary" } },
+        { "name": "--mir2vec-vocab-path=", "value": "path", "description": "指定 MIR2Vec 词表", "descriptions": { "zh-CN": "指定 MIR2Vec 词表", "en-US": "Select a MIR2Vec vocabulary" } },
+        { "name": "--mtriple=", "value": "text", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Set the target triple" } },
+        { "name": "--mcpu=", "value": "text", "description": "指定处理器", "descriptions": { "zh-CN": "指定处理器", "en-US": "Choose the target processor" } }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

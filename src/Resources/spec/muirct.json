@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "muirct",
+  "description": "拆分 Windows 的语言无关资源和本地化资源",
+  "descriptions": {
+    "zh-CN": "拆分 Windows 的语言无关资源和本地化资源",
+    "en-US": "Split language-neutral and localized Windows resources"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+  ],
+  "options": [
+    { "name": "-h", "aliases": ["-?"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show usage" } },
+    { "name": "-b", "value": "text", "description": "指定校验和文件的语言", "descriptions": { "zh-CN": "指定校验和文件的语言", "en-US": "Set the language of the checksum file" } },
+    { "name": "-c", "value": "path", "description": "指定读取资源校验和的文件", "descriptions": { "zh-CN": "指定读取资源校验和的文件", "en-US": "Read the resource checksum from a file" } },
+    { "name": "-d", "description": "显示内嵌的资源配置", "descriptions": { "zh-CN": "显示内嵌的资源配置", "en-US": "Show embedded resource configuration" } },
+    { "name": "-f", "description": "允许 MUI 文件仅包含版本资源", "descriptions": { "zh-CN": "允许 MUI 文件仅包含版本资源", "en-US": "Allow MUI files containing only version resources" } },
+    { "name": "-g", "value": "text", "description": "指定最终回退语言标识符", "descriptions": { "zh-CN": "指定最终回退语言标识符", "en-US": "Set the ultimate fallback language ID" } },
+    { "name": "-m", "value": "text", "description": "指定计算校验和时使用的版本", "descriptions": { "zh-CN": "指定计算校验和时使用的版本", "en-US": "Set the version for checksum calculation" } },
+    { "name": "-q", "value": "path", "description": "按资源配置拆分文件", "descriptions": { "zh-CN": "按资源配置拆分文件", "en-US": "Split files according to a resource configuration" } },
+    { "name": "-v", "choices": ["1", "2"],"description": "选择日志详细程度", "descriptions": { "zh-CN": "选择日志详细程度", "en-US": "Select logging verbosity" } },
+    { "name": "-x", "value": "text", "description": "设置输出资源的语言标识符", "descriptions": { "zh-CN": "设置输出资源的语言标识符", "en-US": "Set the output resource language ID" } }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "genpeimg",
+  "description": "读取或修改 PE 映像头和子系统字段",
+  "descriptions": {"zh-CN":"读取或修改 PE 映像头和子系统字段","en-US":"Inspect or edit PE image headers and subsystem fields"},
+  "positionals": [
+    { "description": "要读取或修改的 PE 映像", "descriptions": {"zh-CN": "要读取或修改的 PE 映像", "en-US": "PE image to inspect or modify"},"value": "path" }
+  ],
+  "options": [
+    { "name": "-h", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "-x", "description": "将映像信息写到标准输出", "descriptions": {"zh-CN": "将映像信息写到标准输出", "en-US": "Write image information to standard output"} },
+    { "name": "-p", "description": "用加号和减号设置或清除 PE 文件头标志", "descriptions": {"zh-CN": "用加号和减号设置或清除 PE 文件头标志", "en-US": "Set or clear PE file header flags using plus and minus"},"value": "text" },
+    { "name": "-d", "description": "用加号和减号设置或清除 PE 可选头的 DLL 标志", "descriptions": {"zh-CN": "用加号和减号设置或清除 PE 可选头的 DLL 标志", "en-US": "Set or clear PE optional header DLL flags using plus and minus"},"value": "text" },
+    { "name": "-s", "description": "设置 PE 映像子系统", "descriptions": {"zh-CN": "设置 PE 映像子系统", "en-US": "Set the PE image subsystem"},"choices": ["CONSOLE", "WINDOWS", "NATIVE", "POSIX", "BOOT_APPLICATION", "EFI_APPLICATION", "EFI_BOOT_SERVICE_DRIVER", "EFI_RUNTIME_DRIVER", "EFI_ROM", "OS2", "NATIVE_WINDOWS9X", "WINDOWS_CE", "XBOX", "UNKNOWN"] }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "name": "gh",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the GitHub CLI version" } }
+  ],
+  "subcommands": [
+    {
+      "name": "auth",
+      "description": "管理 GitHub 账户的登录状态",
+      "descriptions": {
+        "zh-CN": "管理 GitHub 账户的登录状态",
+        "en-US": "Manage authentication for GitHub accounts"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "login",
+          "description": "登录 GitHub 账户",
+          "descriptions": {
+            "zh-CN": "登录 GitHub 账户",
+            "en-US": "Sign in to a GitHub account"
+          },
+          "options": [
+            { "name": "--web", "description": "在浏览器中登录", "descriptions": { "zh-CN": "在浏览器中登录", "en-US": "Sign in through a web browser" } },
+            { "name": "--with-token", "description": "从标准输入读取令牌来登录", "descriptions": { "zh-CN": "从标准输入读取令牌来登录", "en-US": "Read the sign-in token from standard input" } },
+            { "name": "--hostname", "description": "指定 GitHub 主机名", "descriptions": { "zh-CN": "指定 GitHub 主机名", "en-US": "Select the GitHub hostname" }, "value": "text" },
+            { "name": "--git-protocol", "description": "选择 Git 操作使用的协议", "descriptions": { "zh-CN": "选择 Git 操作使用的协议", "en-US": "Choose the protocol for Git operations" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "status",
+          "description": "查看 GitHub 账户的登录状态",
+          "descriptions": {
+            "zh-CN": "查看 GitHub 账户的登录状态",
+            "en-US": "Show sign-in status for GitHub accounts"
+          },
+          "options": [
+            { "name": "--active", "description": "只显示当前使用的账户", "descriptions": { "zh-CN": "只显示当前使用的账户", "en-US": "Show only the active account" } },
+            { "name": "--hostname", "description": "指定 GitHub 主机名", "descriptions": { "zh-CN": "指定 GitHub 主机名", "en-US": "Select the GitHub hostname" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "logout",
+          "description": "退出 GitHub 账户",
+          "descriptions": {
+            "zh-CN": "退出 GitHub 账户",
+            "en-US": "Sign out of a GitHub account"
+          },
+          "options": [
+            { "name": "--hostname", "description": "指定 GitHub 主机名", "descriptions": { "zh-CN": "指定 GitHub 主机名", "en-US": "Select the GitHub hostname" }, "value": "text" },
+            { "name": "--user", "description": "指定要退出的账户名", "descriptions": { "zh-CN": "指定要退出的账户名", "en-US": "Select the username to sign out" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pr",
+      "description": "管理 GitHub 拉取请求",
+      "descriptions": {
+        "zh-CN": "管理 GitHub 拉取请求",
+        "en-US": "Manage GitHub pull requests"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } },
+        { "name": "-R", "description": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "descriptions": { "zh-CN": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "en-US": "Select the repository in [HOST/]OWNER/REPO format" }, "value": "text" },
+        { "name": "--repo", "description": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "descriptions": { "zh-CN": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "en-US": "Select the repository in [HOST/]OWNER/REPO format" }, "value": "text" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出拉取请求",
+          "descriptions": {
+            "zh-CN": "列出拉取请求",
+            "en-US": "List pull requests"
+          },
+          "options": [
+            { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } },
+            { "name": "--state", "description": "按拉取请求状态筛选", "descriptions": { "zh-CN": "按拉取请求状态筛选", "en-US": "Filter by pull request state" }, "choices": ["open", "closed", "merged", "all"] },
+            { "name": "--base", "description": "按目标分支筛选", "descriptions": { "zh-CN": "按目标分支筛选", "en-US": "Filter by the branch the pull request targets" }, "value": "text" },
+            { "name": "--head", "description": "按源分支筛选", "descriptions": { "zh-CN": "按源分支筛选", "en-US": "Filter by the pull request's source branch" }, "value": "text" },
+            { "name": "--author", "description": "按作者筛选", "descriptions": { "zh-CN": "按作者筛选", "en-US": "Filter by author" }, "value": "text" },
+            { "name": "--limit", "description": "限制显示的结果数量", "descriptions": { "zh-CN": "限制显示的结果数量", "en-US": "Limit the number of results to show" }, "value": "text" },
+            { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "以 JSON 输出指定字段", "en-US": "Return selected fields as JSON" }, "value": "text" },
+            { "name": "--jq", "description": "用 jq 表达式筛选 JSON 输出", "descriptions": { "zh-CN": "用 jq 表达式筛选 JSON 输出", "en-US": "Filter JSON output with a jq expression" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "view",
+          "description": "查看拉取请求详情",
+          "descriptions": {
+            "zh-CN": "查看拉取请求详情",
+            "en-US": "Show pull request details"
+          },
+          "options": [
+            { "name": "--web", "description": "在浏览器中查看拉取请求", "descriptions": { "zh-CN": "在浏览器中查看拉取请求", "en-US": "Open the pull request in a browser" } },
+            { "name": "--comments", "description": "显示评论", "descriptions": { "zh-CN": "显示评论", "en-US": "Show comments" } },
+            { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "以 JSON 输出指定字段", "en-US": "Return selected fields as JSON" }, "value": "text" },
+            { "name": "--jq", "description": "用 jq 表达式筛选 JSON 输出", "descriptions": { "zh-CN": "用 jq 表达式筛选 JSON 输出", "en-US": "Filter JSON output with a jq expression" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "新建拉取请求",
+          "descriptions": {
+            "zh-CN": "新建拉取请求",
+            "en-US": "Create a pull request"
+          },
+          "options": [
+            { "name": "--draft", "description": "创建草稿拉取请求", "descriptions": { "zh-CN": "创建草稿拉取请求", "en-US": "Create a draft pull request" } },
+            { "name": "--web", "description": "在浏览器中创建拉取请求", "descriptions": { "zh-CN": "在浏览器中创建拉取请求", "en-US": "Create the pull request in a browser" } },
+            { "name": "--fill", "description": "用提交信息填写标题和正文", "descriptions": { "zh-CN": "用提交信息填写标题和正文", "en-US": "Use commit messages to fill in the title and body" } },
+            { "name": "--title", "description": "指定标题", "descriptions": { "zh-CN": "指定标题", "en-US": "Set the title" }, "value": "text" },
+            { "name": "--body", "description": "指定正文", "descriptions": { "zh-CN": "指定正文", "en-US": "Set the body" }, "value": "text" },
+            { "name": "--base", "description": "指定要合入的目标分支", "descriptions": { "zh-CN": "指定要合入的目标分支", "en-US": "Select the branch to merge into" }, "value": "text" },
+            { "name": "--head", "description": "指定包含待合入改动的源分支", "descriptions": { "zh-CN": "指定包含待合入改动的源分支", "en-US": "Select the branch containing the proposed changes" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "checkout",
+          "description": "将拉取请求检出到本地",
+          "descriptions": {
+            "zh-CN": "将拉取请求检出到本地",
+            "en-US": "Check out a pull request locally"
+          },
+          "options": [
+            { "name": "--detach", "description": "在后台运行或分离", "descriptions": { "zh-CN": "检出拉取请求并分离 HEAD", "en-US": "Check out the pull request with a detached HEAD" } },
+            { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "将已有本地分支重置到拉取请求的最新提交", "en-US": "Reset the existing local branch to the latest pull request commit" } },
+            { "name": "--branch", "description": "指定分支", "descriptions": { "zh-CN": "指定检出后使用的本地分支名", "en-US": "Set the local branch name for the checkout" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "issue",
+      "description": "管理 GitHub 议题",
+      "descriptions": {
+        "zh-CN": "管理 GitHub 议题",
+        "en-US": "Manage GitHub issues"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } },
+        { "name": "-R", "description": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "descriptions": { "zh-CN": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "en-US": "Select the repository in [HOST/]OWNER/REPO format" }, "value": "text" },
+        { "name": "--repo", "description": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "descriptions": { "zh-CN": "指定 GitHub 仓库（[HOST/]OWNER/REPO）", "en-US": "Select the repository in [HOST/]OWNER/REPO format" }, "value": "text" }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出仓库议题",
+          "descriptions": {
+            "zh-CN": "列出仓库议题",
+            "en-US": "List repository issues"
+          },
+          "options": [
+            { "name": "--state", "description": "按议题状态筛选", "descriptions": { "zh-CN": "按议题状态筛选", "en-US": "Filter by issue state" }, "value": "text" },
+            { "name": "--label", "description": "设置标签筛选条件", "descriptions": { "zh-CN": "设置标签筛选条件", "en-US": "Filter by label" }, "value": "text" },
+            { "name": "--assignee", "description": "按负责人筛选", "descriptions": { "zh-CN": "按负责人筛选", "en-US": "Filter by assignee" }, "value": "text" },
+            { "name": "--limit", "description": "限制显示的结果数量", "descriptions": { "zh-CN": "限制显示的结果数量", "en-US": "Limit the number of results to show" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "view",
+          "description": "查看议题详情",
+          "descriptions": {
+            "zh-CN": "查看议题详情",
+            "en-US": "Show issue details"
+          },
+          "options": [
+            { "name": "--web", "description": "在浏览器中查看议题", "descriptions": { "zh-CN": "在浏览器中查看议题", "en-US": "Open the issue in a browser" } },
+            { "name": "--comments", "description": "显示评论", "descriptions": { "zh-CN": "显示评论", "en-US": "Show comments" } }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "新建议题",
+          "descriptions": {
+            "zh-CN": "新建议题",
+            "en-US": "Create an issue"
+          },
+          "options": [
+            { "name": "--web", "description": "在浏览器中创建议题", "descriptions": { "zh-CN": "在浏览器中创建议题", "en-US": "Create the issue in a browser" } },
+            { "name": "--title", "description": "指定标题", "descriptions": { "zh-CN": "指定标题", "en-US": "Set the title" }, "value": "text" },
+            { "name": "--body", "description": "指定正文", "descriptions": { "zh-CN": "指定正文", "en-US": "Set the body" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "repo",
+      "description": "管理 GitHub 仓库",
+      "descriptions": {
+        "zh-CN": "管理 GitHub 仓库",
+        "en-US": "Manage GitHub repositories"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } }
+      ],
+      "subcommands": [
+        { "name": "clone", "description": "克隆 GitHub 仓库", "descriptions": { "zh-CN": "克隆 GitHub 仓库", "en-US": "Clone a GitHub repository" }, "stopAtPositional": true },
+        {
+          "name": "view",
+          "description": "查看仓库详情",
+          "descriptions": {
+            "zh-CN": "查看仓库详情",
+            "en-US": "Show repository details"
+          },
+          "options": [
+            { "name": "--web", "description": "在浏览器中查看仓库", "descriptions": { "zh-CN": "在浏览器中查看仓库", "en-US": "Open the repository in a browser" } },
+            { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "以 JSON 输出指定字段", "en-US": "Return selected fields as JSON" }, "value": "text" },
+            { "name": "--jq", "description": "用 jq 表达式筛选 JSON 输出", "descriptions": { "zh-CN": "用 jq 表达式筛选 JSON 输出", "en-US": "Filter JSON output with a jq expression" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出用户或组织的仓库",
+          "descriptions": {
+            "zh-CN": "列出用户或组织的仓库",
+            "en-US": "List repositories for a user or organization"
+          },
+          "options": [
+            { "name": "--limit", "description": "限制显示的结果数量", "descriptions": { "zh-CN": "限制显示的结果数量", "en-US": "Limit the number of results to show" }, "value": "text" },
+            { "name": "--language", "description": "按编程语言筛选仓库", "descriptions": { "zh-CN": "按编程语言筛选仓库", "en-US": "Filter repositories by programming language" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "workflow",
+      "description": "管理 GitHub Actions 工作流",
+      "descriptions": {
+        "zh-CN": "管理 GitHub Actions 工作流",
+        "en-US": "Manage GitHub Actions workflows"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出工作流",
+          "descriptions": {
+            "zh-CN": "列出工作流",
+            "en-US": "List workflows"
+          },
+          "options": [
+            { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "同时列出已停用的工作流", "en-US": "Include disabled workflows" } }
+          ]
+        },
+        {
+          "name": "view",
+          "description": "查看工作流详情",
+          "descriptions": {
+            "zh-CN": "查看工作流详情",
+            "en-US": "Show workflow details"
+          },
+          "options": [
+            { "name": "--web", "description": "在浏览器中查看工作流", "descriptions": { "zh-CN": "在浏览器中查看工作流", "en-US": "Open the workflow in a browser" } },
+            { "name": "--yaml", "description": "显示工作流的 YAML 定义", "descriptions": { "zh-CN": "显示工作流的 YAML 定义", "en-US": "Show the workflow YAML definition" } }
+          ]
+        },
+        {
+          "name": "run",
+          "description": "手动触发工作流",
+          "descriptions": {
+            "zh-CN": "手动触发工作流",
+            "en-US": "Manually trigger a workflow run"
+          },
+          "options": [
+            { "name": "--ref", "description": "指定工作流文件所在的分支或标签", "descriptions": { "zh-CN": "指定工作流文件所在的分支或标签", "en-US": "Select the branch or tag containing the workflow file" }, "value": "text" },
+            { "name": "--field", "description": "添加工作流输入，支持用 @ 读取文件", "descriptions": { "zh-CN": "添加工作流输入，支持用 @ 读取文件", "en-US": "Pass a workflow input with @file support" }, "value": "text" },
+            { "name": "--raw-field", "description": "按原样传入工作流的键值参数", "descriptions": { "zh-CN": "按原样传入工作流的键值参数", "en-US": "Pass a literal key=value workflow input" }, "value": "text" }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "GitHub 命令行工具",
+  "descriptions": {
+    "zh-CN": "GitHub 命令行工具",
+    "en-US": "Manage GitHub from the command line"
+  }
+}

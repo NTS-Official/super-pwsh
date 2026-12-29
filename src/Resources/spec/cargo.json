@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "name": "cargo",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Cargo help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the Cargo version" } },
+    { "name": "-V", "description": "显示 Cargo 版本", "descriptions": { "zh-CN": "显示 Cargo 版本", "en-US": "Show the Cargo version" }, "global": true },
+    { "name": "--list", "description": "列出可用项目", "descriptions": { "zh-CN": "列出可用的 Cargo 子命令", "en-US": "List available Cargo subcommands" }, "global": true },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show detailed output" }, "global": true },
+    { "name": "-v", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show detailed output" }, "global": true },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" }, "global": true },
+    { "name": "-q", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" }, "global": true },
+    { "name": "--locked", "description": "要求锁文件保持现有版本", "descriptions": { "zh-CN": "要求锁文件保持现有版本", "en-US": "Require the existing Cargo.lock to stay unchanged" }, "global": true },
+    { "name": "--offline", "description": "离线运行", "descriptions": { "zh-CN": "离线运行", "en-US": "Run without accessing the network" }, "global": true },
+    { "name": "--frozen", "description": "禁止联网和修改锁文件", "descriptions": { "zh-CN": "禁止联网和修改锁文件", "en-US": "Disallow network access and lockfile changes" }, "global": true },
+    { "name": "--color", "description": "控制彩色输出", "descriptions": { "zh-CN": "控制彩色输出", "en-US": "Control colored output" }, "value": "text", "global": true },
+    { "name": "--config", "description": "指定配置文件或目录", "descriptions": { "zh-CN": "覆盖配置项或加载指定配置文件", "en-US": "Override a configuration value or load a configuration file" }, "value": "text", "global": true },
+    { "name": "--explain", "description": "解释指定的 Rust 编译错误代码", "descriptions": { "zh-CN": "解释指定的 Rust 编译错误代码", "en-US": "Explain a Rust compiler error code" }, "value": "text", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "编译项目的目标",
+      "descriptions": {
+        "zh-CN": "编译项目的目标",
+        "en-US": "Compile project targets"
+      },
+      "options": [
+        { "name": "--release", "description": "用发布配置进行优化构建", "descriptions": { "zh-CN": "用发布配置进行优化构建", "en-US": "Build with the optimized release profile" } },
+        { "name": "--workspace", "description": "处理指定工作区", "descriptions": { "zh-CN": "处理工作区中的所有包", "en-US": "Include all packages in the workspace" } },
+        { "name": "--all-targets", "description": "包含库、二进制程序、测试、示例和基准测试", "descriptions": { "zh-CN": "包含库、二进制程序、测试、示例和基准测试", "en-US": "Include libraries, binaries, tests, examples, and benchmarks" } },
+        { "name": "--all-features", "description": "启用所选包的全部功能", "descriptions": { "zh-CN": "启用所选包的全部功能", "en-US": "Enable all features for the selected packages" } },
+        { "name": "--no-default-features", "description": "不启用默认功能", "descriptions": { "zh-CN": "不启用默认功能", "en-US": "Disable default features" } },
+        { "name": "--lib", "description": "只处理库目标", "descriptions": { "zh-CN": "只处理库目标", "en-US": "Select only the library target" } },
+        { "name": "--bins", "description": "选择所有二进制程序", "descriptions": { "zh-CN": "选择所有二进制程序", "en-US": "Select all binary targets" } },
+        { "name": "--tests", "description": "包含测试目标", "descriptions": { "zh-CN": "包含测试目标", "en-US": "Include test targets" } },
+        { "name": "--examples", "description": "包含示例目标", "descriptions": { "zh-CN": "包含示例目标", "en-US": "Include example targets" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "descriptions": { "zh-CN": "并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "-j", "description": "设置并行任务数", "descriptions": { "zh-CN": "设置并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择编译目标平台", "en-US": "Select the target platform for compilation" }, "value": "text" },
+        { "name": "--target-dir", "description": "指定构建产物的保存目录", "descriptions": { "zh-CN": "指定构建产物的保存目录", "en-US": "Set the build output directory" }, "value": "path" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" },
+        { "name": "--features", "description": "启用指定的包功能", "descriptions": { "zh-CN": "启用指定的包功能", "en-US": "Enable selected package features" }, "value": "text" },
+        { "name": "--profile", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build profile" }, "value": "text" },
+        { "name": "--bin", "description": "按名称选择二进制目标", "descriptions": { "zh-CN": "按名称选择二进制目标", "en-US": "Select a binary target by name" }, "value": "text" },
+        { "name": "--example", "description": "按名称选择示例目标", "descriptions": { "zh-CN": "按名称选择示例目标", "en-US": "Select an example target by name" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "检查编译错误，跳过最终代码生成",
+      "descriptions": {
+        "zh-CN": "检查编译错误，跳过最终代码生成",
+        "en-US": "Check for compiler errors without generating final code"
+      },
+      "options": [
+        { "name": "--release", "description": "用发布配置进行优化构建", "descriptions": { "zh-CN": "用发布配置进行优化构建", "en-US": "Build with the optimized release profile" } },
+        { "name": "--workspace", "description": "处理指定工作区", "descriptions": { "zh-CN": "处理工作区中的所有包", "en-US": "Include all packages in the workspace" } },
+        { "name": "--all-targets", "description": "包含库、二进制程序、测试、示例和基准测试", "descriptions": { "zh-CN": "包含库、二进制程序、测试、示例和基准测试", "en-US": "Include libraries, binaries, tests, examples, and benchmarks" } },
+        { "name": "--all-features", "description": "启用所选包的全部功能", "descriptions": { "zh-CN": "启用所选包的全部功能", "en-US": "Enable all features for the selected packages" } },
+        { "name": "--no-default-features", "description": "不启用默认功能", "descriptions": { "zh-CN": "不启用默认功能", "en-US": "Disable default features" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "descriptions": { "zh-CN": "并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "-j", "description": "设置并行任务数", "descriptions": { "zh-CN": "设置并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择编译目标平台", "en-US": "Select the target platform for compilation" }, "value": "text" },
+        { "name": "--target-dir", "description": "指定构建产物的保存目录", "descriptions": { "zh-CN": "指定构建产物的保存目录", "en-US": "Set the build output directory" }, "value": "path" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" },
+        { "name": "--features", "description": "启用指定的包功能", "descriptions": { "zh-CN": "启用指定的包功能", "en-US": "Enable selected package features" }, "value": "text" },
+        { "name": "--profile", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build profile" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "构建并运行二进制程序或示例",
+      "descriptions": {
+        "zh-CN": "构建并运行二进制程序或示例",
+        "en-US": "Build and run a binary or example"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--release", "description": "用发布配置进行优化构建", "descriptions": { "zh-CN": "用发布配置进行优化构建", "en-US": "Build with the optimized release profile" } },
+        { "name": "--all-features", "description": "启用所选包的全部功能", "descriptions": { "zh-CN": "启用所选包的全部功能", "en-US": "Enable all features for the selected packages" } },
+        { "name": "--no-default-features", "description": "不启用默认功能", "descriptions": { "zh-CN": "不启用默认功能", "en-US": "Disable default features" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "descriptions": { "zh-CN": "并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "-j", "description": "设置并行任务数", "descriptions": { "zh-CN": "设置并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择编译目标平台", "en-US": "Select the target platform for compilation" }, "value": "text" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" },
+        { "name": "--features", "description": "启用指定的包功能", "descriptions": { "zh-CN": "启用指定的包功能", "en-US": "Enable selected package features" }, "value": "text" },
+        { "name": "--profile", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build profile" }, "value": "text" },
+        { "name": "--bin", "description": "按名称选择二进制目标", "descriptions": { "zh-CN": "按名称选择二进制目标", "en-US": "Select a binary target by name" }, "value": "text" },
+        { "name": "--example", "description": "按名称选择示例目标", "descriptions": { "zh-CN": "按名称选择示例目标", "en-US": "Select an example target by name" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "构建并运行项目测试",
+      "descriptions": {
+        "zh-CN": "构建并运行项目测试",
+        "en-US": "Build and run project tests"
+      },
+      "options": [
+        { "name": "--release", "description": "用发布配置进行优化构建", "descriptions": { "zh-CN": "用发布配置进行优化构建", "en-US": "Build with the optimized release profile" } },
+        { "name": "--workspace", "description": "处理指定工作区", "descriptions": { "zh-CN": "处理工作区中的所有包", "en-US": "Include all packages in the workspace" } },
+        { "name": "--all-features", "description": "启用所选包的全部功能", "descriptions": { "zh-CN": "启用所选包的全部功能", "en-US": "Enable all features for the selected packages" } },
+        { "name": "--no-default-features", "description": "不启用默认功能", "descriptions": { "zh-CN": "不启用默认功能", "en-US": "Disable default features" } },
+        { "name": "--no-run", "description": "编译测试但跳过运行", "descriptions": { "zh-CN": "编译测试但跳过运行", "en-US": "Compile tests without running them" } },
+        { "name": "--lib", "description": "只处理库目标", "descriptions": { "zh-CN": "只处理库目标", "en-US": "Select only the library target" } },
+        { "name": "--bins", "description": "选择所有二进制程序", "descriptions": { "zh-CN": "选择所有二进制程序", "en-US": "Select all binary targets" } },
+        { "name": "--tests", "description": "包含测试目标", "descriptions": { "zh-CN": "包含测试目标", "en-US": "Include test targets" } },
+        { "name": "--doc", "description": "只运行文档中的测试", "descriptions": { "zh-CN": "只运行文档中的测试", "en-US": "Run documentation tests only" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--jobs", "description": "并行任务数", "descriptions": { "zh-CN": "并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "-j", "description": "设置并行任务数", "descriptions": { "zh-CN": "设置并行任务数", "en-US": "Set the number of parallel jobs" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择编译目标平台", "en-US": "Select the target platform for compilation" }, "value": "text" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" },
+        { "name": "--features", "description": "启用指定的包功能", "descriptions": { "zh-CN": "启用指定的包功能", "en-US": "Enable selected package features" }, "value": "text" },
+        { "name": "--profile", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build profile" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "new",
+      "description": "在新目录创建 Rust 包",
+      "descriptions": {
+        "zh-CN": "在新目录创建 Rust 包",
+        "en-US": "Create a Rust package in a new directory"
+      },
+      "options": [
+        { "name": "--bin", "description": "创建可执行程序包", "descriptions": { "zh-CN": "创建可执行程序包", "en-US": "Create a binary package" } },
+        { "name": "--lib", "description": "只处理库目标", "descriptions": { "zh-CN": "只处理库目标", "en-US": "Select only the library target" } },
+        { "name": "--name", "description": "设置新包的名称", "descriptions": { "zh-CN": "设置新包的名称", "en-US": "Set the new package name" }, "value": "text" },
+        { "name": "--edition", "description": "选择 Rust 语言版本", "descriptions": { "zh-CN": "选择 Rust 语言版本", "en-US": "Select the Rust edition" }, "value": "text" },
+        { "name": "--vcs", "description": "选择要初始化的版本控制系统", "descriptions": { "zh-CN": "选择要初始化的版本控制系统", "en-US": "Select the version control system to initialize" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "在现有目录初始化 Rust 包",
+      "descriptions": {
+        "zh-CN": "在现有目录初始化 Rust 包",
+        "en-US": "Initialize a Rust package in an existing directory"
+      },
+      "options": [
+        { "name": "--bin", "description": "创建可执行程序包", "descriptions": { "zh-CN": "创建可执行程序包", "en-US": "Create a binary package" } },
+        { "name": "--lib", "description": "只处理库目标", "descriptions": { "zh-CN": "只处理库目标", "en-US": "Select only the library target" } },
+        { "name": "--name", "description": "设置新包的名称", "descriptions": { "zh-CN": "设置新包的名称", "en-US": "Set the new package name" }, "value": "text" },
+        { "name": "--edition", "description": "选择 Rust 语言版本", "descriptions": { "zh-CN": "选择 Rust 语言版本", "en-US": "Select the Rust edition" }, "value": "text" },
+        { "name": "--vcs", "description": "选择要初始化的版本控制系统", "descriptions": { "zh-CN": "选择要初始化的版本控制系统", "en-US": "Select the version control system to initialize" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "将依赖写入 Cargo.toml",
+      "descriptions": {
+        "zh-CN": "将依赖写入 Cargo.toml",
+        "en-US": "Add dependencies to Cargo.toml"
+      },
+      "options": [
+        { "name": "--dev", "description": "把依赖用于测试和示例等开发任务", "descriptions": { "zh-CN": "把依赖用于测试和示例等开发任务", "en-US": "Add the dependency for development tasks such as tests and examples" } },
+        { "name": "--build", "description": "把依赖用于构建脚本", "descriptions": { "zh-CN": "把依赖用于构建脚本", "en-US": "Add the dependency for build scripts" } },
+        { "name": "--optional", "description": "将依赖标记为可选", "descriptions": { "zh-CN": "将依赖标记为可选", "en-US": "Mark the dependency as optional" } },
+        { "name": "--no-default-features", "description": "不启用默认功能", "descriptions": { "zh-CN": "不启用默认功能", "en-US": "Disable default features" } },
+        { "name": "--features", "description": "启用指定的包功能", "descriptions": { "zh-CN": "启用指定的包功能", "en-US": "Enable selected package features" }, "value": "text" },
+        { "name": "--git", "description": "指定依赖的 Git 仓库地址", "descriptions": { "zh-CN": "指定依赖的 Git 仓库地址", "en-US": "Set the dependency's Git repository URL" }, "value": "text" },
+        { "name": "--branch", "description": "指定分支", "descriptions": { "zh-CN": "指定分支", "en-US": "Select the Git branch" }, "value": "text" },
+        { "name": "--tag", "description": "从指定 Git 标签获取依赖", "descriptions": { "zh-CN": "从指定 Git 标签获取依赖", "en-US": "Fetch the dependency from a Git tag" }, "value": "text" },
+        { "name": "--rev", "description": "从指定 Git 提交获取依赖", "descriptions": { "zh-CN": "从指定 Git 提交获取依赖", "en-US": "Fetch the dependency from a Git revision" }, "value": "text" },
+        { "name": "--path", "description": "从本地路径引用依赖", "descriptions": { "zh-CN": "从本地路径引用依赖", "en-US": "Use a dependency from a local path" }, "value": "text" },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "从 Cargo.toml 中移除依赖",
+      "descriptions": {
+        "zh-CN": "从 Cargo.toml 中移除依赖",
+        "en-US": "Remove dependencies from Cargo.toml"
+      },
+      "options": [
+        { "name": "--dev", "description": "从开发依赖中移除指定的包", "descriptions": { "zh-CN": "从开发依赖中移除指定的包", "en-US": "Remove the specified development dependency" } },
+        { "name": "--build", "description": "从构建依赖中移除指定的包", "descriptions": { "zh-CN": "从构建依赖中移除指定的包", "en-US": "Remove the specified build dependency" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "clean",
+      "description": "删除构建产生的文件",
+      "descriptions": {
+        "zh-CN": "删除构建产生的文件",
+        "en-US": "Remove generated build files"
+      },
+      "options": [
+        { "name": "--release", "description": "用发布配置进行优化构建", "descriptions": { "zh-CN": "用发布配置进行优化构建", "en-US": "Build with the optimized release profile" } },
+        { "name": "--doc", "description": "只清理生成的文档", "descriptions": { "zh-CN": "只清理生成的文档", "en-US": "Remove only generated documentation" } },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览操作结果", "en-US": "Preview the operation without making changes" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择编译目标平台", "en-US": "Select the target platform for compilation" }, "value": "text" },
+        { "name": "--target-dir", "description": "指定构建产物的保存目录", "descriptions": { "zh-CN": "指定构建产物的保存目录", "en-US": "Set the build output directory" }, "value": "path" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" },
+        { "name": "--profile", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build profile" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "doc",
+      "description": "生成 Rust API 文档",
+      "descriptions": {
+        "zh-CN": "生成 Rust API 文档",
+        "en-US": "Generate Rust API documentation"
+      },
+      "options": [
+        { "name": "--open", "description": "在浏览器打开生成的文档", "descriptions": { "zh-CN": "在浏览器打开生成的文档", "en-US": "Open the generated documentation in a browser" } },
+        { "name": "--no-deps", "description": "只生成当前项目的文档", "descriptions": { "zh-CN": "只生成当前项目的文档", "en-US": "Generate documentation for the selected project packages only" } },
+        { "name": "--release", "description": "用发布配置进行优化构建", "descriptions": { "zh-CN": "用发布配置进行优化构建", "en-US": "Build with the optimized release profile" } },
+        { "name": "--workspace", "description": "处理指定工作区", "descriptions": { "zh-CN": "处理工作区中的所有包", "en-US": "Include all packages in the workspace" } },
+        { "name": "--all-features", "description": "启用所选包的全部功能", "descriptions": { "zh-CN": "启用所选包的全部功能", "en-US": "Enable all features for the selected packages" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择编译目标平台", "en-US": "Select the target platform for compilation" }, "value": "text" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" },
+        { "name": "--features", "description": "启用指定的包功能", "descriptions": { "zh-CN": "启用指定的包功能", "en-US": "Enable selected package features" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新锁文件中的依赖版本",
+      "descriptions": {
+        "zh-CN": "更新锁文件中的依赖版本",
+        "en-US": "Update dependency versions in Cargo.lock"
+      },
+      "options": [
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览操作结果", "en-US": "Preview the operation without making changes" } },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "--precise", "description": "将指定依赖锁定到特定版本或提交", "descriptions": { "zh-CN": "将指定依赖锁定到特定版本或提交", "en-US": "Update the dependency to a specific version or revision" }, "value": "text" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "search",
+      "description": "在软件包仓库中查找 crate",
+      "descriptions": {
+        "zh-CN": "在软件包仓库中查找 crate",
+        "en-US": "Search the registry for crates"
+      },
+      "options": [
+        { "name": "--limit", "description": "限制返回的搜索结果数", "descriptions": { "zh-CN": "限制返回的搜索结果数", "en-US": "Limit the number of search results" }, "value": "text" },
+        { "name": "--registry", "description": "选择要使用的软件包仓库", "descriptions": { "zh-CN": "选择要使用的软件包仓库", "en-US": "Select the package registry" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "构建并安装 crate 提供的命令",
+      "descriptions": {
+        "zh-CN": "构建并安装 crate 提供的命令",
+        "en-US": "Build and install executables from a crate"
+      },
+      "options": [
+        { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "替换已安装的程序", "en-US": "Replace existing installed executables" } },
+        { "name": "--locked", "description": "要求锁文件保持现有版本", "descriptions": { "zh-CN": "要求锁文件保持现有版本", "en-US": "Require the existing Cargo.lock to stay unchanged" } },
+        { "name": "--debug", "description": "使用调试配置构建待安装程序", "descriptions": { "zh-CN": "使用调试配置构建待安装程序", "en-US": "Build executables with the debug profile" } },
+        { "name": "--all-features", "description": "启用所选包的全部功能", "descriptions": { "zh-CN": "启用所选包的全部功能", "en-US": "Enable all features for the selected packages" } },
+        { "name": "--no-default-features", "description": "不启用默认功能", "descriptions": { "zh-CN": "不启用默认功能", "en-US": "Disable default features" } },
+        { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "指定要安装的 crate 版本", "en-US": "Select the crate version to install" }, "value": "text" },
+        { "name": "--git", "description": "指定依赖的 Git 仓库地址", "descriptions": { "zh-CN": "指定依赖的 Git 仓库地址", "en-US": "Set the dependency's Git repository URL" }, "value": "text" },
+        { "name": "--branch", "description": "指定分支", "descriptions": { "zh-CN": "指定分支", "en-US": "Select the Git branch" }, "value": "text" },
+        { "name": "--tag", "description": "从指定 Git 标签获取依赖", "descriptions": { "zh-CN": "从指定 Git 标签获取依赖", "en-US": "Fetch the dependency from a Git tag" }, "value": "text" },
+        { "name": "--rev", "description": "从指定 Git 提交获取依赖", "descriptions": { "zh-CN": "从指定 Git 提交获取依赖", "en-US": "Fetch the dependency from a Git revision" }, "value": "text" },
+        { "name": "--path", "description": "从本地路径引用依赖", "descriptions": { "zh-CN": "从本地路径引用依赖", "en-US": "Use a dependency from a local path" }, "value": "text" },
+        { "name": "--root", "description": "指定 Cargo 工具的安装根目录", "descriptions": { "zh-CN": "指定 Cargo 工具的安装根目录", "en-US": "Set the installation root for Cargo tools" }, "value": "text" },
+        { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "选择编译目标平台", "en-US": "Select the target platform for compilation" }, "value": "text" },
+        { "name": "--features", "description": "启用指定的包功能", "descriptions": { "zh-CN": "启用指定的包功能", "en-US": "Enable selected package features" }, "value": "text" },
+        { "name": "--bin", "description": "按名称选择二进制目标", "descriptions": { "zh-CN": "按名称选择二进制目标", "en-US": "Select a binary target by name" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "移除 Cargo 安装的命令",
+      "descriptions": {
+        "zh-CN": "移除 Cargo 安装的命令",
+        "en-US": "Remove executables installed by Cargo"
+      },
+      "options": [
+        { "name": "--root", "description": "指定 Cargo 工具的安装根目录", "descriptions": { "zh-CN": "指定 Cargo 工具的安装根目录", "en-US": "Set the installation root for Cargo tools" }, "value": "text" },
+        { "name": "--bin", "description": "按名称选择二进制目标", "descriptions": { "zh-CN": "按名称选择二进制目标", "en-US": "Select a binary target by name" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "publish",
+      "description": "打包并发布 crate 到仓库",
+      "descriptions": {
+        "zh-CN": "打包并发布 crate 到仓库",
+        "en-US": "Package and publish a crate to a registry"
+      },
+      "options": [
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览操作结果", "en-US": "Preview the operation without making changes" } },
+        { "name": "--no-verify", "description": "发布前跳过构建验证", "descriptions": { "zh-CN": "发布前跳过构建验证", "en-US": "Skip the verification build before publishing" } },
+        { "name": "--allow-dirty", "description": "允许打包含未提交改动的工作区", "descriptions": { "zh-CN": "允许打包含未提交改动的工作区", "en-US": "Allow packaging with uncommitted changes" } },
+        { "name": "--registry", "description": "选择要使用的软件包仓库", "descriptions": { "zh-CN": "选择要使用的软件包仓库", "en-US": "Select the package registry" }, "value": "text" },
+        { "name": "--token", "description": "指定用于发布的仓库令牌", "descriptions": { "zh-CN": "指定用于发布的仓库令牌", "en-US": "Set the registry token used for publishing" }, "value": "text" },
+        { "name": "--manifest-path", "description": "指定 Cargo.toml 文件路径", "descriptions": { "zh-CN": "指定 Cargo.toml 文件路径", "en-US": "Set the path to Cargo.toml" }, "value": "text" },
+        { "name": "--package", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" },
+        { "name": "-p", "description": "按名称选择工作区包", "descriptions": { "zh-CN": "按名称选择工作区包", "en-US": "Select a workspace package by name" }, "value": "text" }
+      ]
+    }
+  ],
+  "description": "构建和管理 Rust 项目",
+  "descriptions": {
+    "zh-CN": "构建和管理 Rust 项目",
+    "en-US": "Build and manage Rust projects"
+  }
+}

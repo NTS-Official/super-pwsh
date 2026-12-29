@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "llvm-lib",
+  "description": "管理 COFF 静态库和导入库",
+  "descriptions": { "zh-CN": "管理 COFF 静态库和导入库", "en-US": "Manage COFF archives and import libraries" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "ignoreCase": true,
+  "options": [
+    { "name": "/out:", "description": "指定输出库文件", "descriptions": { "zh-CN": "指定输出库文件", "en-US": "Set the output library path" }, "value": "path" },
+    { "name": "/machine:", "description": "选择目标平台", "descriptions": { "zh-CN": "选择目标平台", "en-US": "Choose the target platform" }, "choices": ["x86", "x64", "arm", "arm64", "arm64ec"] },
+    { "name": "/def:", "description": "从模块定义文件生成导入库", "descriptions": { "zh-CN": "从模块定义文件生成导入库", "en-US": "Build an import library from a module definition file" }, "value": "path" },
+    { "name": "/defArm64Native:", "description": "指定 ARM64EC 库的原生符号定义", "descriptions": { "zh-CN": "指定 ARM64EC 库的原生符号定义", "en-US": "Read native ARM64 symbols for an ARM64EC library" }, "value": "path" },
+    { "name": "/libpath:", "description": "添加目标文件搜索目录", "descriptions": { "zh-CN": "添加目标文件搜索目录", "en-US": "Add an object file search directory" }, "value": "path" },
+    { "name": "/list", "description": "列出库成员", "descriptions": { "zh-CN": "列出库成员", "en-US": "List archive members" } },
+    { "name": "/llvmlibempty", "description": "允许创建空库", "descriptions": { "zh-CN": "允许创建空库", "en-US": "Allow an empty archive" } },
+    { "name": "/llvmlibindex", "description": "为库生成索引", "descriptions": { "zh-CN": "为库生成索引", "en-US": "Create a library index" } },
+    { "name": "/llvmlibindex:no", "description": "跳过库索引", "descriptions": { "zh-CN": "跳过库索引", "en-US": "Omit the library index" } },
+    { "name": "/llvmlibthin", "description": "引用目标文件，省去内容副本", "descriptions": { "zh-CN": "引用目标文件，省去内容副本", "en-US": "Reference object files in a thin archive" } },
+    { "name": "/WX", "description": "把警告视为错误", "descriptions": { "zh-CN": "把警告视为错误", "en-US": "Treat warnings as errors" } },
+    { "name": "/WX:no", "description": "保留警告级别", "descriptions": { "zh-CN": "保留警告级别", "en-US": "Keep warnings nonfatal" } },
+    { "name": "/ignore:", "description": "忽略指定编号的警告", "descriptions": { "zh-CN": "忽略指定编号的警告", "en-US": "Ignore specified warning numbers" }, "value": "text" },
+    { "name": "/?", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

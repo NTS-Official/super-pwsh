@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "llvm-profgen",
+  "description": "从采样记录生成优化用的性能数据",
+  "descriptions": { "zh-CN": "从采样记录生成优化用的性能数据", "en-US": "Generate optimization profiles from sampling traces" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "--binary", "description": "指定采样对应的二进制文件", "descriptions": { "zh-CN": "指定采样对应的二进制文件", "en-US": "Select the profiled executable" }, "value": "path" },
+    { "name": "--debug-binary", "description": "指定含调试信息的程序", "descriptions": { "zh-CN": "指定含调试信息的程序", "en-US": "Select a binary containing debug data" }, "value": "path" },
+    { "name": "--perfdata", "description": "读取 perf.data 文件", "descriptions": { "zh-CN": "读取 perf.data 文件", "en-US": "Read a perf.data trace" }, "value": "path" },
+    { "name": "--perfscript", "description": "读取 perf script 的输出", "descriptions": { "zh-CN": "读取 perf script 的输出", "en-US": "Read perf script output" }, "value": "path" },
+    { "name": "--output", "description": "指定性能数据文件", "descriptions": { "zh-CN": "指定性能数据文件", "en-US": "Write the resulting profile" }, "value": "path" },
+    { "name": "--format=", "description": "设置性能数据格式", "descriptions": { "zh-CN": "设置性能数据格式", "en-US": "Select the profile encoding" }, "choices": ["binary", "extbinary", "text", "gcc"] },
+    { "name": "--target-triple", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Choose a target triple" }, "value": "text" },
+    { "name": "--pid", "description": "选择进程标识", "descriptions": { "zh-CN": "选择进程标识", "en-US": "Select a process ID" }, "value": "text" },
+    { "name": "--show-disassembly-only", "description": "只显示反汇编结果", "descriptions": { "zh-CN": "只显示反汇编结果", "en-US": "Print disassembly only" } },
+    { "name": "--show-source-locations", "description": "显示源码位置", "descriptions": { "zh-CN": "显示源码位置", "en-US": "Show source locations" } },
+    { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"], "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

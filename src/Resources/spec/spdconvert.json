@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "spdconvert",
+  "description": "转换或合并采样分析数据库",
+  "descriptions": {
+    "zh-CN": "转换或合并采样分析数据库",
+    "en-US": "Convert or merge sample profile databases"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入采样分析数据库", "descriptions": {"zh-CN": "输入采样分析数据库", "en-US": "Input sample profile databases"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/help", "description": "显示采样分析转换帮助", "descriptions": {"zh-CN": "显示采样分析转换帮助", "en-US": "Show profile converter help"}},
+    {"name": "/mode:", "description": "选择指令地址或最近分支记录采样", "descriptions": {"zh-CN": "选择指令地址或最近分支记录采样", "en-US": "Select instruction pointer or last branch record sampling"}, "choices": ["IP", "LBR"]},
+    {"name": "/sptlist:", "description": "从文件读取 SPT 跟踪路径列表", "descriptions": {"zh-CN": "从文件读取 SPT 跟踪路径列表", "en-US": "Read SPT trace paths from a list file"}, "value": "path"},
+    {"name": "/summary", "description": "显示数据库转换摘要", "descriptions": {"zh-CN": "显示数据库转换摘要", "en-US": "Show a database conversion summary"}},
+    {"name": "/merge", "description": "合并采样分析数据库", "descriptions": {"zh-CN": "合并采样分析数据库", "en-US": "Merge sample profile databases"}}
+  ]
+}

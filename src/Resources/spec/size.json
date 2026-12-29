@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "size",
+  "description": "汇总目标文件及库各段的大小",
+  "descriptions": {"zh-CN":"汇总目标文件及库各段的大小","en-US":"Summarize section sizes of objects and libraries"},
+  "aliases": ["x86_64-w64-mingw32-size","i686-w64-mingw32-size"],
+  "positionals": [
+    { "description": "目标文件、库或可执行文件", "descriptions": {"zh-CN": "目标文件、库或可执行文件", "en-US": "Objects, libraries, or executables"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--format", "description": "选择段大小的输出格式", "descriptions": {"zh-CN": "选择段大小的输出格式", "en-US": "Select the section size output format"},"choices": ["berkeley", "sysv", "gnu"] },
+    { "name": "-A", "description": "使用 System V 输出格式", "descriptions": {"zh-CN": "使用 System V 输出格式", "en-US": "Use the System V output format"} },
+    { "name": "-B", "description": "使用 Berkeley 输出格式", "descriptions": {"zh-CN": "使用 Berkeley 输出格式", "en-US": "Use the Berkeley output format"} },
+    { "name": "-G", "description": "使用 GNU 输出格式", "descriptions": {"zh-CN": "使用 GNU 输出格式", "en-US": "Use the GNU output format"} },
+    { "name": "--radix", "description": "设置输出数值的进制", "descriptions": {"zh-CN": "设置输出数值的进制", "en-US": "Set the numeric output base"},"choices": ["8", "10", "16"] },
+    { "name": "-d", "description": "按十进制输出", "descriptions": {"zh-CN": "按十进制输出", "en-US": "Print decimal sizes"} },
+    { "name": "-o", "description": "按八进制输出", "descriptions": {"zh-CN": "按八进制输出", "en-US": "Print octal sizes"} },
+    { "name": "-x", "description": "按十六进制输出", "descriptions": {"zh-CN": "按十六进制输出", "en-US": "Print hexadecimal sizes"} },
+    { "name": "--totals", "aliases": ["-t"],"description": "显示所有目标文件的大小合计", "descriptions": {"zh-CN": "显示所有目标文件的大小合计", "en-US": "Print combined size totals"} },
+    { "name": "--common", "description": "显示公共符号所占的总空间", "descriptions": {"zh-CN": "显示公共符号所占的总空间", "en-US": "Show space occupied by common symbols"} },
+    { "name": "--target", "description": "指定输入文件的 BFD 格式", "descriptions": {"zh-CN": "指定输入文件的 BFD 格式", "en-US": "Set the input BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "lldb-argdumper",
+  "description": "将 LLDB 收到的命令行参数输出为 JSON",
+  "descriptions": {
+    "zh-CN": "将 LLDB 收到的命令行参数输出为 JSON",
+    "en-US": "Print the arguments received by LLDB as JSON"
+  },
+  "positionals": [
+    { "value": "text", "repeatable": true,"description": "原样输出的命令行参数", "descriptions": { "zh-CN": "原样输出的命令行参数", "en-US": "Command arguments to print verbatim" } }
+  ]
+}

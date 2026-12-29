@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "diagtool",
+  "description": "查看 Clang 的诊断编号、警告组及启用状态",
+  "descriptions": {
+    "zh-CN": "查看 Clang 的诊断编号、警告组及启用状态",
+    "en-US": "Inspect Clang diagnostic IDs, warning groups, and enabled warnings"
+  },
+  "subcommands": [
+    {
+      "name": "find-diagnostic-id",
+      "description": "查找诊断名称对应的编号",
+      "descriptions": {
+        "zh-CN": "查找诊断名称对应的编号",
+        "en-US": "Find the ID for a named diagnostic"
+      },
+      "positionals": [
+        { "value": "text", "description": "诊断名称", "descriptions": { "zh-CN": "诊断名称", "en-US": "Diagnostic name" } }
+      ]
+    },
+    {
+      "name": "list-warnings",
+      "description": "列出诊断和对应的警告选项",
+      "descriptions": {
+        "zh-CN": "列出诊断和对应的警告选项",
+        "en-US": "List warnings and their flags"
+      }
+    },
+    {
+      "name": "show-enabled",
+      "description": "显示给定编译命令启用的警告",
+      "descriptions": {
+        "zh-CN": "显示给定编译命令启用的警告",
+        "en-US": "Show warnings enabled by a compiler command"
+      },
+      "stopAtPositional": true,
+      "positionals": [
+        { "value": "text", "repeatable": true,"description": "传给 Clang 的编译参数", "descriptions": { "zh-CN": "传给 Clang 的编译参数", "en-US": "Compiler arguments to pass to Clang" } }
+      ]
+    },
+    {
+      "name": "tree",
+      "description": "以树状结构显示警告组",
+      "descriptions": {
+        "zh-CN": "以树状结构显示警告组",
+        "en-US": "Show warning groups in a tree"
+      },
+      "positionals": [
+        { "value": "text", "description": "要查看的警告组", "descriptions": { "zh-CN": "要查看的警告组", "en-US": "Warning group to display" } }
+      ]
+    }
+  ]
+}

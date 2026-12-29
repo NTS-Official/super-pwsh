@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "c++filt",
+  "description": "将 C++ 等语言修饰后的符号解码为可读名称",
+  "descriptions": {"zh-CN":"将 C++ 等语言修饰后的符号解码为可读名称","en-US":"Demangle encoded names from C++ and other languages"},
+  "aliases": ["x86_64-w64-mingw32-c++filt","i686-w64-mingw32-c++filt"],
+  "positionals": [
+    { "description": "要解码的符号名", "descriptions": {"zh-CN": "要解码的符号名", "en-US": "Symbol names to demangle"},"value": "text", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--strip-underscore", "description": "删除符号名称的前导下划线", "descriptions": {"zh-CN": "删除符号名称的前导下划线", "en-US": "Remove a leading underscore from symbol names"} },
+    { "name": "--no-strip-underscore", "aliases": ["-n"],"description": "保留符号名称的前导下划线", "descriptions": {"zh-CN": "保留符号名称的前导下划线", "en-US": "Preserve a leading underscore on symbol names"} },
+    { "name": "--no-params", "aliases": ["-p"],"description": "省略函数参数类型", "descriptions": {"zh-CN": "省略函数参数类型", "en-US": "Omit function parameter types"} },
+    { "name": "--types", "aliases": ["-t"],"description": "尝试解码单独的类型名", "descriptions": {"zh-CN": "尝试解码单独的类型名", "en-US": "Attempt to demangle standalone type names"} },
+    { "name": "--format", "aliases": ["-s"],"description": "选择名称修饰方案", "descriptions": {"zh-CN": "选择名称修饰方案", "en-US": "Select the name mangling scheme"},"choices": ["auto", "gnu-v3", "java", "gnat", "dlang", "rust"] },
+    { "name": "--recurse-limit", "aliases": ["-R"],"description": "限制解码递归深度", "descriptions": {"zh-CN": "限制解码递归深度", "en-US": "Limit demangling recursion depth"} },
+    { "name": "--no-recurse-limit", "aliases": ["-r"],"description": "取消解码递归深度限制", "descriptions": {"zh-CN": "取消解码递归深度限制", "en-US": "Disable the demangling recursion limit"} }
+  ]
+}

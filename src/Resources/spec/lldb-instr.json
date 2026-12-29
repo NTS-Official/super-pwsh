@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "lldb-instr",
+  "description": "根据源代码生成 LLDB 的插桩宏",
+  "descriptions": {
+    "zh-CN": "根据源代码生成 LLDB 的插桩宏",
+    "en-US": "Generate LLDB instrumentation macros from source code"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } }
+  ]
+}

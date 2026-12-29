@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "winmdidl",
+  "description": "从 Windows 元数据生成 IDL 文件",
+  "descriptions": {
+    "zh-CN": "从 Windows 元数据生成 IDL 文件",
+    "en-US": "Generate IDL files from Windows metadata"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+  ],
+  "options": [
+    { "name": "/nologo", "description": "隐藏启动横幅", "descriptions": { "zh-CN": "隐藏启动横幅", "en-US": "Suppress the startup banner" } },
+    { "name": "/time", "description": "显示耗时", "descriptions": { "zh-CN": "显示耗时", "en-US": "Report elapsed time" } },
+    { "name": "/nosystemdeclares", "description": "省略系统声明", "descriptions": { "zh-CN": "省略系统声明", "en-US": "Omit system declarations" } },
+    { "name": "/outdir:", "value": "path", "description": "指定 IDL 输出目录", "descriptions": { "zh-CN": "指定 IDL 输出目录", "en-US": "Set the IDL output directory" } },
+    { "name": "/metadata_dir:", "value": "path", "description": "添加元数据搜索目录", "descriptions": { "zh-CN": "添加元数据搜索目录", "en-US": "Add a metadata search directory" } },
+    { "name": "/reservedTypes:", "value": "path", "description": "指定保留类型列表文件", "descriptions": { "zh-CN": "指定保留类型列表文件", "en-US": "Read reserved types from a file" } },
+    { "name": "/emptyNamespaceFile:", "value": "path", "description": "指定空命名空间文件", "descriptions": { "zh-CN": "指定空命名空间文件", "en-US": "Specify an empty namespace file" } },
+    { "name": "/banner:", "value": "path", "description": "指定文件头模板", "descriptions": { "zh-CN": "指定文件头模板", "en-US": "Select a banner file" } },
+    { "name": "/utf8", "description": "使用 UTF-8 编码", "descriptions": { "zh-CN": "使用 UTF-8 编码", "en-US": "Use UTF-8 encoding" } }
+  ]
+}

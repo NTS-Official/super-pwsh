@@ -1,0 +1,1230 @@
+{
+  "version": 1,
+  "name": "adb",
+  "options": [
+    {
+      "name": "--help",
+      "description": "显示 adb 命令用法",
+      "descriptions": {
+        "zh-CN": "显示 adb 命令用法",
+        "en-US": "Show adb command usage"
+      },
+      "aliases": [
+        "-h"
+      ]
+    },
+    {
+      "name": "-a",
+      "description": "让 adb 服务监听所有网络接口",
+      "descriptions": {
+        "zh-CN": "让 adb 服务监听所有网络接口",
+        "en-US": "Listen on all network interfaces"
+      }
+    },
+    {
+      "name": "--exit-on-write-error",
+      "description": "标准输出断开时退出",
+      "descriptions": {
+        "zh-CN": "标准输出断开时退出",
+        "en-US": "Exit when standard output is closed"
+      }
+    },
+    {
+      "name": "-d",
+      "description": "选用 USB 设备",
+      "descriptions": {
+        "zh-CN": "选用 USB 设备",
+        "en-US": "Select the USB device"
+      },
+      "global": true,
+      "excludes": [
+        "-s",
+        "-t",
+        "-e"
+      ]
+    },
+    {
+      "name": "-e",
+      "description": "选用 TCP/IP 设备",
+      "descriptions": {
+        "zh-CN": "选用 TCP/IP 设备",
+        "en-US": "Select the TCP/IP device"
+      },
+      "global": true,
+      "excludes": [
+        "-s",
+        "-t",
+        "-d"
+      ]
+    },
+    {
+      "name": "-s",
+      "description": "按序列号选设备",
+      "descriptions": {
+        "zh-CN": "按序列号选设备",
+        "en-US": "Select a device by serial number"
+      },
+      "value": "native",
+      "global": true,
+      "excludes": [
+        "-d",
+        "-e",
+        "-t"
+      ]
+    },
+    {
+      "name": "-t",
+      "description": "按传输 ID 选设备",
+      "descriptions": {
+        "zh-CN": "按传输 ID 选设备",
+        "en-US": "Select a device by transport ID"
+      },
+      "value": "native",
+      "global": true,
+      "excludes": [
+        "-d",
+        "-e",
+        "-s"
+      ]
+    },
+    {
+      "name": "-H",
+      "description": "指定 adb 服务的主机",
+      "descriptions": {
+        "zh-CN": "指定 adb 服务的主机",
+        "en-US": "Set the adb server host"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-P",
+      "description": "指定 adb 服务的端口",
+      "descriptions": {
+        "zh-CN": "指定 adb 服务的端口",
+        "en-US": "Set the adb server port"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-L",
+      "description": "指定 adb 服务的监听套接字",
+      "descriptions": {
+        "zh-CN": "指定 adb 服务的监听套接字",
+        "en-US": "Set the adb server socket"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--one-device",
+      "description": "限制 adb 服务只连接指定的 USB 设备",
+      "descriptions": {
+        "zh-CN": "限制 adb 服务只连接指定的 USB 设备",
+        "en-US": "Limit the adb server to a single USB device"
+      },
+      "value": "text",
+      "global": true
+    }
+  ],
+  "description": "使用 Android Debug Bridge",
+  "descriptions": {
+    "zh-CN": "连接和调试 Android 设备",
+    "en-US": "Connect to and debug Android devices"
+  },
+  "subcommands": [
+    {
+      "name": "help",
+      "description": "查看 adb 命令用法",
+      "descriptions": {
+        "zh-CN": "查看 adb 命令用法",
+        "en-US": "Show adb command usage"
+      }
+    },
+    {
+      "name": "version",
+      "description": "显示 adb 版本",
+      "descriptions": {
+        "zh-CN": "显示 adb 版本",
+        "en-US": "Show the adb version"
+      }
+    },
+    {
+      "name": "start-server",
+      "description": "启动本地 adb 服务",
+      "descriptions": {
+        "zh-CN": "启动本地 adb 服务",
+        "en-US": "Start the local adb server"
+      }
+    },
+    {
+      "name": "kill-server",
+      "description": "停止本地 adb 服务",
+      "descriptions": {
+        "zh-CN": "停止本地 adb 服务",
+        "en-US": "Stop the local adb server"
+      }
+    },
+    {
+      "name": "wait-for-device",
+      "description": "等待设备进入可用状态",
+      "descriptions": {
+        "zh-CN": "等待设备进入可用状态",
+        "en-US": "Wait until the device becomes available"
+      }
+    },
+    {
+      "name": "get-state",
+      "description": "显示设备连接状态",
+      "descriptions": {
+        "zh-CN": "显示设备连接状态",
+        "en-US": "Show the device connection state"
+      }
+    },
+    {
+      "name": "get-serialno",
+      "description": "显示设备序列号",
+      "descriptions": {
+        "zh-CN": "显示设备序列号",
+        "en-US": "Show the device serial number"
+      }
+    },
+    {
+      "name": "get-devpath",
+      "description": "显示设备连接路径",
+      "descriptions": {
+        "zh-CN": "显示设备连接路径",
+        "en-US": "Show the device connection path"
+      }
+    },
+    {
+      "name": "root",
+      "description": "用 root 权限重启设备端 adbd",
+      "descriptions": {
+        "zh-CN": "用 root 权限重启设备端 adbd",
+        "en-US": "Restart adbd on the device as root"
+      }
+    },
+    {
+      "name": "unroot",
+      "description": "用普通权限重启设备端 adbd",
+      "descriptions": {
+        "zh-CN": "用普通权限重启设备端 adbd",
+        "en-US": "Restart adbd with regular privileges"
+      }
+    },
+    {
+      "name": "usb",
+      "description": "重启 adbd 并改用 USB 连接",
+      "descriptions": {
+        "zh-CN": "重启 adbd 并改用 USB 连接",
+        "en-US": "Restart adbd to listen over USB"
+      }
+    },
+    {
+      "name": "bugreport",
+      "description": "从设备收集 Android 错误报告",
+      "descriptions": {
+        "zh-CN": "从设备收集 Android 错误报告",
+        "en-US": "Collect an Android bug report from the device"
+      }
+    },
+    {
+      "name": "devices",
+      "description": "列出 adb 发现的设备",
+      "descriptions": {
+        "zh-CN": "列出 adb 发现的设备",
+        "en-US": "List devices known to adb"
+      },
+      "options": [
+        {
+          "name": "-l",
+          "description": "显示设备详细信息",
+          "descriptions": {
+            "zh-CN": "显示设备详细信息",
+            "en-US": "Show detailed device information"
+          }
+        }
+      ]
+    },
+    {
+      "name": "connect",
+      "description": "通过 TCP/IP 连接设备",
+      "descriptions": {
+        "zh-CN": "通过 TCP/IP 连接设备",
+        "en-US": "Connect to a device over TCP/IP"
+      },
+      "positionals": [
+        {
+          "value": "native",
+          "description": "设备的主机名或 IP 地址，可附端口",
+          "descriptions": {
+            "zh-CN": "设备的主机名或 IP 地址，可附端口",
+            "en-US": "Device hostname or IP address with an optional port"
+          }
+        }
+      ]
+    },
+    {
+      "name": "disconnect",
+      "description": "断开 TCP/IP 设备连接",
+      "descriptions": {
+        "zh-CN": "断开 TCP/IP 设备连接",
+        "en-US": "Disconnect a TCP/IP device"
+      },
+      "positionals": [
+        {
+          "value": "native",
+          "description": "要断开的设备地址，可附端口",
+          "descriptions": {
+            "zh-CN": "要断开的设备地址，可附端口",
+            "en-US": "Address and optional port of the device to disconnect"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pair",
+      "description": "配对设备以启用无线调试",
+      "descriptions": {
+        "zh-CN": "配对设备以启用无线调试",
+        "en-US": "Pair a device for wireless debugging"
+      },
+      "options": [
+        {
+          "name": "--qr",
+          "description": "使用二维码配对设备",
+          "descriptions": {
+            "zh-CN": "使用二维码配对设备",
+            "en-US": "Pair with a device via QR code"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "text",
+          "description": "设备的无线调试配对地址和端口",
+          "descriptions": {
+            "zh-CN": "设备的无线调试配对地址和端口",
+            "en-US": "Device address and port for wireless pairing"
+          }
+        },
+        {
+          "value": "text",
+          "description": "设备显示的配对码",
+          "descriptions": {
+            "zh-CN": "设备显示的配对码",
+            "en-US": "Pairing code shown on the device"
+          }
+        }
+      ]
+    },
+    {
+      "name": "shell",
+      "description": "在设备上运行 Shell 或命令",
+      "descriptions": {
+        "zh-CN": "在设备上运行 Shell 或命令",
+        "en-US": "Run a shell or command on the device"
+      },
+      "options": [
+        {
+          "name": "-e",
+          "description": "设置或停用 Shell 转义字符",
+          "descriptions": {
+            "zh-CN": "设置或停用 Shell 转义字符",
+            "en-US": "Set or disable the shell escape character"
+          }
+        },
+        {
+          "name": "-n",
+          "description": "关闭 Shell 的标准输入",
+          "descriptions": {
+            "zh-CN": "关闭 Shell 的标准输入",
+            "en-US": "Close standard input for the shell"
+          }
+        },
+        {
+          "name": "-T",
+          "description": "不分配伪终端",
+          "descriptions": {
+            "zh-CN": "不分配伪终端",
+            "en-US": "Disable pseudo-terminal allocation"
+          }
+        },
+        {
+          "name": "-t",
+          "description": "分配伪终端",
+          "descriptions": {
+            "zh-CN": "分配伪终端",
+            "en-US": "Allocate a pseudo-terminal"
+          }
+        },
+        {
+          "name": "-x",
+          "description": "合并远端标准输出和错误输出，忽略退出码",
+          "descriptions": {
+            "zh-CN": "合并远端标准输出和错误输出，忽略退出码",
+            "en-US": "Merge remote standard output and error and ignore the exit code"
+          }
+        }
+      ],
+      "argument": "native",
+      "stopAtPositional": true
+    },
+    {
+      "name": "install",
+      "description": "在设备上安装一个 APK",
+      "descriptions": {
+        "zh-CN": "在设备上安装一个 APK",
+        "en-US": "Install a single APK on the device"
+      },
+      "options": [
+        {
+          "name": "-l",
+          "description": "以转发锁定模式安装应用",
+          "descriptions": {
+            "zh-CN": "以转发锁定模式安装应用",
+            "en-US": "Install in forward-locked mode"
+          }
+        },
+        {
+          "name": "-r",
+          "description": "覆盖安装并保留数据",
+          "descriptions": {
+            "zh-CN": "覆盖安装并保留数据",
+            "en-US": "Reinstall the app and keep its data"
+          }
+        },
+        {
+          "name": "-t",
+          "description": "允许安装标记为测试版的 APK",
+          "descriptions": {
+            "zh-CN": "允许安装标记为测试版的 APK",
+            "en-US": "Allow installation of test APKs"
+          }
+        },
+        {
+          "name": "-s",
+          "description": "把应用安装到共享存储",
+          "descriptions": {
+            "zh-CN": "把应用安装到共享存储",
+            "en-US": "Install the app on shared storage"
+          }
+        },
+        {
+          "name": "-d",
+          "description": "允许可调试应用降级",
+          "descriptions": {
+            "zh-CN": "允许可调试应用降级",
+            "en-US": "Allow version downgrades for debuggable apps"
+          }
+        },
+        {
+          "name": "-g",
+          "description": "授予应用请求的运行时权限",
+          "descriptions": {
+            "zh-CN": "授予应用请求的运行时权限",
+            "en-US": "Grant all requested runtime permissions"
+          }
+        },
+        {
+          "name": "--instant",
+          "description": "以免安装应用模式安装",
+          "descriptions": {
+            "zh-CN": "以免安装应用模式安装",
+            "en-US": "Install the app in instant mode"
+          }
+        },
+        {
+          "name": "--streaming",
+          "description": "将 APK 直接流式传给包管理器",
+          "descriptions": {
+            "zh-CN": "将 APK 直接流式传给包管理器",
+            "en-US": "Stream the APK directly to the package manager"
+          }
+        },
+        {
+          "name": "--no-streaming",
+          "description": "先把 APK 推送到设备再安装",
+          "descriptions": {
+            "zh-CN": "先把 APK 推送到设备再安装",
+            "en-US": "Push the APK to the device before installing"
+          }
+        },
+        {
+          "name": "--incremental",
+          "description": "使用增量方式安装 APK",
+          "descriptions": {
+            "zh-CN": "使用增量方式安装 APK",
+            "en-US": "Install the APK incrementally"
+          }
+        },
+        {
+          "name": "--no-incremental",
+          "description": "关闭 APK 增量安装",
+          "descriptions": {
+            "zh-CN": "关闭 APK 增量安装",
+            "en-US": "Disable incremental APK installation"
+          }
+        },
+        {
+          "name": "--staged",
+          "description": "暂存安装，重启时应用",
+          "descriptions": {
+            "zh-CN": "暂存安装，重启时应用",
+            "en-US": "Stage the installation for the next reboot"
+          }
+        },
+        {
+          "name": "--abi",
+          "description": "覆盖应用安装时选择的 ABI",
+          "descriptions": {
+            "zh-CN": "覆盖应用安装时选择的 ABI",
+            "en-US": "Override the ABI selected for installation"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--user",
+          "description": "指定安装应用的 Android 用户",
+          "descriptions": {
+            "zh-CN": "指定安装应用的 Android 用户",
+            "en-US": "Select the Android user for installation"
+          },
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要安装的本地 APK 文件",
+          "descriptions": {
+            "zh-CN": "要安装的本地 APK 文件",
+            "en-US": "Local APK file to install"
+          }
+        }
+      ]
+    },
+    {
+      "name": "install-multiple",
+      "description": "安装同一应用的多个 APK",
+      "descriptions": {
+        "zh-CN": "安装同一应用的多个 APK",
+        "en-US": "Install multiple APKs for one app"
+      },
+      "options": [
+        {
+          "name": "-r",
+          "description": "覆盖安装并保留数据",
+          "descriptions": {
+            "zh-CN": "覆盖安装并保留数据",
+            "en-US": "Reinstall the app and keep its data"
+          }
+        },
+        {
+          "name": "-t",
+          "description": "允许安装标记为测试版的 APK",
+          "descriptions": {
+            "zh-CN": "允许安装标记为测试版的 APK",
+            "en-US": "Allow installation of test APKs"
+          }
+        },
+        {
+          "name": "-d",
+          "description": "允许可调试应用降级",
+          "descriptions": {
+            "zh-CN": "允许可调试应用降级",
+            "en-US": "Allow version downgrades for debuggable apps"
+          }
+        },
+        {
+          "name": "-g",
+          "description": "授予应用请求的运行时权限",
+          "descriptions": {
+            "zh-CN": "授予应用请求的运行时权限",
+            "en-US": "Grant all requested runtime permissions"
+          }
+        },
+        {
+          "name": "-p",
+          "description": "只更新指定的拆分 APK",
+          "descriptions": {
+            "zh-CN": "只更新指定的拆分 APK",
+            "en-US": "Install a partial set of split APKs"
+          }
+        },
+        {
+          "name": "--staged",
+          "description": "暂存安装，重启时应用",
+          "descriptions": {
+            "zh-CN": "暂存安装，重启时应用",
+            "en-US": "Stage the installation for the next reboot"
+          }
+        },
+        {
+          "name": "--user",
+          "description": "指定安装应用的 Android 用户",
+          "descriptions": {
+            "zh-CN": "指定安装应用的 Android 用户",
+            "en-US": "Select the Android user for installation"
+          },
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "同一应用的本地 APK 文件",
+          "descriptions": {
+            "zh-CN": "同一应用的本地 APK 文件",
+            "en-US": "Local APK files for the same app"
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "install-multi-package",
+      "description": "将多个应用作为一次安装操作提交",
+      "descriptions": {
+        "zh-CN": "将多个应用作为一次安装操作提交",
+        "en-US": "Install multiple apps in one atomic operation"
+      },
+      "options": [
+        {
+          "name": "-r",
+          "description": "覆盖安装并保留数据",
+          "descriptions": {
+            "zh-CN": "覆盖安装并保留数据",
+            "en-US": "Reinstall the apps and keep their data"
+          }
+        },
+        {
+          "name": "-t",
+          "description": "允许安装标记为测试版的 APK",
+          "descriptions": {
+            "zh-CN": "允许安装标记为测试版的 APK",
+            "en-US": "Allow installation of test APKs"
+          }
+        },
+        {
+          "name": "-d",
+          "description": "允许可调试应用降级",
+          "descriptions": {
+            "zh-CN": "允许可调试应用降级",
+            "en-US": "Allow version downgrades for debuggable apps"
+          }
+        },
+        {
+          "name": "-g",
+          "description": "授予应用请求的运行时权限",
+          "descriptions": {
+            "zh-CN": "授予应用请求的运行时权限",
+            "en-US": "Grant all requested runtime permissions"
+          }
+        },
+        {
+          "name": "--staged",
+          "description": "暂存安装，重启时应用",
+          "descriptions": {
+            "zh-CN": "暂存安装，重启时应用",
+            "en-US": "Stage the installation for the next reboot"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要一并安装的应用 APK 文件",
+          "descriptions": {
+            "zh-CN": "要一并安装的应用 APK 文件",
+            "en-US": "APK files for the apps to install together"
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "从设备卸载应用",
+      "descriptions": {
+        "zh-CN": "从设备卸载应用",
+        "en-US": "Uninstall an app from the device"
+      },
+      "options": [
+        {
+          "name": "-k",
+          "description": "卸载时保留应用数据和缓存",
+          "descriptions": {
+            "zh-CN": "卸载时保留应用数据和缓存",
+            "en-US": "Keep the app's data and cache after uninstalling"
+          }
+        },
+        {
+          "name": "--user",
+          "description": "指定要从哪个 Android 用户卸载应用",
+          "descriptions": {
+            "zh-CN": "指定要从哪个 Android 用户卸载应用",
+            "en-US": "Select the Android user to uninstall the app from"
+          },
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "native",
+          "description": "要卸载的应用包名",
+          "descriptions": {
+            "zh-CN": "要卸载的应用包名",
+            "en-US": "Package name of the app to uninstall"
+          }
+        }
+      ]
+    },
+    {
+      "name": "push",
+      "description": "把本地文件复制到设备",
+      "descriptions": {
+        "zh-CN": "把本地文件复制到设备",
+        "en-US": "Copy local files to the device"
+      },
+      "options": [
+        {
+          "name": "-z",
+          "description": "选择文件传输的压缩算法",
+          "descriptions": {
+            "zh-CN": "选择文件传输的压缩算法",
+            "en-US": "Select a compression algorithm for file transfers"
+          },
+          "choices": [
+            "any",
+            "none",
+            "brotli",
+            "lz4",
+            "zstd"
+          ]
+        },
+        {
+          "name": "-Z",
+          "description": "关闭传输压缩",
+          "descriptions": {
+            "zh-CN": "关闭传输压缩",
+            "en-US": "Disable transfer compression"
+          }
+        },
+        {
+          "name": "-q",
+          "description": "隐藏文件传输进度",
+          "descriptions": {
+            "zh-CN": "隐藏文件传输进度",
+            "en-US": "Hide file transfer progress"
+          }
+        },
+        {
+          "name": "--sync",
+          "description": "只推送较新的本地文件",
+          "descriptions": {
+            "zh-CN": "只推送较新的本地文件",
+            "en-US": "Push only newer local files"
+          }
+        },
+        {
+          "name": "-n",
+          "description": "检查推送操作但不写入设备",
+          "descriptions": {
+            "zh-CN": "检查推送操作但不写入设备",
+            "en-US": "Check the push operation without writing to the device"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要推送的本地文件或目录",
+          "descriptions": {
+            "zh-CN": "要推送的本地文件或目录",
+            "en-US": "Local file or directory to push"
+          }
+        },
+        {
+          "value": "native",
+          "description": "设备上的目标路径",
+          "descriptions": {
+            "zh-CN": "设备上的目标路径",
+            "en-US": "Destination path on the device"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pull",
+      "description": "把设备文件复制到本机",
+      "descriptions": {
+        "zh-CN": "把设备文件复制到本机",
+        "en-US": "Copy files from the device to the host"
+      },
+      "options": [
+        {
+          "name": "-z",
+          "description": "选择文件传输的压缩算法",
+          "descriptions": {
+            "zh-CN": "选择文件传输的压缩算法",
+            "en-US": "Select a compression algorithm for file transfers"
+          },
+          "choices": [
+            "any",
+            "none",
+            "brotli",
+            "lz4",
+            "zstd"
+          ]
+        },
+        {
+          "name": "-Z",
+          "description": "关闭传输压缩",
+          "descriptions": {
+            "zh-CN": "关闭传输压缩",
+            "en-US": "Disable transfer compression"
+          }
+        },
+        {
+          "name": "-q",
+          "description": "隐藏文件传输进度",
+          "descriptions": {
+            "zh-CN": "隐藏文件传输进度",
+            "en-US": "Hide file transfer progress"
+          }
+        },
+        {
+          "name": "-a",
+          "description": "保留文件的时间戳和权限模式",
+          "descriptions": {
+            "zh-CN": "保留文件的时间戳和权限模式",
+            "en-US": "Preserve file timestamps and modes"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "native",
+          "description": "设备上要复制的文件或目录",
+          "descriptions": {
+            "zh-CN": "设备上要复制的文件或目录",
+            "en-US": "File or directory to copy from the device"
+          }
+        },
+        {
+          "value": "path",
+          "description": "本机接收文件的路径",
+          "descriptions": {
+            "zh-CN": "本机接收文件的路径",
+            "en-US": "Local destination for the copied files"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "把本机构建产物同步到设备",
+      "descriptions": {
+        "zh-CN": "把本机构建产物同步到设备",
+        "en-US": "Sync local build output to the device"
+      },
+      "options": [
+        {
+          "name": "-z",
+          "description": "选择同步传输的压缩算法",
+          "descriptions": {
+            "zh-CN": "选择同步传输的压缩算法",
+            "en-US": "Select the compression algorithm for synchronization"
+          },
+          "choices": [
+            "any",
+            "none",
+            "brotli",
+            "lz4",
+            "zstd"
+          ]
+        },
+        {
+          "name": "-Z",
+          "description": "关闭同步传输压缩",
+          "descriptions": {
+            "zh-CN": "关闭同步传输压缩",
+            "en-US": "Disable compression during synchronization"
+          }
+        },
+        {
+          "name": "-q",
+          "description": "隐藏同步进度",
+          "descriptions": {
+            "zh-CN": "隐藏同步进度",
+            "en-US": "Hide synchronization progress"
+          }
+        },
+        {
+          "name": "-l",
+          "description": "列出将复制的文件",
+          "descriptions": {
+            "zh-CN": "列出将复制的文件",
+            "en-US": "List the files that would be copied"
+          }
+        },
+        {
+          "name": "-n",
+          "description": "检查同步操作但不写入设备",
+          "descriptions": {
+            "zh-CN": "检查同步操作但不写入设备",
+            "en-US": "Check the synchronization without writing to the device"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "choices": [
+            "all",
+            "data",
+            "odm",
+            "odm_dlkm",
+            "oem",
+            "product",
+            "system",
+            "system_dlkm",
+            "system_ext",
+            "vendor",
+            "vendor_dlkm"
+          ],
+          "description": "要同步的分区",
+          "descriptions": {
+            "zh-CN": "要同步的分区",
+            "en-US": "Partition to synchronize"
+          }
+        }
+      ]
+    },
+    {
+      "name": "logcat",
+      "description": "读取设备日志",
+      "descriptions": {
+        "zh-CN": "读取设备日志",
+        "en-US": "Read device logs"
+      },
+      "options": [
+        {
+          "name": "-b",
+          "description": "选择日志缓冲区",
+          "descriptions": {
+            "zh-CN": "选择日志缓冲区",
+            "en-US": "Select log buffers"
+          },
+          "choices": [
+            "main",
+            "system",
+            "events",
+            "radio",
+            "crash",
+            "all"
+          ]
+        },
+        {
+          "name": "-v",
+          "description": "选择日志行的输出格式",
+          "descriptions": {
+            "zh-CN": "选择日志行的输出格式",
+            "en-US": "Select the format of log lines"
+          },
+          "choices": [
+            "brief",
+            "long",
+            "process",
+            "raw",
+            "tag",
+            "thread",
+            "threadtime",
+            "time"
+          ]
+        },
+        {
+          "name": "-c",
+          "description": "清空所选日志缓冲区",
+          "descriptions": {
+            "zh-CN": "清空所选日志缓冲区",
+            "en-US": "Clear the selected log buffers"
+          }
+        },
+        {
+          "name": "-d",
+          "description": "输出当前日志后退出",
+          "descriptions": {
+            "zh-CN": "输出当前日志后退出",
+            "en-US": "Dump the current logs and exit"
+          }
+        },
+        {
+          "name": "-t",
+          "description": "输出最近的日志条目后退出",
+          "descriptions": {
+            "zh-CN": "输出最近的日志条目后退出",
+            "en-US": "Print recent log entries and exit"
+          },
+          "value": "text"
+        },
+        {
+          "name": "-T",
+          "description": "从指定时间或条目数开始继续输出",
+          "descriptions": {
+            "zh-CN": "从指定时间或条目数开始继续输出",
+            "en-US": "Start with a given timestamp or number of recent entries"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--pid",
+          "description": "仅显示指定进程的日志",
+          "descriptions": {
+            "zh-CN": "仅显示指定进程的日志",
+            "en-US": "Show logs from the specified process only"
+          },
+          "value": "text"
+        },
+        {
+          "name": "-s",
+          "description": "默认静默，只显示过滤条件允许的日志",
+          "descriptions": {
+            "zh-CN": "默认静默，只显示过滤条件允许的日志",
+            "en-US": "Silence tags by default and show logs allowed by filters"
+          },
+          "value": "text"
+        },
+        {
+          "name": "-f",
+          "description": "把日志写入文件",
+          "descriptions": {
+            "zh-CN": "把日志写入文件",
+            "en-US": "Write logs to a file"
+          },
+          "value": "path"
+        }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "forward",
+      "description": "把主机端口或套接字转发到设备",
+      "descriptions": {
+        "zh-CN": "把主机端口或套接字转发到设备",
+        "en-US": "Forward a host port or socket to the device"
+      },
+      "options": [
+        {
+          "name": "--list",
+          "description": "列出已有的端口转发规则",
+          "descriptions": {
+            "zh-CN": "列出已有的端口转发规则",
+            "en-US": "List existing forward rules"
+          }
+        },
+        {
+          "name": "--no-rebind",
+          "description": "已有相同本地端点时拒绝覆盖",
+          "descriptions": {
+            "zh-CN": "已有相同本地端点时拒绝覆盖",
+            "en-US": "Fail if the local endpoint is already forwarded"
+          }
+        },
+        {
+          "name": "--remove-all",
+          "description": "删除所有正向转发规则",
+          "descriptions": {
+            "zh-CN": "删除所有正向转发规则",
+            "en-US": "Remove all forward rules"
+          }
+        },
+        {
+          "name": "--remove",
+          "description": "删除指定本地端点的转发规则",
+          "descriptions": {
+            "zh-CN": "删除指定本地端点的转发规则",
+            "en-US": "Remove forwarding for a local endpoint"
+          },
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "text",
+          "description": "主机端监听地址",
+          "descriptions": {
+            "zh-CN": "主机端监听地址",
+            "en-US": "Listening endpoint on the host"
+          }
+        },
+        {
+          "value": "text",
+          "description": "设备端转发目的地址",
+          "descriptions": {
+            "zh-CN": "设备端转发目的地址",
+            "en-US": "Destination endpoint on the device"
+          }
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "description": "把设备端口或套接字转发到主机",
+      "descriptions": {
+        "zh-CN": "把设备端口或套接字转发到主机",
+        "en-US": "Forward a device port or socket to the host"
+      },
+      "options": [
+        {
+          "name": "--list",
+          "description": "列出已有的反向转发规则",
+          "descriptions": {
+            "zh-CN": "列出已有的反向转发规则",
+            "en-US": "List existing reverse rules"
+          }
+        },
+        {
+          "name": "--no-rebind",
+          "description": "已有相同设备端点时拒绝覆盖",
+          "descriptions": {
+            "zh-CN": "已有相同设备端点时拒绝覆盖",
+            "en-US": "Fail if the device endpoint is already forwarded"
+          }
+        },
+        {
+          "name": "--remove-all",
+          "description": "删除所有反向转发规则",
+          "descriptions": {
+            "zh-CN": "删除所有反向转发规则",
+            "en-US": "Remove all reverse rules"
+          }
+        },
+        {
+          "name": "--remove",
+          "description": "删除指定设备端点的转发规则",
+          "descriptions": {
+            "zh-CN": "删除指定设备端点的转发规则",
+            "en-US": "Remove forwarding for a device endpoint"
+          },
+          "value": "text"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "text",
+          "description": "设备端监听地址",
+          "descriptions": {
+            "zh-CN": "设备端监听地址",
+            "en-US": "Listening endpoint on the device"
+          }
+        },
+        {
+          "value": "text",
+          "description": "主机端转发目的地址",
+          "descriptions": {
+            "zh-CN": "主机端转发目的地址",
+            "en-US": "Destination endpoint on the host"
+          }
+        }
+      ]
+    },
+    {
+      "name": "reboot",
+      "description": "重启 Android 设备",
+      "descriptions": {
+        "zh-CN": "重启 Android 设备",
+        "en-US": "Reboot the Android device"
+      },
+      "positionals": [
+        {
+          "choices": [
+            "bootloader",
+            "recovery",
+            "sideload",
+            "sideload-auto-reboot",
+            "fastboot"
+          ],
+          "description": "重启后进入的模式",
+          "descriptions": {
+            "zh-CN": "重启后进入的模式",
+            "en-US": "Mode to enter after reboot"
+          }
+        }
+      ]
+    },
+    {
+      "name": "remount",
+      "description": "将设备分区重新挂载为可写",
+      "descriptions": {
+        "zh-CN": "将设备分区重新挂载为可写",
+        "en-US": "Remount device partitions as writable"
+      },
+      "options": [
+        {
+          "name": "-R",
+          "description": "需要时重启设备后重新挂载",
+          "descriptions": {
+            "zh-CN": "需要时重启设备后重新挂载",
+            "en-US": "Reboot the device if needed for remounting"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tcpip",
+      "description": "重启 adbd 并改用 TCP 监听",
+      "descriptions": {
+        "zh-CN": "重启 adbd 并改用 TCP 监听",
+        "en-US": "Restart adbd to listen over TCP"
+      },
+      "positionals": [
+        {
+          "value": "text",
+          "description": "设备端 adbd 要监听的 TCP 端口",
+          "descriptions": {
+            "zh-CN": "设备端 adbd 要监听的 TCP 端口",
+            "en-US": "TCP port for adbd on the device"
+          }
+        }
+      ]
+    },
+    {
+      "name": "emu",
+      "description": "向 Android 模拟器发送控制台命令",
+      "descriptions": {
+        "zh-CN": "向 Android 模拟器发送控制台命令",
+        "en-US": "Send a console command to the Android emulator"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "mdns",
+      "description": "查看 mDNS 服务发现状态",
+      "descriptions": {
+        "zh-CN": "查看 mDNS 服务发现状态",
+        "en-US": "Inspect mDNS service discovery"
+      },
+      "subcommands": [
+        {
+          "name": "check",
+          "description": "检查 mDNS 发现是否可用",
+          "descriptions": {
+            "zh-CN": "检查 mDNS 发现是否可用",
+            "en-US": "Check whether mDNS discovery is available"
+          }
+        },
+        {
+          "name": "services",
+          "description": "列出 mDNS 发现的 adb 服务",
+          "descriptions": {
+            "zh-CN": "列出 mDNS 发现的 adb 服务",
+            "en-US": "List adb services discovered via mDNS"
+          }
+        }
+      ]
+    }
+  ]
+}

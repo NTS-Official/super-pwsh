@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "name": "pipenv",
+  "description": "用 Pipenv 管理 Python 虚拟环境和依赖",
+  "descriptions": { "zh-CN": "用 Pipenv 管理 Python 虚拟环境和依赖", "en-US": "Manage Python environments and dependencies with Pipenv" },
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" }, "aliases": ["-h"], "global": true },
+    { "name": "--python", "description": "指定 Python 版本或解释器", "descriptions": { "zh-CN": "指定 Python 版本或解释器", "en-US": "Choose a Python version or interpreter" }, "value": "text", "global": true },
+    { "name": "--clear", "description": "清理依赖缓存", "descriptions": { "zh-CN": "清理依赖缓存", "en-US": "Clear dependency caches" }, "global": true },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" }, "aliases": ["-v"], "global": true },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" }, "aliases": ["-q"], "global": true },
+    { "name": "--pypi-mirror", "description": "设置 PyPI 镜像地址", "descriptions": { "zh-CN": "设置 PyPI 镜像地址", "en-US": "Set the PyPI mirror URL" }, "value": "text", "global": true },
+    { "name": "--version", "description": "显示 Pipenv 版本", "descriptions": { "zh-CN": "显示 Pipenv 版本", "en-US": "Show the Pipenv version" } },
+    { "name": "--where", "description": "显示项目根目录", "descriptions": { "zh-CN": "显示项目根目录", "en-US": "Print the project root" } },
+    { "name": "--venv", "description": "显示虚拟环境路径", "descriptions": { "zh-CN": "显示虚拟环境路径", "en-US": "Print the environment path" } },
+    { "name": "--py", "description": "显示 Python 解释器路径", "descriptions": { "zh-CN": "显示 Python 解释器路径", "en-US": "Print the Python executable path" } },
+    { "name": "--envs", "description": "列出支持的环境变量", "descriptions": { "zh-CN": "列出支持的环境变量", "en-US": "List supported environment variables" } },
+    { "name": "--rm", "description": "移除当前虚拟环境", "descriptions": { "zh-CN": "移除当前虚拟环境", "en-US": "Remove the current environment" } },
+    { "name": "--site-packages", "description": "允许访问系统安装的包", "descriptions": { "zh-CN": "允许访问系统安装的包", "en-US": "Expose system site packages" } },
+    { "name": "--bare", "description": "只显示必要信息", "descriptions": { "zh-CN": "只显示必要信息", "en-US": "Show minimal output" } }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "安装依赖并更新 Pipfile",
+      "descriptions": { "zh-CN": "安装依赖并更新 Pipfile", "en-US": "Install packages and update Pipfile" },
+      "options": [
+        { "name": "--dev", "description": "同时安装开发依赖", "descriptions": { "zh-CN": "同时安装开发依赖", "en-US": "Include development dependencies" } },
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" },
+        { "name": "--system", "description": "安装到系统 Python", "descriptions": { "zh-CN": "安装到系统 Python", "en-US": "Install into the system Python" } },
+        { "name": "--deploy", "description": "锁文件过期时停止安装", "descriptions": { "zh-CN": "锁文件过期时停止安装", "en-US": "Abort if the lock file is stale" } },
+        { "name": "--ignore-pipfile", "description": "只按锁文件安装", "descriptions": { "zh-CN": "只按锁文件安装", "en-US": "Install from the lock file only" } },
+        { "name": "--skip-lock", "description": "跳过锁文件更新", "descriptions": { "zh-CN": "跳过锁文件更新", "en-US": "Skip locking dependencies" } },
+        { "name": "--requirements", "description": "从依赖清单导入软件包", "descriptions": { "zh-CN": "从依赖清单导入软件包", "en-US": "Import packages from a requirements file" }, "aliases": ["-r"], "value": "path" },
+        { "name": "--editable", "description": "以可编辑模式安装本地包", "descriptions": { "zh-CN": "以可编辑模式安装本地包", "en-US": "Install a local package in editable mode" }, "aliases": ["-e"], "value": "path" },
+        { "name": "--pre", "description": "允许预发布版本", "descriptions": { "zh-CN": "允许预发布版本", "en-US": "Allow pre-release versions" } },
+        { "name": "--extra-pip-args", "description": "向 pip 传递额外参数", "descriptions": { "zh-CN": "向 pip 传递额外参数", "en-US": "Pass extra arguments to pip" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "软件包名或版本约束", "descriptions": { "zh-CN": "软件包名或版本约束", "en-US": "Package name or version constraint" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "卸载软件包",
+      "descriptions": { "zh-CN": "卸载软件包", "en-US": "Uninstall packages" },
+      "options": [
+        { "name": "--all", "description": "卸载所有依赖", "descriptions": { "zh-CN": "卸载所有依赖", "en-US": "Uninstall all packages" } },
+        { "name": "--all-dev", "description": "卸载所有开发依赖", "descriptions": { "zh-CN": "卸载所有开发依赖", "en-US": "Uninstall all development packages" } },
+        { "name": "--skip-lock", "description": "跳过锁文件更新", "descriptions": { "zh-CN": "跳过锁文件更新", "en-US": "Skip the lock file update" } },
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "软件包名或版本约束", "descriptions": { "zh-CN": "软件包名或版本约束", "en-US": "Package name or version constraint" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "lock",
+      "description": "生成 Pipfile.lock",
+      "descriptions": { "zh-CN": "生成 Pipfile.lock", "en-US": "Generate Pipfile.lock" },
+      "options": [
+        { "name": "--pre", "description": "允许预发布版本", "descriptions": { "zh-CN": "允许预发布版本", "en-US": "Allow pre-release versions" } },
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" },
+        { "name": "--extra-pip-args", "description": "向 pip 传递额外参数", "descriptions": { "zh-CN": "向 pip 传递额外参数", "en-US": "Pass extra arguments to pip" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "安装锁文件中的依赖",
+      "descriptions": { "zh-CN": "安装锁文件中的依赖", "en-US": "Install packages from the lock file" },
+      "options": [
+        { "name": "--dev", "description": "同时安装开发依赖", "descriptions": { "zh-CN": "同时安装开发依赖", "en-US": "Include development dependencies" } },
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" },
+        { "name": "--extra-pip-args", "description": "向 pip 传递额外参数", "descriptions": { "zh-CN": "向 pip 传递额外参数", "en-US": "Pass extra arguments to pip" }, "value": "text" },
+        { "name": "--all", "description": "安装所有类别的依赖", "descriptions": { "zh-CN": "安装所有类别的依赖", "en-US": "Install all dependency categories" } },
+        { "name": "--clean", "description": "移除锁文件之外的包", "descriptions": { "zh-CN": "移除锁文件之外的包", "en-US": "Remove packages missing from the lock file" } }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新锁文件并同步已安装的包",
+      "descriptions": { "zh-CN": "更新锁文件并同步已安装的包", "en-US": "Update the lock file and installed packages" },
+      "options": [
+        { "name": "--dev", "description": "更新开发依赖", "descriptions": { "zh-CN": "更新开发依赖", "en-US": "Update development dependencies" } },
+        { "name": "--all", "description": "更新所有类别的依赖", "descriptions": { "zh-CN": "更新所有类别的依赖", "en-US": "Update all dependency categories" } },
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" },
+        { "name": "--dry-run", "description": "仅预览变更", "descriptions": { "zh-CN": "仅预览变更", "en-US": "Preview changes without applying them" } },
+        { "name": "--outdated", "description": "列出可更新的依赖", "descriptions": { "zh-CN": "列出可更新的依赖", "en-US": "List outdated dependencies" } }
+      ],
+      "positionals": [
+        { "description": "软件包名或版本约束", "descriptions": { "zh-CN": "软件包名或版本约束", "en-US": "Package name or version constraint" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "只更新锁文件中的依赖版本",
+      "descriptions": { "zh-CN": "只更新锁文件中的依赖版本", "en-US": "Update locked versions without installing" },
+      "options": [
+        { "name": "--dev", "description": "更新开发依赖", "descriptions": { "zh-CN": "更新开发依赖", "en-US": "Update development dependencies" } },
+        { "name": "--all", "description": "更新所有类别的依赖", "descriptions": { "zh-CN": "更新所有类别的依赖", "en-US": "Update all dependency categories" } },
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "软件包名或版本约束", "descriptions": { "zh-CN": "软件包名或版本约束", "en-US": "Package name or version constraint" }, "value": "text", "repeatable": true }
+      ]
+    },
+    { "name": "run", "description": "在虚拟环境中执行命令", "descriptions": { "zh-CN": "在虚拟环境中执行命令", "en-US": "Run a command in the environment" }, "argument": "native", "stopAtPositional": true },
+    {
+      "name": "shell",
+      "description": "进入虚拟环境的交互式终端",
+      "descriptions": { "zh-CN": "进入虚拟环境的交互式终端", "en-US": "Start a shell in the environment" },
+      "options": [
+        { "name": "--fancy", "description": "使用增强的终端模式", "descriptions": { "zh-CN": "使用增强的终端模式", "en-US": "Use enhanced shell mode" } },
+        { "name": "--anyway", "description": "即使已在虚拟环境中也启动终端", "descriptions": { "zh-CN": "即使已在虚拟环境中也启动终端", "en-US": "Start a shell even inside an environment" } }
+      ]
+    },
+    {
+      "name": "graph",
+      "description": "查看依赖关系图",
+      "descriptions": { "zh-CN": "查看依赖关系图", "en-US": "Display the dependency graph" },
+      "options": [
+        { "name": "--json", "description": "以 JSON 输出依赖", "descriptions": { "zh-CN": "以 JSON 输出依赖", "en-US": "Print dependencies as JSON" } },
+        { "name": "--json-tree", "description": "以嵌套 JSON 输出依赖树", "descriptions": { "zh-CN": "以嵌套 JSON 输出依赖树", "en-US": "Print a nested JSON dependency tree" } },
+        { "name": "--reverse", "description": "反向显示依赖关系", "descriptions": { "zh-CN": "反向显示依赖关系", "en-US": "Show reverse dependencies" } }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "检查依赖的安全问题与环境标记",
+      "descriptions": { "zh-CN": "检查依赖的安全问题与环境标记", "en-US": "Check dependencies and environment markers" },
+      "options": [
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" },
+        { "name": "--output", "description": "选择检查报告格式", "descriptions": { "zh-CN": "选择检查报告格式", "en-US": "Choose a report format" }, "choices": ["screen", "text", "json", "bare"] },
+        { "name": "--ignore", "description": "忽略指定漏洞编号", "descriptions": { "zh-CN": "忽略指定漏洞编号", "en-US": "Ignore a vulnerability ID" }, "aliases": ["-i"], "value": "text" },
+        { "name": "--use-installed", "description": "检查已安装的软件包", "descriptions": { "zh-CN": "检查已安装的软件包", "en-US": "Check installed packages" } }
+      ]
+    },
+    { "name": "verify", "description": "检查 Pipfile.lock 是否与项目一致", "descriptions": { "zh-CN": "检查 Pipfile.lock 是否与项目一致", "en-US": "Verify that Pipfile.lock matches the project" } },
+    {
+      "name": "clean",
+      "description": "卸载锁文件中没有的包",
+      "descriptions": { "zh-CN": "卸载锁文件中没有的包", "en-US": "Uninstall packages missing from the lock file" },
+      "options": [
+        { "name": "--dry-run", "description": "仅预览变更", "descriptions": { "zh-CN": "仅预览变更", "en-US": "Preview changes without applying them" } }
+      ]
+    },
+    {
+      "name": "requirements",
+      "description": "导出 pip 依赖清单",
+      "descriptions": { "zh-CN": "导出 pip 依赖清单", "en-US": "Export requirements for pip" },
+      "options": [
+        { "name": "--categories", "description": "指定依赖类别", "descriptions": { "zh-CN": "指定依赖类别", "en-US": "Select dependency categories" }, "value": "text" },
+        { "name": "--dev", "description": "包含开发依赖", "descriptions": { "zh-CN": "包含开发依赖", "en-US": "Include development dependencies" } },
+        { "name": "--dev-only", "description": "仅导出开发依赖", "descriptions": { "zh-CN": "仅导出开发依赖", "en-US": "Export only development dependencies" } },
+        { "name": "--hash", "description": "包含包哈希值", "descriptions": { "zh-CN": "包含包哈希值", "en-US": "Include package hashes" } }
+      ]
+    },
+    { "name": "scripts", "description": "列出 Pipfile 中的脚本", "descriptions": { "zh-CN": "列出 Pipfile 中的脚本", "en-US": "List scripts defined in Pipfile" } },
+    { "name": "remove", "description": "移除项目的虚拟环境", "descriptions": { "zh-CN": "移除项目的虚拟环境", "en-US": "Remove the project environment" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "clang-reorder-fields",
+  "description": "调整 C 或 C++ 结构体与类中的字段顺序",
+  "descriptions": {
+    "zh-CN": "调整 C 或 C++ 结构体与类中的字段顺序",
+    "en-US": "Reorder fields in C or C++ structures and classes"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "-i", "description": "直接修改源文件", "descriptions": { "zh-CN": "直接修改源文件", "en-US": "Edit the source files in place" } },
+    { "name": "--fields-order=", "value": "text", "description": "指定期望的字段顺序", "descriptions": { "zh-CN": "指定期望的字段顺序", "en-US": "Set the desired field order" } },
+    { "name": "--record-name=", "value": "text", "description": "指定结构体或类名", "descriptions": { "zh-CN": "指定结构体或类名", "en-US": "Set the structure or class name" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

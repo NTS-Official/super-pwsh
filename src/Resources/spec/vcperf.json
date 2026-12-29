@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "name": "vcperf",
+  "description": "跟踪和分析 MSVC 构建性能",
+  "descriptions": {
+    "zh-CN": "跟踪和分析 MSVC 构建性能",
+    "en-US": "Trace and analyze MSVC build performance"
+  },
+  "ignoreCase": true,
+  "subcommands": [
+    {
+      "name": "/start",
+      "description": "启动构建跟踪",
+      "descriptions": {
+        "zh-CN": "启动构建跟踪",
+        "en-US": "Start a build trace"
+      },
+      "positionals": [
+        {"value": "text", "description": "跟踪会话名", "descriptions": {"zh-CN": "跟踪会话名", "en-US": "Trace session name"}}
+      ],
+      "options": [
+        {"name": "/noadmin", "description": "以当前用户启动跟踪", "descriptions": {"zh-CN": "以当前用户启动跟踪", "en-US": "Start tracing as the current user"}},
+        {"name": "/nocpusampling", "description": "关闭 CPU 采样", "descriptions": {"zh-CN": "关闭 CPU 采样", "en-US": "Disable CPU sampling"}},
+        {"name": "/level1", "description": "采集基础构建信息", "descriptions": {"zh-CN": "采集基础构建信息", "en-US": "Collect basic build information"}},
+        {"name": "/level2", "description": "采集中等级别的跟踪信息", "descriptions": {"zh-CN": "采集中等级别的跟踪信息", "en-US": "Collect intermediate trace detail"}},
+        {"name": "/level3", "description": "采集最详细的跟踪信息", "descriptions": {"zh-CN": "采集最详细的跟踪信息", "en-US": "Collect maximum trace detail"}}
+      ]
+    },
+    {
+      "name": "/stop",
+      "description": "停止会话并处理数据",
+      "descriptions": {
+        "zh-CN": "停止会话并处理数据",
+        "en-US": "Stop the session and analyze events"
+      },
+      "positionals": [
+        {"value": "text", "description": "跟踪会话名", "descriptions": {"zh-CN": "跟踪会话名", "en-US": "Trace session name"}},
+        {"value": "path", "description": "输出跟踪文件", "descriptions": {"zh-CN": "输出跟踪文件", "en-US": "Output trace file"}}
+      ],
+      "options": [
+        {"name": "/templates", "description": "保留模板实例化详情", "descriptions": {"zh-CN": "保留模板实例化详情", "en-US": "Include template instantiation details"}},
+        {"name": "/timetrace", "description": "以时间线 JSON 格式输出", "descriptions": {"zh-CN": "以时间线 JSON 格式输出", "en-US": "Write time trace JSON"}}
+      ]
+    },
+    {
+      "name": "/stopnoanalyze",
+      "description": "停止会话并写出原始事件",
+      "descriptions": {
+        "zh-CN": "停止会话并写出原始事件",
+        "en-US": "Stop the session and save raw events"
+      },
+      "positionals": [
+        {"value": "text", "description": "跟踪会话名", "descriptions": {"zh-CN": "跟踪会话名", "en-US": "Trace session name"}},
+        {"value": "path", "description": "输出跟踪文件", "descriptions": {"zh-CN": "输出跟踪文件", "en-US": "Output trace file"}}
+      ]
+    },
+    {
+      "name": "/analyze",
+      "description": "分析已有的原始 ETL 跟踪",
+      "descriptions": {
+        "zh-CN": "分析已有的原始 ETL 跟踪",
+        "en-US": "Analyze an existing raw ETL trace"
+      },
+      "positionals": [
+        {"value": "path", "description": "输入原始 ETL 文件", "descriptions": {"zh-CN": "输入原始 ETL 文件", "en-US": "Input raw ETL file"}},
+        {"value": "path", "description": "输出跟踪文件", "descriptions": {"zh-CN": "输出跟踪文件", "en-US": "Output trace file"}}
+      ],
+      "options": [
+        {"name": "/templates", "description": "保留模板实例化详情", "descriptions": {"zh-CN": "保留模板实例化详情", "en-US": "Include template instantiation details"}},
+        {"name": "/timetrace", "description": "以时间线 JSON 格式输出", "descriptions": {"zh-CN": "以时间线 JSON 格式输出", "en-US": "Write time trace JSON"}}
+      ]
+    }
+  ]
+}

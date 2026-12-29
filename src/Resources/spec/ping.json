@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "ping",
+  "options": [
+    { "name": "-t", "description": "持续发送请求直到手动停止", "descriptions": { "zh-CN": "持续发送请求直到手动停止", "en-US": "Send requests until stopped" } },
+    { "name": "-a", "description": "将目标地址解析为主机名", "descriptions": { "zh-CN": "将目标地址解析为主机名", "en-US": "Resolve the destination address to a hostname" } },
+    { "name": "-f", "description": "设置 IPv4 报文的禁止分片标志", "descriptions": { "zh-CN": "设置 IPv4 报文的禁止分片标志", "en-US": "Set the IPv4 Don't Fragment flag" } },
+    { "name": "-R", "description": "使用 IPv6 路由标头测试反向路径", "descriptions": { "zh-CN": "使用 IPv6 路由标头测试反向路径", "en-US": "Use an IPv6 routing header to test the reverse path" } },
+    { "name": "-p", "description": "测试 Hyper-V 网络虚拟化提供程序地址", "descriptions": { "zh-CN": "测试 Hyper-V 网络虚拟化提供程序地址", "en-US": "Ping a Hyper-V Network Virtualization provider address" } },
+    { "name": "-4", "description": "强制使用 IPv4", "descriptions": { "zh-CN": "强制使用 IPv4", "en-US": "Force IPv4" } },
+    { "name": "-6", "description": "强制使用 IPv6", "descriptions": { "zh-CN": "强制使用 IPv6", "en-US": "Force IPv6" } },
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "-n", "description": "设置发送回显请求的次数", "descriptions": { "zh-CN": "设置发送回显请求的次数", "en-US": "Set the number of echo requests" }, "value": "text" },
+    { "name": "-l", "description": "设置请求的数据大小（字节）", "descriptions": { "zh-CN": "设置请求的数据大小（字节）", "en-US": "Set the request payload size in bytes" }, "value": "text" },
+    { "name": "-i", "description": "设置报文生存时间（TTL）", "descriptions": { "zh-CN": "设置报文生存时间（TTL）", "en-US": "Set the packet time to live (TTL)" }, "value": "text" },
+    { "name": "-v", "description": "设置已弃用的 IPv4 服务类型", "descriptions": { "zh-CN": "设置已弃用的 IPv4 服务类型", "en-US": "Set the deprecated IPv4 Type of Service option" }, "value": "text" },
+    { "name": "-r", "description": "记录指定跳数的 IPv4 路由", "descriptions": { "zh-CN": "记录指定跳数的 IPv4 路由", "en-US": "Record the IPv4 route for the specified number of hops" }, "value": "text" },
+    { "name": "-s", "description": "记录指定跳数的 IPv4 时间戳", "descriptions": { "zh-CN": "记录指定跳数的 IPv4 时间戳", "en-US": "Record IPv4 timestamps for the specified number of hops" }, "value": "text" },
+    { "name": "-j", "description": "设置 IPv4 松散源路由的主机列表", "descriptions": { "zh-CN": "设置 IPv4 松散源路由的主机列表", "en-US": "Set the IPv4 loose source route host list" }, "value": "text" },
+    { "name": "-k", "description": "设置 IPv4 严格源路由的主机列表", "descriptions": { "zh-CN": "设置 IPv4 严格源路由的主机列表", "en-US": "Set the IPv4 strict source route host list" }, "value": "text" },
+    { "name": "-w", "description": "设置每次等待应答的毫秒数", "descriptions": { "zh-CN": "设置每次等待应答的毫秒数", "en-US": "Set the reply timeout in milliseconds" }, "value": "text" },
+    { "name": "-S", "description": "指定源 IP 地址", "descriptions": { "zh-CN": "指定源 IP 地址", "en-US": "Set the source IP address" }, "value": "text" },
+    { "name": "-c", "description": "指定路由隔离区 ID", "descriptions": { "zh-CN": "指定路由隔离区 ID", "en-US": "Set the routing compartment ID" }, "value": "text" }
+  ],
+  "description": "测试网络连通性",
+  "descriptions": {
+    "zh-CN": "测试网络连通性",
+    "en-US": "Test network connectivity"
+  }
+}

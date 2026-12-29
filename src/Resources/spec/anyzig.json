@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "anyzig",
+  "description": "按项目或指定版本运行 Zig",
+  "descriptions": { "zh-CN": "按项目或指定版本运行 Zig", "en-US": "Run the project’s Zig version or select one explicitly" },
+  "positionals": [
+    { "choices": ["master"], "description": "选择本次命令使用的 Zig 版本", "descriptions": { "zh-CN": "选择本次命令使用的 Zig 版本", "en-US": "Select a Zig version for this invocation" } }
+  ],
+  "subcommands": [
+    {
+      "name": "any",
+      "description": "管理 Anyzig 使用的 Zig 版本",
+      "descriptions": { "zh-CN": "管理 Anyzig 使用的 Zig 版本", "en-US": "Manage Zig versions with Anyzig" },
+      "subcommands": [
+        { "name": "version", "description": "显示 Anyzig 自身的版本", "descriptions": { "zh-CN": "显示 Anyzig 自身的版本", "en-US": "Print the version of Anyzig itself" } },
+        { "name": "list-installed", "description": "列出 Anyzig 已安装的 Zig 版本和路径", "descriptions": { "zh-CN": "列出 Anyzig 已安装的 Zig 版本和路径", "en-US": "List Zig versions installed by Anyzig and their paths" } },
+        {
+          "name": "set-ad-hoc-version",
+          "description": "设置项目外使用的 Zig 版本，省略版本号可清除设置",
+          "descriptions": { "zh-CN": "设置项目外使用的 Zig 版本，省略版本号可清除设置", "en-US": "Set the Zig version for use outside projects, or omit the version to clear it" },
+          "positionals": [
+            { "choices": ["master"], "description": "指定项目外使用的 Zig 版本", "descriptions": { "zh-CN": "指定项目外使用的 Zig 版本", "en-US": "Choose a Zig version for use outside projects" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

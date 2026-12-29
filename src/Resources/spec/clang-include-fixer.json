@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "clang-include-fixer",
+  "description": "为无法解析的符号查找并插入头文件",
+  "descriptions": {
+    "zh-CN": "为无法解析的符号查找并插入头文件",
+    "en-US": "Find and insert headers for unresolved symbols"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--style=", "aliases": ["-style="],"choices": ["file", "LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit"],"description": "选择代码格式风格", "descriptions": { "zh-CN": "选择代码格式风格", "en-US": "Select a formatting style" } },
+    { "name": "--db=", "choices": ["fixed", "yaml", "fuzzyYaml"],"description": "选择符号数据库格式", "descriptions": { "zh-CN": "选择符号数据库格式", "en-US": "Select the symbol database format" } },
+    { "name": "--input=", "value": "text", "description": "指定用于初始化符号数据库的内容", "descriptions": { "zh-CN": "指定用于初始化符号数据库的内容", "en-US": "Set the symbol database initialization input" } },
+    { "name": "--query-symbol=", "value": "text", "description": "在符号数据库中查询限定名称", "descriptions": { "zh-CN": "在符号数据库中查询限定名称", "en-US": "Query a qualified symbol name in the database" } },
+    { "name": "--output-headers", "description": "以 JSON 输出查询的符号及关联头文件", "descriptions": { "zh-CN": "以 JSON 输出查询的符号及关联头文件", "en-US": "Print the queried symbol and its headers as JSON" } },
+    { "name": "--insert-header=", "value": "text", "description": "从标准输入处理源码并插入指定头文件", "descriptions": { "zh-CN": "从标准输入处理源码并插入指定头文件", "en-US": "Insert the selected header while processing standard input" } },
+    { "name": "--minimize-paths", "description": "尽量缩短插入的头文件路径", "descriptions": { "zh-CN": "尽量缩短插入的头文件路径", "en-US": "Minimize inserted include paths" } },
+    { "name": "--stdin", "description": "使用标准输入中的内容代替磁盘上的源文件", "descriptions": { "zh-CN": "使用标准输入中的内容代替磁盘上的源文件", "en-US": "Use standard input in place of the source file contents" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

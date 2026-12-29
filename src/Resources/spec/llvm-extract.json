@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "llvm-extract",
+  "description": "从 LLVM IR 中提取函数、基本块和全局符号",
+  "descriptions": {
+    "zh-CN": "从 LLVM IR 中提取函数、基本块和全局符号",
+    "en-US": "Extract functions, basic blocks and globals from LLVM IR"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入 LLVM IR 文件（.ll 或 .bc）", "descriptions": { "zh-CN": "输入 LLVM IR 文件（.ll 或 .bc）", "en-US": "Input LLVM IR file (.ll or .bc)" } }
+  ],
+  "options": [
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-f", "description": "允许向终端写入二进制位码", "descriptions": { "zh-CN": "允许向终端写入二进制位码", "en-US": "Allow binary bitcode output to a terminal" } },
+    { "name": "-S", "description": "输出可读的 LLVM IR 文本", "descriptions": { "zh-CN": "输出可读的 LLVM IR 文本", "en-US": "Write textual LLVM IR" } },
+    { "name": "--func", "aliases": ["-func"],"value": "text", "description": "按名称选择函数，可多次指定", "descriptions": { "zh-CN": "按名称选择函数，可多次指定", "en-US": "Select a named function, with multiple occurrences allowed" } },
+    { "name": "--rfunc", "aliases": ["-rfunc"],"value": "text", "description": "按正则表达式选择函数", "descriptions": { "zh-CN": "按正则表达式选择函数", "en-US": "Select functions by regular expression" } },
+    { "name": "--glob", "aliases": ["-glob"],"value": "text", "description": "按名称选择全局变量，可多次指定", "descriptions": { "zh-CN": "按名称选择全局变量，可多次指定", "en-US": "Select a named global variable, with multiple occurrences allowed" } },
+    { "name": "--rglob", "aliases": ["-rglob"],"value": "text", "description": "按正则表达式选择全局变量", "descriptions": { "zh-CN": "按正则表达式选择全局变量", "en-US": "Select global variables by regular expression" } },
+    { "name": "--alias", "aliases": ["-alias"],"value": "text", "description": "按名称选择别名，可多次指定", "descriptions": { "zh-CN": "按名称选择别名，可多次指定", "en-US": "Select a named alias, with multiple occurrences allowed" } },
+    { "name": "--ralias", "aliases": ["-ralias"],"value": "text", "description": "按正则表达式选择别名", "descriptions": { "zh-CN": "按正则表达式选择别名", "en-US": "Select aliases by regular expression" } },
+    { "name": "--bb", "aliases": ["-bb"],"value": "text", "description": "选择基本块，格式为函数名:块名[;块名]", "descriptions": { "zh-CN": "选择基本块，格式为函数名:块名[;块名]", "en-US": "Select basic blocks in function:block[;block] form" } },
+    { "name": "--delete", "aliases": ["-delete"],"description": "删除选中的全局符号", "descriptions": { "zh-CN": "删除选中的全局符号", "en-US": "Delete the selected globals from the module" } },
+    { "name": "--keep-const-init", "aliases": ["-keep-const-init"],"description": "保留全局常量的初始值", "descriptions": { "zh-CN": "保留全局常量的初始值", "en-US": "Keep initializers of constant globals" } },
+    { "name": "--recursive", "aliases": ["-recursive"],"description": "递归提取所选函数调用的函数", "descriptions": { "zh-CN": "递归提取所选函数调用的函数", "en-US": "Recursively extract callees of selected functions" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

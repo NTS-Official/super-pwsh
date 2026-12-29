@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "xdcmake",
+  "description": "合并 MSVC 生成的 XML 文档注释",
+  "descriptions": {
+    "zh-CN": "合并 MSVC 生成的 XML 文档注释",
+    "en-US": "Merge XML documentation comments produced by MSVC"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入 XDC 文档注释文件", "descriptions": {"zh-CN": "输入 XDC 文档注释文件", "en-US": "Input XDC documentation comment files"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "/old", "description": "使用旧版文档合并方式", "descriptions": {"zh-CN": "使用旧版文档合并方式", "en-US": "Use legacy documentation merge behavior"}},
+    {"name": "/assembly:", "description": "设置文档中的程序集名称", "descriptions": {"zh-CN": "设置文档中的程序集名称", "en-US": "Set the assembly name in the output document"}, "value": "text"},
+    {"name": "/out:", "description": "指定合并后的 XML 输出路径", "descriptions": {"zh-CN": "指定合并后的 XML 输出路径", "en-US": "Set the merged XML output path"}, "value": "path"}
+  ]
+}

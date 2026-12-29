@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "tracert",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "-d", "description": "跳过中间路由器的主机名解析", "descriptions": { "zh-CN": "跳过中间路由器的主机名解析", "en-US": "Skip hostname lookups for intermediate routers" } },
+    { "name": "-R", "description": "检查从目标返回本机的 IPv6 路径", "descriptions": { "zh-CN": "检查从目标返回本机的 IPv6 路径", "en-US": "Test the IPv6 route back from the destination" } },
+    { "name": "-4", "description": "仅使用 IPv4 跟踪", "descriptions": { "zh-CN": "仅使用 IPv4 跟踪", "en-US": "Trace using IPv4 only" } },
+    { "name": "-6", "description": "仅使用 IPv6 跟踪", "descriptions": { "zh-CN": "仅使用 IPv6 跟踪", "en-US": "Trace using IPv6 only" } },
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "-h", "description": "设置要跟踪的最大跳数", "descriptions": { "zh-CN": "设置要跟踪的最大跳数", "en-US": "Set the maximum hop count" }, "value": "text" },
+    { "name": "-j", "description": "指定 IPv4 松散源路由的中间地址", "descriptions": { "zh-CN": "指定 IPv4 松散源路由的中间地址", "en-US": "Specify intermediate addresses for IPv4 loose source routing" }, "value": "text" },
+    { "name": "-w", "description": "设置每次等待应答的毫秒数", "descriptions": { "zh-CN": "设置每次等待应答的毫秒数", "en-US": "Set the time to wait for each reply in milliseconds" }, "value": "text" },
+    { "name": "-S", "description": "指定 IPv6 请求使用的源地址", "descriptions": { "zh-CN": "指定 IPv6 请求使用的源地址", "en-US": "Set the source address for IPv6 requests" }, "value": "text" }
+  ],
+  "description": "跟踪网络路由",
+  "descriptions": {
+    "zh-CN": "跟踪网络路由",
+    "en-US": "Trace the network route to a destination"
+  },
+  "ignoreCase": true
+}

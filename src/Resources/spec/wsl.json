@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "wsl",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "--status", "description": "显示 WSL 配置和运行信息", "descriptions": { "zh-CN": "显示 WSL 配置和运行信息", "en-US": "Show WSL configuration and status" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show WSL and component versions" } },
+    { "name": "--list", "description": "列出可用项目", "descriptions": { "zh-CN": "列出 WSL 发行版", "en-US": "List WSL distributions" }, "aliases": ["-l"] },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示发行版的运行状态和 WSL 版本", "en-US": "Show distribution states and WSL versions" }, "aliases": ["-v"] },
+    { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "列出所有发行版，包括正在安装或卸载的发行版", "en-US": "Include distributions being installed or removed in the list" } },
+    { "name": "--running", "description": "仅列出正在运行的发行版", "descriptions": { "zh-CN": "仅列出正在运行的发行版", "en-US": "List only running distributions" } },
+    { "name": "--install", "description": "安装 WSL 或指定的 Linux 发行版", "descriptions": { "zh-CN": "安装 WSL 或指定的 Linux 发行版", "en-US": "Install WSL or a Linux distribution" } },
+    { "name": "--update", "description": "更新 WSL", "descriptions": { "zh-CN": "更新 WSL", "en-US": "Update WSL" } },
+    { "name": "--shutdown", "description": "停止所有运行中的发行版和 WSL 2 虚拟机", "descriptions": { "zh-CN": "停止所有运行中的发行版和 WSL 2 虚拟机", "en-US": "Stop all running distributions and the WSL 2 virtual machine" } },
+    { "name": "--terminate", "description": "停止指定的运行中发行版", "descriptions": { "zh-CN": "停止指定的运行中发行版", "en-US": "Stop the specified running distribution" }, "value": "native", "aliases": ["-t"] },
+    { "name": "--distribution", "value": "native", "aliases": ["-d"], "description": "指定 WSL 发行版", "descriptions": { "zh-CN": "指定 WSL 发行版", "en-US": "Select the WSL distribution" } },
+    { "name": "--user", "description": "指定以哪个 Linux 用户运行命令", "descriptions": { "zh-CN": "指定以哪个 Linux 用户运行命令", "en-US": "Run the command as the specified Linux user" }, "value": "text", "aliases": ["-u"] },
+    { "name": "--set-default", "description": "指定默认的 Linux 发行版", "descriptions": { "zh-CN": "指定默认的 Linux 发行版", "en-US": "Set the default Linux distribution" }, "value": "native", "aliases": ["-s"] },
+    { "name": "--set-version", "description": "将指定发行版切换到 WSL 1 或 WSL 2", "descriptions": { "zh-CN": "将指定发行版切换到 WSL 1 或 WSL 2", "en-US": "Convert a distribution to WSL 1 or WSL 2" }, "value": "text" },
+    { "name": "--set-default-version", "description": "为新发行版设置默认的 WSL 版本", "descriptions": { "zh-CN": "为新发行版设置默认的 WSL 版本", "en-US": "Set the default WSL version for new distributions" }, "value": "text" },
+    { "name": "--unregister", "description": "注销指定发行版并删除其数据", "descriptions": { "zh-CN": "注销指定发行版并删除其数据", "en-US": "Unregister a distribution and delete its data" }, "value": "native" },
+    { "name": "--export", "description": "将发行版导出到文件", "descriptions": { "zh-CN": "将发行版导出到文件", "en-US": "Export a distribution to a file" }, "value": "text" },
+    { "name": "--import", "description": "从归档或虚拟磁盘文件导入发行版", "descriptions": { "zh-CN": "从归档或虚拟磁盘文件导入发行版", "en-US": "Import a distribution from an archive or virtual disk file" }, "value": "text" },
+    { "name": "--import-in-place", "description": "将现有 VHDX 文件原地注册为发行版", "descriptions": { "zh-CN": "将现有 VHDX 文件原地注册为发行版", "en-US": "Register an existing VHDX file as a distribution in place" }, "value": "text" },
+    { "name": "--mount", "description": "将物理磁盘或虚拟磁盘挂载到 WSL 2", "descriptions": { "zh-CN": "将物理磁盘或虚拟磁盘挂载到 WSL 2", "en-US": "Attach a physical or virtual disk to WSL 2" }, "value": "text" },
+    { "name": "--unmount", "description": "从 WSL 2 卸载并分离磁盘", "descriptions": { "zh-CN": "从 WSL 2 卸载并分离磁盘", "en-US": "Unmount and detach a disk from WSL 2" }, "value": "text" }
+  ],
+  "description": "管理 Windows Subsystem for Linux",
+  "descriptions": {
+    "zh-CN": "管理适用于 Linux 的 Windows 子系统",
+    "en-US": "Manage Windows Subsystem for Linux"
+  },
+  "ignoreCase": true
+}

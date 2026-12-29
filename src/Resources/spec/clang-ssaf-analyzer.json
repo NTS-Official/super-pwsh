@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "clang-ssaf-analyzer",
+  "description": "用 SSAF 分析插件处理静态分析摘要",
+  "descriptions": {
+    "zh-CN": "用 SSAF 分析插件处理静态分析摘要",
+    "en-US": "Process static analysis summaries with SSAF plugins"
+  },
+  "positionals": [
+    { "value": "path", "description": "要处理的输入文件", "descriptions": { "zh-CN": "要处理的输入文件", "en-US": "Input file to process" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--load=", "value": "path", "description": "加载分析插件", "descriptions": { "zh-CN": "加载分析插件", "en-US": "Load an analysis plugin" } },
+    {"name":"-a","value":"text","description":"选择要运行的静态分析","descriptions":{"zh-CN":"选择要运行的静态分析","en-US":"Choose the static analysis to run"}},
+    {"name":"-o","value":"path","description":"指定分析结果的输出文件","descriptions":{"zh-CN":"指定分析结果的输出文件","en-US":"Set the analysis output file"}}
+  ]
+}

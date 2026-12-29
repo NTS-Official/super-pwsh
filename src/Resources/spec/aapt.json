@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "name": "aapt",
+  "description": "检查和管理 APK 资源",
+  "descriptions": {
+    "zh-CN": "检查和管理 APK 资源",
+    "en-US": "Inspect and manage APK resources"
+  },
+  "subcommands": [
+    {
+      "name": "list",
+      "description": "列出 APK 中的文件",
+      "descriptions": {
+        "zh-CN": "列出 APK 中的文件",
+        "en-US": "List files in an APK"
+      },
+      "options": [
+        {
+          "name": "-a",
+          "description": "附带清单和资源表信息",
+          "descriptions": {
+            "zh-CN": "附带清单和资源表信息",
+            "en-US": "Include manifest and resource table details"
+          }
+        },
+        {
+          "name": "-v",
+          "description": "显示文件大小和压缩信息",
+          "descriptions": {
+            "zh-CN": "显示文件大小和压缩信息",
+            "en-US": "Show file sizes and compression details"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要处理的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要处理的 APK 文件",
+            "en-US": "APK file to process"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dump",
+      "description": "读取 APK 的清单和资源信息",
+      "descriptions": {
+        "zh-CN": "读取 APK 的清单和资源信息",
+        "en-US": "Inspect an APK's manifest and resources"
+      },
+      "subcommands": [
+        {
+          "name": "badging",
+          "description": "显示应用标识、版本和 SDK 要求",
+          "descriptions": {
+            "zh-CN": "显示应用标识、版本和 SDK 要求",
+            "en-US": "Show the app ID, version, and SDK requirements"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要处理的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要处理的 APK 文件",
+                "en-US": "APK file to process"
+              }
+            }
+          ]
+        },
+        {
+          "name": "permissions",
+          "description": "列出清单中声明的权限",
+          "descriptions": {
+            "zh-CN": "列出清单中声明的权限",
+            "en-US": "List permissions declared in the manifest"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要处理的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要处理的 APK 文件",
+                "en-US": "APK file to process"
+              }
+            }
+          ]
+        },
+        {
+          "name": "resources",
+          "description": "显示 APK 资源表",
+          "descriptions": {
+            "zh-CN": "显示 APK 资源表",
+            "en-US": "Show the APK resource table"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要处理的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要处理的 APK 文件",
+                "en-US": "APK file to process"
+              }
+            }
+          ]
+        },
+        {
+          "name": "configurations",
+          "description": "列出资源配置",
+          "descriptions": {
+            "zh-CN": "列出资源配置",
+            "en-US": "List resource configurations"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要处理的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要处理的 APK 文件",
+                "en-US": "APK file to process"
+              }
+            }
+          ]
+        },
+        {
+          "name": "xmltree",
+          "description": "显示编译后 XML 的结构",
+          "descriptions": {
+            "zh-CN": "显示编译后 XML 的结构",
+            "en-US": "Show the structure of compiled XML"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要处理的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要处理的 APK 文件",
+                "en-US": "APK file to process"
+              }
+            }
+          ]
+        },
+        {
+          "name": "xmlstrings",
+          "description": "显示编译后 XML 中的字符串",
+          "descriptions": {
+            "zh-CN": "显示编译后 XML 中的字符串",
+            "en-US": "Show strings in compiled XML"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要处理的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要处理的 APK 文件",
+                "en-US": "APK file to process"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "package",
+      "description": "将 Android 资源打包进 APK",
+      "descriptions": {
+        "zh-CN": "将 Android 资源打包进 APK",
+        "en-US": "Package Android resources into an APK"
+      },
+      "options": [
+        {
+          "name": "-f",
+          "description": "覆盖现有输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖现有输出文件",
+            "en-US": "Overwrite existing output files"
+          }
+        },
+        {
+          "name": "-m",
+          "description": "为生成的 Java 源文件创建包目录",
+          "descriptions": {
+            "zh-CN": "为生成的 Java 源文件创建包目录",
+            "en-US": "Create package directories for generated Java files"
+          }
+        },
+        {
+          "name": "-v",
+          "description": "显示资源打包详情",
+          "descriptions": {
+            "zh-CN": "显示资源打包详情",
+            "en-US": "Show detailed packaging output"
+          }
+        },
+        {
+          "name": "-u",
+          "description": "更新已有的资源包",
+          "descriptions": {
+            "zh-CN": "更新已有的资源包",
+            "en-US": "Update an existing resource package"
+          }
+        },
+        {
+          "name": "-z",
+          "description": "要求资源标记为需要本地化",
+          "descriptions": {
+            "zh-CN": "要求资源标记为需要本地化",
+            "en-US": "Require resources to be marked for localization"
+          }
+        },
+        {
+          "name": "-M",
+          "description": "指定 AndroidManifest.xml 文件",
+          "descriptions": {
+            "zh-CN": "指定 AndroidManifest.xml 文件",
+            "en-US": "Set the AndroidManifest.xml path"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-S",
+          "description": "指定资源目录",
+          "descriptions": {
+            "zh-CN": "指定资源目录",
+            "en-US": "Set the resource directory"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-A",
+          "description": "指定原始资产目录",
+          "descriptions": {
+            "zh-CN": "指定原始资产目录",
+            "en-US": "Set the raw asset directory"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-I",
+          "description": "指定要引用的资源包",
+          "descriptions": {
+            "zh-CN": "指定要引用的资源包",
+            "en-US": "Add a resource package to the include path"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-F",
+          "description": "指定输出 APK 路径",
+          "descriptions": {
+            "zh-CN": "指定输出 APK 路径",
+            "en-US": "Set the output APK path"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-J",
+          "description": "指定生成 Java 源文件的目录",
+          "descriptions": {
+            "zh-CN": "指定生成 Java 源文件的目录",
+            "en-US": "Set the output directory for generated Java files"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-G",
+          "description": "写出 ProGuard 保留规则",
+          "descriptions": {
+            "zh-CN": "写出 ProGuard 保留规则",
+            "en-US": "Write ProGuard keep rules"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--min-sdk-version",
+          "description": "设置最低支持的 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置最低支持的 Android API 级别",
+            "en-US": "Set the minimum supported Android API level"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--target-sdk-version",
+          "description": "设置目标 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置目标 Android API 级别",
+            "en-US": "Set the target Android API level"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--version-code",
+          "description": "设置应用的数字版本号",
+          "descriptions": {
+            "zh-CN": "设置应用的数字版本号",
+            "en-US": "Set the app's numeric version code"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--version-name",
+          "description": "设置应用的显示版本名",
+          "descriptions": {
+            "zh-CN": "设置应用的显示版本名",
+            "en-US": "Set the app's display version"
+          },
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "向 APK 添加文件",
+      "descriptions": {
+        "zh-CN": "向 APK 添加文件",
+        "en-US": "Add files to an APK"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要处理的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要处理的 APK 文件",
+            "en-US": "APK file to process"
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "从 APK 中删除文件",
+      "descriptions": {
+        "zh-CN": "从 APK 中删除文件",
+        "en-US": "Remove files from an APK"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要处理的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要处理的 APK 文件",
+            "en-US": "APK file to process"
+          }
+        },
+        {
+          "value": "text",
+          "description": "APK 内要移除的文件路径",
+          "descriptions": {
+            "zh-CN": "APK 内要移除的文件路径",
+            "en-US": "Path of the file to remove inside the APK"
+          }
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "显示 AAPT 版本",
+      "descriptions": {
+        "zh-CN": "显示 AAPT 版本",
+        "en-US": "Show the AAPT version"
+      }
+    }
+  ]
+}

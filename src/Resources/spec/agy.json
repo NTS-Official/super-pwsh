@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "name": "agy",
+  "description": "Antigravity CLI",
+  "descriptions": {
+    "zh-CN": "运行 Antigravity 编程代理",
+    "en-US": "Run the Antigravity coding agent"
+  },
+  "options": [
+    { "name": "--help", "description": "Show help", "descriptions": { "zh-CN": "显示 Antigravity CLI 帮助", "en-US": "Show Antigravity CLI help" } },
+    { "name": "--mode", "choices": ["accept-edits","auto","plan"], "description": "Execution mode for this session", "descriptions": { "zh-CN": "选择会话执行模式", "en-US": "Select the session execution mode" } },
+    { "name": "--effort", "choices": ["low","medium","high","xhigh","max"], "description": "Reasoning effort", "descriptions": { "zh-CN": "设置模型推理强度", "en-US": "Set the model's reasoning effort" } },
+    { "name": "--input-format", "description": "选择非交互输入格式", "descriptions": { "zh-CN": "选择非交互输入格式", "en-US": "Select the input format in print mode" }, "choices": ["text","stream-json"] },
+    { "name": "--output-format", "description": "选择非交互输出格式", "descriptions": { "zh-CN": "选择非交互输出格式", "en-US": "Select the output format in print mode" }, "choices": ["text","json","stream-json"] },
+    { "name": "--print", "value": "text", "description": "Run a single prompt non-interactively", "descriptions": { "zh-CN": "非交互运行一次提示", "en-US": "Run a single prompt non-interactively" } },
+    { "name": "--add-dir", "value": "path", "description": "Add a workspace directory", "descriptions": { "zh-CN": "把目录加入工作区", "en-US": "Add a directory to the workspace" } },
+    { "name": "--log-file", "description": "指定 CLI 日志文件", "descriptions": { "zh-CN": "指定 CLI 日志文件", "en-US": "Set the CLI log file path" }, "value": "path" },
+    { "name": "--model", "description": "选择当前会话的模型", "descriptions": { "zh-CN": "选择当前会话的模型", "en-US": "Select the model for the session" }, "value": "native" },
+    { "name": "--project", "description": "按名称或 ID 选择项目", "descriptions": { "zh-CN": "按名称或 ID 选择项目", "en-US": "Select a project by name or ID" }, "value": "native" },
+    { "name": "--continue", "description": "继续当前工作区中最近的会话", "descriptions": { "zh-CN": "继续当前工作区中最近的会话", "en-US": "Resume the latest session in the workspace" } }
+  ],
+  "subcommands": [
+    {
+      "name": "mcp",
+      "description": "Manage MCP servers",
+      "descriptions": {
+        "zh-CN": "管理 MCP 服务",
+        "en-US": "Manage MCP servers"
+      },
+      "subcommands": [
+        { "name": "add", "description": "添加 MCP 服务配置", "descriptions": { "zh-CN": "添加 MCP 服务配置", "en-US": "Add an MCP server configuration" } },
+        { "name": "remove", "description": "移除 MCP 服务配置", "descriptions": { "zh-CN": "移除 MCP 服务配置", "en-US": "Remove an MCP server configuration" } },
+        { "name": "list", "description": "列出已配置的 MCP 服务", "descriptions": { "zh-CN": "列出已配置的 MCP 服务", "en-US": "List configured MCP servers" } },
+        { "name": "enable", "description": "启用指定的 MCP 服务", "descriptions": { "zh-CN": "启用指定的 MCP 服务", "en-US": "Enable an MCP server" } },
+        { "name": "disable", "description": "停用指定的 MCP 服务", "descriptions": { "zh-CN": "停用指定的 MCP 服务", "en-US": "Disable an MCP server" } }
+      ]
+    },
+    {
+      "name": "conversations",
+      "description": "Manage saved conversations",
+      "descriptions": {
+        "zh-CN": "管理已保存的会话",
+        "en-US": "Manage saved conversations"
+      },
+      "subcommands": [
+        { "name": "list", "description": "列出已保存的会话", "descriptions": { "zh-CN": "列出已保存的会话", "en-US": "List saved conversations" } },
+        { "name": "clean", "description": "删除符合清理条件的旧会话", "descriptions": { "zh-CN": "删除符合清理条件的旧会话", "en-US": "Remove old conversations that match the cleanup criteria" } },
+        { "name": "compact", "description": "压缩闲置会话的本地数据库", "descriptions": { "zh-CN": "压缩闲置会话的本地数据库", "en-US": "Compact local databases for idle conversations" } }
+      ]
+    },
+    { "name": "models", "description": "列出可用模型", "descriptions": { "zh-CN": "列出可用模型", "en-US": "List available models" } },
+    { "name": "agents", "description": "列出可用的自定义代理", "descriptions": { "zh-CN": "列出可用的自定义代理", "en-US": "List available custom agents" } },
+    { "name": "agent", "description": "列出可用的自定义代理", "descriptions": { "zh-CN": "列出可用的自定义代理", "en-US": "List available custom agents" } },
+    { "name": "help", "description": "查看子命令的用法", "descriptions": { "zh-CN": "查看子命令的用法", "en-US": "Show usage for subcommands" } },
+    { "name": "plugins", "description": "安装、列出和管理插件", "descriptions": { "zh-CN": "安装、列出和管理插件", "en-US": "Install, list, and manage plugins" } },
+    { "name": "changelog", "description": "查看更新日志和发布说明", "descriptions": { "zh-CN": "查看更新日志和发布说明", "en-US": "View the changelog and release notes" } }
+  ]
+}

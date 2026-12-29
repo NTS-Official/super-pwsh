@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "bscmake",
+  "description": "从 SBR 文件生成源代码浏览数据库",
+  "descriptions": {
+    "zh-CN": "从 SBR 文件生成源代码浏览数据库",
+    "en-US": "Build a source browser database from SBR files"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入 SBR 浏览信息文件", "descriptions": {"zh-CN": "输入 SBR 浏览信息文件", "en-US": "Input SBR browse information files"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示浏览数据库工具帮助", "descriptions": {"zh-CN": "显示浏览数据库工具帮助", "en-US": "Show source browser database help"}, "aliases": ["/help"]},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "/n", "description": "执行完整构建并保留 SBR 文件", "descriptions": {"zh-CN": "执行完整构建并保留 SBR 文件", "en-US": "Perform a full build and preserve SBR files"}},
+    {"name": "/o", "description": "指定浏览数据库输出路径", "descriptions": {"zh-CN": "指定浏览数据库输出路径", "en-US": "Set the browser database output path"}, "value": "path"},
+    {"name": "/v", "description": "显示详细构建信息", "descriptions": {"zh-CN": "显示详细构建信息", "en-US": "Show verbose build information"}},
+    {"name": "/Es", "description": "排除系统头文件", "descriptions": {"zh-CN": "排除系统头文件", "en-US": "Exclude system header files"}},
+    {"name": "/Ei", "description": "排除指定的包含文件", "descriptions": {"zh-CN": "排除指定的包含文件", "en-US": "Exclude a named include file"}, "value": "path"},
+    {"name": "/Er", "description": "排除指定的符号", "descriptions": {"zh-CN": "排除指定的符号", "en-US": "Exclude a named symbol"}, "value": "text"},
+    {"name": "/El", "description": "排除局部变量", "descriptions": {"zh-CN": "排除局部变量", "en-US": "Exclude local variables"}},
+    {"name": "/Iu", "description": "包含未引用的符号", "descriptions": {"zh-CN": "包含未引用的符号", "en-US": "Include unreferenced symbols"}}
+  ]
+}

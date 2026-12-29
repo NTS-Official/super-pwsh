@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "clang-nvlink-wrapper",
+  "description": "为 NVIDIA nvlink 提供静态库和设备端链接时优化支持",
+  "descriptions": {
+    "zh-CN": "为 NVIDIA nvlink 提供静态库和设备端链接时优化支持",
+    "en-US": "Add static library and device LTO support to NVIDIA nvlink"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要链接的目标文件和库", "descriptions": { "zh-CN": "要链接的目标文件和库", "en-US": "Object files and libraries to link" } }
+  ],
+  "options": [
+    { "name": "-help", "description": "显示工具帮助", "descriptions": { "zh-CN": "显示工具帮助", "en-US": "Show tool help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--dry-run", "description": "显示生成的命令而不运行", "descriptions": { "zh-CN": "显示生成的命令而不运行", "en-US": "Print generated commands without running them" } },
+    { "name": "--save-temps", "description": "保留链接中间产物", "descriptions": { "zh-CN": "保留链接中间产物", "en-US": "Keep intermediate link products" } },
+    { "name": "-L", "value": "path", "description": "添加库搜索目录", "descriptions": { "zh-CN": "添加库搜索目录", "en-US": "Add a library search directory" } },
+    { "name": "-l", "value": "text", "description": "按名称链接设备端库", "descriptions": { "zh-CN": "按名称链接设备端库", "en-US": "Link a device library by name" } },
+    { "name": "--arch", "value": "text", "description": "指定 NVIDIA 目标架构", "descriptions": { "zh-CN": "指定 NVIDIA 目标架构", "en-US": "Set the NVIDIA target architecture" } },
+    { "name": "--cuda-path=", "value": "path", "description": "指定 CUDA 工具包目录", "descriptions": { "zh-CN": "指定 CUDA 工具包目录", "en-US": "Set the CUDA toolkit directory" } },
+    { "name": "--ptxas-path=", "value": "path", "description": "指定 ptxas 汇编器的路径", "descriptions": { "zh-CN": "指定 ptxas 汇编器的路径", "en-US": "Set the path to the ptxas assembler" } },
+    { "name": "--lto-emit-asm", "description": "生成链接时优化的汇编输出", "descriptions": { "zh-CN": "生成链接时优化的汇编输出", "en-US": "Emit assembly after link-time optimization" } },
+    { "name": "--lto-emit-llvm", "description": "生成链接时优化的 LLVM 位码", "descriptions": { "zh-CN": "生成链接时优化的 LLVM 位码", "en-US": "Emit LLVM bitcode after link-time optimization" } },
+    { "name": "--lto-newpm-passes=", "value": "text", "description": "指定链接时优化执行的过程", "descriptions": { "zh-CN": "指定链接时优化执行的过程", "en-US": "Set passes to run during link-time optimization" } },
+    { "name": "--relocatable", "description": "执行可重定位链接", "descriptions": { "zh-CN": "执行可重定位链接", "en-US": "Perform a relocatable link" } },
+    { "name": "-v", "description": "显示详细日志", "descriptions": { "zh-CN": "显示详细日志", "en-US": "Show verbose output" } },
+    {"name":"--plugin-opt=","value":"text","description":"设置链接时优化插件的参数","descriptions":{"zh-CN":"设置链接时优化插件的参数","en-US":"Set an option for the LTO plugin"}},
+    {"name":"-mllvm","value":"text","description":"将参数传给 LLVM","descriptions":{"zh-CN":"将参数传给 LLVM","en-US":"Forward an argument to LLVM"}},
+    {"name":"-g","description":"生成调试信息","descriptions":{"zh-CN":"生成调试信息","en-US":"Generate debugging information"}},
+    {"name":"-u","value":"text","description":"强制保留未定义符号","descriptions":{"zh-CN":"强制保留未定义符号","en-US":"Force an undefined symbol"}}
+  ]
+}

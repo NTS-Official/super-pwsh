@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "rustc",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-V"] },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" }, "aliases": ["-v"] },
+    { "name": "--test", "description": "运行测试", "descriptions": { "zh-CN": "编译可运行测试的程序", "en-US": "Build a test executable" } },
+    { "name": "-g", "description": "生成调试信息", "descriptions": { "zh-CN": "生成调试信息", "en-US": "Generate debug information" } },
+    { "name": "-O", "description": "启用代码优化", "descriptions": { "zh-CN": "启用代码优化", "en-US": "Enable code optimization" } },
+    { "name": "--edition", "description": "指定 Rust 语言版本", "descriptions": { "zh-CN": "指定 Rust 语言版本", "en-US": "Select the Rust language edition" }, "choices": ["2015", "2018", "2021", "2024"] },
+    { "name": "--crate-type", "description": "设置要生成的 crate 类型", "descriptions": { "zh-CN": "设置要生成的 crate 类型", "en-US": "Select the crate type to generate" }, "choices": ["bin", "lib", "rlib", "dylib", "cdylib", "staticlib", "proc-macro"] },
+    { "name": "--crate-name", "description": "指定 crate 名称", "descriptions": { "zh-CN": "指定 crate 名称", "en-US": "Set the crate name" }, "value": "text" },
+    { "name": "--emit", "description": "选择要输出的编译产物", "descriptions": { "zh-CN": "选择要输出的编译产物", "en-US": "Select the compiler artifacts to emit" }, "value": "text" },
+    { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "指定目标平台三元组", "en-US": "Set the target platform triple" }, "value": "text" },
+    { "name": "--out-dir", "description": "指定编译产物目录", "descriptions": { "zh-CN": "指定编译产物目录", "en-US": "Set the output directory" }, "value": "path" },
+    { "name": "--extern", "description": "指定可引用的外部 crate", "descriptions": { "zh-CN": "指定可引用的外部 crate", "en-US": "Specify an external crate to link" }, "value": "text" },
+    { "name": "--cfg", "description": "设置条件编译标志", "descriptions": { "zh-CN": "设置条件编译标志", "en-US": "Set a conditional compilation flag" }, "value": "text" },
+    { "name": "--print", "description": "输出指定的编译器信息", "descriptions": { "zh-CN": "输出指定的编译器信息", "en-US": "Print the requested compiler information" }, "value": "text" },
+    { "name": "--error-format", "description": "选择诊断输出格式", "descriptions": { "zh-CN": "选择诊断输出格式", "en-US": "Select the diagnostic output format" }, "choices": ["human", "json", "short"] },
+    { "name": "-o", "description": "指定输出文件路径", "descriptions": { "zh-CN": "指定输出文件路径", "en-US": "Set the output file path" }, "value": "path" },
+    { "name": "-L", "description": "添加依赖搜索路径", "descriptions": { "zh-CN": "添加依赖搜索路径", "en-US": "Add a dependency search path" }, "value": "text" },
+    { "name": "-C", "description": "设置代码生成选项", "descriptions": { "zh-CN": "设置代码生成选项", "en-US": "Set a code generation option" }, "value": "text" },
+    { "name": "-A", "description": "允许触发指定的检查规则", "descriptions": { "zh-CN": "允许触发指定的检查规则", "en-US": "Allow the specified lint" }, "value": "text" },
+    { "name": "-W", "description": "将指定检查规则设为警告", "descriptions": { "zh-CN": "将指定检查规则设为警告", "en-US": "Set the specified lint to warning" }, "value": "text" },
+    { "name": "-D", "description": "将指定检查规则设为错误", "descriptions": { "zh-CN": "将指定检查规则设为错误", "en-US": "Set the specified lint to error" }, "value": "text" },
+    { "name": "-F", "description": "将指定检查规则设为不可降低级别的错误", "descriptions": { "zh-CN": "将指定检查规则设为不可降低级别的错误", "en-US": "Treat the specified lint as an error that cannot be overridden" }, "value": "text" }
+  ],
+  "argument": "path",
+  "description": "编译 Rust 源码",
+  "descriptions": {
+    "zh-CN": "编译 Rust 源码",
+    "en-US": "Compile Rust source code"
+  }
+}

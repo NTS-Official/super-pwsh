@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "fir-lsp-server",
+  "description": "为编辑器提供 FIR 和 HLFIR 的语言服务器",
+  "descriptions": {
+    "zh-CN": "为编辑器提供 FIR 和 HLFIR 的语言服务器",
+    "en-US": "Serve FIR and HLFIR language features to editors"
+  },
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--log=", "choices": ["error", "info", "verbose"],"description": "选择语言服务器的日志级别", "descriptions": { "zh-CN": "选择语言服务器的日志级别", "en-US": "Select the language server logging level" } },
+    { "name": "--pretty", "description": "缩进 JSON 协议输出", "descriptions": { "zh-CN": "缩进 JSON 协议输出", "en-US": "Pretty-print JSON protocol output" } },
+    { "name": "--lit-test", "description": "启用用于 lit 测试的协议输出和日志设置", "descriptions": { "zh-CN": "启用用于 lit 测试的协议输出和日志设置", "en-US": "Enable protocol output and logging suitable for lit tests" } }
+  ]
+}

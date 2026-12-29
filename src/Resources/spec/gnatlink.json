@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "gnatlink",
+  "description": "链接 Ada 绑定代码和目标文件",
+  "descriptions": {"zh-CN":"链接 Ada 绑定代码和目标文件","en-US":"Link Ada binder code and object files"},
+  "positionals": [
+    { "description": "主单元的 Ada 库信息文件", "descriptions": {"zh-CN": "主单元的 Ada 库信息文件", "en-US": "Ada library information file for the main unit"},"value": "path" }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+    { "name": "-B", "description": "把用于查找链接程序的目录传给 GCC", "descriptions": {"zh-CN": "把用于查找链接程序的目录传给 GCC", "en-US": "Pass a linker program search directory to GCC"},"value": "path", "joined": true },
+    { "name": "-f", "description": "将目标文件列表写入独立的链接参数文件", "descriptions": {"zh-CN": "将目标文件列表写入独立的链接参数文件", "en-US": "Write the object list into a separate linker response file"} },
+    { "name": "-g", "description": "保留绑定文件并生成其调试信息", "descriptions": {"zh-CN": "保留绑定文件并生成其调试信息", "en-US": "Keep binder files and generate debugging information for them"} },
+    { "name": "-n", "description": "跳过重新编译绑定器生成的文件", "descriptions": {"zh-CN": "跳过重新编译绑定器生成的文件", "en-US": "Skip recompiling the binder-generated file"} },
+    { "name": "-o", "description": "指定可执行文件的输出路径", "descriptions": {"zh-CN": "指定可执行文件的输出路径", "en-US": "Set the executable output path"},"value": "path" },
+    { "name": "--GCC=", "description": "指定编译绑定文件所用的编译器", "descriptions": {"zh-CN": "指定编译绑定文件所用的编译器", "en-US": "Set the compiler used for the binder file"},"value": "text" },
+    { "name": "--LINK=", "description": "指定要调用的链接程序", "descriptions": {"zh-CN": "指定要调用的链接程序", "en-US": "Set the linker command"},"value": "text" }
+  ]
+}

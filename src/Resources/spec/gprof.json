@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "gprof",
+  "description": "根据采样数据分析程序运行时间和调用关系",
+  "descriptions": {"zh-CN":"根据采样数据分析程序运行时间和调用关系","en-US":"Analyze program timing and call graphs from profile data"},
+  "aliases": ["x86_64-w64-mingw32-gprof","i686-w64-mingw32-gprof"],
+  "positionals": [
+    { "description": "含调试符号的可执行文件", "descriptions": {"zh-CN": "含调试符号的可执行文件", "en-US": "Executable with profiling symbols"},"value": "path" },
+    { "description": "运行生成的性能数据文件", "descriptions": {"zh-CN": "运行生成的性能数据文件", "en-US": "Generated profiling data files"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--flat-profile", "aliases": ["-p"],"description": "显示各函数的耗时统计", "descriptions": {"zh-CN": "显示各函数的耗时统计", "en-US": "Print the flat timing profile"} },
+    { "name": "--graph", "aliases": ["-q"],"description": "显示调用图和累计耗时", "descriptions": {"zh-CN": "显示调用图和累计耗时", "en-US": "Print the call graph and cumulative times"} },
+    { "name": "--annotated-source", "aliases": ["-A"],"description": "在源文件中标注执行次数", "descriptions": {"zh-CN": "在源文件中标注执行次数", "en-US": "Annotate source with execution counts"} },
+    { "name": "--exec-counts", "aliases": ["-C"],"description": "列出基本块执行次数", "descriptions": {"zh-CN": "列出基本块执行次数", "en-US": "List basic block execution counts"} },
+    { "name": "--line", "aliases": ["-l"],"description": "按源码行统计运行时间", "descriptions": {"zh-CN": "按源码行统计运行时间", "en-US": "Attribute time to individual source lines"} },
+    { "name": "--brief", "aliases": ["-b"],"description": "省略报表字段的说明文字", "descriptions": {"zh-CN": "省略报表字段的说明文字", "en-US": "Omit explanations of report fields"} },
+    { "name": "--sum", "aliases": ["-s"],"description": "将多个分析文件合并为 gmon.sum", "descriptions": {"zh-CN": "将多个分析文件合并为 gmon.sum", "en-US": "Merge profile data files into gmon.sum"} },
+    { "name": "--directory-path", "aliases": ["-I"],"description": "添加查找源文件的目录", "descriptions": {"zh-CN": "添加查找源文件的目录", "en-US": "Add a directory to the source search path"},"value": "path", "joined": true },
+    { "name": "--file-info", "aliases": ["-i"],"description": "显示分析文件的记录摘要", "descriptions": {"zh-CN": "显示分析文件的记录摘要", "en-US": "Summarize records in the profile data files"} },
+    { "name": "--demangle", "description": "显示解码后的符号名", "descriptions": {"zh-CN": "显示解码后的符号名", "en-US": "Display demangled symbol names"} },
+    { "name": "--no-demangle", "description": "保留符号原有名称", "descriptions": {"zh-CN": "保留符号原有名称", "en-US": "Keep original symbol names"} },
+    { "name": "--width", "aliases": ["-w"],"description": "指定报表宽度", "descriptions": {"zh-CN": "指定报表宽度", "en-US": "Set the report width"},"value": "text" }
+  ]
+}

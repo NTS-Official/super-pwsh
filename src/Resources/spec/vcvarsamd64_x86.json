@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "vcvarsamd64_x86",
+  "description": "配置 x64 主机上的 x86 MSVC 工具",
+  "descriptions": {
+    "zh-CN": "配置 x64 主机上的 x86 MSVC 工具",
+    "en-US": "Configure x86 MSVC tools on an x64 host"
+  },
+  "ignoreCase": true,
+  "aliases": ["vcvarsamd64_x86.bat"],
+  "positionals": [
+    {"choices": ["store", "uwp"], "description": "可选的通用 Windows 平台类型", "descriptions": {"zh-CN": "可选的通用 Windows 平台类型", "en-US": "Optional Universal Windows Platform type"}},
+    {"value": "text", "description": "Windows SDK 的完整版本号", "descriptions": {"zh-CN": "Windows SDK 的完整版本号", "en-US": "Full Windows SDK version"}}
+  ],
+  "options": [
+    {"name": "-vcvars_ver=", "description": "指定已安装的 MSVC 工具集版本", "descriptions": {"zh-CN": "指定已安装的 MSVC 工具集版本", "en-US": "Select an installed MSVC toolset version"}, "value": "text"},
+    {"name": "-vcvars_spectre_libs=", "description": "选择带 Spectre 缓解措施的运行库", "descriptions": {"zh-CN": "选择带 Spectre 缓解措施的运行库", "en-US": "Select libraries built with Spectre mitigations"}, "choices": ["spectre"]}
+  ]
+}

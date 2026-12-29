@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "nmake",
+  "description": "根据 MSVC Makefile 运行构建任务",
+  "descriptions": {
+    "zh-CN": "根据 MSVC Makefile 运行构建任务",
+    "en-US": "Build targets described by an MSVC makefile"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "text", "description": "构建目标或宏定义", "descriptions": {"zh-CN": "构建目标或宏定义", "en-US": "Build targets or macro definitions"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示 NMAKE 帮助", "descriptions": {"zh-CN": "显示 NMAKE 帮助", "en-US": "Show NMAKE help"}, "aliases": ["/HELP", "-?", "-HELP"]},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}, "aliases": ["-NOLOGO"]},
+    {"name": "/F", "description": "读取指定 Makefile", "descriptions": {"zh-CN": "读取指定 Makefile", "en-US": "Read the specified makefile"}, "value": "path", "aliases": ["-F"]},
+    {"name": "/X", "description": "将诊断信息重定向到文件", "descriptions": {"zh-CN": "将诊断信息重定向到文件", "en-US": "Redirect diagnostics to a file"}, "value": "path", "aliases": ["-X"]},
+    {"name": "/A", "description": "重新生成所有要处理的目标", "descriptions": {"zh-CN": "重新生成所有要处理的目标", "en-US": "Rebuild all evaluated targets"}, "aliases": ["-A"]},
+    {"name": "/B", "description": "在时间戳相同时也执行构建", "descriptions": {"zh-CN": "在时间戳相同时也执行构建", "en-US": "Build targets whose timestamps match their dependencies"}, "aliases": ["-B"]},
+    {"name": "/C", "description": "不显示非致命的诊断和输出", "descriptions": {"zh-CN": "不显示非致命的诊断和输出", "en-US": "Suppress nonfatal diagnostics and output"}, "aliases": ["-C"]},
+    {"name": "/D", "description": "显示目标和依赖项的时间戳", "descriptions": {"zh-CN": "显示目标和依赖项的时间戳", "en-US": "Display timestamps of targets and dependencies"}, "aliases": ["-D"]},
+    {"name": "/E", "description": "允许环境变量覆盖 Makefile 中的宏", "descriptions": {"zh-CN": "允许环境变量覆盖 Makefile 中的宏", "en-US": "Let environment variables override makefile macros"}, "aliases": ["-E"]},
+    {"name": "/G", "description": "打印 !include 加载的文件名", "descriptions": {"zh-CN": "打印 !include 加载的文件名", "en-US": "Display filenames loaded by !include"}, "aliases": ["-G"]},
+    {"name": "/I", "description": "忽略命令的失败返回值", "descriptions": {"zh-CN": "忽略命令的失败返回值", "en-US": "Ignore command exit codes"}, "aliases": ["-I"]},
+    {"name": "/K", "description": "遇到错误时继续处理独立目标", "descriptions": {"zh-CN": "遇到错误时继续处理独立目标", "en-US": "Keep building independent targets after an error"}, "aliases": ["-K"]},
+    {"name": "/N", "description": "打印将要运行的命令", "descriptions": {"zh-CN": "打印将要运行的命令", "en-US": "Print commands without executing them"}, "aliases": ["-N"]},
+    {"name": "/P", "description": "输出宏、推导规则和目标信息", "descriptions": {"zh-CN": "输出宏、推导规则和目标信息", "en-US": "Print macros, inference rules, and target information"}, "aliases": ["-P"]},
+    {"name": "/Q", "description": "检查目标是否需要更新", "descriptions": {"zh-CN": "检查目标是否需要更新", "en-US": "Check whether targets need updating"}, "aliases": ["-Q"]},
+    {"name": "/R", "description": "关闭预定义宏和推导规则", "descriptions": {"zh-CN": "关闭预定义宏和推导规则", "en-US": "Disable predefined macros and inference rules"}, "aliases": ["-R"]},
+    {"name": "/S", "description": "不回显执行的命令", "descriptions": {"zh-CN": "不回显执行的命令", "en-US": "Suppress command echoing"}, "aliases": ["-S"]},
+    {"name": "/T", "description": "只更新时间戳", "descriptions": {"zh-CN": "只更新时间戳", "en-US": "Update target timestamps without rebuilding"}, "aliases": ["-T"]},
+    {"name": "/U", "description": "在 NMAKE 退出时保留内联文件", "descriptions": {"zh-CN": "在 NMAKE 退出时保留内联文件", "en-US": "Keep inline files after NMAKE exits"}, "aliases": ["-U"]},
+    {"name": "/Y", "description": "禁用批处理推导规则", "descriptions": {"zh-CN": "禁用批处理推导规则", "en-US": "Disable batch-mode inference rules"}, "aliases": ["-Y"]},
+    {"name": "/W", "description": "显示失败子进程的退出码", "descriptions": {"zh-CN": "显示失败子进程的退出码", "en-US": "Display the exit codes of failed child processes"}, "aliases": ["-W"]},
+    {"name": "/ERRORREPORT:", "description": "设置内部 NMAKE 错误的报告方式", "descriptions": {"zh-CN": "设置内部 NMAKE 错误的报告方式", "en-US": "Select how to report internal NMAKE errors"}, "choices": ["NONE", "PROMPT", "QUEUE", "SEND"], "aliases": ["-ERRORREPORT:"]}
+  ]
+}

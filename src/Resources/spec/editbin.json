@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "editbin",
+  "description": "修改 COFF 文件和 Windows PE 映像属性",
+  "descriptions": {
+    "zh-CN": "修改 COFF 文件和 Windows PE 映像属性",
+    "en-US": "Modify attributes of COFF files and Windows PE images"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "COFF 目标文件或 PE 映像", "descriptions": {"zh-CN": "COFF 目标文件或 PE 映像", "en-US": "COFF object files or PE images"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}, "aliases": ["-?"]},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}, "aliases": ["-NOLOGO"]},
+    {"name": "/SUBSYSTEM:", "description": "指定二进制文件的目标子系统", "descriptions": {"zh-CN": "指定二进制文件的目标子系统", "en-US": "Set the binary subsystem"}, "choices": ["BOOT_APPLICATION", "CONSOLE", "EFI_APPLICATION", "EFI_BOOT_SERVICE_DRIVER", "EFI_ROM", "EFI_RUNTIME_DRIVER", "NATIVE", "POSIX", "WINDOWS", "WINDOWSCE"], "aliases": ["-SUBSYSTEM:"]},
+    {"name": "/ALLOWBIND", "description": "允许预先绑定映像的导入项", "descriptions": {"zh-CN": "允许预先绑定映像的导入项", "en-US": "Allow binding of the image's imports"}, "aliases": ["-ALLOWBIND"]},
+    {"name": "/ALLOWBIND:NO", "description": "不允许预先绑定映像的导入项", "descriptions": {"zh-CN": "不允许预先绑定映像的导入项", "en-US": "Disallow binding of the image's imports"}, "aliases": ["-ALLOWBIND:NO"]},
+    {"name": "/ALLOWISOLATION", "description": "允许清单驱动的隔离", "descriptions": {"zh-CN": "允许清单驱动的隔离", "en-US": "Allow manifest-driven isolation"}, "aliases": ["-ALLOWISOLATION"]},
+    {"name": "/ALLOWISOLATION:NO", "description": "关闭清单驱动的隔离", "descriptions": {"zh-CN": "关闭清单驱动的隔离", "en-US": "Disable manifest-driven isolation"}, "aliases": ["-ALLOWISOLATION:NO"]},
+    {"name": "/APPCONTAINER", "description": "限定映像在应用容器中运行", "descriptions": {"zh-CN": "限定映像在应用容器中运行", "en-US": "Require the image to run in an app container"}, "aliases": ["-APPCONTAINER"]},
+    {"name": "/APPCONTAINER:NO", "description": "清除映像的应用容器限制", "descriptions": {"zh-CN": "清除映像的应用容器限制", "en-US": "Remove the image's app container restriction"}, "aliases": ["-APPCONTAINER:NO"]},
+    {"name": "/DYNAMICBASE", "description": "启用地址空间布局随机化", "descriptions": {"zh-CN": "启用地址空间布局随机化", "en-US": "Enable address space layout randomization"}, "aliases": ["-DYNAMICBASE"]},
+    {"name": "/DYNAMICBASE:NO", "description": "关闭地址空间布局随机化", "descriptions": {"zh-CN": "关闭地址空间布局随机化", "en-US": "Disable address space layout randomization"}, "aliases": ["-DYNAMICBASE:NO"]},
+    {"name": "/GUARD:", "description": "设置 Control Flow Guard 支持", "descriptions": {"zh-CN": "设置 Control Flow Guard 支持", "en-US": "Configure Control Flow Guard support"}, "choices": ["CF", "NO"], "aliases": ["-GUARD:"]},
+    {"name": "/HIGHENTROPYVA", "description": "允许高熵的地址空间布局随机化", "descriptions": {"zh-CN": "允许高熵的地址空间布局随机化", "en-US": "Enable high-entropy address space layout randomization"}, "aliases": ["-HIGHENTROPYVA"]},
+    {"name": "/HIGHENTROPYVA:NO", "description": "关闭高熵的地址空间布局随机化", "descriptions": {"zh-CN": "关闭高熵的地址空间布局随机化", "en-US": "Disable high-entropy address space layout randomization"}, "aliases": ["-HIGHENTROPYVA:NO"]},
+    {"name": "/LARGEADDRESSAWARE", "description": "允许使用大于 2 GB 的虚拟地址", "descriptions": {"zh-CN": "允许使用大于 2 GB 的虚拟地址", "en-US": "Allow virtual addresses above 2 GB"}, "aliases": ["-LARGEADDRESSAWARE"]},
+    {"name": "/LARGEADDRESSAWARE:NO", "description": "关闭大地址支持", "descriptions": {"zh-CN": "关闭大地址支持", "en-US": "Disable large address support"}, "aliases": ["-LARGEADDRESSAWARE:NO"]},
+    {"name": "/NXCOMPAT", "description": "标记映像与数据执行保护兼容", "descriptions": {"zh-CN": "标记映像与数据执行保护兼容", "en-US": "Mark the image as compatible with Data Execution Prevention"}, "aliases": ["-NXCOMPAT"]},
+    {"name": "/NXCOMPAT:NO", "description": "清除映像的数据执行保护兼容标志", "descriptions": {"zh-CN": "清除映像的数据执行保护兼容标志", "en-US": "Clear the image's Data Execution Prevention compatibility flag"}, "aliases": ["-NXCOMPAT:NO"]},
+    {"name": "/TSAWARE", "description": "标记应用支持远程桌面会话", "descriptions": {"zh-CN": "标记应用支持远程桌面会话", "en-US": "Mark the app as Remote Desktop Services aware"}, "aliases": ["-TSAWARE"]},
+    {"name": "/TSAWARE:NO", "description": "清除远程桌面会话兼容标志", "descriptions": {"zh-CN": "清除远程桌面会话兼容标志", "en-US": "Clear the Remote Desktop Services awareness flag"}, "aliases": ["-TSAWARE:NO"]},
+    {"name": "/HEAP:", "description": "设置堆的保留大小和可选的提交大小", "descriptions": {"zh-CN": "设置堆的保留大小和可选的提交大小", "en-US": "Set the heap reserve and optional commit sizes"}, "value": "text", "aliases": ["-HEAP:"]},
+    {"name": "/STACK:", "description": "设置栈的保留大小和可选的提交大小", "descriptions": {"zh-CN": "设置栈的保留大小和可选的提交大小", "en-US": "Set the stack reserve and optional commit sizes"}, "value": "text", "aliases": ["-STACK:"]},
+    {"name": "/VERSION:", "description": "设置映像的主版本号和可选的次版本号", "descriptions": {"zh-CN": "设置映像的主版本号和可选的次版本号", "en-US": "Set the image's major and optional minor version"}, "value": "text", "aliases": ["-VERSION:"]},
+    {"name": "/ERRORREPORT:", "description": "设置内部工具错误的报告方式", "descriptions": {"zh-CN": "设置内部工具错误的报告方式", "en-US": "Select how to report internal tool errors"}, "choices": ["NONE", "PROMPT", "QUEUE", "SEND"], "aliases": ["-ERRORREPORT:"]},
+    {"name": "/BIND:", "description": "绑定导入项，可用 PATH= 指定 DLL 搜索目录", "descriptions": {"zh-CN": "绑定导入项，可用 PATH= 指定 DLL 搜索目录", "en-US": "Bind imports, optionally using PATH= to specify DLL search directories"}, "value": "text", "aliases": ["-BIND:"]},
+    {"name": "/REBASE:", "description": "为映像设置基址，可指定 BASE、BASEFILE 或 DOWN", "descriptions": {"zh-CN": "为映像设置基址，可指定 BASE、BASEFILE 或 DOWN", "en-US": "Rebase images with optional BASE, BASEFILE, or DOWN settings"}, "value": "text", "aliases": ["-REBASE:"]},
+    {"name": "/INTEGRITYCHECK", "description": "要求加载映像时检查数字签名", "descriptions": {"zh-CN": "要求加载映像时检查数字签名", "en-US": "Require a signature check when loading the image"}, "aliases": ["-INTEGRITYCHECK"]},
+    {"name": "/INTEGRITYCHECK:NO", "description": "取消加载映像时的签名检查要求", "descriptions": {"zh-CN": "取消加载映像时的签名检查要求", "en-US": "Remove the load-time signature requirement"}, "aliases": ["-INTEGRITYCHECK:NO"]},
+    {"name": "/RELEASE", "description": "更新映像校验和", "descriptions": {"zh-CN": "更新映像校验和", "en-US": "Update the image checksum"}, "aliases": ["-RELEASE"]},
+    {"name": "/SECTION:", "description": "修改指定节的名称或属性", "descriptions": {"zh-CN": "修改指定节的名称或属性", "en-US": "Change a section name or attributes"}, "value": "text", "aliases": ["-SECTION:"]},
+    {"name": "/SWAPRUN:", "description": "设置从光盘或网络运行时的交换文件行为", "descriptions": {"zh-CN": "设置从光盘或网络运行时的交换文件行为", "en-US": "Set swap behavior when running from a CD or network"}, "choices": ["CD", "NET", "!CD", "!NET"], "aliases": ["-SWAPRUN:"]}
+  ]
+}

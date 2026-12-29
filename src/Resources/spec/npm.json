@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "name": "npm",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-v"] },
+    { "name": "--global", "description": "对全局安装的软件包执行操作", "descriptions": { "zh-CN": "对全局安装的软件包执行操作", "en-US": "Operate on globally installed packages" }, "aliases": ["-g"] },
+    { "name": "--prefix", "description": "指定安装前缀", "descriptions": { "zh-CN": "从指定目录运行命令或设置全局安装前缀", "en-US": "Run the command from the given directory or set the global install prefix" }, "value": "path" },
+    { "name": "--registry", "description": "指定软件包仓库的 URL", "descriptions": { "zh-CN": "指定软件包仓库的 URL", "en-US": "Set the package registry URL" }, "value": "text" },
+    { "name": "--userconfig", "description": "使用指定的用户配置文件", "descriptions": { "zh-CN": "使用指定的用户配置文件", "en-US": "Use the specified user configuration file" }, "value": "path" }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "aliases": ["i", "add"],
+      "description": "安装项目依赖或指定软件包",
+      "descriptions": {
+        "zh-CN": "安装项目依赖或指定软件包",
+        "en-US": "Install project dependencies or selected packages"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--save-dev", "description": "将软件包记为开发依赖", "descriptions": { "zh-CN": "将软件包记为开发依赖", "en-US": "Save packages as development dependencies" }, "aliases": ["-D"] },
+        { "name": "--save-exact", "description": "在依赖中记录确切版本", "descriptions": { "zh-CN": "在依赖中记录确切版本", "en-US": "Save exact dependency versions" }, "aliases": ["-E"] },
+        { "name": "--global", "description": "对全局安装的软件包执行操作", "descriptions": { "zh-CN": "对全局安装的软件包执行操作", "en-US": "Operate on globally installed packages" }, "aliases": ["-g"] },
+        { "name": "--package-lock-only", "description": "只更新锁文件", "descriptions": { "zh-CN": "只更新锁文件", "en-US": "Update the lockfile only" } },
+        { "name": "--ignore-scripts", "description": "跳过软件包生命周期脚本", "descriptions": { "zh-CN": "跳过软件包生命周期脚本", "en-US": "Skip package lifecycle scripts" } },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览操作", "en-US": "Preview the operation" } }
+      ]
+    },
+    {
+      "name": "ci",
+      "description": "根据锁文件重新安装全部项目依赖",
+      "descriptions": {
+        "zh-CN": "根据锁文件重新安装全部项目依赖",
+        "en-US": "Reinstall project dependencies from the lockfile"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--ignore-scripts", "description": "跳过软件包生命周期脚本", "descriptions": { "zh-CN": "跳过软件包生命周期脚本", "en-US": "Skip package lifecycle scripts" } },
+        { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览操作", "en-US": "Preview the operation" } }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "aliases": ["remove", "rm", "un"],
+      "description": "从项目移除软件包",
+      "descriptions": {
+        "zh-CN": "从项目移除软件包",
+        "en-US": "Remove packages from the project"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--global", "description": "对全局安装的软件包执行操作", "descriptions": { "zh-CN": "对全局安装的软件包执行操作", "en-US": "Operate on globally installed packages" }, "aliases": ["-g"] },
+        { "name": "--save-dev", "description": "从开发依赖中移除指定的软件包", "descriptions": { "zh-CN": "从开发依赖中移除指定的软件包", "en-US": "Remove the selected packages from development dependencies" }, "aliases": ["-D"] }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新依赖到允许的版本",
+      "descriptions": {
+        "zh-CN": "更新依赖到允许的版本",
+        "en-US": "Update dependencies within their allowed ranges"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--global", "description": "对全局安装的软件包执行操作", "descriptions": { "zh-CN": "对全局安装的软件包执行操作", "en-US": "Operate on globally installed packages" }, "aliases": ["-g"] }
+      ]
+    },
+    {
+      "name": "run",
+      "aliases": ["run-script"],
+      "description": "运行 package.json 中的脚本",
+      "descriptions": {
+        "zh-CN": "运行 package.json 中的脚本",
+        "en-US": "Run a script from package.json"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--if-present", "description": "目标脚本不存在时仍返回成功", "descriptions": { "zh-CN": "目标脚本不存在时仍返回成功", "en-US": "Succeed if the requested script is missing" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "test",
+      "description": "运行项目的 test 脚本",
+      "descriptions": {
+        "zh-CN": "运行项目的 test 脚本",
+        "en-US": "Run the project's test script"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "start",
+      "description": "运行项目的 start 脚本",
+      "descriptions": {
+        "zh-CN": "运行项目的 start 脚本",
+        "en-US": "Run the project's start script"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "exec",
+      "description": "运行本地或远程软件包提供的命令",
+      "descriptions": {
+        "zh-CN": "运行本地或远程软件包提供的命令",
+        "en-US": "Run a command from a local or remote package"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--yes", "description": "自动同意临时安装软件包", "descriptions": { "zh-CN": "自动同意临时安装软件包", "en-US": "Approve temporary package installation automatically" } },
+        { "name": "--package", "description": "指定运行命令时可用的软件包", "descriptions": { "zh-CN": "指定运行命令时可用的软件包", "en-US": "Make the specified package available to the command" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "创建 package.json 或运行项目生成器",
+      "descriptions": {
+        "zh-CN": "创建 package.json 或运行项目生成器",
+        "en-US": "Create package.json or run a project initializer"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--yes", "description": "按默认值生成 package.json", "descriptions": { "zh-CN": "按默认值生成 package.json", "en-US": "Create package.json with default values" }, "aliases": ["-y"] }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "列出已安装的软件包",
+      "descriptions": {
+        "zh-CN": "列出已安装的软件包",
+        "en-US": "List installed packages"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "列出直接和间接依赖", "en-US": "List both direct and transitive dependencies" } },
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } },
+        { "name": "--global", "description": "对全局安装的软件包执行操作", "descriptions": { "zh-CN": "对全局安装的软件包执行操作", "en-US": "Operate on globally installed packages" }, "aliases": ["-g"] },
+        { "name": "--depth", "description": "设置最多显示几层依赖", "descriptions": { "zh-CN": "设置最多显示几层依赖", "en-US": "Set the maximum dependency depth to display" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "audit",
+      "description": "报告依赖中已知的漏洞",
+      "descriptions": {
+        "zh-CN": "报告依赖中已知的漏洞",
+        "en-US": "Report known vulnerabilities in dependencies"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } }
+      ],
+      "subcommands": [
+        {
+          "name": "fix",
+          "description": "安装兼容的安全更新",
+          "descriptions": {
+            "zh-CN": "安装兼容的安全更新",
+            "en-US": "Install compatible security updates"
+          },
+          "options": [
+            { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "允许升级到声明范围之外的版本", "en-US": "Allow upgrades outside declared dependency ranges" } },
+            { "name": "--dry-run", "description": "预览操作", "descriptions": { "zh-CN": "预览操作", "en-US": "Preview the operation" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outdated",
+      "description": "列出有更新的软件包",
+      "descriptions": {
+        "zh-CN": "列出有更新的软件包",
+        "en-US": "List packages with updates available"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } }
+      ]
+    },
+    {
+      "name": "view",
+      "description": "查看仓库中的软件包元数据",
+      "descriptions": {
+        "zh-CN": "查看仓库中的软件包元数据",
+        "en-US": "View package metadata from the registry"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } }
+      ]
+    }
+  ],
+  "description": "管理 Node.js 软件包",
+  "descriptions": {
+    "zh-CN": "管理 Node.js 软件包",
+    "en-US": "Manage Node.js packages"
+  },
+  "aliases": ["npm.cmd", "npm.ps1"]
+}

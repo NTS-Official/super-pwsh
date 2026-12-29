@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "python",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-V"] },
+    { "name": "-b", "description": "对不安全的字节串与文本转换或比较发出警告", "descriptions": { "zh-CN": "对不安全的字节串与文本转换或比较发出警告", "en-US": "Warn about accidental conversions or comparisons between bytes and text" } },
+    { "name": "-B", "description": "导入模块时跳过写入字节码缓存", "descriptions": { "zh-CN": "导入模块时跳过写入字节码缓存", "en-US": "Skip writing bytecode cache files on import" } },
+    { "name": "-E", "description": "忽略 PYTHON 开头的环境变量", "descriptions": { "zh-CN": "忽略 PYTHON 开头的环境变量", "en-US": "Ignore PYTHON environment variables" } },
+    { "name": "-i", "description": "执行脚本或命令后进入交互模式", "descriptions": { "zh-CN": "执行脚本或命令后进入交互模式", "en-US": "Enter interactive mode after running a script or command" } },
+    { "name": "-I", "description": "在隔离模式下运行", "descriptions": { "zh-CN": "在隔离模式下运行", "en-US": "Run in isolated mode" } },
+    { "name": "-O", "description": "移除断言并关闭依赖 __debug__ 的代码", "descriptions": { "zh-CN": "移除断言并关闭依赖 __debug__ 的代码", "en-US": "Remove assertions and code conditional on __debug__" } },
+    { "name": "-OO", "description": "开启优化并移除文档字符串", "descriptions": { "zh-CN": "开启优化并移除文档字符串", "en-US": "Enable optimization and strip docstrings" } },
+    { "name": "-q", "description": "启动交互模式时隐藏版本和版权信息", "descriptions": { "zh-CN": "启动交互模式时隐藏版本和版权信息", "en-US": "Suppress startup version and copyright messages" } },
+    { "name": "-s", "description": "跳过用户的软件包目录", "descriptions": { "zh-CN": "跳过用户的软件包目录", "en-US": "Skip the user site-packages directory" } },
+    { "name": "-S", "description": "跳过自动加载 site 模块", "descriptions": { "zh-CN": "跳过自动加载 site 模块", "en-US": "Skip automatic loading of the site module" } },
+    { "name": "-u", "description": "关闭标准输出和标准错误的缓冲", "descriptions": { "zh-CN": "关闭标准输出和标准错误的缓冲", "en-US": "Disable standard output and standard error buffering" } },
+    { "name": "-v", "description": "报告模块导入过程", "descriptions": { "zh-CN": "报告模块导入过程", "en-US": "Report module imports" } },
+    { "name": "-x", "description": "跳过源文件的第一行", "descriptions": { "zh-CN": "跳过源文件的第一行", "en-US": "Skip the first line of the source file" } },
+    { "name": "-c", "description": "执行传入的 Python 代码", "descriptions": { "zh-CN": "执行传入的 Python 代码", "en-US": "Execute the Python code passed on the command line" }, "value": "text" },
+    { "name": "-m", "description": "按模块名运行模块", "descriptions": { "zh-CN": "按模块名运行模块", "en-US": "Run a module by name" }, "choices": ["pip", "venv", "http.server", "unittest", "json.tool"] },
+    { "name": "-W", "description": "控制警告的处理方式", "descriptions": { "zh-CN": "控制警告的处理方式", "en-US": "Configure how warnings are handled" }, "value": "text" },
+    { "name": "-X", "description": "设置解释器专用选项", "descriptions": { "zh-CN": "设置解释器专用选项", "en-US": "Set an interpreter-specific option" }, "value": "text" }
+  ],
+  "argument": "path",
+  "description": "运行 Python 程序",
+  "descriptions": {
+    "zh-CN": "运行 Python 程序",
+    "en-US": "Run Python programs"
+  },
+  "aliases": ["python3"]
+}

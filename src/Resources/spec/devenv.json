@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "devenv",
+  "description": "从命令行启动 Visual Studio 或构建解决方案",
+  "descriptions": {
+    "zh-CN": "从命令行启动 Visual Studio 或构建解决方案",
+    "en-US": "Launch Visual Studio or build a solution from the command line"
+  },
+  "ignoreCase": true,
+  "aliases": ["devenv.com"],
+  "positionals": [
+    {"value": "path", "description": "解决方案、项目或其他待打开的文件", "descriptions": {"zh-CN": "解决方案、项目或其他待打开的文件", "en-US": "Solution, project, or other files to open"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}},
+    {"name": "/Build", "description": "按指定或当前解决方案配置生成项目", "descriptions": {"zh-CN": "按指定或当前解决方案配置生成项目", "en-US": "Build projects with the selected or active solution configuration"}, "value": "text"},
+    {"name": "/Rebuild", "description": "清理后按解决方案配置重新生成项目", "descriptions": {"zh-CN": "清理后按解决方案配置重新生成项目", "en-US": "Clean and rebuild projects with the selected solution configuration"}, "value": "text"},
+    {"name": "/Clean", "description": "清理指定配置下的构建输出", "descriptions": {"zh-CN": "清理指定配置下的构建输出", "en-US": "Clean build outputs for the specified configuration"}, "value": "text"},
+    {"name": "/Deploy", "description": "按解决方案配置生成并部署项目", "descriptions": {"zh-CN": "按解决方案配置生成并部署项目", "en-US": "Build and deploy projects using the selected solution configuration"}, "value": "text"},
+    {"name": "/Project", "description": "指定构建、清理或部署的项目", "descriptions": {"zh-CN": "指定构建、清理或部署的项目", "en-US": "Select the project to build, clean, or deploy"}, "value": "path"},
+    {"name": "/ProjectConfig", "description": "指定项目的构建配置", "descriptions": {"zh-CN": "指定项目的构建配置", "en-US": "Select the project configuration"}, "value": "text"},
+    {"name": "/Out", "description": "将生成过程的消息写入指定文件", "descriptions": {"zh-CN": "将生成过程的消息写入指定文件", "en-US": "Write build messages to the specified file"}, "value": "path"},
+    {"name": "/Command", "description": "启动 Visual Studio 并运行指定的 IDE 命令", "descriptions": {"zh-CN": "启动 Visual Studio 并运行指定的 IDE 命令", "en-US": "Launch Visual Studio and run an IDE command"}, "value": "text"},
+    {"name": "/DebugExe", "description": "在调试器下启动可执行文件", "descriptions": {"zh-CN": "在调试器下启动可执行文件", "en-US": "Start an executable under the debugger"}, "value": "path"},
+    {"name": "/Diff", "description": "比较两个文件", "descriptions": {"zh-CN": "比较两个文件", "en-US": "Compare two files"}, "value": "path"},
+    {"name": "/DoNotLoadProjects", "description": "打开解决方案而不加载项目", "descriptions": {"zh-CN": "打开解决方案而不加载项目", "en-US": "Open a solution without loading its projects"}},
+    {"name": "/Edit", "description": "在 IDE 中打开指定文件", "descriptions": {"zh-CN": "在 IDE 中打开指定文件", "en-US": "Open specified files in the IDE"}, "value": "path"},
+    {"name": "/LCID", "description": "指定 Visual Studio 的语言标识符", "descriptions": {"zh-CN": "指定 Visual Studio 的语言标识符", "en-US": "Set the Visual Studio locale identifier"}, "value": "text", "aliases": ["/L"]},
+    {"name": "/Log", "description": "将 IDE 的活动记录到指定文件", "descriptions": {"zh-CN": "将 IDE 的活动记录到指定文件", "en-US": "Write IDE activity to a log file"}, "value": "path"},
+    {"name": "/NoScale", "description": "在取消系统 DPI 缩放的模式下启动 IDE", "descriptions": {"zh-CN": "在取消系统 DPI 缩放的模式下启动 IDE", "en-US": "Start the IDE with DPI scaling disabled"}},
+    {"name": "/NoSplash", "description": "启动时不显示启动画面", "descriptions": {"zh-CN": "启动时不显示启动画面", "en-US": "Skip the startup splash screen"}},
+    {"name": "/ResetSettings", "description": "重置 IDE 设置并可导入指定设置文件", "descriptions": {"zh-CN": "重置 IDE 设置并可导入指定设置文件", "en-US": "Reset IDE settings with an optional settings file"}, "value": "path"},
+    {"name": "/Run", "description": "生成并运行解决方案", "descriptions": {"zh-CN": "生成并运行解决方案", "en-US": "Build and run a solution"}, "value": "path", "aliases": ["/R"]},
+    {"name": "/RunExit", "description": "生成并运行解决方案，在运行完成后关闭 IDE", "descriptions": {"zh-CN": "生成并运行解决方案，在运行完成后关闭 IDE", "en-US": "Build and run a solution, then close the IDE"}, "value": "path"},
+    {"name": "/SafeMode", "description": "只加载 Visual Studio 默认环境和服务", "descriptions": {"zh-CN": "只加载 Visual Studio 默认环境和服务", "en-US": "Load only the default Visual Studio environment and services"}},
+    {"name": "/Upgrade", "description": "升级解决方案及项目文件格式", "descriptions": {"zh-CN": "升级解决方案及项目文件格式", "en-US": "Upgrade solution and project file formats"}},
+    {"name": "/UseEnv", "description": "使用环境变量配置 C++ 工具和搜索路径", "descriptions": {"zh-CN": "使用环境变量配置 C++ 工具和搜索路径", "en-US": "Use environment variables for C++ tools and search paths"}}
+  ]
+}

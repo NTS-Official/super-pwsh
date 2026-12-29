@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "llvm-locstats",
+  "description": "统计 DWARF 变量位置的可用程度",
+  "descriptions": {
+    "zh-CN": "统计 DWARF 变量位置的可用程度",
+    "en-US": "Report DWARF variable location coverage"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "--only-variables", "description": "只统计局部变量", "descriptions": { "zh-CN": "只统计局部变量", "en-US": "Include only local variables" } },
+    { "name": "--only-formal-parameters", "description": "只统计函数形参", "descriptions": { "zh-CN": "只统计函数形参", "en-US": "Include only formal parameters" } },
+    { "name": "--ignore-debug-entry-values", "description": "忽略通过函数入口值描述的位置", "descriptions": { "zh-CN": "忽略通过函数入口值描述的位置", "en-US": "Ignore locations described by entry values" } },
+    { "name": "--draw-plot", "description": "绘制位置覆盖率分布图", "descriptions": { "zh-CN": "绘制位置覆盖率分布图", "en-US": "Plot location coverage" } },
+    { "name": "--compare", "description": "比较两个文件的位置统计", "descriptions": { "zh-CN": "比较两个文件的位置统计", "en-US": "Compare statistics for two files" } }
+  ]
+}

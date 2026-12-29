@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "llubi",
+  "description": "在解释执行 LLVM IR 时检查未定义行为",
+  "descriptions": {
+    "zh-CN": "在解释执行 LLVM IR 时检查未定义行为",
+    "en-US": "Interpret LLVM IR and detect undefined behavior"
+  },
+  "showPathsOnEmpty": false,
+  "stopAtPositional": true,
+  "positionals": [
+    { "value": "path", "description": "LLVM IR 或位码文件", "descriptions": { "zh-CN": "LLVM IR 或位码文件", "en-US": "LLVM IR or bitcode file" } },
+    { "value": "text", "repeatable": true,"description": "传给被解释程序的参数", "descriptions": { "zh-CN": "传给被解释程序的参数", "en-US": "Arguments for the interpreted program" } }
+  ],
+  "options": [
+    { "name": "-entry-function=", "value": "text", "description": "设置入口函数", "descriptions": { "zh-CN": "设置入口函数", "en-US": "Select the entry function" } },
+    { "name": "-fake-argv0=", "value": "text", "description": "指定程序看到的首个参数", "descriptions": { "zh-CN": "指定程序看到的首个参数", "en-US": "Set the program name in argv" } },
+    { "name": "-max-mem=", "value": "text", "description": "限制可分配的内存", "descriptions": { "zh-CN": "限制可分配的内存", "en-US": "Limit memory allocation" } },
+    { "name": "-max-stack-depth=", "value": "text", "description": "限制调用栈深度", "descriptions": { "zh-CN": "限制调用栈深度", "en-US": "Limit call stack depth" } },
+    { "name": "-max-steps=", "value": "text", "description": "限制解释执行的步数", "descriptions": { "zh-CN": "限制解释执行的步数", "en-US": "Limit interpreter steps" } },
+    { "name": "-seed=", "value": "text", "description": "设置随机数种子", "descriptions": { "zh-CN": "设置随机数种子", "en-US": "Set the random seed" } },
+    { "name": "-undef-behavior=", "choices": ["nondet", "zero"],"description": "选择如何读取未定义值", "descriptions": { "zh-CN": "选择如何读取未定义值", "en-US": "Choose how to read undefined values" } },
+    { "name": "-nan-behavior=", "choices": ["nondet", "preferred", "quieting", "unchanged", "target-specific"],"description": "选择浮点 NaN 的处理方式", "descriptions": { "zh-CN": "选择浮点 NaN 的处理方式", "en-US": "Choose how to handle NaN payloads" } },
+    { "name": "-deterministic", "description": "启用确定性执行", "descriptions": { "zh-CN": "启用确定性执行", "en-US": "Run deterministically" } },
+    { "name": "-verbose", "description": "显示详细信息", "descriptions": { "zh-CN": "显示详细信息", "en-US": "Show interpreter details" } },
+    { "name": "-help", "description": "显示解释器帮助", "descriptions": { "zh-CN": "显示解释器帮助", "en-US": "Show interpreter help" } },
+    { "name": "-version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

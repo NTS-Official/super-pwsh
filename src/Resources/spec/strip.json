@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "strip",
+  "description": "移除二进制文件中的符号或调试信息",
+  "descriptions": {"zh-CN":"移除二进制文件中的符号或调试信息","en-US":"Remove symbols or debugging information from binary files"},
+  "aliases": ["x86_64-w64-mingw32-strip","i686-w64-mingw32-strip"],
+  "positionals": [
+    { "description": "目标文件、库或可执行文件", "descriptions": {"zh-CN": "目标文件、库或可执行文件", "en-US": "Objects, libraries, or executables"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--preserve-dates", "aliases": ["-p"],"description": "保留输入文件的时间戳", "descriptions": {"zh-CN": "保留输入文件的时间戳", "en-US": "Preserve input file timestamps"} },
+    { "name": "--input-target", "aliases": ["-I"],"description": "指定输入文件的 BFD 格式", "descriptions": {"zh-CN": "指定输入文件的 BFD 格式", "en-US": "Set the input BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--output-target", "aliases": ["-O"],"description": "指定输出文件的 BFD 格式", "descriptions": {"zh-CN": "指定输出文件的 BFD 格式", "en-US": "Set the output BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--target", "aliases": ["-F"],"description": "设置输入和输出的 BFD 格式", "descriptions": {"zh-CN": "设置输入和输出的 BFD 格式", "en-US": "Set the BFD format for input and output"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--remove-section", "aliases": ["-R"],"description": "移除符合名称模式的段", "descriptions": {"zh-CN": "移除符合名称模式的段", "en-US": "Remove sections matching a name pattern"},"value": "text" },
+    { "name": "--strip-all", "aliases": ["-S"],"description": "移除全部符号和重定位信息", "descriptions": {"zh-CN": "移除全部符号和重定位信息", "en-US": "Remove all symbols and relocation information"} },
+    { "name": "--strip-debug", "aliases": ["-g"],"description": "移除调试符号和调试段", "descriptions": {"zh-CN": "移除调试符号和调试段", "en-US": "Remove debugging symbols and sections"} },
+    { "name": "--strip-unneeded", "description": "移除重定位不需要的符号", "descriptions": {"zh-CN": "移除重定位不需要的符号", "en-US": "Remove symbols not needed for relocations"} },
+    { "name": "--keep-symbol", "aliases": ["-K"],"description": "保留指定符号", "descriptions": {"zh-CN": "保留指定符号", "en-US": "Keep the selected symbol"},"value": "text" },
+    { "name": "--strip-symbol", "aliases": ["-N"],"description": "移除指定符号", "descriptions": {"zh-CN": "移除指定符号", "en-US": "Remove the selected symbol"},"value": "text" },
+    { "name": "--wildcard", "aliases": ["-w"],"description": "允许符号参数使用通配符", "descriptions": {"zh-CN": "允许符号参数使用通配符", "en-US": "Allow wildcards in symbol arguments"} },
+    { "name": "--verbose", "aliases": ["-v"],"description": "显示处理的文件", "descriptions": {"zh-CN": "显示处理的文件", "en-US": "List files as they are processed"} },
+    { "name": "-o", "description": "指定处理后文件的输出路径", "descriptions": {"zh-CN": "指定处理后文件的输出路径", "en-US": "Set the output path for the stripped file"},"value": "path" },
+    { "name": "--strip-dwo", "description": "移除 DWARF .dwo 段", "descriptions": {"zh-CN": "移除 DWARF .dwo 段", "en-US": "Remove DWARF .dwo sections"} },
+    { "name": "--strip-section-headers", "description": "移除 ELF 段头", "descriptions": {"zh-CN": "移除 ELF 段头", "en-US": "Remove ELF section headers"} },
+    { "name": "--discard-all", "aliases": ["-x"],"description": "移除非全局符号", "descriptions": {"zh-CN": "移除非全局符号", "en-US": "Remove non-global symbols"} },
+    { "name": "--discard-locals", "aliases": ["-X"],"description": "移除编译器生成的局部符号", "descriptions": {"zh-CN": "移除编译器生成的局部符号", "en-US": "Remove compiler-generated local symbols"} },
+    { "name": "--enable-deterministic-archives", "aliases": ["-D"],"description": "让档案成员元数据可复现", "descriptions": {"zh-CN": "让档案成员元数据可复现", "en-US": "Write deterministic archive member metadata"} },
+    { "name": "--disable-deterministic-archives", "aliases": ["-U"],"description": "保留实际的档案成员元数据", "descriptions": {"zh-CN": "保留实际的档案成员元数据", "en-US": "Preserve actual archive member metadata"} }
+  ]
+}

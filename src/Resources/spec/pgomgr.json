@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "pgomgr",
+  "description": "查看、合并和清除代码优化分析数据",
+  "descriptions": {
+    "zh-CN": "查看、合并和清除代码优化分析数据",
+    "en-US": "Inspect, merge, and clear profile-guided optimization data"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "PGC 分析计数文件及目标 PGD 数据库", "descriptions": {"zh-CN": "PGC 分析计数文件及目标 PGD 数据库", "en-US": "PGC profile count files and the target PGD database"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示操作帮助", "descriptions": {"zh-CN": "显示操作帮助", "en-US": "Show command help"}, "aliases": ["/help"]},
+    {"name": "/clear", "description": "清除数据库中合并的分析数据", "descriptions": {"zh-CN": "清除数据库中合并的分析数据", "en-US": "Clear merged profile data from the database"}},
+    {"name": "/detail", "description": "显示详细的程序分析统计", "descriptions": {"zh-CN": "显示详细的程序分析统计", "en-US": "Show detailed program profile statistics"}},
+    {"name": "/merge:", "description": "将计数文件合并到数据库，可指定整数权重", "descriptions": {"zh-CN": "将计数文件合并到数据库，可指定整数权重", "en-US": "Merge profile count files with optional integer weighting"}, "value": "text"},
+    {"name": "/summary", "description": "显示程序分析统计摘要", "descriptions": {"zh-CN": "显示程序分析统计摘要", "en-US": "Show a summary of program profile statistics"}},
+    {"name": "/unique", "description": "显示修饰后的函数名", "descriptions": {"zh-CN": "显示修饰后的函数名", "en-US": "Show decorated function names"}},
+    {"name": "/name:", "description": "为分析数据库指定易于识别的名称", "descriptions": {"zh-CN": "为分析数据库指定易于识别的名称", "en-US": "Set a friendly name for the profile database"}, "value": "text"}
+  ]
+}

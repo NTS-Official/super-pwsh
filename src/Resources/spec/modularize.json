@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "modularize",
+  "description": "检查头文件能否安全地用于 Clang 模块",
+  "descriptions": {
+    "zh-CN": "检查头文件能否安全地用于 Clang 模块",
+    "en-US": "Check header compatibility with Clang modules"
+  },
+  "positionals": [
+    { "value": "path", "description": "头文件清单或模块映射", "descriptions": { "zh-CN": "头文件清单或模块映射", "en-US": "Header list or module map" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--prefix=", "value": "path", "description": "指定头文件路径前缀", "descriptions": { "zh-CN": "指定头文件路径前缀", "en-US": "Set a prefix for header file paths" } },
+    { "name": "--module-map-path=", "value": "path", "description": "将生成的模块映射写入文件", "descriptions": { "zh-CN": "将生成的模块映射写入文件", "en-US": "Write the generated module map to a file" } },
+    { "name": "--root-module=", "value": "text", "description": "指定根模块名称", "descriptions": { "zh-CN": "指定根模块名称", "en-US": "Set the root module name" } },
+    { "name": "--coverage-check-only", "description": "仅检查头文件是否被模块映射覆盖", "descriptions": { "zh-CN": "仅检查头文件是否被模块映射覆盖", "en-US": "Only check module map coverage" } },
+    { "name": "--no-coverage-check", "description": "跳过模块映射覆盖检查", "descriptions": { "zh-CN": "跳过模块映射覆盖检查", "en-US": "Skip module map coverage checks" } },
+    { "name": "--display-file-lists", "description": "输出通过和未通过检查的文件清单", "descriptions": { "zh-CN": "输出通过和未通过检查的文件清单", "en-US": "List passing and failing files" } },
+    { "name": "--problem-files-list=", "value": "path", "description": "读取需要排除的故障文件清单", "descriptions": { "zh-CN": "读取需要排除的故障文件清单", "en-US": "Read a list of problem files to exclude" } },
+    {"name":"-I","value":"path","description":"添加覆盖检查使用的头文件目录","descriptions":{"zh-CN":"添加覆盖检查使用的头文件目录","en-US":"Add an include directory for coverage checks"}}
+  ]
+}

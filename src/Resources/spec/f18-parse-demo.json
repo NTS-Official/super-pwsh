@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "f18-parse-demo",
+  "description": "演示 Flang 对 Fortran 源文件的预处理和解析",
+  "descriptions": {
+    "zh-CN": "演示 Flang 对 Fortran 源文件的预处理和解析",
+    "en-US": "Demonstrate Flang preprocessing and parsing for Fortran sources"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-help", "description": "显示工具帮助", "descriptions": { "zh-CN": "显示工具帮助", "en-US": "Show tool help" } },
+    { "name": "-Mfixed", "description": "按固定格式读取源码", "descriptions": { "zh-CN": "按固定格式读取源码", "en-US": "Read source in fixed form" } },
+    { "name": "-Mfree", "description": "按自由格式读取源码", "descriptions": { "zh-CN": "按自由格式读取源码", "en-US": "Read source in free form" } },
+    { "name": "-Mextend", "description": "允许固定格式行达到 132 列", "descriptions": { "zh-CN": "允许固定格式行达到 132 列", "en-US": "Allow fixed-form lines up to 132 columns" } },
+    { "name": "-E", "description": "仅预扫描和预处理", "descriptions": { "zh-CN": "仅预扫描和预处理", "en-US": "Run only prescanning and preprocessing" } },
+    { "name": "-fsyntax-only", "description": "仅执行语法解析", "descriptions": { "zh-CN": "仅执行语法解析", "en-US": "Parse source only" } },
+    { "name": "-funparse", "description": "重新输出解析后的 Fortran 源代码", "descriptions": { "zh-CN": "重新输出解析后的 Fortran 源代码", "en-US": "Print the parsed source back as Fortran" } },
+    { "name": "-fdump-parse-tree", "description": "输出 Fortran 解析树", "descriptions": { "zh-CN": "输出 Fortran 解析树", "en-US": "Dump the Fortran parse tree" } },
+    { "name": "-fdump-provenance", "description": "输出词法单元来源表", "descriptions": { "zh-CN": "输出词法单元来源表", "en-US": "Dump the source provenance table" } },
+    { "name": "-ftime-parse", "description": "统计解析耗时", "descriptions": { "zh-CN": "统计解析耗时", "en-US": "Measure parsing time" } },
+    {"name":"-I","value":"path","description":"添加文件搜索目录","descriptions":{"zh-CN":"添加文件搜索目录","en-US":"Add an include search directory"},"joined":true},
+    {"name":"-D","value":"text","description":"预定义一个宏","descriptions":{"zh-CN":"预定义一个宏","en-US":"Predefine a macro"},"joined":true},
+    {"name":"-U","value":"text","description":"取消定义一个宏","descriptions":{"zh-CN":"取消定义一个宏","en-US":"Undefine a macro"},"joined":true},
+    {"name":"-Mstandard","description":"显示标准一致性警告","descriptions":{"zh-CN":"显示标准一致性警告","en-US":"Warn about nonstandard constructs"}},
+    {"name":"-Werror","description":"将警告视为错误","descriptions":{"zh-CN":"将警告视为错误","en-US":"Treat warnings as errors"}},
+    {"name":"-r8","aliases":["-fdefault-real-8"],"description":"将默认实数宽度设置为 8 字节","descriptions":{"zh-CN":"将默认实数宽度设置为 8 字节","en-US":"Use eight bytes for default real values"}},
+    {"name":"-i8","aliases":["-fdefault-integer-8"],"description":"将默认整数宽度设置为 8 字节","descriptions":{"zh-CN":"将默认整数宽度设置为 8 字节","en-US":"Use eight bytes for default integers"}},
+    {"name":"-c","description":"编译后停止，不运行链接器","descriptions":{"zh-CN":"编译后停止，不运行链接器","en-US":"Compile without linking"}},
+    {"name":"-v","description":"显示详细编译信息","descriptions":{"zh-CN":"显示详细编译信息","en-US":"Show verbose compiler output"}}
+  ]
+}

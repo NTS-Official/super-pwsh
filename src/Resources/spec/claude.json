@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "name": "claude",
+  "description": "Anthropic Claude Code",
+  "descriptions": {
+    "zh-CN": "在终端运行 Claude Code 编程代理",
+    "en-US": "Run the Claude Code coding agent in the terminal"
+  },
+  "aliases": ["claude.cmd", "claude.ps1"],
+  "argument": "native",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Claude Code help" }, "aliases": ["-h"], "global": true },
+    { "name": "--print", "description": "输出本次回复后退出", "descriptions": { "zh-CN": "输出本次回复后退出", "en-US": "Print the response and exit" }, "aliases": ["-p"] },
+    { "name": "--continue", "description": "继续当前目录中最近的会话", "descriptions": { "zh-CN": "继续当前目录中最近的会话", "en-US": "Resume the latest session in the current directory" }, "aliases": ["-c"] },
+    { "name": "--resume", "description": "按名称或会话 ID 继续会话", "descriptions": { "zh-CN": "按名称或会话 ID 继续会话", "en-US": "Resume a session by name or ID" }, "aliases": ["-r"] },
+    { "name": "--fork-session", "description": "分叉会话继续", "descriptions": { "zh-CN": "从恢复的会话创建分支", "en-US": "Fork the session when resuming" } },
+    { "name": "--worktree", "description": "在独立 worktree 中启动", "descriptions": { "zh-CN": "在独立的 Git 工作树中启动", "en-US": "Start in a separate Git worktree" }, "aliases": ["-w"] },
+    { "name": "--no-session-persistence", "description": "停用会话持久化", "descriptions": { "zh-CN": "停用会话持久化", "en-US": "Disable saving the session to disk" } },
+    { "name": "--output-format", "description": "选择非交互式输出格式", "descriptions": { "zh-CN": "选择非交互式输出格式", "en-US": "Select an output format for print mode" }, "choices": ["text", "json", "stream-json"] },
+    { "name": "--input-format", "description": "选择非交互式输入格式", "descriptions": { "zh-CN": "选择非交互式输入格式", "en-US": "Select an input format for print mode" }, "choices": ["text", "stream-json"] },
+    { "name": "--json-schema", "description": "指定结构化输出的 JSON Schema", "descriptions": { "zh-CN": "指定结构化输出的 JSON Schema", "en-US": "Set the JSON Schema for structured output" }, "value": "text" },
+    { "name": "--max-budget-usd", "description": "限制 API 费用", "descriptions": { "zh-CN": "限制 API 费用", "en-US": "Cap API spending in US dollars" }, "value": "text" },
+    { "name": "--debug", "description": "启用调试日志", "descriptions": { "zh-CN": "启用调试日志", "en-US": "Enable debug logging" }, "aliases": ["-d"] },
+    { "name": "--debug-file", "description": "指定调试日志路径", "descriptions": { "zh-CN": "指定调试日志路径", "en-US": "Set the debug log file path" }, "value": "path" },
+    { "name": "--verbose", "description": "输出详细信息", "descriptions": { "zh-CN": "输出详细信息", "en-US": "Show detailed output" } },
+    { "name": "--ide", "description": "连接 IDE", "descriptions": { "zh-CN": "连接 IDE", "en-US": "Connect to an IDE" } },
+    { "name": "--agent", "description": "指定会话代理", "descriptions": { "zh-CN": "选择当前会话使用的代理", "en-US": "Select the agent for the session" }, "value": "text" },
+    { "name": "--agents", "description": "定义自定义代理", "descriptions": { "zh-CN": "用 JSON 定义自定义代理", "en-US": "Define custom agents in JSON" }, "value": "text" },
+    { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text" },
+    { "name": "--effort", "description": "设置推理强度", "descriptions": { "zh-CN": "设置推理强度", "en-US": "Set the model's reasoning effort" }, "value": "text" },
+    { "name": "--fallback-model", "description": "指定备用模型", "descriptions": { "zh-CN": "指定备用模型", "en-US": "Select a fallback model" }, "value": "text" },
+    { "name": "--permission-mode", "description": "选择权限模式", "descriptions": { "zh-CN": "选择工具权限模式", "en-US": "Select the permission mode for tools" }, "choices": ["acceptEdits", "auto", "bypassPermissions", "manual", "dontAsk", "plan", "default"] },
+    { "name": "--permission-prompts", "description": "指定权限提示处理方", "descriptions": { "zh-CN": "选择权限提示的发送方式", "en-US": "Choose where permission prompts are sent" }, "choices": ["host", "none"] },
+    { "name": "--restricted", "description": "在受限模式下启动", "descriptions": { "zh-CN": "在受限模式下启动", "en-US": "Start in restricted mode" } },
+    { "name": "--allowedTools", "description": "指定允许的工具", "descriptions": { "zh-CN": "指定允许的工具", "en-US": "Set which tools are allowed" }, "value": "text", "aliases": ["--allowed-tools"] },
+    { "name": "--disallowedTools", "description": "指定禁止的工具", "descriptions": { "zh-CN": "指定禁止的工具", "en-US": "Set which tools are blocked" }, "value": "text", "aliases": ["--disallowed-tools"] },
+    { "name": "--tools", "description": "指定可用的内置工具", "descriptions": { "zh-CN": "指定可用的内置工具", "en-US": "Select the available built-in tools" }, "value": "text" },
+    { "name": "--add-dir", "description": "增加工作目录", "descriptions": { "zh-CN": "将目录加入工作范围", "en-US": "Add a directory to the workspace" }, "value": "path" },
+    { "name": "--settings", "description": "加载设置文件或 JSON", "descriptions": { "zh-CN": "加载设置文件或 JSON", "en-US": "Load settings from a file or JSON" }, "value": "path" },
+    { "name": "--mcp-config", "description": "加载 MCP 配置文件或 JSON", "descriptions": { "zh-CN": "加载 MCP 配置文件或 JSON", "en-US": "Load MCP configuration from a file or JSON" }, "value": "path" },
+    { "name": "--plugin-dir", "description": "加载插件目录或 ZIP 文件", "descriptions": { "zh-CN": "加载插件目录或 ZIP 文件", "en-US": "Load plugins from a directory or ZIP file" }, "value": "path" },
+    { "name": "--strict-mcp-config", "description": "仅使用显式指定的 MCP 配置", "descriptions": { "zh-CN": "仅使用显式指定的 MCP 配置", "en-US": "Load only the explicitly supplied MCP configuration" } },
+    { "name": "--plugin-url", "description": "用 URL 指定插件", "descriptions": { "zh-CN": "用 URL 指定插件", "en-US": "Load a plugin from a URL" }, "value": "text" },
+    { "name": "--setting-sources", "description": "选择设置来源", "descriptions": { "zh-CN": "选择设置来源", "en-US": "Select which settings sources to load" }, "choices": ["user", "project", "local"] },
+    { "name": "--system-prompt", "description": "指定系统提示词", "descriptions": { "zh-CN": "指定系统提示词", "en-US": "Set the system prompt" }, "value": "text" },
+    { "name": "--append-system-prompt", "description": "追加系统提示词", "descriptions": { "zh-CN": "追加系统提示词", "en-US": "Append text to the system prompt" }, "value": "text" },
+    { "name": "--system-prompt-snapshot", "description": "控制系统提示词快照", "descriptions": { "zh-CN": "控制系统提示词快照", "en-US": "Control system prompt snapshots" }, "choices": ["on", "off"] },
+    { "name": "--name", "description": "给会话命名", "descriptions": { "zh-CN": "给会话命名", "en-US": "Name the session" }, "value": "text", "aliases": ["-n"] },
+    { "name": "--session-id", "description": "指定会话 UUID", "descriptions": { "zh-CN": "指定会话 UUID", "en-US": "Set the session UUID" }, "value": "text" },
+    { "name": "--include-partial-messages", "description": "在流式输出中包含部分消息", "descriptions": { "zh-CN": "在流式输出中包含部分消息", "en-US": "Include partial messages in streaming output" } },
+    { "name": "--include-hook-events", "description": "包含 Hook 生命周期事件", "descriptions": { "zh-CN": "包含 Hook 生命周期事件", "en-US": "Include hook lifecycle events" } },
+    { "name": "--replay-user-messages", "description": "回显标准输入消息", "descriptions": { "zh-CN": "回显标准输入消息", "en-US": "Echo user messages read from standard input" } },
+    { "name": "--disable-slash-commands", "description": "停用斜杠命令", "descriptions": { "zh-CN": "停用斜杠命令", "en-US": "Disable slash commands" } },
+    { "name": "--background", "description": "在后台启动会话", "descriptions": { "zh-CN": "在后台启动会话", "en-US": "Start a session in the background" }, "aliases": ["--bg"] },
+    { "name": "--bare", "description": "以精简模式启动", "descriptions": { "zh-CN": "以精简模式启动", "en-US": "Start with minimal configuration" } },
+    { "name": "--chrome", "description": "启用 Chrome 集成", "descriptions": { "zh-CN": "启用 Chrome 集成", "en-US": "Enable Chrome integration" } },
+    { "name": "--no-chrome", "description": "停用 Chrome 集成", "descriptions": { "zh-CN": "停用 Chrome 集成", "en-US": "Disable Chrome integration" } },
+    { "name": "--safe-mode", "description": "在安全模式下启动", "descriptions": { "zh-CN": "在安全模式下启动", "en-US": "Start in safe mode" } },
+    { "name": "--desktop", "description": "在 Claude 桌面应用中打开", "descriptions": { "zh-CN": "在 Claude 桌面应用中打开", "en-US": "Open in the Claude desktop app" } },
+    { "name": "--from-pr", "description": "继续关联到 PR 的会话", "descriptions": { "zh-CN": "继续拉取请求关联的会话", "en-US": "Resume the session associated with a pull request" } },
+    { "name": "--remote-control", "description": "开启远程控制", "descriptions": { "zh-CN": "开启远程控制", "en-US": "Enable remote control for the session" } },
+    { "name": "--tmux", "description": "在 tmux 中运行 worktree", "descriptions": { "zh-CN": "在 tmux 会话中使用独立工作树", "en-US": "Open the worktree in a tmux session" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the Claude Code version" }, "aliases": ["-v"] }
+  ],
+  "subcommands": [
+    {
+      "name": "mcp",
+      "description": "配置和管理 MCP 服务",
+      "descriptions": {
+        "zh-CN": "配置和管理 MCP 服务",
+        "en-US": "Configure and manage MCP servers"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "添加 MCP 服务",
+          "descriptions": {
+            "zh-CN": "添加 MCP 服务",
+            "en-US": "Add an MCP server"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--transport", "description": "选择 MCP 传输方式", "descriptions": { "zh-CN": "选择 MCP 传输方式", "en-US": "Select the MCP transport" }, "choices": ["stdio", "sse", "http"], "aliases": ["-t"] },
+            { "name": "--scope", "description": "选择配置作用域", "descriptions": { "zh-CN": "选择配置作用域", "en-US": "Select the configuration scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--env", "description": "传入环境变量", "descriptions": { "zh-CN": "传入环境变量", "en-US": "Pass an environment variable to the server" }, "value": "text", "aliases": ["-e"] },
+            { "name": "--header", "description": "传入请求头", "descriptions": { "zh-CN": "传入请求头", "en-US": "Add a request header" }, "value": "text", "aliases": ["-H"] },
+            { "name": "--callback-port", "description": "指定 OAuth 回调端口", "descriptions": { "zh-CN": "指定 OAuth 回调端口", "en-US": "Set the OAuth callback port" }, "value": "text" },
+            { "name": "--client-id", "description": "指定 OAuth 客户端 ID", "descriptions": { "zh-CN": "指定 OAuth 客户端 ID", "en-US": "Set the OAuth client ID" }, "value": "text" },
+            { "name": "--client-secret", "description": "提示输入 OAuth 客户端密钥", "descriptions": { "zh-CN": "提示输入 OAuth 客户端密钥", "en-US": "Prompt for the OAuth client secret" } }
+          ]
+        },
+        {
+          "name": "add-json",
+          "description": "用 JSON 添加 MCP 服务",
+          "descriptions": {
+            "zh-CN": "用 JSON 添加 MCP 服务",
+            "en-US": "Add an MCP server from JSON"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "descriptions": { "zh-CN": "选择配置作用域", "en-US": "Select the configuration scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--client-secret", "description": "提示输入 OAuth 密钥", "descriptions": { "zh-CN": "提示输入 OAuth 密钥", "en-US": "Prompt for the OAuth client secret" } }
+          ]
+        },
+        {
+          "name": "add-from-claude-desktop",
+          "description": "导入 Claude Desktop 的 MCP 配置",
+          "descriptions": {
+            "zh-CN": "导入 Claude Desktop 的 MCP 配置",
+            "en-US": "Import MCP configuration from Claude Desktop"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "descriptions": { "zh-CN": "选择配置作用域", "en-US": "Select the configuration scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "查看 MCP 服务",
+          "descriptions": {
+            "zh-CN": "查看 MCP 服务",
+            "en-US": "Show an MCP server's details"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "remove",
+          "description": "移除 MCP 服务",
+          "descriptions": {
+            "zh-CN": "移除 MCP 服务",
+            "en-US": "Remove an MCP server"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择配置作用域", "descriptions": { "zh-CN": "选择配置作用域", "en-US": "Select the configuration scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出 MCP 服务",
+          "descriptions": {
+            "zh-CN": "列出 MCP 服务",
+            "en-US": "List configured MCP servers"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "login",
+          "description": "授权 MCP 服务",
+          "descriptions": {
+            "zh-CN": "授权 MCP 服务",
+            "en-US": "Authorize access to an MCP server"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "清除 MCP 服务 OAuth 授权",
+          "descriptions": {
+            "zh-CN": "清除 MCP 服务 OAuth 授权",
+            "en-US": "Clear OAuth authorization for an MCP server"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "reset-project-choices",
+          "description": "重置项目 MCP 服务的授权选择",
+          "descriptions": {
+            "zh-CN": "重置项目 MCP 服务的授权选择",
+            "en-US": "Reset authorization decisions for project MCP servers"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "serve",
+          "description": "运行 Claude Code MCP 服务",
+          "descriptions": {
+            "zh-CN": "运行 Claude Code MCP 服务",
+            "en-US": "Start Claude Code as an MCP server"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "description": "管理 Claude Code 插件",
+      "descriptions": {
+        "zh-CN": "管理 Claude Code 插件",
+        "en-US": "Manage Claude Code plugins"
+      },
+      "argument": "native",
+      "aliases": ["plugins"],
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装插件",
+          "descriptions": {
+            "zh-CN": "安装插件",
+            "en-US": "Install a plugin"
+          },
+          "argument": "native",
+          "aliases": ["i"],
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "descriptions": { "zh-CN": "选择插件安装作用域", "en-US": "Select the plugin installation scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出", "en-US": "Output results as JSON" } },
+            { "name": "--yes", "description": "确认显示的安装命令", "descriptions": { "zh-CN": "自动确认提示中的插件安装命令", "en-US": "Accept the displayed plugin install command" }, "aliases": ["-y"] },
+            { "name": "--marketplace", "description": "指定市场来源", "descriptions": { "zh-CN": "指定市场来源", "en-US": "Set the plugin marketplace source" }, "value": "path" },
+            { "name": "--config", "description": "设置插件配置项", "descriptions": { "zh-CN": "设置插件配置项", "en-US": "Set a plugin configuration value" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "卸载插件",
+          "descriptions": {
+            "zh-CN": "卸载插件",
+            "en-US": "Uninstall a plugin"
+          },
+          "argument": "native",
+          "aliases": ["remove"],
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "descriptions": { "zh-CN": "选择插件安装作用域", "en-US": "Select the plugin installation scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "创建插件骨架",
+          "descriptions": {
+            "zh-CN": "生成插件的初始文件",
+            "en-US": "Generate starter files for a plugin"
+          },
+          "argument": "native",
+          "aliases": ["new"]
+        },
+        {
+          "name": "prune",
+          "description": "移除不再使用的自动依赖",
+          "descriptions": {
+            "zh-CN": "移除不再使用的自动依赖",
+            "en-US": "Remove unused automatically installed dependencies"
+          },
+          "argument": "native",
+          "aliases": ["autoremove"]
+        },
+        {
+          "name": "marketplace",
+          "description": "管理插件市场",
+          "descriptions": {
+            "zh-CN": "管理插件市场",
+            "en-US": "Manage plugin marketplaces"
+          },
+          "argument": "native",
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "添加市场",
+              "descriptions": {
+                "zh-CN": "添加市场",
+                "en-US": "Add a plugin marketplace"
+              },
+              "argument": "native",
+              "positionals": [
+                { "value": "path", "description": "插件市场目录或清单文件", "descriptions": { "zh-CN": "插件市场目录或清单文件", "en-US": "Plugin marketplace directory or manifest file" } }
+              ]
+            },
+            {
+              "name": "remove",
+              "description": "移除市场",
+              "descriptions": {
+                "zh-CN": "移除市场",
+                "en-US": "Remove a plugin marketplace"
+              },
+              "argument": "native",
+              "aliases": ["rm"]
+            },
+            {
+              "name": "list",
+              "description": "列出市场",
+              "descriptions": {
+                "zh-CN": "列出市场",
+                "en-US": "List configured marketplaces"
+              },
+              "argument": "native",
+              "options": [
+                { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出", "en-US": "Output results as JSON" } }
+              ]
+            },
+            {
+              "name": "update",
+              "description": "更新市场目录",
+              "descriptions": {
+                "zh-CN": "更新市场目录",
+                "en-US": "Refresh a marketplace catalog"
+              },
+              "argument": "native"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出已安装的插件",
+          "descriptions": {
+            "zh-CN": "列出已安装的插件",
+            "en-US": "List installed plugins"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出", "en-US": "Output results as JSON" } },
+            { "name": "--available", "description": "显示可用插件", "descriptions": { "zh-CN": "显示可用插件", "en-US": "Show available plugins" } }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "更新插件",
+          "descriptions": {
+            "zh-CN": "更新插件",
+            "en-US": "Update an installed plugin"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "descriptions": { "zh-CN": "选择插件安装作用域", "en-US": "Select the plugin installation scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] },
+            { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出", "en-US": "Output results as JSON" } },
+            { "name": "--yes", "description": "确认显示的安装命令", "descriptions": { "zh-CN": "自动确认提示中的插件更新命令", "en-US": "Accept the displayed plugin update command" }, "aliases": ["-y"] }
+          ]
+        },
+        {
+          "name": "enable",
+          "description": "启用插件",
+          "descriptions": {
+            "zh-CN": "启用插件",
+            "en-US": "Enable an installed plugin"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "descriptions": { "zh-CN": "选择插件安装作用域", "en-US": "Select the plugin installation scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "disable",
+          "description": "停用插件",
+          "descriptions": {
+            "zh-CN": "停用插件",
+            "en-US": "Disable an installed plugin"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--scope", "description": "选择插件安装作用域", "descriptions": { "zh-CN": "选择插件安装作用域", "en-US": "Select the plugin installation scope" }, "choices": ["local", "user", "project"], "aliases": ["-s"] }
+          ]
+        },
+        {
+          "name": "configure",
+          "description": "查看或写入插件设置",
+          "descriptions": {
+            "zh-CN": "查看或写入插件设置",
+            "en-US": "Read or write plugin settings"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--values-stdin", "description": "从标准输入读取配置", "descriptions": { "zh-CN": "从标准输入读取配置", "en-US": "Read configuration values from standard input" } }
+          ]
+        },
+        {
+          "name": "validate",
+          "description": "验证插件或市场清单",
+          "descriptions": {
+            "zh-CN": "验证插件或市场清单",
+            "en-US": "Validate a plugin or marketplace manifest"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "要验证的插件或市场清单路径", "descriptions": { "zh-CN": "要验证的插件或市场清单路径", "en-US": "Path to the plugin or marketplace manifest to validate" } }
+          ]
+        },
+        {
+          "name": "details",
+          "description": "查看插件详情",
+          "descriptions": {
+            "zh-CN": "查看插件详情",
+            "en-US": "View plugin details"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "eval",
+          "description": "运行插件评估",
+          "descriptions": {
+            "zh-CN": "运行插件评估",
+            "en-US": "Run plugin evaluations"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "tag",
+          "description": "为插件版本创建 Git 标签",
+          "descriptions": {
+            "zh-CN": "为插件版本创建 Git 标签",
+            "en-US": "Create a Git tag for a plugin version"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "要为版本创建标签的插件目录", "descriptions": { "zh-CN": "要为版本创建标签的插件目录", "en-US": "Directory of the plugin to tag" } }
+          ]
+        },
+        {
+          "name": "test",
+          "description": "运行插件测试",
+          "descriptions": {
+            "zh-CN": "运行插件测试",
+            "en-US": "Run plugin tests"
+          },
+          "argument": "native",
+          "positionals": [
+            { "value": "path", "description": "要测试的插件目录", "descriptions": { "zh-CN": "要测试的插件目录", "en-US": "Directory of the plugin to test" } }
+          ]
+        },
+        {
+          "name": "restore-set-aside",
+          "description": "恢复插件的保留配置",
+          "descriptions": {
+            "zh-CN": "恢复插件的保留配置",
+            "en-US": "Restore previously set-aside plugin settings"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "description": "管理登录",
+      "descriptions": {
+        "zh-CN": "管理登录",
+        "en-US": "Manage sign-in"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "login",
+          "description": "登录 Claude Code",
+          "descriptions": {
+            "zh-CN": "登录 Claude Code",
+            "en-US": "Sign in to Claude Code"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--console", "description": "通过 Anthropic Console 登录", "descriptions": { "zh-CN": "通过 Anthropic Console 登录", "en-US": "Sign in with Anthropic Console" } },
+            { "name": "--claudeai", "description": "通过 Claude 订阅登录", "descriptions": { "zh-CN": "通过 Claude 订阅登录", "en-US": "Sign in with a Claude subscription" } },
+            { "name": "--sso", "description": "使用单点登录", "descriptions": { "zh-CN": "使用单点登录", "en-US": "Use single sign-on" } },
+            { "name": "--email", "description": "预填登录邮箱", "descriptions": { "zh-CN": "预填登录邮箱", "en-US": "Prefill the sign-in email address" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "status",
+          "description": "查看当前登录状态",
+          "descriptions": {
+            "zh-CN": "查看当前登录状态",
+            "en-US": "Show the current sign-in status"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 输出登录状态", "en-US": "Output sign-in status as JSON" } },
+            { "name": "--text", "description": "以文本输出", "descriptions": { "zh-CN": "以文本输出", "en-US": "Output the status as plain text" } }
+          ]
+        },
+        {
+          "name": "logout",
+          "description": "退出登录",
+          "descriptions": {
+            "zh-CN": "退出登录",
+            "en-US": "Sign out of Claude Code"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "stop",
+      "description": "停止后台会话",
+      "descriptions": {
+        "zh-CN": "停止后台会话",
+        "en-US": "Stop a background session"
+      },
+      "argument": "native",
+      "aliases": ["kill"]
+    },
+    {
+      "name": "update",
+      "description": "更新 Claude Code",
+      "descriptions": {
+        "zh-CN": "更新 Claude Code",
+        "en-US": "Update Claude Code"
+      },
+      "argument": "native",
+      "aliases": ["upgrade"]
+    },
+    {
+      "name": "agents",
+      "description": "查看后台代理",
+      "descriptions": {
+        "zh-CN": "打开后台会话管理界面",
+        "en-US": "Open the background session manager"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--all", "description": "包含其他项目", "descriptions": { "zh-CN": "同时显示已完成的后台会话", "en-US": "Include completed background sessions" } },
+        { "name": "--cwd", "description": "指定工作目录", "descriptions": { "zh-CN": "只显示在指定目录启动的会话", "en-US": "Show only sessions started in the given directory" }, "value": "path" },
+        { "name": "--json", "description": "以 JSON 输出", "descriptions": { "zh-CN": "以 JSON 数组输出后台会话", "en-US": "Output background sessions as a JSON array" } },
+        { "name": "--add-dir", "description": "增加工作目录", "descriptions": { "zh-CN": "将目录加入工作范围", "en-US": "Add a directory to the workspace" }, "value": "path" },
+        { "name": "--model", "description": "指定模型", "descriptions": { "zh-CN": "指定模型", "en-US": "Select the model" }, "value": "text" },
+        { "name": "--permission-mode", "description": "选择权限模式", "descriptions": { "zh-CN": "选择工具权限模式", "en-US": "Select the permission mode for tools" }, "choices": ["acceptEdits", "auto", "bypassPermissions", "manual", "dontAsk", "plan", "default"] },
+        { "name": "--settings", "description": "加载设置文件或 JSON", "descriptions": { "zh-CN": "加载设置文件或 JSON", "en-US": "Load settings from a file or JSON" }, "value": "path" },
+        { "name": "--plugin-dir", "description": "加载插件目录或 ZIP 文件", "descriptions": { "zh-CN": "加载插件目录或 ZIP 文件", "en-US": "Load plugins from a directory or ZIP file" }, "value": "path" },
+        { "name": "--mcp-config", "description": "加载 MCP 配置文件或 JSON", "descriptions": { "zh-CN": "加载 MCP 配置文件或 JSON", "en-US": "Load MCP configuration from a file or JSON" }, "value": "path" },
+        { "name": "--effort", "description": "设置推理强度", "descriptions": { "zh-CN": "设置推理强度", "en-US": "Set the model's reasoning effort" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "attach",
+      "description": "连接后台会话",
+      "descriptions": {
+        "zh-CN": "连接后台会话",
+        "en-US": "Attach to a background session"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "logs",
+      "description": "查看后台会话的终端日志",
+      "descriptions": {
+        "zh-CN": "查看后台会话的终端日志",
+        "en-US": "View terminal logs from a background session"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "rm",
+      "description": "移除已停止的后台会话",
+      "descriptions": {
+        "zh-CN": "移除已停止的后台会话",
+        "en-US": "Remove a stopped background session"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "doctor",
+      "description": "检查 Claude Code 安装",
+      "descriptions": {
+        "zh-CN": "检查 Claude Code 安装",
+        "en-US": "Check the Claude Code installation"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "gateway",
+      "description": "运行企业网关",
+      "descriptions": {
+        "zh-CN": "运行企业网关",
+        "en-US": "Run the enterprise gateway"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--config", "description": "指定网关配置文件", "descriptions": { "zh-CN": "指定网关配置文件", "en-US": "Set the gateway configuration file" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "安装 Claude Code",
+      "descriptions": {
+        "zh-CN": "安装 Claude Code",
+        "en-US": "Install Claude Code"
+      },
+      "argument": "native",
+      "positionals": [
+        { "choices": ["stable", "latest"], "description": "安装渠道", "descriptions": { "zh-CN": "安装渠道", "en-US": "Release channel to install" } }
+      ],
+      "options": [
+        { "name": "--force", "description": "强制安装", "descriptions": { "zh-CN": "强制安装", "en-US": "Force reinstallation" } }
+      ]
+    },
+    {
+      "name": "import",
+      "description": "导入其他代理配置",
+      "descriptions": {
+        "zh-CN": "导入其他代理配置",
+        "en-US": "Import settings from other coding agents"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--dry-run", "description": "预览导入项", "descriptions": { "zh-CN": "预览导入项", "en-US": "Preview the settings to import" } },
+        { "name": "--yes", "description": "确认导入", "descriptions": { "zh-CN": "确认导入", "en-US": "Confirm the import" } }
+      ]
+    },
+    {
+      "name": "purge",
+      "description": "清理指定项目的本机 Claude Code 数据",
+      "descriptions": {
+        "zh-CN": "清理指定项目的本机 Claude Code 数据",
+        "en-US": "Delete local Claude Code data for a project"
+      },
+      "argument": "native",
+      "positionals": [
+        { "value": "path", "description": "要清理本机数据的项目目录", "descriptions": { "zh-CN": "要清理本机数据的项目目录", "en-US": "Project directory whose local data to delete" } }
+      ]
+    },
+    {
+      "name": "respawn",
+      "description": "重启后台会话",
+      "descriptions": {
+        "zh-CN": "重启后台会话",
+        "en-US": "Restart a background session"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "setup-token",
+      "description": "初始化长期认证令牌",
+      "descriptions": {
+        "zh-CN": "初始化长期认证令牌",
+        "en-US": "Set up a long-lived authentication token"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "ultrareview",
+      "description": "在云端多代理审查当前分支",
+      "descriptions": {
+        "zh-CN": "在云端用多个代理审查当前分支",
+        "en-US": "Run a multi-agent review of the branch in the cloud"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "auto-mode",
+      "description": "查看或重置自动模式配置",
+      "descriptions": {
+        "zh-CN": "查看或重置自动模式配置",
+        "en-US": "View or reset auto mode settings"
+      },
+      "argument": "native"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "llvm-dlltool",
+  "description": "为 Windows DLL 生成导入库",
+  "descriptions": { "zh-CN": "为 Windows DLL 生成导入库", "en-US": "Create import libraries for Windows DLLs" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "-d", "description": "读取模块定义文件", "descriptions": { "zh-CN": "读取模块定义文件", "en-US": "Read a module definition file" }, "value": "path" },
+    { "name": "-D", "description": "指定 DLL 名称", "descriptions": { "zh-CN": "指定 DLL 名称", "en-US": "Specify the DLL name" }, "value": "text" },
+    { "name": "-l", "description": "设置输出导入库", "descriptions": { "zh-CN": "设置输出导入库", "en-US": "Set the output import library" }, "value": "path" },
+    { "name": "-m", "description": "选择目标处理器", "descriptions": { "zh-CN": "选择目标处理器", "en-US": "Choose the target machine" }, "choices": ["i386", "i386:x86-64", "arm", "arm64", "arm64ec", "r4000"] },
+    { "name": "-I", "description": "从导入库读取 DLL 名称", "descriptions": { "zh-CN": "从导入库读取 DLL 名称", "en-US": "Read the DLL name from an import library" }, "value": "path" },
+    { "name": "-k", "description": "移除导出名的调用约定后缀", "descriptions": { "zh-CN": "移除导出名的调用约定后缀", "en-US": "Remove calling convention suffixes from exports" } },
+    { "name": "--identify-strict", "description": "发现多个 DLL 时报告错误", "descriptions": { "zh-CN": "发现多个 DLL 时报告错误", "en-US": "Fail when more than one DLL is identified" } },
+    { "name": "--no-leading-underscore", "description": "保留符号名的原始前缀", "descriptions": { "zh-CN": "保留符号名的原始前缀", "en-US": "Leave symbol names without an added underscore" } },
+    { "name": "-N", "description": "指定 ARM64EC 原生定义文件", "descriptions": { "zh-CN": "指定 ARM64EC 原生定义文件", "en-US": "Read native ARM64EC definitions" }, "value": "path" },
+    { "name": "-S", "description": "指定汇编器", "descriptions": { "zh-CN": "指定汇编器", "en-US": "Choose an assembler" }, "value": "path" },
+    { "name": "--help", "aliases": ["-h"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

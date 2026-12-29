@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "regwinmd",
+  "description": "根据 Windows 元数据生成清单片段",
+  "descriptions": {
+    "zh-CN": "根据 Windows 元数据生成清单片段",
+    "en-US": "Generate manifest fragments from Windows metadata"
+  },
+  "ignoreCase": true,
+  "options": [
+    { "name": "-?", "aliases": ["-h", "/?", "/h"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show usage" } },
+    { "name": "-i", "aliases": ["/i"],"value": "path", "description": "指定输入元数据文件或目录", "descriptions": { "zh-CN": "指定输入元数据文件或目录", "en-US": "Set the input metadata file or directory" } },
+    { "name": "-metadata_dir", "aliases": ["/metadata_dir"],"value": "path", "description": "指定系统元数据目录", "descriptions": { "zh-CN": "指定系统元数据目录", "en-US": "Set the system metadata directory" } },
+    { "name": "-o", "aliases": ["/o"],"value": "path", "description": "设置清单片段输出文件", "descriptions": { "zh-CN": "设置清单片段输出文件", "en-US": "Set the manifest fragment output file" } },
+    { "name": "-osmanifest", "aliases": ["/osmanifest"],"description": "生成 Windows 组件清单片段", "descriptions": { "zh-CN": "生成 Windows 组件清单片段", "en-US": "Generate a Windows component manifest fragment" } }
+  ]
+}

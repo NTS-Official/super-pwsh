@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "name": "sdkmanager",
+  "options": [
+    {
+      "name": "--sdk_root",
+      "description": "指定 SDK 目录",
+      "descriptions": {
+        "zh-CN": "指定 SDK 目录",
+        "en-US": "Specify the SDK directory"
+      },
+      "value": "path"
+    },
+    {
+      "name": "--channel",
+      "description": "按渠道筛选软件包",
+      "descriptions": {
+        "zh-CN": "按渠道筛选软件包",
+        "en-US": "Choose the maximum release channel to include"
+      },
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "--help",
+      "description": "显示命令帮助",
+      "descriptions": {
+        "zh-CN": "显示命令帮助",
+        "en-US": "Show command help"
+      }
+    },
+    {
+      "name": "--version",
+      "description": "显示工具版本",
+      "descriptions": {
+        "zh-CN": "显示工具版本",
+        "en-US": "Show the tool version"
+      }
+    },
+    {
+      "name": "--verbose",
+      "description": "显示详细输出",
+      "descriptions": {
+        "zh-CN": "显示详细输出",
+        "en-US": "Show verbose output"
+      }
+    },
+    {
+      "name": "--list",
+      "description": "列出已安装和可用的软件包",
+      "descriptions": {
+        "zh-CN": "列出已安装和可用的软件包",
+        "en-US": "List installed and available packages"
+      }
+    },
+    {
+      "name": "--list_installed",
+      "description": "仅列出已安装的软件包",
+      "descriptions": {
+        "zh-CN": "仅列出已安装的软件包",
+        "en-US": "List installed packages only"
+      }
+    },
+    {
+      "name": "--install",
+      "description": "安装指定的软件包",
+      "descriptions": {
+        "zh-CN": "安装指定的软件包",
+        "en-US": "Install the specified packages"
+      }
+    },
+    {
+      "name": "--uninstall",
+      "description": "卸载指定的软件包",
+      "descriptions": {
+        "zh-CN": "卸载指定的软件包",
+        "en-US": "Uninstall the specified packages"
+      }
+    },
+    {
+      "name": "--update",
+      "description": "更新已安装的软件包",
+      "descriptions": {
+        "zh-CN": "更新已安装的软件包",
+        "en-US": "Update installed packages"
+      }
+    },
+    {
+      "name": "--licenses",
+      "description": "查看并接受尚未同意的 SDK 许可协议",
+      "descriptions": {
+        "zh-CN": "查看并接受尚未同意的 SDK 许可协议",
+        "en-US": "Review and accept outstanding SDK licenses"
+      }
+    },
+    {
+      "name": "--include_obsolete",
+      "description": "在列表中包括已废弃的软件包",
+      "descriptions": {
+        "zh-CN": "在列表中包括已废弃的软件包",
+        "en-US": "Include obsolete packages in the package list"
+      }
+    },
+    {
+      "name": "--no_https",
+      "description": "强制使用 HTTP 连接",
+      "descriptions": {
+        "zh-CN": "强制使用 HTTP 连接",
+        "en-US": "Force connections to use HTTP"
+      }
+    },
+    {
+      "name": "--package_file",
+      "description": "从文本文件读取软件包列表",
+      "descriptions": {
+        "zh-CN": "从文本文件读取软件包列表",
+        "en-US": "Read the package list from a text file"
+      },
+      "value": "path"
+    },
+    {
+      "name": "--proxy",
+      "description": "选择代理协议",
+      "descriptions": {
+        "zh-CN": "选择代理协议",
+        "en-US": "Select the proxy protocol"
+      },
+      "choices": [
+        "http",
+        "socks"
+      ]
+    },
+    {
+      "name": "--proxy_host",
+      "description": "指定代理主机名或 IP 地址",
+      "descriptions": {
+        "zh-CN": "指定代理主机名或 IP 地址",
+        "en-US": "Set the proxy hostname or IP address"
+      },
+      "value": "text"
+    },
+    {
+      "name": "--proxy_port",
+      "description": "设置代理端口",
+      "descriptions": {
+        "zh-CN": "设置代理端口",
+        "en-US": "Set the proxy port"
+      },
+      "value": "text"
+    }
+  ],
+  "description": "管理 Android SDK 软件包",
+  "descriptions": {
+    "zh-CN": "管理 Android SDK 软件包",
+    "en-US": "Manage Android SDK packages"
+  },
+  "aliases": [
+    "sdkmanager.bat",
+    "sdkmanager.cmd"
+  ],
+  "argument": "native"
+}

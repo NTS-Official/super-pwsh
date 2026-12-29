@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>SuperPwsh</AssemblyName>
+    <RootNamespace>SuperPwsh</RootNamespace>
+    <Version>0.4.0</Version>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <ModuleOutput>$(MSBuildProjectDirectory)/bin/$(Configuration)/SuperPwsh</ModuleOutput>
+    <LocalizationDirectory>src/Resources/i18n</LocalizationDirectory>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SuperPwsh.Tests" />
+    <Compile Include="src/Rendering/Theme.fs" />
+    <Compile Include="src/Rendering/TextWidth.fs" />
+    <Compile Include="src/Localization/UiText.fs" />
+    <Compile Include="src/Rendering/Palette.fs" />
+    <Compile Include="src/Hosting/ChildLifetime.fs" />
+    <Compile Include="src/Editor/LineBuffer.fs" />
+    <Compile Include="src/Editor/EditJournal.fs" />
+    <Compile Include="src/Terminal/ConsoleInterop.fs" />
+    <Compile Include="src/Terminal/WindowsClipboard.fs" />
+    <Compile Include="src/Editor/KeyBindings.fs" />
+    <Compile Include="src/Completion/SpecCatalog.fs" />
+    <Compile Include="src/Editor/EditorOptions.fs" />
+    <Compile Include="src/Hosting/YamlConfiguration.fs" />
+    <Compile Include="src/Completion/SpecRegistry.fs" />
+    <Compile Include="src/Editor/HistoryStore.fs" />
+    <Compile Include="src/Completion/CompletionSnapshot.fs" />
+    <Compile Include="src/Completion/SpecCompletion.fs" />
+    <Compile Include="src/Editor/MenuState.fs" />
+    <Compile Include="src/Rendering/CompletionGridView.fs" />
+    <Compile Include="src/Editor/LineEditor.fs" />
+    <Compile Include="src/Terminal/VtInputDecoder.fs" />
+    <Compile Include="src/Language/Insights.fs" />
+    <Compile Include="src/Language/LanguageResults.fs" />
+    <Compile Include="src/Language/LanguageNavigation.fs" />
+    <Compile Include="src/Language/LanguageActions.fs" />
+    <Compile Include="src/Language/LocalCommands.fs" />
+    <Compile Include="src/Language/LanguageConnection.fs" />
+    <Compile Include="src/Language/LanguageService.fs" />
+    <Compile Include="src/Completion/NativeAdapterSession.fs" />
+    <Compile Include="src/Completion/CompletionEngine.fs" />
+    <Compile Include="src/Rendering/LineHints.fs" />
+    <Compile Include="src/Rendering/SyntaxHighlighter.fs" />
+    <Compile Include="src/Rendering/InputLayout.fs" />
+    <Compile Include="src/Rendering/Panels.fs" />
+    <Compile Include="src/Terminal/ConsoleOrigin.fs" />
+    <Compile Include="src/Rendering/TerminalRenderer.fs" />
+    <Compile Include="src/Hosting/Reader.fs" />
+    <Compile Include="src/Hosting/EditorSession.fs" />
+    <LocalizationSource Include="$(LocalizationDirectory)/*.json" />
+    <EmbeddedResource Include="$(IntermediateOutputPath)Localization.json" LogicalName="SuperPwsh.Localization.json" />
+    <EmbeddedResource Include="src/Resources/spec/*.json" LogicalName="SuperPwsh.Specs.%(Filename).json" />
+    <PackageReference Include="PowerShellStandard.Library" Version="5.1.1" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+    <PackageReference Include="Terminal.Gui" Version="2.6.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+  <Target Name="MergeLocalization" BeforeTargets="PrepareResources"
+          Inputs="@(LocalizationSource);src/Localization/MergeLocalization.fsx;$(MSBuildProjectFullPath)"
+          Outputs="$(IntermediateOutputPath)Localization.json">
+    <Exec Command="dotnet fsi --exec &quot;src/Localization/MergeLocalization.fsx&quot; &quot;$(LocalizationDirectory)&quot; &quot;$(IntermediateOutputPath)Localization.json&quot;" />
+  </Target>
+
+  <!-- The build output is a standalone, name-importable PowerShell module. -->
+  <Target Name="PackageModule" AfterTargets="Build">
+    <ItemGroup>
+      <ModuleFiles Include="resources/module/SuperPwsh.psd1;resources/module/SuperPwsh.psm1;resources/module/NativeAdapters.json;resources/module/Native*.ps1;resources/examples/super-pwsh.yml;$(TargetPath)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(ModuleOutput)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <!-- A checkout upgraded from the split project can still have obsolete DLLs in TargetDir. -->
+      <ModuleLibrary Include="@(ReferenceCopyLocalPaths)"
+                     Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll' and '%(ReferenceCopyLocalPaths.DestinationSubDirectory)' == '' and '%(ReferenceCopyLocalPaths.Filename)' != 'System.Management.Automation'" />
+    </ItemGroup>
+    <Delete Files="$(ModuleOutput)/lib/SuperPwsh.FSharp.dll" />
+    <Copy SourceFiles="@(ModuleLibrary)" DestinationFolder="$(ModuleOutput)/lib" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

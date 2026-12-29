@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "vsmsbuildcmd",
+  "description": "初始化由构建系统自行发现 SDK 的 MSBuild 环境",
+  "descriptions": {
+    "zh-CN": "初始化由构建系统自行发现 SDK 的 MSBuild 环境",
+    "en-US": "Initialize an MSBuild environment for build systems that locate their own SDK"
+  },
+  "ignoreCase": true,
+  "aliases": ["vsmsbuildcmd.bat"],
+  "options": [
+    {"name": "-help", "description": "显示开发环境脚本帮助", "descriptions": {"zh-CN": "显示开发环境脚本帮助", "en-US": "Show help for the developer environment script"}},
+    {"name": "-arch=", "description": "选择构建产物的目标架构", "descriptions": {"zh-CN": "选择构建产物的目标架构", "en-US": "Select the target architecture for build outputs"}, "choices": ["x86", "amd64", "x64", "arm", "arm64"]},
+    {"name": "-host_arch=", "description": "选择运行编译工具的主机架构", "descriptions": {"zh-CN": "选择运行编译工具的主机架构", "en-US": "Select the host architecture for the build tools"}, "choices": ["x86", "amd64", "x64", "arm64"]},
+    {"name": "-winsdk=", "description": "指定 Windows SDK 版本，或使用 none 跳过配置", "descriptions": {"zh-CN": "指定 Windows SDK 版本，或使用 none 跳过配置", "en-US": "Set the Windows SDK version or use none to skip SDK setup"}, "value": "text"},
+    {"name": "-app_platform=", "description": "选择桌面或通用 Windows 目标平台", "descriptions": {"zh-CN": "选择桌面或通用 Windows 目标平台", "en-US": "Choose the desktop or Universal Windows target platform"}, "choices": ["Desktop", "UWP"]},
+    {"name": "-no_ext", "description": "跳过扩展环境设置脚本", "descriptions": {"zh-CN": "跳过扩展环境设置脚本", "en-US": "Skip extension environment setup scripts"}},
+    {"name": "-no_logo", "description": "不显示开发命令提示符横幅", "descriptions": {"zh-CN": "不显示开发命令提示符横幅", "en-US": "Suppress the developer command prompt banner"}},
+    {"name": "-vcvars_ver=", "description": "选择已安装的 MSVC 工具集版本", "descriptions": {"zh-CN": "选择已安装的 MSVC 工具集版本", "en-US": "Select an installed MSVC toolset version"}, "value": "text"},
+    {"name": "-vcvars_spectre_libs=", "description": "选择带 Spectre 缓解措施的运行库", "descriptions": {"zh-CN": "选择带 Spectre 缓解措施的运行库", "en-US": "Select libraries built with Spectre mitigations"}, "choices": ["spectre"]},
+    {"name": "-startdir=", "description": "决定初始化后是否切换当前目录", "descriptions": {"zh-CN": "决定初始化后是否切换当前目录", "en-US": "Choose whether to change directory after setup"}, "choices": ["none", "auto"]},
+    {"name": "-test", "description": "检查已初始化的开发命令提示符", "descriptions": {"zh-CN": "检查已初始化的开发命令提示符", "en-US": "Check the initialized developer command prompt"}}
+  ]
+}

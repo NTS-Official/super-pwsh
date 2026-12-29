@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "name": "fastboot",
+  "options": [
+    {
+      "name": "-s",
+      "description": "按序列号选择设备",
+      "descriptions": {
+        "zh-CN": "按序列号选择设备",
+        "en-US": "Select a device by serial number"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-S",
+      "description": "设置分段传输稀疏镜像的大小上限",
+      "descriptions": {
+        "zh-CN": "设置分段传输稀疏镜像的大小上限",
+        "en-US": "Set the size limit for splitting sparse images"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "-p",
+      "description": "指定目标产品名称",
+      "descriptions": {
+        "zh-CN": "指定目标产品名称",
+        "en-US": "Set the target product name"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--set-active",
+      "description": "刷写后将指定槽位设为活动槽",
+      "descriptions": {
+        "zh-CN": "刷写后将指定槽位设为活动槽",
+        "en-US": "Set the active slot after flashing"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--slot",
+      "description": "指定目标槽位",
+      "descriptions": {
+        "zh-CN": "指定目标槽位",
+        "en-US": "Select the target partition slot"
+      },
+      "choices": [
+        "a",
+        "b",
+        "all",
+        "other"
+      ],
+      "global": true
+    },
+    {
+      "name": "-w",
+      "description": "清除用户数据分区",
+      "descriptions": {
+        "zh-CN": "清除用户数据分区",
+        "en-US": "Wipe the user data partition"
+      },
+      "global": true
+    },
+    {
+      "name": "--disable-verity",
+      "description": "在刷写 vbmeta 时停用 dm-verity",
+      "descriptions": {
+        "zh-CN": "在刷写 vbmeta 时停用 dm-verity",
+        "en-US": "Disable dm-verity when flashing vbmeta"
+      },
+      "global": true
+    },
+    {
+      "name": "--disable-verification",
+      "description": "在刷写 vbmeta 时停用启动验证",
+      "descriptions": {
+        "zh-CN": "在刷写 vbmeta 时停用启动验证",
+        "en-US": "Disable boot verification when flashing vbmeta"
+      },
+      "global": true
+    },
+    {
+      "name": "--skip-reboot",
+      "description": "刷写完成后跳过重启",
+      "descriptions": {
+        "zh-CN": "刷写完成后跳过重启",
+        "en-US": "Skip the reboot after flashing"
+      },
+      "global": true
+    },
+    {
+      "name": "--skip-secondary",
+      "description": "跳过次要槽位的镜像刷写",
+      "descriptions": {
+        "zh-CN": "跳过次要槽位的镜像刷写",
+        "en-US": "Skip flashing images to the secondary slot"
+      },
+      "global": true
+    },
+    {
+      "name": "--verbose",
+      "description": "显示详细输出",
+      "descriptions": {
+        "zh-CN": "显示详细输出",
+        "en-US": "Show detailed output"
+      },
+      "global": true
+    },
+    {
+      "name": "--help",
+      "description": "查看 Fastboot 命令用法",
+      "descriptions": {
+        "zh-CN": "查看 Fastboot 命令用法",
+        "en-US": "Show Fastboot command usage"
+      },
+      "global": true
+    },
+    {
+      "name": "--version",
+      "description": "显示 Fastboot 版本",
+      "descriptions": {
+        "zh-CN": "显示 Fastboot 版本",
+        "en-US": "Show the Fastboot version"
+      },
+      "global": true
+    }
+  ],
+  "description": "操作 Android bootloader",
+  "descriptions": {
+    "zh-CN": "通过 Fastboot 管理设备和分区镜像",
+    "en-US": "Manage devices and partition images through Fastboot"
+  },
+  "subcommands": [
+    {
+      "name": "devices",
+      "description": "列出处于 Fastboot 模式的设备",
+      "descriptions": {
+        "zh-CN": "列出处于 Fastboot 模式的设备",
+        "en-US": "List devices in Fastboot mode"
+      },
+      "options": [
+        {
+          "name": "-l",
+          "description": "在设备列表中显示连接路径",
+          "descriptions": {
+            "zh-CN": "在设备列表中显示连接路径",
+            "en-US": "Include connection paths in the device list"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getvar",
+      "description": "读取设备的 Fastboot 变量",
+      "descriptions": {
+        "zh-CN": "读取设备的 Fastboot 变量",
+        "en-US": "Read a Fastboot variable from the device"
+      },
+      "positionals": [
+        {
+          "choices": [
+            "all",
+            "product",
+            "serialno",
+            "current-slot",
+            "slot-count",
+            "is-userspace",
+            "unlocked",
+            "secure"
+          ],
+          "description": "要读取的变量名",
+          "descriptions": {
+            "zh-CN": "要读取的变量名",
+            "en-US": "Name of the variable to read"
+          }
+        }
+      ]
+    },
+    {
+      "name": "flash",
+      "description": "把镜像写入指定分区",
+      "descriptions": {
+        "zh-CN": "把镜像写入指定分区",
+        "en-US": "Write an image to a device partition"
+      },
+      "options": [
+        {
+          "name": "--dtb",
+          "description": "指定要包含的设备树二进制文件",
+          "descriptions": {
+            "zh-CN": "指定要包含的设备树二进制文件",
+            "en-US": "Set the device tree blob to include"
+          },
+          "value": "path"
+        }
+      ],
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ],
+          "description": "要写入镜像的目标分区",
+          "descriptions": {
+            "zh-CN": "要写入镜像的目标分区",
+            "en-US": "Destination partition for the image"
+          }
+        },
+        {
+          "value": "path",
+          "description": "要写入分区的本地镜像文件",
+          "descriptions": {
+            "zh-CN": "要写入分区的本地镜像文件",
+            "en-US": "Local image file to write"
+          }
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "从 ZIP 软件包刷写设备镜像",
+      "descriptions": {
+        "zh-CN": "从 ZIP 软件包刷写设备镜像",
+        "en-US": "Flash device images from a ZIP package"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "装有设备镜像的 ZIP 更新包",
+          "descriptions": {
+            "zh-CN": "装有设备镜像的 ZIP 更新包",
+            "en-US": "ZIP update package containing device images"
+          }
+        }
+      ]
+    },
+    {
+      "name": "flashall",
+      "description": "刷写完整的 Android 镜像集",
+      "descriptions": {
+        "zh-CN": "刷写完整的 Android 镜像集",
+        "en-US": "Flash a complete set of Android images"
+      }
+    },
+    {
+      "name": "boot",
+      "description": "使用指定的镜像临时启动设备",
+      "descriptions": {
+        "zh-CN": "使用指定的镜像临时启动设备",
+        "en-US": "Boot the device temporarily with the supplied images"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "内核或启动镜像文件",
+          "descriptions": {
+            "zh-CN": "内核或启动镜像文件",
+            "en-US": "Kernel or boot image file"
+          }
+        },
+        {
+          "value": "path",
+          "description": "可选的 RAM 磁盘镜像",
+          "descriptions": {
+            "zh-CN": "可选的 RAM 磁盘镜像",
+            "en-US": "Optional RAM disk image"
+          }
+        },
+        {
+          "value": "path",
+          "description": "可选的第二阶段启动镜像",
+          "descriptions": {
+            "zh-CN": "可选的第二阶段启动镜像",
+            "en-US": "Optional second-stage boot image"
+          }
+        }
+      ]
+    },
+    {
+      "name": "reboot",
+      "description": "重启设备并可选择启动模式",
+      "descriptions": {
+        "zh-CN": "重启设备并可选择启动模式",
+        "en-US": "Reboot the device into an optional mode"
+      },
+      "positionals": [
+        {
+          "choices": [
+            "bootloader",
+            "fastboot",
+            "recovery"
+          ],
+          "description": "设备重启后进入的模式",
+          "descriptions": {
+            "zh-CN": "设备重启后进入的模式",
+            "en-US": "Mode to enter after reboot"
+          }
+        }
+      ]
+    },
+    {
+      "name": "erase",
+      "description": "擦除指定分区的数据",
+      "descriptions": {
+        "zh-CN": "擦除指定分区的数据",
+        "en-US": "Erase the contents of a partition"
+      },
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ],
+          "description": "要擦除的分区",
+          "descriptions": {
+            "zh-CN": "要擦除的分区",
+            "en-US": "Partition to erase"
+          }
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "description": "重新格式化指定分区",
+      "descriptions": {
+        "zh-CN": "重新格式化指定分区",
+        "en-US": "Format a device partition"
+      },
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ],
+          "description": "要格式化的分区",
+          "descriptions": {
+            "zh-CN": "要格式化的分区",
+            "en-US": "Partition to format"
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_active",
+      "description": "指定下次启动使用的槽位",
+      "descriptions": {
+        "zh-CN": "指定下次启动使用的槽位",
+        "en-US": "Select the slot to use on the next boot"
+      },
+      "positionals": [
+        {
+          "choices": [
+            "a",
+            "b"
+          ],
+          "description": "要设为活动状态的槽位",
+          "descriptions": {
+            "zh-CN": "要设为活动状态的槽位",
+            "en-US": "Slot to mark as active"
+          }
+        }
+      ]
+    },
+    {
+      "name": "flashing",
+      "description": "管理设备的刷写锁定状态",
+      "descriptions": {
+        "zh-CN": "管理设备的刷写锁定状态",
+        "en-US": "Manage the device's flashing lock state"
+      },
+      "subcommands": [
+        {
+          "name": "lock",
+          "description": "锁定引导加载程序以限制刷写",
+          "descriptions": {
+            "zh-CN": "锁定引导加载程序以限制刷写",
+            "en-US": "Lock the bootloader to restrict flashing"
+          }
+        },
+        {
+          "name": "unlock",
+          "description": "解锁引导加载程序以允许刷写",
+          "descriptions": {
+            "zh-CN": "解锁引导加载程序以允许刷写",
+            "en-US": "Unlock the bootloader to allow flashing"
+          }
+        },
+        {
+          "name": "lock_critical",
+          "description": "锁定关键启动分区的刷写权限",
+          "descriptions": {
+            "zh-CN": "锁定关键启动分区的刷写权限",
+            "en-US": "Lock flashing of critical boot partitions"
+          }
+        },
+        {
+          "name": "unlock_critical",
+          "description": "解除关键启动分区的刷写限制",
+          "descriptions": {
+            "zh-CN": "解除关键启动分区的刷写限制",
+            "en-US": "Unlock flashing of critical boot partitions"
+          }
+        },
+        {
+          "name": "get_unlock_ability",
+          "description": "查看设备是否允许解锁",
+          "descriptions": {
+            "zh-CN": "查看设备是否允许解锁",
+            "en-US": "Check whether the device allows unlocking"
+          }
+        }
+      ]
+    },
+    {
+      "name": "fetch",
+      "description": "从设备读取分区镜像",
+      "descriptions": {
+        "zh-CN": "从设备读取分区镜像",
+        "en-US": "Read a partition image from the device"
+      },
+      "positionals": [
+        {
+          "choices": [
+            "boot",
+            "init_boot",
+            "vendor_boot",
+            "recovery",
+            "system",
+            "system_ext",
+            "vendor",
+            "product",
+            "super",
+            "userdata",
+            "vbmeta",
+            "dtbo"
+          ],
+          "description": "要读取镜像的设备分区",
+          "descriptions": {
+            "zh-CN": "要读取镜像的设备分区",
+            "en-US": "Device partition to read"
+          }
+        },
+        {
+          "value": "path",
+          "description": "用于保存镜像的本地路径",
+          "descriptions": {
+            "zh-CN": "用于保存镜像的本地路径",
+            "en-US": "Local path for the extracted image"
+          }
+        }
+      ]
+    },
+    {
+      "name": "oem",
+      "description": "运行设备厂商提供的 Fastboot 命令",
+      "descriptions": {
+        "zh-CN": "运行设备厂商提供的 Fastboot 命令",
+        "en-US": "Run a vendor-specific Fastboot command"
+      },
+      "argument": "native"
+    }
+  ]
+}

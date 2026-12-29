@@ -1,0 +1,558 @@
+{
+  "version": 1,
+  "name": "opencode",
+  "description": "OpenCode CLI",
+  "descriptions": {
+    "zh-CN": "在终端使用 OpenCode 编程代理",
+    "en-US": "Use the OpenCode coding agent in the terminal"
+  },
+  "aliases": ["opencode.cmd", "opencode.ps1"],
+  "argument": "native",
+  "positionals": [
+    { "value": "path", "description": "项目目录", "descriptions": { "zh-CN": "项目目录", "en-US": "Project directory to open" } }
+  ],
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show OpenCode command help" }, "aliases": ["-h"], "global": true },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the OpenCode version" }, "aliases": ["-v"], "global": true },
+    { "name": "--print-logs", "description": "将日志发到标准错误流", "descriptions": { "zh-CN": "将日志发到标准错误流", "en-US": "Write logs to standard error" }, "global": true },
+    { "name": "--log-level", "description": "选择日志级别", "descriptions": { "zh-CN": "选择日志级别", "en-US": "Choose the log level" }, "choices": ["DEBUG", "INFO", "WARN", "ERROR"], "global": true },
+    { "name": "--pure", "description": "跳过外部插件", "descriptions": { "zh-CN": "跳过外部插件", "en-US": "Skip loading external plugins" }, "global": true },
+    { "name": "--port", "description": "指定监听端口", "descriptions": { "zh-CN": "指定监听端口", "en-US": "Set the listening port" }, "value": "text" },
+    { "name": "--hostname", "description": "指定监听地址", "descriptions": { "zh-CN": "指定监听地址", "en-US": "Set the listening address" }, "value": "text" },
+    { "name": "--mdns", "description": "启用 mDNS 发现", "descriptions": { "zh-CN": "启用 mDNS 发现", "en-US": "Enable mDNS discovery" } },
+    { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "descriptions": { "zh-CN": "自定义 mDNS 域名", "en-US": "Set a custom mDNS domain" }, "value": "text" },
+    { "name": "--cors", "description": "添加允许的跨域来源", "descriptions": { "zh-CN": "添加允许的跨域来源", "en-US": "Allow requests from an additional cross-origin source" }, "value": "text" },
+    { "name": "--continue", "description": "继续最近的会话", "descriptions": { "zh-CN": "继续最近的会话", "en-US": "Resume the most recent session" }, "aliases": ["-c"] },
+    { "name": "--session", "description": "指定会话 ID", "descriptions": { "zh-CN": "指定会话 ID", "en-US": "Select a session by ID" }, "value": "text", "aliases": ["-s"] },
+    { "name": "--fork", "description": "分叉已有会话", "descriptions": { "zh-CN": "以已有会话为起点开启新会话", "en-US": "Start a new session from an existing one" } },
+    { "name": "--model", "description": "指定 provider/model 格式的模型", "descriptions": { "zh-CN": "指定 provider/model 格式的模型", "en-US": "Choose a model in provider/model format" }, "value": "text", "aliases": ["-m"] },
+    { "name": "--agent", "description": "指定代理", "descriptions": { "zh-CN": "指定代理", "en-US": "Select the agent" }, "value": "text" },
+    { "name": "--mini", "description": "使用精简交互界面", "descriptions": { "zh-CN": "使用精简交互界面", "en-US": "Open the compact interactive interface" } },
+    { "name": "--no-replay", "description": "恢复会话时不回放历史", "descriptions": { "zh-CN": "恢复会话时不回放历史", "en-US": "Skip replaying history when resuming a session" } },
+    { "name": "--replay-limit", "description": "限定回放消息数量", "descriptions": { "zh-CN": "限定回放消息数量", "en-US": "Limit how many messages to replay" }, "value": "text" },
+    { "name": "--prompt", "description": "设置启动提示词", "descriptions": { "zh-CN": "设置启动提示词", "en-US": "Set the initial prompt" }, "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "非交互式运行提示词或命令",
+      "descriptions": {
+        "zh-CN": "非交互式运行提示词或命令",
+        "en-US": "Run a prompt or command non-interactively"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--continue", "description": "继续最近的会话", "descriptions": { "zh-CN": "继续最近的会话", "en-US": "Resume the most recent session" }, "aliases": ["-c"] },
+        { "name": "--session", "description": "指定会话 ID", "descriptions": { "zh-CN": "指定会话 ID", "en-US": "Select a session by ID" }, "value": "text", "aliases": ["-s"] },
+        { "name": "--fork", "description": "分叉已有会话", "descriptions": { "zh-CN": "以已有会话为起点开启新会话", "en-US": "Start a new session from an existing one" } },
+        { "name": "--model", "description": "指定 provider/model 格式的模型", "descriptions": { "zh-CN": "指定 provider/model 格式的模型", "en-US": "Choose a model in provider/model format" }, "value": "text", "aliases": ["-m"] },
+        { "name": "--agent", "description": "指定代理", "descriptions": { "zh-CN": "指定代理", "en-US": "Select the agent" }, "value": "text" },
+        { "name": "--username", "description": "指定连接用户名", "descriptions": { "zh-CN": "指定连接服务时使用的用户名", "en-US": "Set the username for the server connection" }, "value": "text", "aliases": ["-u"] },
+        { "name": "--password", "description": "指定连接密码", "descriptions": { "zh-CN": "指定连接服务时使用的密码", "en-US": "Set the password for the server connection" }, "value": "text", "aliases": ["-p"] },
+        { "name": "--command", "description": "指定要运行的命令", "descriptions": { "zh-CN": "指定要运行的命令", "en-US": "Select the command to run" }, "value": "text" },
+        { "name": "--format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Choose the run output format" }, "choices": ["default", "json"] },
+        { "name": "--file", "description": "附加文件", "descriptions": { "zh-CN": "附加文件", "en-US": "Attach a file to the prompt" }, "value": "path", "aliases": ["-f"] },
+        { "name": "--title", "description": "指定会话标题", "descriptions": { "zh-CN": "指定会话标题", "en-US": "Set the session title" }, "value": "text" },
+        { "name": "--attach", "description": "连接已有服务", "descriptions": { "zh-CN": "连接已有服务", "en-US": "Connect to an existing OpenCode server" }, "value": "text" },
+        { "name": "--dir", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path" },
+        { "name": "--port", "description": "指定端口", "descriptions": { "zh-CN": "指定本次运行使用的服务端口", "en-US": "Set the server port for this run" }, "value": "text" },
+        { "name": "--variant", "description": "选择模型变体", "descriptions": { "zh-CN": "选择模型变体", "en-US": "Select a model variant" }, "value": "text" },
+        { "name": "--thinking", "description": "显示推理过程", "descriptions": { "zh-CN": "显示推理过程", "en-US": "Show reasoning output" } },
+        { "name": "--interactive", "description": "继续进入交互界面", "descriptions": { "zh-CN": "继续进入交互界面", "en-US": "Enter interactive mode after the run" }, "aliases": ["-i"] }
+      ]
+    },
+    {
+      "name": "attach",
+      "description": "连接已有 OpenCode Server",
+      "descriptions": {
+        "zh-CN": "连接已有 OpenCode Server",
+        "en-US": "Connect to an existing OpenCode server"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--continue", "description": "继续最近的会话", "descriptions": { "zh-CN": "继续最近的会话", "en-US": "Resume the most recent session" }, "aliases": ["-c"] },
+        { "name": "--session", "description": "指定会话 ID", "descriptions": { "zh-CN": "指定会话 ID", "en-US": "Select a session by ID" }, "value": "text", "aliases": ["-s"] },
+        { "name": "--fork", "description": "分叉已有会话", "descriptions": { "zh-CN": "以已有会话为起点开启新会话", "en-US": "Start a new session from an existing one" } },
+        { "name": "--username", "description": "指定连接用户名", "descriptions": { "zh-CN": "指定连接服务时使用的用户名", "en-US": "Set the username for the server connection" }, "value": "text", "aliases": ["-u"] },
+        { "name": "--password", "description": "指定连接密码", "descriptions": { "zh-CN": "指定连接服务时使用的密码", "en-US": "Set the password for the server connection" }, "value": "text", "aliases": ["-p"] },
+        { "name": "--mini", "description": "使用精简交互界面", "descriptions": { "zh-CN": "使用精简交互界面", "en-US": "Open the compact interactive interface" } },
+        { "name": "--no-replay", "description": "恢复会话时不回放历史", "descriptions": { "zh-CN": "恢复会话时不回放历史", "en-US": "Skip replaying history when resuming a session" } },
+        { "name": "--replay-limit", "description": "限定回放消息数量", "descriptions": { "zh-CN": "限定回放消息数量", "en-US": "Limit how many messages to replay" }, "value": "text" },
+        { "name": "--dir", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "mcp",
+      "description": "管理 MCP 服务",
+      "descriptions": {
+        "zh-CN": "管理 MCP 服务",
+        "en-US": "Manage MCP servers"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "新增 MCP 服务",
+          "descriptions": {
+            "zh-CN": "新增 MCP 服务",
+            "en-US": "Add an MCP server"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--url", "description": "指定远程服务地址", "descriptions": { "zh-CN": "指定远程服务地址", "en-US": "Set the remote server URL" }, "value": "text" },
+            { "name": "--env", "description": "设置环境变量", "descriptions": { "zh-CN": "设置环境变量", "en-US": "Set an environment variable for the server" }, "value": "text" },
+            { "name": "--header", "description": "设置请求头", "descriptions": { "zh-CN": "设置请求头", "en-US": "Add a request header" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出 MCP 服务",
+          "descriptions": {
+            "zh-CN": "列出 MCP 服务",
+            "en-US": "List MCP servers"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "auth",
+          "description": "进行 MCP 服务授权",
+          "descriptions": {
+            "zh-CN": "进行 MCP 服务授权",
+            "en-US": "Authorize access to an MCP server"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "清除服务授权",
+          "descriptions": {
+            "zh-CN": "清除服务授权",
+            "en-US": "Clear authorization for an MCP server"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "debug",
+          "description": "调试 MCP 服务",
+          "descriptions": {
+            "zh-CN": "调试 MCP 服务",
+            "en-US": "Debug an MCP server"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "providers",
+      "description": "管理模型提供方",
+      "descriptions": {
+        "zh-CN": "管理模型提供方",
+        "en-US": "Manage model providers"
+      },
+      "argument": "native",
+      "aliases": ["auth"],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出模型提供方",
+          "descriptions": {
+            "zh-CN": "列出模型提供方",
+            "en-US": "List model providers"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "login",
+          "description": "登录模型提供方",
+          "descriptions": {
+            "zh-CN": "登录模型提供方",
+            "en-US": "Sign in to a model provider"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "logout",
+          "description": "退出模型提供方",
+          "descriptions": {
+            "zh-CN": "退出模型提供方",
+            "en-US": "Sign out of a model provider"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "description": "管理代理",
+      "descriptions": {
+        "zh-CN": "管理代理",
+        "en-US": "Manage OpenCode agents"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "创建代理",
+          "descriptions": {
+            "zh-CN": "创建代理",
+            "en-US": "Create an agent"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--path", "description": "指定代理文件路径", "descriptions": { "zh-CN": "指定代理文件路径", "en-US": "Set the agent file path" }, "value": "path" },
+            { "name": "--description", "description": "设置代理描述", "descriptions": { "zh-CN": "设置代理描述", "en-US": "Set the agent description" }, "value": "text" },
+            { "name": "--mode", "description": "设置代理模式", "descriptions": { "zh-CN": "设置代理模式", "en-US": "Choose the agent mode" }, "choices": ["primary", "subagent", "all"] },
+            { "name": "--permissions", "description": "设置代理权限", "descriptions": { "zh-CN": "设置代理权限", "en-US": "Set agent permissions" }, "value": "text" },
+            { "name": "--tools", "description": "指定代理工具", "descriptions": { "zh-CN": "指定代理工具", "en-US": "Choose the tools available to the agent" }, "value": "text" },
+            { "name": "--model", "description": "指定代理模型", "descriptions": { "zh-CN": "指定代理模型", "en-US": "Select the model for the agent" }, "value": "text", "aliases": ["-m"] }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出可用代理",
+          "descriptions": {
+            "zh-CN": "列出可用代理",
+            "en-US": "List available agents"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "session",
+      "description": "管理会话",
+      "descriptions": {
+        "zh-CN": "管理会话",
+        "en-US": "Manage OpenCode sessions"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出会话",
+          "descriptions": {
+            "zh-CN": "列出会话",
+            "en-US": "List sessions"
+          },
+          "argument": "native",
+          "options": [
+            { "name": "--format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Choose the session list format" }, "choices": ["table", "json"] },
+            { "name": "--max-count", "description": "限制会话数量", "descriptions": { "zh-CN": "限制会话数量", "en-US": "Limit the number of sessions displayed" }, "value": "text", "aliases": ["-n"] }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "删除指定会话",
+          "descriptions": {
+            "zh-CN": "删除指定会话",
+            "en-US": "Delete the specified session"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "description": "安装插件",
+      "descriptions": {
+        "zh-CN": "安装插件",
+        "en-US": "Install a plugin"
+      },
+      "argument": "native",
+      "aliases": ["plug"],
+      "options": [
+        { "name": "--global", "description": "在用户配置安装插件", "descriptions": { "zh-CN": "把插件写入用户级配置", "en-US": "Add the plugin to the user configuration" }, "aliases": ["-g"] },
+        { "name": "--force", "description": "强制安装", "descriptions": { "zh-CN": "强制安装", "en-US": "Force plugin installation" }, "aliases": ["-f"] }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "生成 Shell 补全脚本",
+      "descriptions": {
+        "zh-CN": "生成 Shell 补全脚本",
+        "en-US": "Generate a shell completion script"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "serve",
+      "description": "启动无界面服务",
+      "descriptions": {
+        "zh-CN": "启动无界面服务",
+        "en-US": "Start a headless OpenCode server"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--port", "description": "指定监听端口", "descriptions": { "zh-CN": "指定监听端口", "en-US": "Set the listening port" }, "value": "text" },
+        { "name": "--hostname", "description": "指定监听地址", "descriptions": { "zh-CN": "指定监听地址", "en-US": "Set the listening address" }, "value": "text" },
+        { "name": "--mdns", "description": "启用 mDNS 发现", "descriptions": { "zh-CN": "启用 mDNS 发现", "en-US": "Enable mDNS discovery" } },
+        { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "descriptions": { "zh-CN": "自定义 mDNS 域名", "en-US": "Set a custom mDNS domain" }, "value": "text" },
+        { "name": "--cors", "description": "添加允许的跨域来源", "descriptions": { "zh-CN": "添加允许的跨域来源", "en-US": "Allow requests from an additional cross-origin source" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "web",
+      "description": "启动 Web 界面",
+      "descriptions": {
+        "zh-CN": "启动 Web 界面",
+        "en-US": "Start the OpenCode web interface"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--port", "description": "指定监听端口", "descriptions": { "zh-CN": "指定监听端口", "en-US": "Set the listening port" }, "value": "text" },
+        { "name": "--hostname", "description": "指定监听地址", "descriptions": { "zh-CN": "指定监听地址", "en-US": "Set the listening address" }, "value": "text" },
+        { "name": "--mdns", "description": "启用 mDNS 发现", "descriptions": { "zh-CN": "启用 mDNS 发现", "en-US": "Enable mDNS discovery" } },
+        { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "descriptions": { "zh-CN": "自定义 mDNS 域名", "en-US": "Set a custom mDNS domain" }, "value": "text" },
+        { "name": "--cors", "description": "添加允许的跨域来源", "descriptions": { "zh-CN": "添加允许的跨域来源", "en-US": "Allow requests from an additional cross-origin source" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "acp",
+      "description": "启动 ACP 服务",
+      "descriptions": {
+        "zh-CN": "启动采用代理客户端协议（ACP）的服务",
+        "en-US": "Start an Agent Client Protocol server"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--port", "description": "指定监听端口", "descriptions": { "zh-CN": "指定监听端口", "en-US": "Set the listening port" }, "value": "text" },
+        { "name": "--hostname", "description": "指定监听地址", "descriptions": { "zh-CN": "指定监听地址", "en-US": "Set the listening address" }, "value": "text" },
+        { "name": "--mdns", "description": "启用 mDNS 发现", "descriptions": { "zh-CN": "启用 mDNS 发现", "en-US": "Enable mDNS discovery" } },
+        { "name": "--mdns-domain", "description": "自定义 mDNS 域名", "descriptions": { "zh-CN": "自定义 mDNS 域名", "en-US": "Set a custom mDNS domain" }, "value": "text" },
+        { "name": "--cors", "description": "添加允许的跨域来源", "descriptions": { "zh-CN": "添加允许的跨域来源", "en-US": "Allow requests from an additional cross-origin source" }, "value": "text" },
+        { "name": "--cwd", "description": "设置工作目录", "descriptions": { "zh-CN": "设置工作目录", "en-US": "Set the working directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "升级 OpenCode",
+      "descriptions": {
+        "zh-CN": "升级 OpenCode",
+        "en-US": "Upgrade OpenCode"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--method", "description": "选择升级方式", "descriptions": { "zh-CN": "选择升级方式", "en-US": "Choose the upgrade method" }, "value": "text", "aliases": ["-m"] },
+        { "name": "--major", "description": "允许升级主版本", "descriptions": { "zh-CN": "允许升级主版本", "en-US": "Allow an upgrade to a new major version" } }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "卸载 OpenCode",
+      "descriptions": {
+        "zh-CN": "卸载 OpenCode",
+        "en-US": "Uninstall OpenCode"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--dry-run", "description": "预览卸载操作", "descriptions": { "zh-CN": "预览卸载操作", "en-US": "Preview the uninstall operation" } },
+        { "name": "--keep-config", "description": "保留配置", "descriptions": { "zh-CN": "保留配置", "en-US": "Keep configuration files" }, "aliases": ["-c"] },
+        { "name": "--keep-data", "description": "保留数据", "descriptions": { "zh-CN": "保留数据", "en-US": "Keep OpenCode data" }, "aliases": ["-d"] },
+        { "name": "--force", "description": "强制卸载", "descriptions": { "zh-CN": "跳过卸载前的确认", "en-US": "Skip uninstall confirmation" }, "aliases": ["-f"] }
+      ]
+    },
+    {
+      "name": "models",
+      "description": "列出模型",
+      "descriptions": {
+        "zh-CN": "列出模型",
+        "en-US": "List available models"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--refresh", "description": "刷新模型列表", "descriptions": { "zh-CN": "刷新模型列表", "en-US": "Refresh the model list" } },
+        { "name": "--verbose", "description": "显示模型详情", "descriptions": { "zh-CN": "显示模型详情", "en-US": "Show model details" } }
+      ]
+    },
+    {
+      "name": "stats",
+      "description": "显示令牌用量和费用",
+      "descriptions": {
+        "zh-CN": "显示令牌用量和费用",
+        "en-US": "Show token usage and costs"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--days", "description": "查询最近几天", "descriptions": { "zh-CN": "查询最近几天", "en-US": "Set the number of days to include" }, "value": "text" },
+        { "name": "--tools", "description": "限制工具统计行数", "descriptions": { "zh-CN": "限制工具统计行数", "en-US": "Limit the number of tool statistics rows" }, "value": "text" },
+        { "name": "--models", "description": "显示模型用量", "descriptions": { "zh-CN": "显示模型用量", "en-US": "Show usage by model" } },
+        { "name": "--project", "description": "指定项目", "descriptions": { "zh-CN": "指定项目", "en-US": "Limit statistics to the specified project" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "将会话导出为 JSON",
+      "descriptions": {
+        "zh-CN": "将会话导出为 JSON",
+        "en-US": "Export a session as JSON"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "import",
+      "description": "从 JSON 导入会话",
+      "descriptions": {
+        "zh-CN": "从 JSON 导入会话",
+        "en-US": "Import a session from JSON"
+      },
+      "argument": "native",
+      "positionals": [
+        { "value": "path", "description": "要导入的会话 JSON 文件", "descriptions": { "zh-CN": "要导入的会话 JSON 文件", "en-US": "Session JSON file to import" } }
+      ]
+    },
+    {
+      "name": "github",
+      "description": "管理 GitHub 代理",
+      "descriptions": {
+        "zh-CN": "管理 GitHub 代理",
+        "en-US": "Manage the GitHub agent"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装 GitHub 代理",
+          "descriptions": {
+            "zh-CN": "安装 GitHub 代理",
+            "en-US": "Install the GitHub agent"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "run",
+          "description": "运行 GitHub 代理",
+          "descriptions": {
+            "zh-CN": "运行 GitHub 代理",
+            "en-US": "Run the GitHub agent"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "pr",
+      "description": "检出 PR 并启动 OpenCode",
+      "descriptions": {
+        "zh-CN": "检出 PR 并启动 OpenCode",
+        "en-US": "Check out a pull request and start OpenCode"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "db",
+      "description": "使用会话数据库",
+      "descriptions": {
+        "zh-CN": "使用会话数据库",
+        "en-US": "Access the session database"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--format", "description": "选择查询输出格式", "descriptions": { "zh-CN": "选择查询输出格式", "en-US": "Choose the database query output format" }, "choices": ["json", "tsv"] }
+      ],
+      "subcommands": [
+        {
+          "name": "path",
+          "description": "显示数据库路径",
+          "descriptions": {
+            "zh-CN": "显示数据库路径",
+            "en-US": "Show the database path"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "description": "调试 OpenCode",
+      "descriptions": {
+        "zh-CN": "调试 OpenCode",
+        "en-US": "Access OpenCode debugging commands"
+      },
+      "argument": "native",
+      "subcommands": [
+        {
+          "name": "config",
+          "description": "查看配置",
+          "descriptions": {
+            "zh-CN": "查看配置",
+            "en-US": "Inspect the configuration"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "lsp",
+          "description": "调试语言服务",
+          "descriptions": {
+            "zh-CN": "调试语言服务",
+            "en-US": "Debug language server integration"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "rg",
+          "description": "检查搜索工具",
+          "descriptions": {
+            "zh-CN": "检查 ripgrep 搜索工具",
+            "en-US": "Inspect the ripgrep search tool"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "file",
+          "description": "查看文件状态",
+          "descriptions": {
+            "zh-CN": "查看文件状态",
+            "en-US": "Inspect file state"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "skill",
+          "description": "查看技能",
+          "descriptions": {
+            "zh-CN": "查看技能",
+            "en-US": "Inspect skills"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "startup",
+          "description": "分析启动过程",
+          "descriptions": {
+            "zh-CN": "分析启动过程",
+            "en-US": "Analyze OpenCode startup"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "agent",
+          "description": "查看指定代理",
+          "descriptions": {
+            "zh-CN": "查看指定代理",
+            "en-US": "Inspect a specified agent"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "paths",
+          "description": "查看目录位置",
+          "descriptions": {
+            "zh-CN": "查看目录位置",
+            "en-US": "Show OpenCode directory paths"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "info",
+          "description": "查看调试信息",
+          "descriptions": {
+            "zh-CN": "查看调试信息",
+            "en-US": "Show diagnostic information"
+          },
+          "argument": "native"
+        }
+      ]
+    }
+  ]
+}

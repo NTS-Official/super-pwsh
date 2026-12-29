@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "llvm-otool",
+  "description": "查看 Mach-O 文件的头、依赖和指令",
+  "descriptions": {
+    "zh-CN": "查看 Mach-O 文件的头、依赖和指令",
+    "en-US": "Inspect Mach-O headers, dependencies and instructions"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "-arch", "choices": ["arm64", "arm64e", "x86_64", "x86_64h", "i386", "armv7", "all"],"description": "选择要查看的架构", "descriptions": { "zh-CN": "选择要查看的架构", "en-US": "Select the architecture to inspect" } },
+    { "name": "-h", "description": "显示 Mach-O 文件头", "descriptions": { "zh-CN": "显示 Mach-O 文件头", "en-US": "Print the Mach-O header" } },
+    { "name": "-f", "description": "显示通用二进制文件头", "descriptions": { "zh-CN": "显示通用二进制文件头", "en-US": "Print universal binary headers" } },
+    { "name": "-L", "description": "列出引用的动态库", "descriptions": { "zh-CN": "列出引用的动态库", "en-US": "List shared library dependencies" } },
+    { "name": "-l", "description": "显示加载命令", "descriptions": { "zh-CN": "显示加载命令", "en-US": "Print load commands" } },
+    { "name": "-r", "description": "显示重定位项", "descriptions": { "zh-CN": "显示重定位项", "en-US": "Display relocations" } },
+    { "name": "-t", "description": "显示代码节", "descriptions": { "zh-CN": "显示代码节", "en-US": "Print the text section" } },
+    { "name": "-d", "description": "显示数据节", "descriptions": { "zh-CN": "显示数据节", "en-US": "Print the data section" } },
+    { "name": "-v", "description": "详细显示并反汇编代码节", "descriptions": { "zh-CN": "详细显示并反汇编代码节", "en-US": "Show details and disassemble text sections" } },
+    { "name": "-V", "description": "将指令操作数显示为符号", "descriptions": { "zh-CN": "将指令操作数显示为符号", "en-US": "Symbolize instruction operands" } },
+    { "name": "-p", "value": "text", "description": "从指定函数开始反汇编", "descriptions": { "zh-CN": "从指定函数开始反汇编", "en-US": "Start disassembly at a named function" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

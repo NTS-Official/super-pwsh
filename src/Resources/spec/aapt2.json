@@ -1,0 +1,507 @@
+{
+  "version": 1,
+  "name": "aapt2",
+  "options": [
+    {
+      "name": "--help",
+      "description": "显示 AAPT2 帮助",
+      "descriptions": {
+        "zh-CN": "显示 AAPT2 帮助",
+        "en-US": "Show AAPT2 help"
+      }
+    }
+  ],
+  "description": "编译和链接 Android 资源",
+  "descriptions": {
+    "zh-CN": "编译和链接 Android 资源",
+    "en-US": "Compile and link Android resources"
+  },
+  "subcommands": [
+    {
+      "name": "compile",
+      "description": "把 Android 资源编译成中间文件",
+      "descriptions": {
+        "zh-CN": "把 Android 资源编译成中间文件",
+        "en-US": "Compile Android resources into intermediate files"
+      },
+      "options": [
+        {
+          "name": "-o",
+          "description": "指定编译结果的输出路径",
+          "descriptions": {
+            "zh-CN": "指定编译结果的输出路径",
+            "en-US": "Set the output path for compiled resources"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--dir",
+          "description": "编译指定目录中的资源",
+          "descriptions": {
+            "zh-CN": "编译指定目录中的资源",
+            "en-US": "Compile resources in a directory"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--zip",
+          "description": "编译 ZIP 归档中的资源",
+          "descriptions": {
+            "zh-CN": "编译 ZIP 归档中的资源",
+            "en-US": "Compile resources from a ZIP archive"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--legacy",
+          "description": "对旧版 AAPT 允许的错误只发出警告",
+          "descriptions": {
+            "zh-CN": "对旧版 AAPT 允许的错误只发出警告",
+            "en-US": "Warn on errors tolerated by older AAPT versions"
+          }
+        },
+        {
+          "name": "--no-crunch",
+          "description": "跳过 PNG 压缩",
+          "descriptions": {
+            "zh-CN": "跳过 PNG 压缩",
+            "en-US": "Skip PNG crunching"
+          }
+        },
+        {
+          "name": "-v",
+          "description": "显示资源编译详情",
+          "descriptions": {
+            "zh-CN": "显示资源编译详情",
+            "en-US": "Show detailed resource compilation output"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要编译的资源文件",
+          "descriptions": {
+            "zh-CN": "要编译的资源文件",
+            "en-US": "Resource file to compile"
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "description": "合并编译后的资源并生成 APK",
+      "descriptions": {
+        "zh-CN": "合并编译后的资源并生成 APK",
+        "en-US": "Link compiled resources into an APK"
+      },
+      "options": [
+        {
+          "name": "-o",
+          "description": "指定链接后的 APK 输出路径",
+          "descriptions": {
+            "zh-CN": "指定链接后的 APK 输出路径",
+            "en-US": "Set the output APK path"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--manifest",
+          "description": "指定 AndroidManifest.xml 路径",
+          "descriptions": {
+            "zh-CN": "指定 AndroidManifest.xml 路径",
+            "en-US": "Set the AndroidManifest.xml path"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-I",
+          "description": "引用平台或库中的资源",
+          "descriptions": {
+            "zh-CN": "引用平台或库中的资源",
+            "en-US": "Include platform or library resources"
+          },
+          "value": "path"
+        },
+        {
+          "name": "-R",
+          "description": "以覆盖层形式加入编译后的资源",
+          "descriptions": {
+            "zh-CN": "以覆盖层形式加入编译后的资源",
+            "en-US": "Add compiled resources as an overlay"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--java",
+          "description": "指定生成 Java 源文件的目录",
+          "descriptions": {
+            "zh-CN": "指定生成 Java 源文件的目录",
+            "en-US": "Set the output directory for generated Java files"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--proguard",
+          "description": "写出 ProGuard 保留规则",
+          "descriptions": {
+            "zh-CN": "写出 ProGuard 保留规则",
+            "en-US": "Write ProGuard keep rules"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--stable-ids",
+          "description": "从文件读取固定的资源 ID",
+          "descriptions": {
+            "zh-CN": "从文件读取固定的资源 ID",
+            "en-US": "Read resource IDs to preserve from a file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--emit-ids",
+          "description": "把分配的资源 ID 写入文件",
+          "descriptions": {
+            "zh-CN": "把分配的资源 ID 写入文件",
+            "en-US": "Write assigned resource IDs to a file"
+          },
+          "value": "path"
+        },
+        {
+          "name": "--package-id",
+          "description": "设置资源 ID 的包编号",
+          "descriptions": {
+            "zh-CN": "设置资源 ID 的包编号",
+            "en-US": "Set the package portion of resource IDs"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--min-sdk-version",
+          "description": "设置最低支持的 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置最低支持的 Android API 级别",
+            "en-US": "Set the minimum supported Android API level"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--target-sdk-version",
+          "description": "设置目标 Android API 级别",
+          "descriptions": {
+            "zh-CN": "设置目标 Android API 级别",
+            "en-US": "Set the target Android API level"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--version-code",
+          "description": "设置应用的数字版本号",
+          "descriptions": {
+            "zh-CN": "设置应用的数字版本号",
+            "en-US": "Set the app's numeric version code"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--version-name",
+          "description": "设置应用的显示版本名",
+          "descriptions": {
+            "zh-CN": "设置应用的显示版本名",
+            "en-US": "Set the app's display version"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--proto-format",
+          "description": "以 Protocol Buffers 格式输出资源",
+          "descriptions": {
+            "zh-CN": "以 Protocol Buffers 格式输出资源",
+            "en-US": "Write resources in Protocol Buffers format"
+          }
+        },
+        {
+          "name": "--static-lib",
+          "description": "生成静态资源库",
+          "descriptions": {
+            "zh-CN": "生成静态资源库",
+            "en-US": "Build a static resource library"
+          }
+        },
+        {
+          "name": "--shared-lib",
+          "description": "生成共享资源库",
+          "descriptions": {
+            "zh-CN": "生成共享资源库",
+            "en-US": "Build a shared resource library"
+          }
+        },
+        {
+          "name": "--no-auto-version",
+          "description": "关闭资源的自动版本标记",
+          "descriptions": {
+            "zh-CN": "关闭资源的自动版本标记",
+            "en-US": "Disable automatic versioning of resources"
+          }
+        },
+        {
+          "name": "--auto-add-overlay",
+          "description": "允许覆盖层引入新资源",
+          "descriptions": {
+            "zh-CN": "允许覆盖层引入新资源",
+            "en-US": "Allow overlays to introduce new resources"
+          }
+        },
+        {
+          "name": "-v",
+          "description": "显示资源链接详情",
+          "descriptions": {
+            "zh-CN": "显示资源链接详情",
+            "en-US": "Show detailed resource linking output"
+          }
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要链接的已编译资源文件",
+          "descriptions": {
+            "zh-CN": "要链接的已编译资源文件",
+            "en-US": "Compiled resource file to link"
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "dump",
+      "description": "查看 APK 的清单和已编译资源",
+      "descriptions": {
+        "zh-CN": "查看 APK 的清单和已编译资源",
+        "en-US": "Inspect the APK manifest and compiled resources"
+      },
+      "subcommands": [
+        {
+          "name": "badging",
+          "description": "显示应用标识、版本和 SDK 要求",
+          "descriptions": {
+            "zh-CN": "显示应用标识、版本和 SDK 要求",
+            "en-US": "Show the app ID, version, and SDK requirements"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        },
+        {
+          "name": "configurations",
+          "description": "列出资源配置",
+          "descriptions": {
+            "zh-CN": "列出资源配置",
+            "en-US": "List resource configurations"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        },
+        {
+          "name": "packagename",
+          "description": "显示 APK 的包名",
+          "descriptions": {
+            "zh-CN": "显示 APK 的包名",
+            "en-US": "Show the APK package name"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        },
+        {
+          "name": "permissions",
+          "description": "列出清单中声明的权限",
+          "descriptions": {
+            "zh-CN": "列出清单中声明的权限",
+            "en-US": "List permissions declared in the manifest"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        },
+        {
+          "name": "resources",
+          "description": "显示 APK 资源表",
+          "descriptions": {
+            "zh-CN": "显示 APK 资源表",
+            "en-US": "Show the APK resource table"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        },
+        {
+          "name": "strings",
+          "description": "查看资源表字符串池",
+          "descriptions": {
+            "zh-CN": "查看资源表字符串池",
+            "en-US": "Show the string pool in the resource table"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        },
+        {
+          "name": "xmlstrings",
+          "description": "显示编译后 XML 中的字符串",
+          "descriptions": {
+            "zh-CN": "显示编译后 XML 中的字符串",
+            "en-US": "Show strings in compiled XML"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        },
+        {
+          "name": "xmltree",
+          "description": "显示编译后 XML 的结构",
+          "descriptions": {
+            "zh-CN": "显示编译后 XML 的结构",
+            "en-US": "Show the structure of compiled XML"
+          },
+          "options": [
+            {
+              "name": "--file",
+              "description": "指定 APK 内的 XML 文件路径",
+              "descriptions": {
+                "zh-CN": "指定 APK 内的 XML 文件路径",
+                "en-US": "Set the XML file path inside the APK"
+              },
+              "value": "text"
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要读取的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要读取的 APK 文件",
+                "en-US": "APK file to read"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "description": "比较两个 APK 的资源",
+      "descriptions": {
+        "zh-CN": "比较两个 APK 的资源",
+        "en-US": "Compare resources in two APKs"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "作为基准的 APK 文件",
+          "descriptions": {
+            "zh-CN": "作为基准的 APK 文件",
+            "en-US": "Baseline APK for the comparison"
+          }
+        },
+        {
+          "value": "path",
+          "description": "要与基准比较的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要与基准比较的 APK 文件",
+            "en-US": "APK to compare with the baseline"
+          }
+        }
+      ]
+    },
+    {
+      "name": "optimize",
+      "description": "优化 APK 的资源表以减小体积",
+      "descriptions": {
+        "zh-CN": "优化 APK 的资源表以减小体积",
+        "en-US": "Optimize the resource table to reduce APK size"
+      },
+      "options": [
+        {
+          "name": "-o",
+          "description": "指定优化后的 APK 输出路径",
+          "descriptions": {
+            "zh-CN": "指定优化后的 APK 输出路径",
+            "en-US": "Set the output path for the optimized APK"
+          },
+          "value": "path"
+        }
+      ],
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要优化的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要优化的 APK 文件",
+            "en-US": "APK file to optimize"
+          }
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "显示 AAPT2 版本",
+      "descriptions": {
+        "zh-CN": "显示 AAPT2 版本",
+        "en-US": "Show the AAPT2 version"
+      }
+    }
+  ]
+}

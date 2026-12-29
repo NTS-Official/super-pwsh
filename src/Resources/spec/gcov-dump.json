@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "gcov-dump",
+  "description": "查看 GCOV 的 .gcno 和 .gcda 数据记录",
+  "descriptions": {"zh-CN":"查看 GCOV 的 .gcno 和 .gcda 数据记录","en-US":"Inspect records in GCOV .gcno and .gcda files"},
+  "positionals": [
+    { "description": "要读取的 .gcno 或 .gcda 文件", "descriptions": {"zh-CN": "要读取的 .gcno 或 .gcda 文件", "en-US": ".gcno or .gcda files to read"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--long", "aliases": ["-l"],"description": "显示记录的详细内容", "descriptions": {"zh-CN": "显示记录的详细内容", "en-US": "Print detailed record contents"} },
+    { "name": "--positions", "aliases": ["-p"],"description": "显示记录在文件中的位置", "descriptions": {"zh-CN": "显示记录在文件中的位置", "en-US": "Print record positions in the file"} },
+    { "name": "--raw", "aliases": ["-r"],"description": "以原始格式显示记录", "descriptions": {"zh-CN": "以原始格式显示记录", "en-US": "Print records in raw format"} },
+    { "name": "--stable", "aliases": ["-s"],"description": "以适合对比的稳定格式显示记录", "descriptions": {"zh-CN": "以适合对比的稳定格式显示记录", "en-US": "Print records in a stable format for comparison"} }
+  ]
+}

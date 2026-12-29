@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "gnatdll",
+  "description": "从 Ada 目标文件生成 DLL 和导入库",
+  "descriptions": {"zh-CN":"从 Ada 目标文件生成 DLL 和导入库","en-US":"Build an Ada DLL and its import library"},
+  "positionals": [
+    { "description": "已生成的 ALI 文件和目标文件", "descriptions": {"zh-CN": "已生成的 ALI 文件和目标文件", "en-US": "Compiled ALI files and objects"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "-h", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "-v", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+    { "name": "-d", "description": "指定 DLL 文件名和默认导入库名", "descriptions": {"zh-CN": "指定 DLL 文件名和默认导入库名", "en-US": "Set the DLL name and default import library name"},"value": "path" },
+    { "name": "-e", "description": "指定 DLL 导出定义文件", "descriptions": {"zh-CN": "指定 DLL 导出定义文件", "en-US": "Set the DLL definition file"},"value": "path" },
+    { "name": "-g", "description": "为 DLL 生成调试信息", "descriptions": {"zh-CN": "为 DLL 生成调试信息", "en-US": "Generate debugging information for the DLL"} },
+    { "name": "-I", "description": "添加 Ada 源文件和目标文件搜索目录", "descriptions": {"zh-CN": "添加 Ada 源文件和目标文件搜索目录", "en-US": "Add a search directory for Ada sources and objects"},"value": "path", "joined": true },
+    { "name": "-k", "description": "从导入库导出符号中移除 stdcall 字节后缀", "descriptions": {"zh-CN": "从导入库导出符号中移除 stdcall 字节后缀", "en-US": "Remove stdcall byte count suffixes from import library exports"} },
+    { "name": "-l", "description": "从文本文件读取目标及 ALI 文件列表", "descriptions": {"zh-CN": "从文本文件读取目标及 ALI 文件列表", "en-US": "Read the object and ALI filenames from a text file"},"value": "path" },
+    { "name": "-m", "description": "生成链接映射文件", "descriptions": {"zh-CN": "生成链接映射文件", "en-US": "Generate a linker map file"} },
+    { "name": "-n", "description": "只生成 DLL，跳过导入库", "descriptions": {"zh-CN": "只生成 DLL，跳过导入库", "en-US": "Build the DLL without its import library"} },
+    { "name": "-q", "description": "减少输出", "descriptions": {"zh-CN": "减少输出", "en-US": "Suppress routine output"} },
+    { "name": "-bargs", "description": "将后续参数传给 Ada 绑定器", "descriptions": {"zh-CN": "将后续参数传给 Ada 绑定器", "en-US": "Pass following arguments to the Ada binder"} },
+    { "name": "-largs", "description": "将后续参数传给链接器", "descriptions": {"zh-CN": "将后续参数传给链接器", "en-US": "Pass following arguments to the linker"} }
+  ]
+}

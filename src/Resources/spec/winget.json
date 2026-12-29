@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "name": "winget",
+  "description": "管理 Windows 软件包",
+  "descriptions": {
+    "zh-CN": "管理 Windows 软件包",
+    "en-US": "Manage Windows packages"
+  },
+  "ignoreCase": true,
+  "options": [
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the WinGet version" } },
+    { "name": "--info", "description": "显示 WinGet 版本、系统和日志目录等信息", "descriptions": { "zh-CN": "显示 WinGet 版本、系统和日志目录等信息", "en-US": "Show WinGet version, system information, and log locations" } },
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "global": true },
+    { "name": "--disable-interactivity", "description": "禁用交互提示", "descriptions": { "zh-CN": "禁用交互提示", "en-US": "Disable interactive prompts" }, "global": true },
+    { "name": "--verbose-logs", "description": "记录详细日志", "descriptions": { "zh-CN": "记录详细日志", "en-US": "Enable verbose logging" }, "global": true },
+    { "name": "--proxy", "description": "指定本次命令使用的代理", "descriptions": { "zh-CN": "指定本次命令使用的代理", "en-US": "Specify the proxy to use for this command" }, "value": "text", "global": true },
+    { "name": "--no-proxy", "description": "本次命令不使用代理", "descriptions": { "zh-CN": "本次命令不使用代理", "en-US": "Run this command without a proxy" }, "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "安装软件包",
+      "descriptions": {
+        "zh-CN": "安装软件包",
+        "en-US": "Install packages"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--id", "description": "按软件包 ID 筛选", "descriptions": { "zh-CN": "按软件包 ID 筛选", "en-US": "Filter by package ID" }, "value": "text" },
+        { "name": "--name", "description": "按软件包名称筛选", "descriptions": { "zh-CN": "按软件包名称筛选", "en-US": "Filter by package name" }, "value": "text" },
+        { "name": "--moniker", "description": "按软件包的简短别名筛选", "descriptions": { "zh-CN": "按软件包的简短别名筛选", "en-US": "Filter by package moniker" }, "value": "text" },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定源", "en-US": "Restrict the operation to the specified package source" }, "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "description": "指定用于查找软件包的查询文本", "descriptions": { "zh-CN": "指定用于查找软件包的查询文本", "en-US": "Provide text to search for packages" }, "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "description": "区分大小写并精确匹配查询", "descriptions": { "zh-CN": "区分大小写并精确匹配查询", "en-US": "Match the query exactly and respect case" }, "aliases": ["-e"] },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } },
+        { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "指定要安装的软件包版本", "en-US": "Select the package version to install" }, "value": "text", "aliases": ["-v"] },
+        { "name": "--scope", "description": "选择当前用户或整台计算机的安装范围", "descriptions": { "zh-CN": "选择当前用户或整台计算机的安装范围", "en-US": "Select user or machine installation scope" }, "choices": ["user", "machine"] },
+        { "name": "--architecture", "description": "选择安装包的处理器架构", "descriptions": { "zh-CN": "选择安装包的处理器架构", "en-US": "Select the installer CPU architecture" }, "choices": ["x86", "x64", "arm", "arm64"], "aliases": ["-a"] },
+        { "name": "--location", "description": "指定安装目录（安装程序需支持）", "descriptions": { "zh-CN": "指定安装目录（安装程序需支持）", "en-US": "Specify the installation directory when supported" }, "value": "path", "aliases": ["-l"] },
+        { "name": "--manifest", "description": "指定清单文件", "descriptions": { "zh-CN": "指定清单文件", "en-US": "Use a local package manifest file" }, "value": "path", "aliases": ["-m"] },
+        { "name": "--override", "description": "用指定参数替换安装程序的默认参数", "descriptions": { "zh-CN": "用指定参数替换安装程序的默认参数", "en-US": "Replace the default installer arguments" }, "value": "text" },
+        { "name": "--silent", "description": "以静默模式运行安装或卸载程序", "descriptions": { "zh-CN": "以静默模式运行安装或卸载程序", "en-US": "Run the installer or uninstaller silently" } },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "以交互模式运行安装或卸载程序", "en-US": "Run the installer or uninstaller interactively" } },
+        { "name": "--accept-package-agreements", "description": "自动接受软件包许可协议", "descriptions": { "zh-CN": "自动接受软件包许可协议", "en-US": "Automatically accept package license agreements" } },
+        { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "强制安装，跳过非安全相关问题", "en-US": "Force installation past non-security issues" } }
+      ]
+    },
+    {
+      "name": "show",
+      "description": "显示软件包的详细信息",
+      "descriptions": {
+        "zh-CN": "显示软件包的详细信息",
+        "en-US": "Show detailed information about a package"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--id", "description": "按软件包 ID 筛选", "descriptions": { "zh-CN": "按软件包 ID 筛选", "en-US": "Filter by package ID" }, "value": "text" },
+        { "name": "--name", "description": "按软件包名称筛选", "descriptions": { "zh-CN": "按软件包名称筛选", "en-US": "Filter by package name" }, "value": "text" },
+        { "name": "--moniker", "description": "按软件包的简短别名筛选", "descriptions": { "zh-CN": "按软件包的简短别名筛选", "en-US": "Filter by package moniker" }, "value": "text" },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定源", "en-US": "Restrict the operation to the specified package source" }, "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "description": "指定用于查找软件包的查询文本", "descriptions": { "zh-CN": "指定用于查找软件包的查询文本", "en-US": "Provide text to search for packages" }, "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "description": "区分大小写并精确匹配查询", "descriptions": { "zh-CN": "区分大小写并精确匹配查询", "en-US": "Match the query exactly and respect case" }, "aliases": ["-e"] },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } },
+        { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "指定要查看的软件包版本", "en-US": "Select the package version to show" }, "value": "text" },
+        { "name": "--versions", "description": "列出软件包的可用版本", "descriptions": { "zh-CN": "列出软件包的可用版本", "en-US": "List available package versions" } },
+        { "name": "--scope", "description": "选择当前用户或整台计算机的安装范围", "descriptions": { "zh-CN": "选择当前用户或整台计算机的安装范围", "en-US": "Select user or machine installation scope" }, "choices": ["user", "machine"] },
+        { "name": "--architecture", "description": "选择安装包的处理器架构", "descriptions": { "zh-CN": "选择安装包的处理器架构", "en-US": "Select the installer CPU architecture" }, "choices": ["x86", "x64", "arm", "arm64"], "aliases": ["-a"] }
+      ]
+    },
+    {
+      "name": "search",
+      "description": "在软件源中查找软件包",
+      "descriptions": {
+        "zh-CN": "在软件源中查找软件包",
+        "en-US": "Search package sources for packages"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--id", "description": "按软件包 ID 筛选", "descriptions": { "zh-CN": "按软件包 ID 筛选", "en-US": "Filter by package ID" }, "value": "text" },
+        { "name": "--name", "description": "按软件包名称筛选", "descriptions": { "zh-CN": "按软件包名称筛选", "en-US": "Filter by package name" }, "value": "text" },
+        { "name": "--moniker", "description": "按软件包的简短别名筛选", "descriptions": { "zh-CN": "按软件包的简短别名筛选", "en-US": "Filter by package moniker" }, "value": "text" },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定源", "en-US": "Restrict the operation to the specified package source" }, "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "description": "指定用于查找软件包的查询文本", "descriptions": { "zh-CN": "指定用于查找软件包的查询文本", "en-US": "Provide text to search for packages" }, "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "description": "区分大小写并精确匹配查询", "descriptions": { "zh-CN": "区分大小写并精确匹配查询", "en-US": "Match the query exactly and respect case" }, "aliases": ["-e"] },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } },
+        { "name": "--tag", "description": "按软件包标签筛选", "descriptions": { "zh-CN": "按软件包标签筛选", "en-US": "Filter by package tag" }, "value": "text" },
+        { "name": "--command", "description": "按软件包提供的命令筛选", "descriptions": { "zh-CN": "按软件包提供的命令筛选", "en-US": "Filter by a command provided by the package" }, "value": "text" },
+        { "name": "--count", "description": "限制显示的搜索结果数量", "descriptions": { "zh-CN": "限制显示的搜索结果数量", "en-US": "Limit the number of search results" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "列出已安装的软件包",
+      "descriptions": {
+        "zh-CN": "列出已安装的软件包",
+        "en-US": "List installed packages"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--id", "description": "按软件包 ID 筛选", "descriptions": { "zh-CN": "按软件包 ID 筛选", "en-US": "Filter by package ID" }, "value": "text" },
+        { "name": "--name", "description": "按软件包名称筛选", "descriptions": { "zh-CN": "按软件包名称筛选", "en-US": "Filter by package name" }, "value": "text" },
+        { "name": "--moniker", "description": "按软件包的简短别名筛选", "descriptions": { "zh-CN": "按软件包的简短别名筛选", "en-US": "Filter by package moniker" }, "value": "text" },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定源", "en-US": "Restrict the operation to the specified package source" }, "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "description": "指定用于查找软件包的查询文本", "descriptions": { "zh-CN": "指定用于查找软件包的查询文本", "en-US": "Provide text to search for packages" }, "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "description": "区分大小写并精确匹配查询", "descriptions": { "zh-CN": "区分大小写并精确匹配查询", "en-US": "Match the query exactly and respect case" }, "aliases": ["-e"] },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } },
+        { "name": "--scope", "description": "选择当前用户或整台计算机的安装范围", "descriptions": { "zh-CN": "选择当前用户或整台计算机的安装范围", "en-US": "Select user or machine installation scope" }, "choices": ["user", "machine"] },
+        { "name": "--upgrade-available", "description": "仅显示有可用更新的软件包", "descriptions": { "zh-CN": "仅显示有可用更新的软件包", "en-US": "Show only packages with available upgrades" } }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "升级已安装的软件包",
+      "descriptions": {
+        "zh-CN": "升级已安装的软件包",
+        "en-US": "Upgrade installed packages"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--id", "description": "按软件包 ID 筛选", "descriptions": { "zh-CN": "按软件包 ID 筛选", "en-US": "Filter by package ID" }, "value": "text" },
+        { "name": "--name", "description": "按软件包名称筛选", "descriptions": { "zh-CN": "按软件包名称筛选", "en-US": "Filter by package name" }, "value": "text" },
+        { "name": "--moniker", "description": "按软件包的简短别名筛选", "descriptions": { "zh-CN": "按软件包的简短别名筛选", "en-US": "Filter by package moniker" }, "value": "text" },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定源", "en-US": "Restrict the operation to the specified package source" }, "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "description": "指定用于查找软件包的查询文本", "descriptions": { "zh-CN": "指定用于查找软件包的查询文本", "en-US": "Provide text to search for packages" }, "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "description": "区分大小写并精确匹配查询", "descriptions": { "zh-CN": "区分大小写并精确匹配查询", "en-US": "Match the query exactly and respect case" }, "aliases": ["-e"] },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } },
+        { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "指定要升级到的软件包版本", "en-US": "Select the package version to upgrade to" }, "value": "text" },
+        { "name": "--scope", "description": "选择当前用户或整台计算机的安装范围", "descriptions": { "zh-CN": "选择当前用户或整台计算机的安装范围", "en-US": "Select user or machine installation scope" }, "choices": ["user", "machine"] },
+        { "name": "--architecture", "description": "选择安装包的处理器架构", "descriptions": { "zh-CN": "选择安装包的处理器架构", "en-US": "Select the installer CPU architecture" }, "choices": ["x86", "x64", "arm", "arm64"], "aliases": ["-a"] },
+        { "name": "--location", "description": "指定安装目录（安装程序需支持）", "descriptions": { "zh-CN": "指定安装目录（安装程序需支持）", "en-US": "Specify the installation directory when supported" }, "value": "path" },
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "更新所有有可用升级的软件包", "en-US": "Upgrade all packages with available updates" } },
+        { "name": "--include-unknown", "description": "包括无法确定当前版本的软件包", "descriptions": { "zh-CN": "包括无法确定当前版本的软件包", "en-US": "Include packages whose installed version is unknown" } },
+        { "name": "--silent", "description": "以静默模式运行安装或卸载程序", "descriptions": { "zh-CN": "以静默模式运行安装或卸载程序", "en-US": "Run the installer or uninstaller silently" } },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "以交互模式运行安装或卸载程序", "en-US": "Run the installer or uninstaller interactively" } },
+        { "name": "--accept-package-agreements", "description": "自动接受软件包许可协议", "descriptions": { "zh-CN": "自动接受软件包许可协议", "en-US": "Automatically accept package license agreements" } }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "卸载已安装的软件包",
+      "descriptions": {
+        "zh-CN": "卸载已安装的软件包",
+        "en-US": "Uninstall packages"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "--id", "description": "按软件包 ID 筛选", "descriptions": { "zh-CN": "按软件包 ID 筛选", "en-US": "Filter by package ID" }, "value": "text" },
+        { "name": "--name", "description": "按软件包名称筛选", "descriptions": { "zh-CN": "按软件包名称筛选", "en-US": "Filter by package name" }, "value": "text" },
+        { "name": "--moniker", "description": "按软件包的简短别名筛选", "descriptions": { "zh-CN": "按软件包的简短别名筛选", "en-US": "Filter by package moniker" }, "value": "text" },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定源", "en-US": "Restrict the operation to the specified package source" }, "value": "native", "aliases": ["-s"] },
+        { "name": "--query", "description": "指定用于查找软件包的查询文本", "descriptions": { "zh-CN": "指定用于查找软件包的查询文本", "en-US": "Provide text to search for packages" }, "value": "text", "aliases": ["-q"] },
+        { "name": "--exact", "description": "区分大小写并精确匹配查询", "descriptions": { "zh-CN": "区分大小写并精确匹配查询", "en-US": "Match the query exactly and respect case" }, "aliases": ["-e"] },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } },
+        { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "指定要卸载的软件包版本", "en-US": "Select the package version to uninstall" }, "value": "text" },
+        { "name": "--scope", "description": "选择当前用户或整台计算机的安装范围", "descriptions": { "zh-CN": "选择当前用户或整台计算机的安装范围", "en-US": "Select user or machine installation scope" }, "choices": ["user", "machine"] },
+        { "name": "--silent", "description": "以静默模式运行安装或卸载程序", "descriptions": { "zh-CN": "以静默模式运行安装或卸载程序", "en-US": "Run the installer or uninstaller silently" } },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "以交互模式运行安装或卸载程序", "en-US": "Run the installer or uninstaller interactively" } }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "将已安装软件包列表导出为 JSON",
+      "descriptions": {
+        "zh-CN": "将已安装软件包列表导出为 JSON",
+        "en-US": "Export the installed package list to JSON"
+      },
+      "options": [
+        { "name": "--output", "description": "指定输出文件或目录", "descriptions": { "zh-CN": "指定导出文件路径", "en-US": "Specify the export file path" }, "value": "path", "aliases": ["-o"] },
+        { "name": "--source", "description": "指定源", "descriptions": { "zh-CN": "指定源", "en-US": "Restrict the operation to the specified package source" }, "value": "native" },
+        { "name": "--include-versions", "description": "在导出列表中记录已安装版本", "descriptions": { "zh-CN": "在导出列表中记录已安装版本", "en-US": "Include installed versions in the export" } },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } }
+      ]
+    },
+    {
+      "name": "import",
+      "description": "从导出的列表安装软件包",
+      "descriptions": {
+        "zh-CN": "从导出的列表安装软件包",
+        "en-US": "Install packages from an exported list"
+      },
+      "options": [
+        { "name": "--import-file", "description": "指定要导入的 JSON 软件包列表", "descriptions": { "zh-CN": "指定要导入的 JSON 软件包列表", "en-US": "Specify the JSON package list to import" }, "value": "path", "aliases": ["-i"] },
+        { "name": "--ignore-unavailable", "description": "跳过找不到的软件包", "descriptions": { "zh-CN": "跳过找不到的软件包", "en-US": "Skip unavailable packages" } },
+        { "name": "--ignore-versions", "description": "忽略导入列表中的版本并安装可用最新版", "descriptions": { "zh-CN": "忽略导入列表中的版本并安装可用最新版", "en-US": "Ignore listed versions and install the latest available versions" } },
+        { "name": "--accept-package-agreements", "description": "自动接受软件包许可协议", "descriptions": { "zh-CN": "自动接受软件包许可协议", "en-US": "Automatically accept package license agreements" } },
+        { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } }
+      ]
+    },
+    {
+      "name": "source",
+      "description": "管理 WinGet 软件源",
+      "descriptions": {
+        "zh-CN": "管理 WinGet 软件源",
+        "en-US": "Manage WinGet package sources"
+      },
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "添加软件源",
+          "descriptions": {
+            "zh-CN": "添加软件源",
+            "en-US": "Add a package source"
+          },
+          "options": [
+            { "name": "--accept-source-agreements", "description": "自动接受软件源协议", "descriptions": { "zh-CN": "自动接受软件源协议", "en-US": "Automatically accept the source agreements" } },
+            { "name": "--explicit", "description": "只在命令明确指定时使用此软件源", "descriptions": { "zh-CN": "只在命令明确指定时使用此软件源", "en-US": "Use this source only when a command explicitly selects it" } },
+            { "name": "--name", "description": "指定软件源名称", "descriptions": { "zh-CN": "指定软件源名称", "en-US": "Specify the source name" }, "value": "text" },
+            { "name": "--arg", "description": "指定软件源的 URL 或路径", "descriptions": { "zh-CN": "指定软件源的 URL 或路径", "en-US": "Specify the source URL or path" }, "value": "text" },
+            { "name": "--type", "description": "指定软件源类型", "descriptions": { "zh-CN": "指定软件源类型", "en-US": "Specify the package source type" }, "value": "text" },
+            { "name": "--trust-level", "description": "设置软件源的信任级别", "descriptions": { "zh-CN": "设置软件源的信任级别", "en-US": "Set the source trust level" }, "value": "text" },
+            { "name": "--header", "description": "添加请求头", "descriptions": { "zh-CN": "为 REST 软件源添加 HTTP 请求标头", "en-US": "Add an HTTP request header for the REST source" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出已配置的软件源",
+          "descriptions": {
+            "zh-CN": "列出已配置的软件源",
+            "en-US": "List configured package sources"
+          },
+          "options": [
+            { "name": "--name", "description": "指定软件源名称", "descriptions": { "zh-CN": "指定软件源名称", "en-US": "Specify the source name" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "刷新软件源的数据",
+          "descriptions": {
+            "zh-CN": "刷新软件源的数据",
+            "en-US": "Refresh package source data"
+          },
+          "options": [
+            { "name": "--name", "description": "指定软件源名称", "descriptions": { "zh-CN": "指定软件源名称", "en-US": "Specify the source name" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "删除软件源",
+          "descriptions": {
+            "zh-CN": "删除软件源",
+            "en-US": "Remove a package source"
+          },
+          "options": [
+            { "name": "--name", "description": "指定软件源名称", "descriptions": { "zh-CN": "指定软件源名称", "en-US": "Specify the source name" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "reset",
+          "description": "恢复默认软件源配置",
+          "descriptions": {
+            "zh-CN": "恢复默认软件源配置",
+            "en-US": "Restore the default source configuration"
+          },
+          "options": [
+            { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "确认重置软件源配置", "en-US": "Confirm the reset of the package sources" } },
+            { "name": "--name", "description": "指定软件源名称", "descriptions": { "zh-CN": "指定软件源名称", "en-US": "Specify the source name" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "export",
+          "description": "以 JSON 格式导出软件源配置",
+          "descriptions": {
+            "zh-CN": "以 JSON 格式导出软件源配置",
+            "en-US": "Export package source configuration as JSON"
+          },
+          "options": [
+            { "name": "--name", "description": "指定软件源名称", "descriptions": { "zh-CN": "指定软件源名称", "en-US": "Specify the source name" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "edit",
+          "description": "修改已有的软件源设置",
+          "descriptions": {
+            "zh-CN": "修改已有的软件源设置",
+            "en-US": "Edit an existing package source"
+          },
+          "options": [
+            { "name": "--explicit", "description": "设置软件源是否仅在明确指定时使用", "descriptions": { "zh-CN": "设置软件源是否仅在明确指定时使用", "en-US": "Set whether commands must explicitly select the source" } },
+            { "name": "--name", "description": "指定软件源名称", "descriptions": { "zh-CN": "指定软件源名称", "en-US": "Specify the source name" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    { "name": "settings", "description": "打开 WinGet 设置", "descriptions": { "zh-CN": "打开 WinGet 设置", "en-US": "Open WinGet settings" } },
+    { "name": "features", "description": "显示实验性功能及启用状态", "descriptions": { "zh-CN": "显示实验性功能及启用状态", "en-US": "List experimental features and their status" } },
+    { "name": "hash", "description": "计算安装文件的哈希值", "descriptions": { "zh-CN": "计算安装文件的哈希值", "en-US": "Calculate an installer file hash" } },
+    { "name": "validate", "description": "校验软件包的清单文件", "descriptions": { "zh-CN": "校验软件包的清单文件", "en-US": "Validate a package manifest" } },
+    { "name": "download", "description": "下载安装程序并保存到本地", "descriptions": { "zh-CN": "下载安装程序并保存到本地", "en-US": "Download package installers to disk" } },
+    { "name": "configure", "description": "用配置文件设置系统并安装软件", "descriptions": { "zh-CN": "用配置文件设置系统并安装软件", "en-US": "Apply a configuration to install software and set up the system" } },
+    { "name": "repair", "description": "修复已安装的软件包", "descriptions": { "zh-CN": "修复已安装的软件包", "en-US": "Repair an installed package" } },
+    { "name": "pin", "description": "管理软件包的升级限制", "descriptions": { "zh-CN": "管理软件包的升级限制", "en-US": "Manage rules that restrict package upgrades" } },
+    { "name": "complete", "description": "生成命令行补全候选项", "descriptions": { "zh-CN": "生成命令行补全候选项", "en-US": "Generate shell completion candidates" } }
+  ]
+}

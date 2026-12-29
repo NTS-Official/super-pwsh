@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "cppwinrt",
+  "description": "从 Windows 元数据生成 C++/WinRT 头文件和组件模板",
+  "descriptions": {
+    "zh-CN": "从 Windows 元数据生成 C++/WinRT 头文件和组件模板",
+    "en-US": "Generate C++/WinRT headers and component templates from Windows metadata"
+  },
+  "options": [
+    {"name": "-help", "description": "显示参数和使用示例", "descriptions": {"zh-CN": "显示参数和使用示例", "en-US": "Show options and usage examples"}},
+    {"name": "-input", "description": "选择要生成投影的元数据或目录", "descriptions": {"zh-CN": "选择要生成投影的元数据或目录", "en-US": "Select metadata or a directory for projection"}, "value": "path"},
+    {"name": "-reference", "description": "添加投影引用的元数据", "descriptions": {"zh-CN": "添加投影引用的元数据", "en-US": "Add metadata referenced by the projection"}, "value": "path"},
+    {"name": "-output", "description": "指定投影头文件和组件模板的输出目录", "descriptions": {"zh-CN": "指定投影头文件和组件模板的输出目录", "en-US": "Set the output directory for projections and component templates"}, "value": "path"},
+    {"name": "-component", "description": "生成组件模板并可指定实现文件位置", "descriptions": {"zh-CN": "生成组件模板并可指定实现文件位置", "en-US": "Generate component templates with an optional implementation path"}, "value": "path"},
+    {"name": "-name", "description": "设置生成的组件文件名", "descriptions": {"zh-CN": "设置生成的组件文件名", "en-US": "Set the generated component name"}, "value": "text"},
+    {"name": "-include", "description": "只包含指定命名空间前缀", "descriptions": {"zh-CN": "只包含指定命名空间前缀", "en-US": "Include namespace prefixes"}, "value": "text"},
+    {"name": "-exclude", "description": "排除指定命名空间前缀", "descriptions": {"zh-CN": "排除指定命名空间前缀", "en-US": "Exclude namespace prefixes"}, "value": "text"},
+    {"name": "-pch", "description": "设置预编译头文件名", "descriptions": {"zh-CN": "设置预编译头文件名", "en-US": "Set the precompiled header filename"}, "value": "path"},
+    {"name": "-overwrite", "description": "允许覆盖生成的组件文件", "descriptions": {"zh-CN": "允许覆盖生成的组件文件", "en-US": "Overwrite generated component files"}},
+    {"name": "-prefix", "description": "生成带点号命名空间前缀的组件文件名", "descriptions": {"zh-CN": "生成带点号命名空间前缀的组件文件名", "en-US": "Use dotted namespace prefixes in component filenames"}},
+    {"name": "-optimize", "description": "生成支持统一构造的组件投影", "descriptions": {"zh-CN": "生成支持统一构造的组件投影", "en-US": "Generate a component projection with unified construction support"}},
+    {"name": "-base", "description": "始终生成 base.h", "descriptions": {"zh-CN": "始终生成 base.h", "en-US": "Always generate base.h"}},
+    {"name": "-library", "description": "设置投影的库前缀", "descriptions": {"zh-CN": "设置投影的库前缀", "en-US": "Set the projection library prefix"}, "value": "text"},
+    {"name": "-license", "description": "从模板生成许可证注释", "descriptions": {"zh-CN": "从模板生成许可证注释", "en-US": "Generate a license comment from a template"}, "value": "path"},
+    {"name": "-verbose", "description": "显示详细生成进度", "descriptions": {"zh-CN": "显示详细生成进度", "en-US": "Show verbose progress"}}
+  ]
+}

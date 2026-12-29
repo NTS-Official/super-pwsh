@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "FileCheck",
+  "description": "按检查指令验证文本输出",
+  "descriptions": {
+    "zh-CN": "按检查指令验证文本输出",
+    "en-US": "Check text against pattern directives"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "包含检查指令的文件", "descriptions": { "zh-CN": "包含检查指令的文件", "en-US": "File containing check directives" } }
+  ],
+  "options": [
+    { "name": "--input-file", "value": "path", "description": "指定要检查的文本文件", "descriptions": { "zh-CN": "指定要检查的文本文件", "en-US": "Read the text to check from a file" } },
+    { "name": "--check-prefix", "value": "text", "description": "指定检查指令的前缀", "descriptions": { "zh-CN": "指定检查指令的前缀", "en-US": "Set the check directive prefix" } },
+    { "name": "--check-prefixes", "value": "text", "description": "指定多个逗号分隔的检查前缀", "descriptions": { "zh-CN": "指定多个逗号分隔的检查前缀", "en-US": "Set comma-separated check prefixes" } },
+    { "name": "--comment-prefixes", "value": "text", "description": "指定注释指令的前缀", "descriptions": { "zh-CN": "指定注释指令的前缀", "en-US": "Set comment directive prefixes" } },
+    { "name": "--allow-unused-prefixes", "description": "允许部分检查前缀未使用", "descriptions": { "zh-CN": "允许部分检查前缀未使用", "en-US": "Allow unused check prefixes" } },
+    { "name": "--match-full-lines", "description": "要求模式匹配整行", "descriptions": { "zh-CN": "要求模式匹配整行", "en-US": "Require patterns to match complete lines" } },
+    { "name": "--strict-whitespace", "description": "严格匹配空白符", "descriptions": { "zh-CN": "严格匹配空白符", "en-US": "Match whitespace exactly" } },
+    { "name": "--ignore-case", "description": "匹配时忽略大小写", "descriptions": { "zh-CN": "匹配时忽略大小写", "en-US": "Ignore case when matching" } },
+    { "name": "--implicit-check-not", "value": "text", "description": "禁止匹配指定模式", "descriptions": { "zh-CN": "禁止匹配指定模式", "en-US": "Reject text matching the given pattern" } },
+    { "name": "--dump-input", "choices": ["always", "fail", "never"],"description": "选择输出输入文本的时机", "descriptions": { "zh-CN": "选择输出输入文本的时机", "en-US": "Choose when to dump the checked input" } },
+    { "name": "--dump-input-context", "value": "text", "description": "设置转储的上下文行数", "descriptions": { "zh-CN": "设置转储的上下文行数", "en-US": "Set the number of context lines to dump" } },
+    { "name": "--enable-var-scope", "description": "在标签之间清除局部变量", "descriptions": { "zh-CN": "在标签之间清除局部变量", "en-US": "Reset local variables between labels" } },
+    { "name": "--allow-empty", "description": "允许空输入", "descriptions": { "zh-CN": "允许空输入", "en-US": "Allow empty input" } },
+    { "name": "-v", "description": "列出成功的匹配", "descriptions": { "zh-CN": "列出成功的匹配", "en-US": "List successful matches" } },
+    { "name": "-vv", "description": "列出匹配及额外诊断", "descriptions": { "zh-CN": "列出匹配及额外诊断", "en-US": "Show additional matching diagnostics" } },
+    { "name": "-help", "aliases": ["--help"],"description": "显示检查选项", "descriptions": { "zh-CN": "显示检查选项", "en-US": "List checking options" } },
+    { "name": "-version", "aliases": ["--version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-D", "value": "text", "description": "定义检查变量", "descriptions": { "zh-CN": "定义检查变量", "en-US": "Define a check variable" },"joined": true }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "llvm-nm",
+  "description": "列出目标文件、库和位码中的符号",
+  "descriptions": { "zh-CN": "列出目标文件、库和位码中的符号", "en-US": "List symbols from object files, archives, and bitcode" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "--defined-only", "aliases": ["-U"], "description": "只显示已定义符号", "descriptions": { "zh-CN": "只显示已定义符号", "en-US": "List defined symbols only" } },
+    { "name": "--undefined-only", "aliases": ["-u"], "description": "只显示未定义符号", "descriptions": { "zh-CN": "只显示未定义符号", "en-US": "List undefined symbols only" } },
+    { "name": "--extern-only", "aliases": ["-g"], "description": "只显示外部符号", "descriptions": { "zh-CN": "只显示外部符号", "en-US": "List external symbols only" } },
+    { "name": "--demangle", "aliases": ["-C"], "description": "还原符号名称", "descriptions": { "zh-CN": "还原符号名称", "en-US": "Demangle symbol names" } },
+    { "name": "--no-demangle", "description": "保留原始符号名称", "descriptions": { "zh-CN": "保留原始符号名称", "en-US": "Keep mangled names" } },
+    { "name": "--dynamic", "aliases": ["-D"], "description": "查看动态符号表", "descriptions": { "zh-CN": "查看动态符号表", "en-US": "Read the dynamic symbol table" } },
+    { "name": "--format=", "aliases": ["-f"], "description": "选择符号表格式", "descriptions": { "zh-CN": "选择符号表格式", "en-US": "Choose a symbol table format" }, "choices": ["bsd", "posix", "sysv", "darwin", "just-symbols"] },
+    { "name": "--numeric-sort", "aliases": ["-n"], "description": "按地址排序", "descriptions": { "zh-CN": "按地址排序", "en-US": "Sort by address" } },
+    { "name": "--size-sort", "description": "按符号大小排序", "descriptions": { "zh-CN": "按符号大小排序", "en-US": "Sort symbols by size" } },
+    { "name": "--reverse-sort", "aliases": ["-r"], "description": "反向排序", "descriptions": { "zh-CN": "反向排序", "en-US": "Reverse the sort order" } },
+    { "name": "--no-sort", "aliases": ["-p"], "description": "保留文件中的顺序", "descriptions": { "zh-CN": "保留文件中的顺序", "en-US": "Keep file order" } },
+    { "name": "--print-size", "aliases": ["-S"], "description": "显示符号大小", "descriptions": { "zh-CN": "显示符号大小", "en-US": "Show symbol sizes" } },
+    { "name": "--print-file-name", "aliases": ["-A", "-o"], "description": "在每一项前显示文件名", "descriptions": { "zh-CN": "在每一项前显示文件名", "en-US": "Prefix each symbol with its filename" } },
+    { "name": "--radix=", "aliases": ["-t"], "description": "选择数值进制", "descriptions": { "zh-CN": "选择数值进制", "en-US": "Choose the numeric base" }, "choices": ["o", "d", "x"] },
+    { "name": "--print-armap", "description": "显示归档索引", "descriptions": { "zh-CN": "显示归档索引", "en-US": "Show the archive index" } },
+    { "name": "--debug-syms", "aliases": ["-a"], "description": "包含调试符号", "descriptions": { "zh-CN": "包含调试符号", "en-US": "Include debug symbols" } },
+    { "name": "--line-numbers", "aliases": ["-l"], "description": "显示源码位置", "descriptions": { "zh-CN": "显示源码位置", "en-US": "Show source locations" } },
+    { "name": "--no-weak", "description": "忽略弱符号", "descriptions": { "zh-CN": "忽略弱符号", "en-US": "Omit weak symbols" } },
+    { "name": "--export-symbols", "description": "列出导出的符号", "descriptions": { "zh-CN": "列出导出的符号", "en-US": "List exported symbols" } },
+    { "name": "--help", "aliases": ["-h"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

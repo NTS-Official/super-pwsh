@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "name": "go",
+  "description": "构建、测试和管理 Go 项目",
+  "descriptions": {
+    "zh-CN": "构建、测试和管理 Go 项目",
+    "en-US": "Build, test, and manage Go projects"
+  },
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help for the Go command" } },
+    { "name": "-C", "value": "path", "global": true, "description": "运行前切换目录", "descriptions": { "zh-CN": "运行前切换目录", "en-US": "Change directory before running the command" } }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "构建 Go 软件包",
+      "descriptions": {
+        "zh-CN": "构建 Go 软件包",
+        "en-US": "Compile Go packages"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-o", "description": "指定可执行文件或其他构建产物的输出路径", "descriptions": { "zh-CN": "指定可执行文件或其他构建产物的输出路径", "en-US": "Set the output path for the executable or other build artifact" }, "value": "path" },
+        { "name": "-a", "description": "强制重新构建已经是最新状态的软件包", "descriptions": { "zh-CN": "强制重新构建已经是最新状态的软件包", "en-US": "Rebuild packages that are already up to date" } },
+        { "name": "-n", "description": "显示将运行的命令", "descriptions": { "zh-CN": "显示将运行的命令", "en-US": "Print the commands without running them" } },
+        { "name": "-race", "description": "启用数据竞争检测", "descriptions": { "zh-CN": "启用数据竞争检测", "en-US": "Enable data race detection" } },
+        { "name": "-msan", "description": "启用 MemorySanitizer 支持", "descriptions": { "zh-CN": "启用 MemorySanitizer 支持", "en-US": "Enable MemorySanitizer integration" } },
+        { "name": "-asan", "description": "启用 AddressSanitizer 支持", "descriptions": { "zh-CN": "启用 AddressSanitizer 支持", "en-US": "Enable AddressSanitizer integration" } },
+        { "name": "-trimpath", "description": "从构建产物中移除本地文件系统路径", "descriptions": { "zh-CN": "从构建产物中移除本地文件系统路径", "en-US": "Remove local file system paths from build output" } },
+        { "name": "-v", "description": "显示编译的软件包名称", "descriptions": { "zh-CN": "显示编译的软件包名称", "en-US": "Print package names as they are compiled" } },
+        { "name": "-work", "description": "显示并保留临时构建目录", "descriptions": { "zh-CN": "显示并保留临时构建目录", "en-US": "Print and preserve the temporary build directory" } },
+        { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } },
+        { "name": "-p", "description": "限制并行执行的构建任务数", "descriptions": { "zh-CN": "限制并行执行的构建任务数", "en-US": "Limit the number of build tasks that run in parallel" }, "value": "text" },
+        { "name": "-tags", "description": "设置构建标签", "descriptions": { "zh-CN": "设置构建标签", "en-US": "Set build tags" }, "value": "text" },
+        { "name": "-gcflags", "description": "向 Go 编译器传递参数", "descriptions": { "zh-CN": "向 Go 编译器传递参数", "en-US": "Pass flags to the Go compiler" }, "value": "text" },
+        { "name": "-ldflags", "description": "向 Go 链接器传递参数", "descriptions": { "zh-CN": "向 Go 链接器传递参数", "en-US": "Pass flags to the Go linker" }, "value": "text" },
+        { "name": "-asmflags", "description": "向 Go 汇编器传递参数", "descriptions": { "zh-CN": "向 Go 汇编器传递参数", "en-US": "Pass flags to the Go assembler" }, "value": "text" },
+        { "name": "-mod", "description": "选择模块依赖的解析模式", "descriptions": { "zh-CN": "选择模块依赖的解析模式", "en-US": "Select the module resolution mode" }, "choices": ["readonly", "vendor", "mod"] },
+        { "name": "-modfile", "description": "使用指定的替代 go.mod 文件", "descriptions": { "zh-CN": "使用指定的替代 go.mod 文件", "en-US": "Use an alternate go.mod file" }, "value": "text" },
+        { "name": "-overlay", "description": "使用 JSON 文件指定替换的文件路径", "descriptions": { "zh-CN": "使用 JSON 文件指定替换的文件路径", "en-US": "Read file path replacements from a JSON overlay" }, "value": "text" },
+        { "name": "-buildmode", "description": "选择要生成的构建产物类型", "descriptions": { "zh-CN": "选择要生成的构建产物类型", "en-US": "Select the kind of build artifact to produce" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "编译并运行 Go 程序",
+      "descriptions": {
+        "zh-CN": "编译并运行 Go 程序",
+        "en-US": "Compile and run a Go program"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-a", "description": "强制重新构建已经是最新状态的软件包", "descriptions": { "zh-CN": "强制重新构建已经是最新状态的软件包", "en-US": "Rebuild packages that are already up to date" } },
+        { "name": "-n", "description": "显示将运行的命令", "descriptions": { "zh-CN": "显示将运行的命令", "en-US": "Print the commands without running them" } },
+        { "name": "-race", "description": "启用数据竞争检测", "descriptions": { "zh-CN": "启用数据竞争检测", "en-US": "Enable data race detection" } },
+        { "name": "-msan", "description": "启用 MemorySanitizer 支持", "descriptions": { "zh-CN": "启用 MemorySanitizer 支持", "en-US": "Enable MemorySanitizer integration" } },
+        { "name": "-asan", "description": "启用 AddressSanitizer 支持", "descriptions": { "zh-CN": "启用 AddressSanitizer 支持", "en-US": "Enable AddressSanitizer integration" } },
+        { "name": "-trimpath", "description": "从构建产物中移除本地文件系统路径", "descriptions": { "zh-CN": "从构建产物中移除本地文件系统路径", "en-US": "Remove local file system paths from build output" } },
+        { "name": "-v", "description": "显示编译的软件包名称", "descriptions": { "zh-CN": "显示编译的软件包名称", "en-US": "Print package names as they are compiled" } },
+        { "name": "-work", "description": "显示并保留临时构建目录", "descriptions": { "zh-CN": "显示并保留临时构建目录", "en-US": "Print and preserve the temporary build directory" } },
+        { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } },
+        { "name": "-p", "description": "限制并行执行的构建任务数", "descriptions": { "zh-CN": "限制并行执行的构建任务数", "en-US": "Limit the number of build tasks that run in parallel" }, "value": "text" },
+        { "name": "-tags", "description": "设置构建标签", "descriptions": { "zh-CN": "设置构建标签", "en-US": "Set build tags" }, "value": "text" },
+        { "name": "-gcflags", "description": "向 Go 编译器传递参数", "descriptions": { "zh-CN": "向 Go 编译器传递参数", "en-US": "Pass flags to the Go compiler" }, "value": "text" },
+        { "name": "-ldflags", "description": "向 Go 链接器传递参数", "descriptions": { "zh-CN": "向 Go 链接器传递参数", "en-US": "Pass flags to the Go linker" }, "value": "text" },
+        { "name": "-asmflags", "description": "向 Go 汇编器传递参数", "descriptions": { "zh-CN": "向 Go 汇编器传递参数", "en-US": "Pass flags to the Go assembler" }, "value": "text" },
+        { "name": "-mod", "description": "选择模块依赖的解析模式", "descriptions": { "zh-CN": "选择模块依赖的解析模式", "en-US": "Select the module resolution mode" }, "choices": ["readonly", "vendor", "mod"] },
+        { "name": "-modfile", "description": "使用指定的替代 go.mod 文件", "descriptions": { "zh-CN": "使用指定的替代 go.mod 文件", "en-US": "Use an alternate go.mod file" }, "value": "text" },
+        { "name": "-overlay", "description": "使用 JSON 文件指定替换的文件路径", "descriptions": { "zh-CN": "使用 JSON 文件指定替换的文件路径", "en-US": "Read file path replacements from a JSON overlay" }, "value": "text" },
+        { "name": "-buildmode", "description": "选择要生成的构建产物类型", "descriptions": { "zh-CN": "选择要生成的构建产物类型", "en-US": "Select the kind of build artifact to produce" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "运行 Go 软件包的测试",
+      "descriptions": {
+        "zh-CN": "运行 Go 软件包的测试",
+        "en-US": "Run tests for Go packages"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-a", "description": "强制重新构建已经是最新状态的软件包", "descriptions": { "zh-CN": "强制重新构建已经是最新状态的软件包", "en-US": "Rebuild packages that are already up to date" } },
+        { "name": "-n", "description": "显示将运行的命令", "descriptions": { "zh-CN": "显示将运行的命令", "en-US": "Print the commands without running them" } },
+        { "name": "-race", "description": "启用数据竞争检测", "descriptions": { "zh-CN": "启用数据竞争检测", "en-US": "Enable data race detection" } },
+        { "name": "-msan", "description": "启用 MemorySanitizer 支持", "descriptions": { "zh-CN": "启用 MemorySanitizer 支持", "en-US": "Enable MemorySanitizer integration" } },
+        { "name": "-asan", "description": "启用 AddressSanitizer 支持", "descriptions": { "zh-CN": "启用 AddressSanitizer 支持", "en-US": "Enable AddressSanitizer integration" } },
+        { "name": "-trimpath", "description": "从构建产物中移除本地文件系统路径", "descriptions": { "zh-CN": "从构建产物中移除本地文件系统路径", "en-US": "Remove local file system paths from build output" } },
+        { "name": "-v", "description": "显示详细测试输出", "descriptions": { "zh-CN": "显示详细测试输出", "en-US": "Print verbose test output" } },
+        { "name": "-work", "description": "显示并保留临时构建目录", "descriptions": { "zh-CN": "显示并保留临时构建目录", "en-US": "Print and preserve the temporary build directory" } },
+        { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } },
+        { "name": "-p", "description": "限制并行执行的构建任务数", "descriptions": { "zh-CN": "限制并行执行的构建任务数", "en-US": "Limit the number of build tasks that run in parallel" }, "value": "text" },
+        { "name": "-tags", "description": "设置构建标签", "descriptions": { "zh-CN": "设置构建标签", "en-US": "Set build tags" }, "value": "text" },
+        { "name": "-gcflags", "description": "向 Go 编译器传递参数", "descriptions": { "zh-CN": "向 Go 编译器传递参数", "en-US": "Pass flags to the Go compiler" }, "value": "text" },
+        { "name": "-ldflags", "description": "向 Go 链接器传递参数", "descriptions": { "zh-CN": "向 Go 链接器传递参数", "en-US": "Pass flags to the Go linker" }, "value": "text" },
+        { "name": "-asmflags", "description": "向 Go 汇编器传递参数", "descriptions": { "zh-CN": "向 Go 汇编器传递参数", "en-US": "Pass flags to the Go assembler" }, "value": "text" },
+        { "name": "-mod", "description": "选择模块依赖的解析模式", "descriptions": { "zh-CN": "选择模块依赖的解析模式", "en-US": "Select the module resolution mode" }, "choices": ["readonly", "vendor", "mod"] },
+        { "name": "-modfile", "description": "使用指定的替代 go.mod 文件", "descriptions": { "zh-CN": "使用指定的替代 go.mod 文件", "en-US": "Use an alternate go.mod file" }, "value": "text" },
+        { "name": "-overlay", "description": "使用 JSON 文件指定替换的文件路径", "descriptions": { "zh-CN": "使用 JSON 文件指定替换的文件路径", "en-US": "Read file path replacements from a JSON overlay" }, "value": "text" },
+        { "name": "-buildmode", "description": "选择要生成的构建产物类型", "descriptions": { "zh-CN": "选择要生成的构建产物类型", "en-US": "Select the kind of build artifact to produce" }, "value": "text" },
+        { "name": "-cover", "description": "统计测试覆盖率", "descriptions": { "zh-CN": "统计测试覆盖率", "en-US": "Measure test coverage" } },
+        { "name": "-failfast", "description": "有测试失败时停止启动新的测试", "descriptions": { "zh-CN": "有测试失败时停止启动新的测试", "en-US": "Stop starting new tests after a failure" } },
+        { "name": "-short", "description": "让测试跳过耗时较长的场景", "descriptions": { "zh-CN": "让测试跳过耗时较长的场景", "en-US": "Ask tests to skip their long-running cases" } },
+        { "name": "-json", "description": "以 JSON 输出测试事件", "descriptions": { "zh-CN": "以 JSON 输出测试事件", "en-US": "Output test events as JSON" } },
+        { "name": "-run", "description": "只运行名称匹配正则表达式的测试", "descriptions": { "zh-CN": "只运行名称匹配正则表达式的测试", "en-US": "Select tests by name with a regular expression" }, "value": "text" },
+        { "name": "-bench", "description": "运行名称匹配正则表达式的基准测试", "descriptions": { "zh-CN": "运行名称匹配正则表达式的基准测试", "en-US": "Run benchmarks whose names match the regular expression" }, "value": "text" },
+        { "name": "-count", "description": "指定每项测试或基准测试的重复次数", "descriptions": { "zh-CN": "指定每项测试或基准测试的重复次数", "en-US": "Set how many times to run each test or benchmark" }, "value": "text" },
+        { "name": "-timeout", "description": "指定测试程序的超时时间", "descriptions": { "zh-CN": "指定测试程序的超时时间", "en-US": "Set the test binary timeout" }, "value": "text" },
+        { "name": "-coverprofile", "description": "指定覆盖率报告的输出文件", "descriptions": { "zh-CN": "指定覆盖率报告的输出文件", "en-US": "Set the coverage profile output file" }, "value": "text" },
+        { "name": "-coverpkg", "description": "指定要统计覆盖率的软件包", "descriptions": { "zh-CN": "指定要统计覆盖率的软件包", "en-US": "Select packages to include in coverage" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "mod",
+      "description": "管理 Go 模块",
+      "descriptions": {
+        "zh-CN": "管理 Go 模块",
+        "en-US": "Manage Go modules"
+      },
+      "subcommands": [
+        {
+          "name": "init",
+          "description": "创建并初始化 go.mod 文件",
+          "descriptions": {
+            "zh-CN": "创建并初始化 go.mod 文件",
+            "en-US": "Create and initialize a go.mod file"
+          },
+          "options": [
+            { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } }
+          ]
+        },
+        {
+          "name": "tidy",
+          "description": "补齐缺失的模块依赖并移除未使用的依赖",
+          "descriptions": {
+            "zh-CN": "补齐缺失的模块依赖并移除未使用的依赖",
+            "en-US": "Add missing module requirements and remove unused ones"
+          },
+          "options": [
+            { "name": "-e", "description": "加载软件包出错时继续整理模块依赖", "descriptions": { "zh-CN": "加载软件包出错时继续整理模块依赖", "en-US": "Continue tidying module dependencies after package-loading errors" } },
+            { "name": "-v", "description": "显示移除的模块依赖", "descriptions": { "zh-CN": "显示移除的模块依赖", "en-US": "Print the module requirements that were removed" } },
+            { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } },
+            { "name": "-diff", "description": "预览 go.mod 和 go.sum 的改动", "descriptions": { "zh-CN": "预览 go.mod 和 go.sum 的改动", "en-US": "Show the pending changes to go.mod and go.sum" } },
+            { "name": "-go", "description": "按指定的 Go 版本整理模块并更新 go 指令", "descriptions": { "zh-CN": "按指定的 Go 版本整理模块并更新 go 指令", "en-US": "Tidy the module for the specified Go version and update its go directive" }, "value": "text" },
+            { "name": "-compat", "description": "指定需要保留依赖校验兼容性的 Go 版本", "descriptions": { "zh-CN": "指定需要保留依赖校验兼容性的 Go 版本", "en-US": "Keep dependency checks compatible with the specified Go version" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "download",
+          "description": "下载模块依赖到本地缓存",
+          "descriptions": {
+            "zh-CN": "下载模块依赖到本地缓存",
+            "en-US": "Download modules to the local cache"
+          },
+          "options": [
+            { "name": "-json", "description": "以 JSON 输出已下载模块的信息", "descriptions": { "zh-CN": "以 JSON 输出已下载模块的信息", "en-US": "Output downloaded module information as JSON" } },
+            { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } }
+          ]
+        },
+        {
+          "name": "vendor",
+          "description": "将模块依赖复制到 vendor 目录",
+          "descriptions": {
+            "zh-CN": "将模块依赖复制到 vendor 目录",
+            "en-US": "Copy module dependencies into a vendor directory"
+          },
+          "options": [
+            { "name": "-e", "description": "加载软件包出错时继续生成 vendor 目录", "descriptions": { "zh-CN": "加载软件包出错时继续生成 vendor 目录", "en-US": "Continue vendoring after package-loading errors" } },
+            { "name": "-v", "description": "显示复制到 vendor 目录的软件包", "descriptions": { "zh-CN": "显示复制到 vendor 目录的软件包", "en-US": "Print the packages copied into the vendor directory" } },
+            { "name": "-o", "description": "将依赖写入指定目录", "descriptions": { "zh-CN": "将依赖写入指定目录", "en-US": "Write vendored dependencies to the specified directory" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "graph",
+          "description": "显示模块依赖关系图",
+          "descriptions": {
+            "zh-CN": "显示模块依赖关系图",
+            "en-US": "Show the module requirement graph"
+          },
+          "options": [
+            { "name": "-go", "description": "按指定 Go 版本的规则生成依赖图", "descriptions": { "zh-CN": "按指定 Go 版本的规则生成依赖图", "en-US": "Use the specified Go version's rules for the dependency graph" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "edit",
+          "description": "编辑 go.mod 文件",
+          "descriptions": {
+            "zh-CN": "编辑 go.mod 文件",
+            "en-US": "Edit the go.mod file"
+          },
+          "options": [
+            { "name": "-json", "description": "以 JSON 输出编辑后的 go.mod 内容", "descriptions": { "zh-CN": "以 JSON 输出编辑后的 go.mod 内容", "en-US": "Print the edited go.mod contents as JSON" } },
+            { "name": "-print", "description": "输出编辑后的 go.mod 内容", "descriptions": { "zh-CN": "输出编辑后的 go.mod 内容", "en-US": "Print the edited go.mod contents" } },
+            { "name": "-module", "description": "设置模块路径", "descriptions": { "zh-CN": "设置模块路径", "en-US": "Set the module path" }, "value": "text" },
+            { "name": "-go", "description": "设置 go.mod 中的 Go 版本", "descriptions": { "zh-CN": "设置 go.mod 中的 Go 版本", "en-US": "Set the Go version in go.mod" }, "value": "text" },
+            { "name": "-require", "description": "添加或更新模块版本要求", "descriptions": { "zh-CN": "添加或更新模块版本要求", "en-US": "Add or update a module version requirement" }, "value": "text" },
+            { "name": "-replace", "description": "添加或更新模块替换规则", "descriptions": { "zh-CN": "添加或更新模块替换规则", "en-US": "Add or update a module replacement" }, "value": "text" }
+          ]
+        },
+        { "name": "verify", "description": "校验模块缓存中的依赖文件", "descriptions": { "zh-CN": "校验模块缓存中的依赖文件", "en-US": "Verify dependencies in the module cache" } },
+        { "name": "why", "description": "显示项目依赖指定软件包或模块的原因", "descriptions": { "zh-CN": "显示项目依赖指定软件包或模块的原因", "en-US": "Show why the project needs a package or module" } }
+      ]
+    },
+    {
+      "name": "work",
+      "description": "管理 Go 工作区",
+      "descriptions": {
+        "zh-CN": "管理 Go 工作区",
+        "en-US": "Manage Go workspaces"
+      },
+      "subcommands": [
+        {
+          "name": "init",
+          "description": "创建并初始化 go.work 文件",
+          "descriptions": {
+            "zh-CN": "创建并初始化 go.work 文件",
+            "en-US": "Create and initialize a go.work file"
+          },
+          "options": [],
+          "argument": "path"
+        },
+        {
+          "name": "use",
+          "description": "把指定目录的模块加入工作区",
+          "descriptions": {
+            "zh-CN": "把指定目录的模块加入工作区",
+            "en-US": "Add modules from the specified directories to the workspace"
+          },
+          "options": [
+            { "name": "-r", "description": "递归查找并添加子目录中的模块", "descriptions": { "zh-CN": "递归查找并添加子目录中的模块", "en-US": "Recursively find modules in subdirectories and add them" } }
+          ],
+          "argument": "path"
+        },
+        { "name": "sync", "description": "将工作区依赖版本同步到各模块", "descriptions": { "zh-CN": "将工作区依赖版本同步到各模块", "en-US": "Sync workspace dependency versions back to its modules" } },
+        { "name": "edit", "description": "编辑 go.work 文件", "descriptions": { "zh-CN": "编辑 go.work 文件", "en-US": "Edit the go.work file" } },
+        { "name": "vendor", "description": "将工作区的依赖复制到 vendor 目录", "descriptions": { "zh-CN": "将工作区的依赖复制到 vendor 目录", "en-US": "Copy workspace dependencies into a vendor directory" } }
+      ]
+    },
+    {
+      "name": "get",
+      "description": "下载软件包并调整 go.mod 中的依赖",
+      "descriptions": {
+        "zh-CN": "下载软件包并调整 go.mod 中的依赖",
+        "en-US": "Download packages and update dependencies in go.mod"
+      },
+      "options": [
+        { "name": "-u", "description": "升级指定软件包的直接和间接依赖", "descriptions": { "zh-CN": "升级指定软件包的直接和间接依赖", "en-US": "Upgrade direct and indirect dependencies of the selected packages" } },
+        { "name": "-t", "description": "同时处理构建测试所需的依赖", "descriptions": { "zh-CN": "同时处理构建测试所需的依赖", "en-US": "Include dependencies needed to build tests" } },
+        { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "编译并安装指定的 Go 软件包或命令",
+      "descriptions": {
+        "zh-CN": "编译并安装指定的 Go 软件包或命令",
+        "en-US": "Compile and install Go packages or commands"
+      },
+      "options": [
+        { "name": "-v", "description": "显示编译的软件包名称", "descriptions": { "zh-CN": "显示编译的软件包名称", "en-US": "Print package names as they are compiled" } },
+        { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "按 Go 格式规范整理源码",
+      "descriptions": {
+        "zh-CN": "按 Go 格式规范整理源码",
+        "en-US": "Format Go source files"
+      },
+      "options": [
+        { "name": "-n", "description": "显示将运行的命令", "descriptions": { "zh-CN": "显示将运行的命令", "en-US": "Print the commands without running them" } },
+        { "name": "-x", "description": "显示执行的命令", "descriptions": { "zh-CN": "显示执行的命令", "en-US": "Print commands as they are run" } }
+      ]
+    },
+    {
+      "name": "vet",
+      "description": "分析 Go 代码并报告可疑写法",
+      "descriptions": {
+        "zh-CN": "分析 Go 代码并报告可疑写法",
+        "en-US": "Analyze Go code and report suspicious constructs"
+      },
+      "options": [
+        { "name": "-v", "description": "显示详细代码分析输出", "descriptions": { "zh-CN": "显示详细代码分析输出", "en-US": "Print verbose analysis output" } },
+        { "name": "-json", "description": "以 JSON 输出代码分析结果", "descriptions": { "zh-CN": "以 JSON 输出代码分析结果", "en-US": "Output analysis results as JSON" } }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "列出软件包或模块",
+      "descriptions": {
+        "zh-CN": "列出软件包或模块",
+        "en-US": "List packages or modules"
+      },
+      "options": [
+        { "name": "-m", "description": "列出模块及其版本", "descriptions": { "zh-CN": "列出模块及其版本", "en-US": "List modules and their versions" } },
+        { "name": "-u", "description": "显示可用的模块更新", "descriptions": { "zh-CN": "显示可用的模块更新", "en-US": "Show available module updates" } },
+        { "name": "-json", "description": "以 JSON 输出列表", "descriptions": { "zh-CN": "以 JSON 输出列表", "en-US": "Output the list as JSON" } },
+        { "name": "-deps", "description": "同时列出软件包的依赖", "descriptions": { "zh-CN": "同时列出软件包的依赖", "en-US": "Include package dependencies" } },
+        { "name": "-test", "description": "同时列出测试程序及其软件包", "descriptions": { "zh-CN": "同时列出测试程序及其软件包", "en-US": "Include test binaries and their packages" } },
+        { "name": "-f", "description": "用 Go 模板指定输出格式", "descriptions": { "zh-CN": "用 Go 模板指定输出格式", "en-US": "Set the output format with a Go template" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "env",
+      "description": "查看或设置 Go 环境变量",
+      "descriptions": {
+        "zh-CN": "查看或设置 Go 环境变量",
+        "en-US": "Show or configure Go environment variables"
+      },
+      "options": [
+        { "name": "-json", "description": "以 JSON 输出环境变量", "descriptions": { "zh-CN": "以 JSON 输出环境变量", "en-US": "Print environment variables as JSON" } },
+        { "name": "-changed", "description": "只显示值与默认值不同的环境变量", "descriptions": { "zh-CN": "只显示值与默认值不同的环境变量", "en-US": "Print only variables whose values differ from the defaults" } },
+        { "name": "-w", "description": "保存 Go 环境变量的默认值", "descriptions": { "zh-CN": "保存 Go 环境变量的默认值", "en-US": "Save default values for Go environment variables" } },
+        { "name": "-u", "description": "移除已保存的 Go 环境变量默认值", "descriptions": { "zh-CN": "移除已保存的 Go 环境变量默认值", "en-US": "Remove saved defaults for Go environment variables" } }
+      ]
+    },
+    { "name": "clean", "description": "清理构建产物或缓存", "descriptions": { "zh-CN": "清理构建产物或缓存", "en-US": "Remove build artifacts or caches" } },
+    { "name": "doc", "description": "查阅软件包或符号的文档", "descriptions": { "zh-CN": "查阅软件包或符号的文档", "en-US": "Show documentation for a package or symbol" } },
+    { "name": "fix", "description": "按 Go 工具链提供的修复规则更新源码", "descriptions": { "zh-CN": "按 Go 工具链提供的修复规则更新源码", "en-US": "Apply the Go toolchain's source code fixes" } },
+    { "name": "generate", "description": "执行源码中声明的代码生成命令", "descriptions": { "zh-CN": "执行源码中声明的代码生成命令", "en-US": "Run code generation commands declared in source files" } },
+    { "name": "tool", "description": "运行指定的 Go 工具", "descriptions": { "zh-CN": "运行指定的 Go 工具", "en-US": "Run a Go tool" } },
+    { "name": "version", "description": "显示 Go 工具链或二进制文件的版本", "descriptions": { "zh-CN": "显示 Go 工具链或二进制文件的版本", "en-US": "Show the Go toolchain or binary version" } },
+    { "name": "help", "description": "显示 Go 命令或主题的帮助", "descriptions": { "zh-CN": "显示 Go 命令或主题的帮助", "en-US": "Show help for a Go command or topic" } },
+    { "name": "bug", "description": "打开问题报告并附带 Go 环境信息", "descriptions": { "zh-CN": "打开问题报告并附带 Go 环境信息", "en-US": "Open a bug report with Go environment details" } },
+    { "name": "telemetry", "description": "查看或配置 Go 遥测模式", "descriptions": { "zh-CN": "查看或配置 Go 遥测模式", "en-US": "Show or configure Go telemetry settings" } }
+  ]
+}

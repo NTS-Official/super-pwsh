@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "name": "pnpm",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-v"] },
+    { "name": "--recursive", "description": "递归处理", "descriptions": { "zh-CN": "递归处理工作区中的项目", "en-US": "Run recursively across workspace projects" } },
+    { "name": "-r", "description": "递归处理工作区中的项目", "descriptions": { "zh-CN": "递归处理工作区中的项目", "en-US": "Run recursively across workspace projects" } },
+    { "name": "--workspace-root", "description": "在工作区根项目执行命令", "descriptions": { "zh-CN": "在工作区根项目执行命令", "en-US": "Run the command in the workspace root project" } },
+    { "name": "-w", "description": "在工作区根项目执行命令", "descriptions": { "zh-CN": "在工作区根项目执行命令", "en-US": "Run the command in the workspace root project" } }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "安装项目中声明的依赖",
+      "descriptions": {
+        "zh-CN": "安装项目中声明的依赖",
+        "en-US": "Install the dependencies declared by the project"
+      },
+      "options": [
+        { "name": "--frozen-lockfile", "description": "锁文件需要更新时停止安装", "descriptions": { "zh-CN": "锁文件需要更新时停止安装", "en-US": "Fail the install if the lockfile needs updating" } },
+        { "name": "--offline", "description": "离线运行", "descriptions": { "zh-CN": "只从本地存储安装依赖", "en-US": "Install dependencies using the local store only" } },
+        { "name": "--prefer-offline", "description": "优先用本地存储，缺少时再下载", "descriptions": { "zh-CN": "优先用本地存储，缺少时再下载", "en-US": "Prefer the local store and fetch missing packages" } },
+        { "name": "--ignore-scripts", "description": "跳过安装脚本", "descriptions": { "zh-CN": "跳过安装脚本", "en-US": "Skip install scripts" } }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "将软件包添加到项目依赖",
+      "descriptions": {
+        "zh-CN": "将软件包添加到项目依赖",
+        "en-US": "Add packages as project dependencies"
+      },
+      "options": [
+        { "name": "--save-dev", "description": "记录为开发依赖", "descriptions": { "zh-CN": "记录为开发依赖", "en-US": "Save as a development dependency" }, "aliases": ["-D"] },
+        { "name": "--save-prod", "description": "记录为生产依赖", "descriptions": { "zh-CN": "记录为生产依赖", "en-US": "Save as a production dependency" } },
+        { "name": "-P", "description": "记录为生产依赖", "descriptions": { "zh-CN": "记录为生产依赖", "en-US": "Save as a production dependency" } },
+        { "name": "--global", "description": "对全局安装的软件包执行操作", "descriptions": { "zh-CN": "对全局安装的软件包执行操作", "en-US": "Operate on globally installed packages" }, "aliases": ["-g"] },
+        { "name": "--workspace", "description": "处理指定工作区", "descriptions": { "zh-CN": "只添加工作区中已有的软件包", "en-US": "Add the dependency only if it is available in the workspace" } }
+      ]
+    },
+    {
+      "name": "remove",
+      "aliases": ["rm", "uninstall", "un"],
+      "description": "从项目移除软件包",
+      "descriptions": {
+        "zh-CN": "从项目移除软件包",
+        "en-US": "Remove packages from the project"
+      },
+      "options": [
+        { "name": "--global", "description": "对全局安装的软件包执行操作", "descriptions": { "zh-CN": "对全局安装的软件包执行操作", "en-US": "Operate on globally installed packages" }, "aliases": ["-g"] }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "运行 package.json 中的脚本",
+      "descriptions": {
+        "zh-CN": "运行 package.json 中的脚本",
+        "en-US": "Run a script from package.json"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--if-present", "description": "目标脚本不存在时仍返回成功", "descriptions": { "zh-CN": "目标脚本不存在时仍返回成功", "en-US": "Succeed if the requested script is missing" } },
+        { "name": "--parallel", "description": "在匹配的项目中并行运行", "descriptions": { "zh-CN": "在匹配的项目中并行运行", "en-US": "Run concurrently across matching projects" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "exec",
+      "description": "使用项目的可执行文件路径运行命令",
+      "descriptions": {
+        "zh-CN": "使用项目的可执行文件路径运行命令",
+        "en-US": "Run a command with the project's binaries on PATH"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--parallel", "description": "在匹配的项目中并行运行", "descriptions": { "zh-CN": "在匹配的项目中并行运行", "en-US": "Run concurrently across matching projects" } }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "运行项目的 test 脚本",
+      "descriptions": {
+        "zh-CN": "运行项目的 test 脚本",
+        "en-US": "Run the project's test script"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新已安装的依赖",
+      "descriptions": {
+        "zh-CN": "更新已安装的依赖",
+        "en-US": "Update installed dependencies"
+      },
+      "options": [
+        { "name": "--latest", "description": "更新到最新发布版本", "descriptions": { "zh-CN": "更新到最新发布版本", "en-US": "Update to the latest published versions" } },
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "交互选择要更新的软件包", "en-US": "Select which packages to update interactively" } }
+      ]
+    },
+    {
+      "name": "dlx",
+      "description": "临时下载软件包并运行其命令",
+      "descriptions": {
+        "zh-CN": "临时下载软件包并运行其命令",
+        "en-US": "Fetch a package temporarily and run its executable"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "列出已安装的软件包",
+      "descriptions": {
+        "zh-CN": "列出已安装的软件包",
+        "en-US": "List installed packages"
+      },
+      "options": [
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } },
+        { "name": "--depth", "description": "设置最多显示几层依赖", "descriptions": { "zh-CN": "设置最多显示几层依赖", "en-US": "Set the maximum dependency depth to display" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "audit",
+      "description": "报告依赖中已知的漏洞",
+      "descriptions": {
+        "zh-CN": "报告依赖中已知的漏洞",
+        "en-US": "Report known vulnerabilities in dependencies"
+      },
+      "options": [
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } },
+        { "name": "--fix", "description": "通过依赖覆盖配置尝试修复漏洞", "descriptions": { "zh-CN": "通过依赖覆盖配置尝试修复漏洞", "en-US": "Try to fix vulnerabilities through dependency overrides" } }
+      ]
+    }
+  ],
+  "description": "管理 Node.js 软件包",
+  "descriptions": {
+    "zh-CN": "管理 Node.js 软件包",
+    "en-US": "Manage Node.js packages"
+  },
+  "aliases": ["pnpm.cmd", "pnpm.ps1"]
+}

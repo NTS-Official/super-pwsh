@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "name": "dotnet",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the .NET SDK version" } },
+    { "name": "--info", "description": "查看已安装的 SDK、运行时和环境信息", "descriptions": { "zh-CN": "查看已安装的 SDK、运行时和环境信息", "en-US": "Show installed SDKs, runtimes, and environment details" } },
+    { "name": "--list-sdks", "description": "列出已安装的 .NET SDK", "descriptions": { "zh-CN": "列出已安装的 .NET SDK", "en-US": "List installed .NET SDKs" } },
+    { "name": "--list-runtimes", "description": "列出已安装的 .NET 运行时", "descriptions": { "zh-CN": "列出已安装的 .NET 运行时", "en-US": "List installed .NET runtimes" } }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "编译项目或解决方案",
+      "descriptions": {
+        "zh-CN": "编译项目或解决方案",
+        "en-US": "Build a project or solution"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--no-restore", "description": "跳过依赖还原", "descriptions": { "zh-CN": "跳过依赖还原", "en-US": "Skip dependency restore" } },
+        { "name": "--no-incremental", "description": "禁用增量构建", "descriptions": { "zh-CN": "禁用增量构建", "en-US": "Disable incremental building" } },
+        { "name": "--nologo", "description": "隐藏工具标志和启动信息", "descriptions": { "zh-CN": "隐藏工具标志和启动信息", "en-US": "Suppress the banner and startup information" } },
+        { "name": "--configuration", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set the logging verbosity" }, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "description": "选择用于构建的目标框架", "descriptions": { "zh-CN": "选择用于构建的目标框架", "en-US": "Select a target framework" }, "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "description": "指定目标运行时标识符", "descriptions": { "zh-CN": "指定目标运行时标识符", "en-US": "Set the target runtime identifier" }, "value": "text", "aliases": ["-r"] },
+        { "name": "--output", "description": "指定输出文件或目录", "descriptions": { "zh-CN": "指定产物的输出目录", "en-US": "Set the output directory for build artifacts" }, "value": "path", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "test",
+      "description": "构建并运行 .NET 测试",
+      "descriptions": {
+        "zh-CN": "构建并运行 .NET 测试",
+        "en-US": "Build and run .NET tests"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--no-build", "description": "跳过构建", "descriptions": { "zh-CN": "跳过构建", "en-US": "Skip building the project" } },
+        { "name": "--no-restore", "description": "跳过依赖还原", "descriptions": { "zh-CN": "跳过依赖还原", "en-US": "Skip dependency restore" } },
+        { "name": "--list-tests", "description": "列出发现的测试用例", "descriptions": { "zh-CN": "列出发现的测试用例", "en-US": "List discovered tests" } },
+        { "name": "--configuration", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set the logging verbosity" }, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "description": "选择用于构建的目标框架", "descriptions": { "zh-CN": "选择用于构建的目标框架", "en-US": "Select a target framework" }, "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "description": "指定目标运行时标识符", "descriptions": { "zh-CN": "指定目标运行时标识符", "en-US": "Set the target runtime identifier" }, "value": "text", "aliases": ["-r"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "run",
+      "description": "运行 .NET 项目",
+      "descriptions": {
+        "zh-CN": "运行 .NET 项目",
+        "en-US": "Build and run a .NET project"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--no-build", "description": "跳过构建", "descriptions": { "zh-CN": "跳过构建", "en-US": "Skip building the project" } },
+        { "name": "--no-restore", "description": "跳过依赖还原", "descriptions": { "zh-CN": "跳过依赖还原", "en-US": "Skip dependency restore" } },
+        { "name": "--no-launch-profile", "description": "不加载 launchSettings.json 中的启动配置", "descriptions": { "zh-CN": "不加载 launchSettings.json 中的启动配置", "en-US": "Skip launch profiles from launchSettings.json" } },
+        { "name": "--configuration", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set the logging verbosity" }, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "description": "选择用于构建的目标框架", "descriptions": { "zh-CN": "选择用于构建的目标框架", "en-US": "Select a target framework" }, "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "description": "指定目标运行时标识符", "descriptions": { "zh-CN": "指定目标运行时标识符", "en-US": "Set the target runtime identifier" }, "value": "text", "aliases": ["-r"] },
+        { "name": "--project", "description": "指定项目路径", "descriptions": { "zh-CN": "指定项目路径", "en-US": "Set the project path" }, "value": "path" }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "publish",
+      "description": "准备可部署的应用文件",
+      "descriptions": {
+        "zh-CN": "准备可部署的应用文件",
+        "en-US": "Prepare application files for deployment"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--no-build", "description": "跳过构建", "descriptions": { "zh-CN": "跳过构建", "en-US": "Skip building the project" } },
+        { "name": "--no-restore", "description": "跳过依赖还原", "descriptions": { "zh-CN": "跳过依赖还原", "en-US": "Skip dependency restore" } },
+        { "name": "--self-contained", "description": "在发布产物中包含 .NET 运行时", "descriptions": { "zh-CN": "在发布产物中包含 .NET 运行时", "en-US": "Include the .NET runtime in the published app" } },
+        { "name": "--configuration", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set the logging verbosity" }, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "description": "选择用于构建的目标框架", "descriptions": { "zh-CN": "选择用于构建的目标框架", "en-US": "Select a target framework" }, "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "description": "指定目标运行时标识符", "descriptions": { "zh-CN": "指定目标运行时标识符", "en-US": "Set the target runtime identifier" }, "value": "text", "aliases": ["-r"] },
+        { "name": "--output", "description": "指定输出文件或目录", "descriptions": { "zh-CN": "指定产物的输出目录", "en-US": "Set the output directory for build artifacts" }, "value": "path", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "restore",
+      "description": "还原项目依赖",
+      "descriptions": {
+        "zh-CN": "还原项目依赖",
+        "en-US": "Restore project dependencies"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--force", "description": "强制执行", "descriptions": { "zh-CN": "强制重新解析依赖", "en-US": "Force dependency resolution" } },
+        { "name": "--no-cache", "description": "禁用缓存", "descriptions": { "zh-CN": "还原时跳过 NuGet 缓存", "en-US": "Bypass the NuGet cache during restore" } },
+        { "name": "--configuration", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set the logging verbosity" }, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "new",
+      "description": "从 .NET 模板创建项目或文件",
+      "descriptions": {
+        "zh-CN": "从 .NET 模板创建项目或文件",
+        "en-US": "Create projects or files from .NET templates"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--list", "description": "列出可用项目", "descriptions": { "zh-CN": "列出匹配的已安装模板", "en-US": "List matching installed templates" } },
+        { "name": "--search", "description": "搜索 NuGet 中的模板", "descriptions": { "zh-CN": "搜索 NuGet 中的模板", "en-US": "Search NuGet for templates" } }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "为项目添加包或项目引用",
+      "descriptions": {
+        "zh-CN": "为项目添加包或项目引用",
+        "en-US": "Add a package or project reference"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "移除项目中的包或项目引用",
+      "descriptions": {
+        "zh-CN": "移除项目中的包或项目引用",
+        "en-US": "Remove a package or project reference"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "查看项目中的依赖和引用",
+      "descriptions": {
+        "zh-CN": "查看项目中的依赖和引用",
+        "en-US": "List project dependencies and references"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } }
+      ]
+    },
+    {
+      "name": "clean",
+      "description": "删除构建产物和中间文件",
+      "descriptions": {
+        "zh-CN": "删除构建产物和中间文件",
+        "en-US": "Remove build outputs and intermediate files"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--no-restore", "description": "跳过依赖还原", "descriptions": { "zh-CN": "跳过依赖还原", "en-US": "Skip dependency restore" } },
+        { "name": "--configuration", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set the logging verbosity" }, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "pack",
+      "description": "将项目打包成 NuGet 包",
+      "descriptions": {
+        "zh-CN": "将项目打包成 NuGet 包",
+        "en-US": "Pack a project into a NuGet package"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } },
+        { "name": "--no-build", "description": "跳过构建", "descriptions": { "zh-CN": "跳过构建", "en-US": "Skip building the project" } },
+        { "name": "--no-restore", "description": "跳过依赖还原", "descriptions": { "zh-CN": "跳过依赖还原", "en-US": "Skip dependency restore" } },
+        { "name": "--configuration", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release"], "aliases": ["-c"] },
+        { "name": "--verbosity", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set the logging verbosity" }, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic"], "aliases": ["-v"] },
+        { "name": "--framework", "description": "选择用于构建的目标框架", "descriptions": { "zh-CN": "选择用于构建的目标框架", "en-US": "Select a target framework" }, "value": "text", "aliases": ["-f"] },
+        { "name": "--runtime", "description": "指定目标运行时标识符", "descriptions": { "zh-CN": "指定目标运行时标识符", "en-US": "Set the target runtime identifier" }, "value": "text", "aliases": ["-r"] },
+        { "name": "--output", "description": "指定输出文件或目录", "descriptions": { "zh-CN": "指定产物的输出目录", "en-US": "Set the output directory for build artifacts" }, "value": "path", "aliases": ["-o"] }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "tool",
+      "description": "管理 .NET 命令行工具",
+      "descriptions": {
+        "zh-CN": "管理 .NET 命令行工具",
+        "en-US": "Manage .NET command-line tools"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show .NET CLI help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装 .NET 工具",
+          "descriptions": {
+            "zh-CN": "安装 .NET 工具",
+            "en-US": "Install a .NET tool"
+          },
+          "options": [
+            { "name": "--global", "description": "操作当前用户的全局工具", "descriptions": { "zh-CN": "操作当前用户的全局工具", "en-US": "Use the current user's global tools" } },
+            { "name": "--local", "description": "操作当前项目的本地工具", "descriptions": { "zh-CN": "操作当前项目的本地工具", "en-US": "Use local tools for the current project" } },
+            { "name": "--ignore-failed-sources", "description": "继续使用可访问的 NuGet 源", "descriptions": { "zh-CN": "继续使用可访问的 NuGet 源", "en-US": "Continue with reachable NuGet sources" } },
+            { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "指定工具的软件包版本", "en-US": "Set the tool package version" }, "value": "text" },
+            { "name": "--add-source", "description": "添加一个 NuGet 软件包源", "descriptions": { "zh-CN": "添加一个 NuGet 软件包源", "en-US": "Add a NuGet package source" }, "value": "text" }
+          ],
+          "argument": "native"
+        },
+        {
+          "name": "update",
+          "description": "更新已安装的 .NET 工具",
+          "descriptions": {
+            "zh-CN": "更新已安装的 .NET 工具",
+            "en-US": "Update an installed .NET tool"
+          },
+          "options": [
+            { "name": "--global", "description": "操作当前用户的全局工具", "descriptions": { "zh-CN": "操作当前用户的全局工具", "en-US": "Use the current user's global tools" } },
+            { "name": "--local", "description": "操作当前项目的本地工具", "descriptions": { "zh-CN": "操作当前项目的本地工具", "en-US": "Use local tools for the current project" } },
+            { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "指定工具的软件包版本", "en-US": "Set the tool package version" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "卸载 .NET 工具",
+          "descriptions": {
+            "zh-CN": "卸载 .NET 工具",
+            "en-US": "Uninstall a .NET tool"
+          },
+          "options": [
+            { "name": "--global", "description": "操作当前用户的全局工具", "descriptions": { "zh-CN": "操作当前用户的全局工具", "en-US": "Use the current user's global tools" } },
+            { "name": "--local", "description": "操作当前项目的本地工具", "descriptions": { "zh-CN": "操作当前项目的本地工具", "en-US": "Use local tools for the current project" } }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出已安装的 .NET 工具",
+          "descriptions": {
+            "zh-CN": "列出已安装的 .NET 工具",
+            "en-US": "List installed .NET tools"
+          },
+          "options": [
+            { "name": "--global", "description": "操作当前用户的全局工具", "descriptions": { "zh-CN": "操作当前用户的全局工具", "en-US": "Use the current user's global tools" } },
+            { "name": "--local", "description": "操作当前项目的本地工具", "descriptions": { "zh-CN": "操作当前项目的本地工具", "en-US": "Use local tools for the current project" } }
+          ]
+        },
+        {
+          "name": "restore",
+          "description": "安装清单中声明的本地工具",
+          "descriptions": {
+            "zh-CN": "安装清单中声明的本地工具",
+            "en-US": "Install the local tools declared in the manifest"
+          },
+          "options": [
+            { "name": "--ignore-failed-sources", "description": "继续使用可访问的 NuGet 源", "descriptions": { "zh-CN": "继续使用可访问的 NuGet 源", "en-US": "Continue with reachable NuGet sources" } },
+            { "name": "--add-source", "description": "添加一个 NuGet 软件包源", "descriptions": { "zh-CN": "添加一个 NuGet 软件包源", "en-US": "Add a NuGet package source" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "search",
+          "description": "从 NuGet 搜索 .NET 工具",
+          "descriptions": {
+            "zh-CN": "从 NuGet 搜索 .NET 工具",
+            "en-US": "Search NuGet for .NET tools"
+          },
+          "options": [
+            { "name": "--detail", "description": "显示详细的工具搜索结果", "descriptions": { "zh-CN": "显示详细的工具搜索结果", "en-US": "Show detailed tool search results" } },
+            { "name": "--prerelease", "description": "在结果中包含预发布版本", "descriptions": { "zh-CN": "在结果中包含预发布版本", "en-US": "Include prerelease versions in the results" } },
+            { "name": "--take", "description": "限制返回的工具数量", "descriptions": { "zh-CN": "限制返回的工具数量", "en-US": "Limit the number of tools returned" }, "value": "text" },
+            { "name": "--skip", "description": "跳过指定数量的搜索结果", "descriptions": { "zh-CN": "跳过指定数量的搜索结果", "en-US": "Skip a number of search results" }, "value": "text" }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "构建和运行 .NET 项目",
+  "descriptions": {
+    "zh-CN": "构建和运行 .NET 项目",
+    "en-US": "Build and run .NET projects"
+  }
+}

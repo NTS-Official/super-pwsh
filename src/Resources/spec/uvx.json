@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "uvx",
+  "stopAtPositional": true,
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-V"] },
+    { "name": "--isolated", "description": "在临时独立环境中运行工具", "descriptions": { "zh-CN": "在临时独立环境中运行工具", "en-US": "Run the tool in a temporary isolated environment" } },
+    { "name": "--no-env-file", "description": "跳过 dotenv 文件的加载", "descriptions": { "zh-CN": "跳过 dotenv 文件的加载", "en-US": "Skip loading dotenv files" } },
+    { "name": "--offline", "description": "离线运行", "descriptions": { "zh-CN": "离线运行", "en-US": "Run without network access" } },
+    { "name": "--no-cache", "description": "禁用缓存", "descriptions": { "zh-CN": "禁用缓存", "en-US": "Avoid the persistent cache for this invocation" }, "aliases": ["-n"] },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" }, "aliases": ["-q"] },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" }, "aliases": ["-v"] },
+    { "name": "--no-config", "description": "跳过自动查找配置文件", "descriptions": { "zh-CN": "跳过自动查找配置文件", "en-US": "Skip automatic configuration file discovery" } },
+    { "name": "--refresh", "description": "重新验证缓存中的软件包数据", "descriptions": { "zh-CN": "重新验证缓存中的软件包数据", "en-US": "Revalidate cached package data" } },
+    { "name": "--from", "description": "指定提供命令的软件包", "descriptions": { "zh-CN": "指定提供命令的软件包", "en-US": "Specify the package that provides the command" }, "value": "text" },
+    { "name": "--with", "description": "为本次运行添加额外依赖", "descriptions": { "zh-CN": "为本次运行添加额外依赖", "en-US": "Add dependencies for this invocation" }, "value": "text", "aliases": ["-w"] },
+    { "name": "--with-editable", "description": "以可编辑方式安装额外依赖", "descriptions": { "zh-CN": "以可编辑方式安装额外依赖", "en-US": "Install additional dependencies in editable mode" }, "value": "text" },
+    { "name": "--with-requirements", "description": "从文件添加本次运行的依赖", "descriptions": { "zh-CN": "从文件添加本次运行的依赖", "en-US": "Add dependencies for this invocation from a requirements file" }, "value": "path" },
+    { "name": "--constraints", "description": "从文件读取依赖版本约束", "descriptions": { "zh-CN": "从文件读取依赖版本约束", "en-US": "Read dependency version constraints from a file" }, "value": "path" },
+    { "name": "-c", "description": "从文件读取依赖版本约束", "descriptions": { "zh-CN": "从文件读取依赖版本约束", "en-US": "Read dependency version constraints from a file" }, "value": "text" },
+    { "name": "--build-constraints", "description": "从文件读取构建依赖的版本约束", "descriptions": { "zh-CN": "从文件读取构建依赖的版本约束", "en-US": "Read version constraints for build dependencies from a file" }, "value": "path" },
+    { "name": "-b", "description": "从文件读取构建依赖的版本约束", "descriptions": { "zh-CN": "从文件读取构建依赖的版本约束", "en-US": "Read version constraints for build dependencies from a file" }, "value": "text" },
+    { "name": "--overrides", "description": "从文件读取依赖覆盖规则", "descriptions": { "zh-CN": "从文件读取依赖覆盖规则", "en-US": "Read dependency overrides from a file" }, "value": "text" },
+    { "name": "--env-file", "description": "从文件加载环境变量", "descriptions": { "zh-CN": "从文件加载环境变量", "en-US": "Load environment variables from a file" }, "value": "path" },
+    { "name": "--python", "description": "选择工具使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择工具使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version for the tool" }, "value": "text", "aliases": ["-p"] },
+    { "name": "--index", "description": "添加解析依赖时优先搜索的软件包索引", "descriptions": { "zh-CN": "添加解析依赖时优先搜索的软件包索引", "en-US": "Add a package index searched before the default index" }, "value": "text" },
+    { "name": "--default-index", "description": "设置默认软件包索引", "descriptions": { "zh-CN": "设置默认软件包索引", "en-US": "Set the default package index" }, "value": "text" },
+    { "name": "--index-url", "description": "指定默认软件包索引的地址", "descriptions": { "zh-CN": "指定默认软件包索引的地址", "en-US": "Set the URL of the default package index" }, "value": "text", "aliases": ["-i"] },
+    { "name": "--extra-index-url", "description": "添加另一个软件包索引地址", "descriptions": { "zh-CN": "添加另一个软件包索引地址", "en-US": "Add the URL of another package index" }, "value": "text" },
+    { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the cache directory" }, "value": "path" },
+    { "name": "--directory", "description": "指定工作目录", "descriptions": { "zh-CN": "指定工作目录", "en-US": "Set the working directory" }, "value": "path" },
+    { "name": "--project", "description": "指定项目路径", "descriptions": { "zh-CN": "指定项目路径", "en-US": "Set the project directory" }, "value": "path" },
+    { "name": "--config-file", "description": "指定配置文件", "descriptions": { "zh-CN": "指定配置文件", "en-US": "Specify the uv configuration file" }, "value": "path" },
+    { "name": "--color", "description": "控制彩色输出", "descriptions": { "zh-CN": "控制彩色输出", "en-US": "Control when to use colored output" }, "choices": ["auto", "always", "never"] }
+  ],
+  "description": "运行 Python 工具",
+  "descriptions": {
+    "zh-CN": "运行 Python 工具",
+    "en-US": "Run Python command-line tools"
+  }
+}

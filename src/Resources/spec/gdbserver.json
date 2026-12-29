@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "gdbserver",
+  "description": "在目标机器上提供 GDB 远程调试接口",
+  "descriptions": {"zh-CN":"在目标机器上提供 GDB 远程调试接口","en-US":"Provide a remote GDB debugging interface on the target machine"},
+  "stopAtPositional": true,
+  "positionals": [
+    { "description": "监听地址、串口或 stdio", "descriptions": {"zh-CN": "监听地址、串口或 stdio", "en-US": "Listening address, serial device, or stdio"},"value": "text" },
+    { "description": "程序路径或要附加的进程 ID", "descriptions": {"zh-CN": "程序路径或要附加的进程 ID", "en-US": "Program path or process ID to attach"},"value": "path" },
+    { "description": "传递给被调试程序的参数", "descriptions": {"zh-CN": "传递给被调试程序的参数", "en-US": "Arguments for the debugged program"},"value": "text", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--attach", "description": "按进程 ID 附加到运行中的程序", "descriptions": {"zh-CN": "按进程 ID 附加到运行中的程序", "en-US": "Attach to a running program by process ID"} },
+    { "name": "--multi", "description": "等待 GDB 选择或启动被调试程序", "descriptions": {"zh-CN": "等待 GDB 选择或启动被调试程序", "en-US": "Wait for GDB to choose or start a program"} },
+    { "name": "--once", "description": "接受第一个 GDB 连接后停止监听", "descriptions": {"zh-CN": "接受第一个 GDB 连接后停止监听", "en-US": "Stop listening after the first GDB connection"} },
+    { "name": "--debug=", "description": "选择输出状态信息的组件", "descriptions": {"zh-CN": "选择输出状态信息的组件", "en-US": "Select components for verbose debugging output"},"choices": ["all", "threads", "event-loop", "remote"] },
+    { "name": "--debug-file=", "description": "将调试信息写入文件", "descriptions": {"zh-CN": "将调试信息写入文件", "en-US": "Write diagnostics to a file"},"value": "path" },
+    { "name": "--debug-format=", "description": "在调试输出中显示额外信息", "descriptions": {"zh-CN": "在调试输出中显示额外信息", "en-US": "Include additional information in diagnostic output"},"value": "text" },
+    { "name": "--wrapper", "description": "指定用来启动被调试程序的包装命令", "descriptions": {"zh-CN": "指定用来启动被调试程序的包装命令", "en-US": "Select a wrapper to launch the debugged program"},"value": "path" },
+    { "name": "--no-escape-args", "description": "禁止对被调试程序的参数做 shell 转义", "descriptions": {"zh-CN": "禁止对被调试程序的参数做 shell 转义", "en-US": "Disable shell escaping of the debugged program's arguments"} }
+  ]
+}

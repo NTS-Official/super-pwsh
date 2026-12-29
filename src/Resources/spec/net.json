@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "name": "net",
+  "options": [
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+  ],
+  "subcommands": [
+    {
+      "name": "user",
+      "description": "查看和管理用户账户",
+      "descriptions": {
+        "zh-CN": "查看和管理用户账户",
+        "en-US": "View and manage user accounts"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } },
+        { "name": "/add", "description": "创建用户账户", "descriptions": { "zh-CN": "创建用户账户", "en-US": "Create a user account" } },
+        { "name": "/delete", "description": "删除用户账户", "descriptions": { "zh-CN": "删除用户账户", "en-US": "Delete a user account" } },
+        { "name": "/active:", "description": "启用或停用用户账户", "descriptions": { "zh-CN": "启用或停用用户账户", "en-US": "Enable or disable a user account" }, "choices": ["yes", "no"] }
+      ]
+    },
+    {
+      "name": "localgroup",
+      "description": "查看和管理本地用户组",
+      "descriptions": {
+        "zh-CN": "查看和管理本地用户组",
+        "en-US": "View and manage local groups"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } },
+        { "name": "/add", "description": "创建本地组或添加成员", "descriptions": { "zh-CN": "创建本地组或添加成员", "en-US": "Create a local group or add members" } },
+        { "name": "/delete", "description": "删除本地组或移除成员", "descriptions": { "zh-CN": "删除本地组或移除成员", "en-US": "Delete a local group or remove members" } }
+      ]
+    },
+    {
+      "name": "group",
+      "description": "查看和管理域用户组",
+      "descriptions": {
+        "zh-CN": "查看和管理域用户组",
+        "en-US": "View and manage domain groups"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } },
+        { "name": "/add", "description": "创建域组或添加成员", "descriptions": { "zh-CN": "创建域组或添加成员", "en-US": "Create a domain group or add members" } },
+        { "name": "/delete", "description": "删除域组或移除成员", "descriptions": { "zh-CN": "删除域组或移除成员", "en-US": "Delete a domain group or remove members" } }
+      ]
+    },
+    {
+      "name": "use",
+      "description": "连接或断开共享资源",
+      "descriptions": {
+        "zh-CN": "连接或断开共享资源",
+        "en-US": "Connect to or disconnect from shared resources"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } },
+        { "name": "/delete", "description": "断开共享资源连接", "descriptions": { "zh-CN": "断开共享资源连接", "en-US": "Disconnect from a shared resource" } },
+        { "name": "/persistent:", "description": "设置是否在下次登录时恢复网络连接", "descriptions": { "zh-CN": "设置是否在下次登录时恢复网络连接", "en-US": "Choose whether to restore network connections at the next sign-in" }, "choices": ["yes", "no"] }
+      ]
+    },
+    {
+      "name": "share",
+      "description": "查看和管理本机的共享资源",
+      "descriptions": {
+        "zh-CN": "查看和管理本机的共享资源",
+        "en-US": "View and manage resources shared by this computer"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } },
+        { "name": "/delete", "description": "停止共享指定资源", "descriptions": { "zh-CN": "停止共享指定资源", "en-US": "Stop sharing a resource" } }
+      ]
+    },
+    {
+      "name": "start",
+      "description": "启动服务或列出正在运行的服务",
+      "descriptions": {
+        "zh-CN": "启动服务或列出正在运行的服务",
+        "en-US": "Start a service or list running services"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } }
+      ]
+    },
+    {
+      "name": "stop",
+      "description": "停止服务",
+      "descriptions": {
+        "zh-CN": "停止服务",
+        "en-US": "Stop a service"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } }
+      ]
+    },
+    {
+      "name": "accounts",
+      "description": "查看或设置密码和登录策略",
+      "descriptions": {
+        "zh-CN": "查看或设置密码和登录策略",
+        "en-US": "View or set password and sign-in policies"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } }
+      ]
+    },
+    {
+      "name": "session",
+      "description": "查看或断开与本机的网络会话",
+      "descriptions": {
+        "zh-CN": "查看或断开与本机的网络会话",
+        "en-US": "List or close network sessions on this computer"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } }
+      ]
+    },
+    {
+      "name": "view",
+      "description": "列出计算机或它们的共享资源",
+      "descriptions": {
+        "zh-CN": "列出计算机或它们的共享资源",
+        "en-US": "List computers or their shared resources"
+      },
+      "options": [
+        { "name": "/help", "description": "显示子命令帮助", "descriptions": { "zh-CN": "显示子命令帮助", "en-US": "Show help for this command" } }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "显示 net 子命令的帮助",
+      "descriptions": {
+        "zh-CN": "显示 net 子命令的帮助",
+        "en-US": "Show help for net commands"
+      },
+      "options": [
+        { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    }
+  ],
+  "description": "管理 Windows 网络资源",
+  "descriptions": {
+    "zh-CN": "管理 Windows 网络资源",
+    "en-US": "Manage Windows network resources"
+  },
+  "ignoreCase": true
+}

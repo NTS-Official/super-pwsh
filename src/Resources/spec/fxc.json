@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "fxc",
+  "description": "编译旧版 Direct3D HLSL 着色器",
+  "descriptions": {
+    "zh-CN": "编译旧版 Direct3D HLSL 着色器",
+    "en-US": "Compile HLSL for legacy Direct3D shader models"
+  },
+  "positionals": [
+    {"value": "path", "description": "输入 HLSL 文件", "descriptions": {"zh-CN": "输入 HLSL 文件", "en-US": "Input HLSL file"}}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}},
+    {"name": "/nologo", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "/E", "description": "指定着色器入口函数", "descriptions": {"zh-CN": "指定着色器入口函数", "en-US": "Set the shader entry point"}, "value": "text"},
+    {"name": "/T", "description": "选择着色器阶段和版本", "descriptions": {"zh-CN": "选择着色器阶段和版本", "en-US": "Select the shader stage and model"}, "choices": ["vs_5_0", "ps_5_0", "cs_5_0", "gs_5_0", "hs_5_0", "ds_5_0", "vs_4_0", "ps_4_0", "cs_4_0", "fx_5_0"]},
+    {"name": "/Fo", "description": "指定着色器二进制输出文件", "descriptions": {"zh-CN": "指定着色器二进制输出文件", "en-US": "Set the compiled shader output file"}, "value": "path"},
+    {"name": "/Fc", "description": "指定汇编清单的输出文件", "descriptions": {"zh-CN": "指定汇编清单的输出文件", "en-US": "Set the assembly listing output file"}, "value": "path"},
+    {"name": "/Fh", "description": "指定生成的 C 头文件", "descriptions": {"zh-CN": "指定生成的 C 头文件", "en-US": "Set the generated C header path"}, "value": "path"},
+    {"name": "/Fd", "description": "指定调试信息输出路径", "descriptions": {"zh-CN": "指定调试信息输出路径", "en-US": "Set the debug information output path"}, "value": "path"},
+    {"name": "/I", "description": "添加头文件搜索目录", "descriptions": {"zh-CN": "添加头文件搜索目录", "en-US": "Add an include search directory"}, "value": "path"},
+    {"name": "/D", "description": "定义预处理宏", "descriptions": {"zh-CN": "定义预处理宏", "en-US": "Define a preprocessor macro"}, "value": "text"},
+    {"name": "/Zi", "description": "生成着色器调试信息", "descriptions": {"zh-CN": "生成着色器调试信息", "en-US": "Generate shader debug information"}},
+    {"name": "/Od", "description": "关闭着色器优化", "descriptions": {"zh-CN": "关闭着色器优化", "en-US": "Disable shader optimizations"}},
+    {"name": "/O3", "description": "选择三级优化", "descriptions": {"zh-CN": "选择三级优化", "en-US": "Select optimization level 3"}},
+    {"name": "/WX", "description": "将警告视为错误", "descriptions": {"zh-CN": "将警告视为错误", "en-US": "Treat warnings as errors"}},
+    {"name": "/Qstrip_debug", "description": "移除输出中的调试信息", "descriptions": {"zh-CN": "移除输出中的调试信息", "en-US": "Strip debug information from the output"}},
+    {"name": "/Qstrip_reflect", "description": "移除输出中的反射信息", "descriptions": {"zh-CN": "移除输出中的反射信息", "en-US": "Strip reflection information from the output"}},
+    {"name": "/dumpbin", "description": "转储已编译的着色器", "descriptions": {"zh-CN": "转储已编译的着色器", "en-US": "Dump a compiled shader"}}
+  ]
+}

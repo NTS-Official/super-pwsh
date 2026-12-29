@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "pytest",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "-V", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "增加输出详情", "en-US": "Increase output verbosity" } },
+    { "name": "-v", "description": "增加输出详情", "descriptions": { "zh-CN": "增加输出详情", "en-US": "Increase output verbosity" } },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" } },
+    { "name": "-q", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" } },
+    { "name": "--exitfirst", "description": "在首次失败或出错后停止", "descriptions": { "zh-CN": "在首次失败或出错后停止", "en-US": "Stop after the first failure or error" } },
+    { "name": "-x", "description": "在首次失败或出错后停止", "descriptions": { "zh-CN": "在首次失败或出错后停止", "en-US": "Stop after the first failure or error" } },
+    { "name": "--collect-only", "description": "只收集和列出测试", "descriptions": { "zh-CN": "只收集和列出测试", "en-US": "Collect and list tests without running them" } },
+    { "name": "--disable-warnings", "description": "隐藏警告汇总", "descriptions": { "zh-CN": "隐藏警告汇总", "en-US": "Hide the warnings summary" } },
+    { "name": "--no-header", "description": "隐藏测试会话标题", "descriptions": { "zh-CN": "隐藏测试会话标题", "en-US": "Hide the test session header" } },
+    { "name": "--no-summary", "description": "隐藏测试结果汇总", "descriptions": { "zh-CN": "隐藏测试结果汇总", "en-US": "Hide the test result summary" } },
+    { "name": "--strict-markers", "description": "将未注册的标记视为错误", "descriptions": { "zh-CN": "将未注册的标记视为错误", "en-US": "Treat unregistered markers as errors" } },
+    { "name": "--strict-config", "description": "将配置警告视为错误", "descriptions": { "zh-CN": "将配置警告视为错误", "en-US": "Treat configuration warnings as errors" } },
+    { "name": "-s", "description": "关闭标准输出和标准错误捕获", "descriptions": { "zh-CN": "关闭标准输出和标准错误捕获", "en-US": "Disable standard output and standard error capture" } },
+    { "name": "--capture", "description": "选择输出捕获方式", "descriptions": { "zh-CN": "选择输出捕获方式", "en-US": "Select how test output is captured" }, "value": "text" },
+    { "name": "--maxfail", "description": "达到指定失败次数后停止", "descriptions": { "zh-CN": "达到指定失败次数后停止", "en-US": "Stop after the specified number of failures" }, "value": "text" },
+    { "name": "--tb", "description": "选择异常堆栈的显示格式", "descriptions": { "zh-CN": "选择异常堆栈的显示格式", "en-US": "Select the traceback format" }, "value": "text" },
+    { "name": "-k", "description": "按关键字表达式筛选测试", "descriptions": { "zh-CN": "按关键字表达式筛选测试", "en-US": "Select tests using a keyword expression" }, "value": "text" },
+    { "name": "-m", "description": "按标记表达式筛选测试", "descriptions": { "zh-CN": "按标记表达式筛选测试", "en-US": "Select tests using a marker expression" }, "value": "text" },
+    { "name": "-c", "description": "使用指定配置文件", "descriptions": { "zh-CN": "使用指定配置文件", "en-US": "Use the specified configuration file" }, "value": "text" },
+    { "name": "--rootdir", "description": "指定根目录", "descriptions": { "zh-CN": "指定根目录", "en-US": "Set the test root directory" }, "value": "text" },
+    { "name": "--junitxml", "description": "将 JUnit XML 报告写到指定路径", "descriptions": { "zh-CN": "将 JUnit XML 报告写到指定路径", "en-US": "Write a JUnit XML report to the specified path" }, "value": "text" },
+    { "name": "--durations", "description": "显示最慢的若干项测试耗时", "descriptions": { "zh-CN": "显示最慢的若干项测试耗时", "en-US": "Report the specified number of slowest test durations" }, "value": "text" }
+  ],
+  "argument": "path",
+  "description": "运行 Python 测试",
+  "descriptions": {
+    "zh-CN": "运行 Python 测试",
+    "en-US": "Run Python tests"
+  }
+}

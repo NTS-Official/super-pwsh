@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "name": "twine",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "--no-color", "description": "关闭彩色输出", "descriptions": { "zh-CN": "关闭彩色输出", "en-US": "Turn off colored output" } }
+  ],
+  "subcommands": [
+    {
+      "name": "check",
+      "description": "检查发行包的项目说明能否正确渲染",
+      "descriptions": {
+        "zh-CN": "检查发行包的项目说明能否正确渲染",
+        "en-US": "Check whether distribution descriptions render correctly"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+        { "name": "--strict", "description": "将检查警告视为错误", "descriptions": { "zh-CN": "将检查警告视为错误", "en-US": "Treat validation warnings as errors" } }
+      ]
+    },
+    {
+      "name": "upload",
+      "description": "将发行包上传到 Python 软件包仓库",
+      "descriptions": {
+        "zh-CN": "将发行包上传到 Python 软件包仓库",
+        "en-US": "Upload distributions to a Python package repository"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+        { "name": "--attestations", "description": "随发行包一起上传来源证明", "descriptions": { "zh-CN": "随发行包一起上传来源证明", "en-US": "Include provenance attestations with the distributions" } },
+        { "name": "--sign", "description": "用 GPG 为上传文件签名", "descriptions": { "zh-CN": "用 GPG 为上传文件签名", "en-US": "Sign files with GPG before uploading" } },
+        { "name": "-s", "description": "用 GPG 为上传文件签名", "descriptions": { "zh-CN": "用 GPG 为上传文件签名", "en-US": "Sign files with GPG before uploading" } },
+        { "name": "--non-interactive", "description": "关闭用户名和密码的交互提示", "descriptions": { "zh-CN": "关闭用户名和密码的交互提示", "en-US": "Disable interactive credential prompts" } },
+        { "name": "--skip-existing", "description": "跳过仓库中已存在的发行文件", "descriptions": { "zh-CN": "跳过仓库中已存在的发行文件", "en-US": "Skip distribution files that already exist in the repository" } },
+        { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" } },
+        { "name": "--disable-progress-bar", "description": "关闭上传进度条", "descriptions": { "zh-CN": "关闭上传进度条", "en-US": "Hide the upload progress bar" } },
+        { "name": "--repository", "description": "选择配置文件中的仓库名称", "descriptions": { "zh-CN": "选择配置文件中的仓库名称", "en-US": "Select a repository by its configuration name" }, "value": "text" },
+        { "name": "-r", "description": "选择配置文件中的仓库名称", "descriptions": { "zh-CN": "选择配置文件中的仓库名称", "en-US": "Select a repository by its configuration name" }, "value": "text" },
+        { "name": "--repository-url", "description": "直接指定仓库地址", "descriptions": { "zh-CN": "直接指定仓库地址", "en-US": "Set the repository URL directly" }, "value": "text" },
+        { "name": "--sign-with", "description": "指定用于签名的 GPG 程序", "descriptions": { "zh-CN": "指定用于签名的 GPG 程序", "en-US": "Specify the GPG program used for signing" }, "value": "text" },
+        { "name": "--identity", "description": "选择签名使用的 GPG 身份", "descriptions": { "zh-CN": "选择签名使用的 GPG 身份", "en-US": "Choose the GPG identity used for signing" }, "value": "text" },
+        { "name": "-i", "description": "选择签名使用的 GPG 身份", "descriptions": { "zh-CN": "选择签名使用的 GPG 身份", "en-US": "Choose the GPG identity used for signing" }, "value": "text" },
+        { "name": "--username", "description": "指定用户名", "descriptions": { "zh-CN": "指定用户名", "en-US": "Set the repository username" }, "value": "text" },
+        { "name": "-u", "description": "指定仓库用户名", "descriptions": { "zh-CN": "指定仓库用户名", "en-US": "Set the repository username" }, "value": "text" },
+        { "name": "--password", "description": "指定仓库登录密码或令牌", "descriptions": { "zh-CN": "指定仓库登录密码或令牌", "en-US": "Specify the repository password or token" }, "value": "text" },
+        { "name": "-p", "description": "指定仓库登录密码或令牌", "descriptions": { "zh-CN": "指定仓库登录密码或令牌", "en-US": "Specify the repository password or token" }, "value": "text" },
+        { "name": "--comment", "description": "为发行文件附加备注", "descriptions": { "zh-CN": "为发行文件附加备注", "en-US": "Attach a comment to each distribution file" }, "value": "text" },
+        { "name": "-c", "description": "为发行文件附加备注", "descriptions": { "zh-CN": "为发行文件附加备注", "en-US": "Attach a comment to each distribution file" }, "value": "text" },
+        { "name": "--config-file", "description": "指定配置文件", "descriptions": { "zh-CN": "指定配置文件", "en-US": "Specify the package repository configuration file" }, "value": "path" },
+        { "name": "--cert", "description": "指定用于验证仓库的 CA 证书文件", "descriptions": { "zh-CN": "指定用于验证仓库的 CA 证书文件", "en-US": "Set the CA certificate file used to verify the repository" }, "value": "text" },
+        { "name": "--client-cert", "description": "指定用于仓库认证的客户端证书文件", "descriptions": { "zh-CN": "指定用于仓库认证的客户端证书文件", "en-US": "Set the client certificate file used for repository authentication" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "register",
+      "description": "在要求预注册的仓库中登记项目名称",
+      "descriptions": {
+        "zh-CN": "在要求预注册的仓库中登记项目名称",
+        "en-US": "Pre-register a project name with a repository that requires registration"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+        { "name": "--non-interactive", "description": "关闭用户名和密码的交互提示", "descriptions": { "zh-CN": "关闭用户名和密码的交互提示", "en-US": "Disable interactive credential prompts" } },
+        { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" } },
+        { "name": "--disable-progress-bar", "description": "关闭上传进度条", "descriptions": { "zh-CN": "关闭上传进度条", "en-US": "Hide the upload progress bar" } },
+        { "name": "--repository", "description": "选择配置文件中的仓库名称", "descriptions": { "zh-CN": "选择配置文件中的仓库名称", "en-US": "Select a repository by its configuration name" }, "value": "text" },
+        { "name": "-r", "description": "选择配置文件中的仓库名称", "descriptions": { "zh-CN": "选择配置文件中的仓库名称", "en-US": "Select a repository by its configuration name" }, "value": "text" },
+        { "name": "--repository-url", "description": "直接指定仓库地址", "descriptions": { "zh-CN": "直接指定仓库地址", "en-US": "Set the repository URL directly" }, "value": "text" },
+        { "name": "--username", "description": "指定用户名", "descriptions": { "zh-CN": "指定用户名", "en-US": "Set the repository username" }, "value": "text" },
+        { "name": "-u", "description": "指定仓库用户名", "descriptions": { "zh-CN": "指定仓库用户名", "en-US": "Set the repository username" }, "value": "text" },
+        { "name": "--password", "description": "指定仓库登录密码或令牌", "descriptions": { "zh-CN": "指定仓库登录密码或令牌", "en-US": "Specify the repository password or token" }, "value": "text" },
+        { "name": "-p", "description": "指定仓库登录密码或令牌", "descriptions": { "zh-CN": "指定仓库登录密码或令牌", "en-US": "Specify the repository password or token" }, "value": "text" },
+        { "name": "--comment", "description": "为发行文件附加备注", "descriptions": { "zh-CN": "为发行文件附加备注", "en-US": "Attach a comment to each distribution file" }, "value": "text" },
+        { "name": "-c", "description": "为发行文件附加备注", "descriptions": { "zh-CN": "为发行文件附加备注", "en-US": "Attach a comment to each distribution file" }, "value": "text" },
+        { "name": "--config-file", "description": "指定配置文件", "descriptions": { "zh-CN": "指定配置文件", "en-US": "Specify the package repository configuration file" }, "value": "path" },
+        { "name": "--cert", "description": "指定用于验证仓库的 CA 证书文件", "descriptions": { "zh-CN": "指定用于验证仓库的 CA 证书文件", "en-US": "Set the CA certificate file used to verify the repository" }, "value": "text" },
+        { "name": "--client-cert", "description": "指定用于仓库认证的客户端证书文件", "descriptions": { "zh-CN": "指定用于仓库认证的客户端证书文件", "en-US": "Set the client certificate file used for repository authentication" }, "value": "text" }
+      ]
+    }
+  ],
+  "description": "检查和上传 Python 软件包",
+  "descriptions": {
+    "zh-CN": "检查和上传 Python 软件包",
+    "en-US": "Check and upload Python distributions"
+  }
+}

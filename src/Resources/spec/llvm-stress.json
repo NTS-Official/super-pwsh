@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "llvm-stress",
+  "description": "生成用于测试编译器的随机 LLVM IR",
+  "descriptions": {
+    "zh-CN": "生成用于测试编译器的随机 LLVM IR",
+    "en-US": "Generate random LLVM IR for compiler tests"
+  },
+  "options": [
+    { "name": "-size", "value": "text", "description": "设置要生成的指令数量", "descriptions": { "zh-CN": "设置要生成的指令数量", "en-US": "Set the instruction count" } },
+    { "name": "-seed", "value": "text", "description": "指定随机数种子", "descriptions": { "zh-CN": "指定随机数种子", "en-US": "Set the random seed" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } }
+  ]
+}

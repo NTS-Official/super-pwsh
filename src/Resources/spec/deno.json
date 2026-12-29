@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "name": "deno",
+  "description": "运行和管理 JavaScript 与 TypeScript 项目",
+  "descriptions": { "zh-CN": "运行和管理 JavaScript 与 TypeScript 项目", "en-US": "Run and manage JavaScript and TypeScript projects" },
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" }, "aliases": ["-h"], "global": true },
+    { "name": "--version", "description": "显示 Deno 版本", "descriptions": { "zh-CN": "显示 Deno 版本", "en-US": "Show the Deno version" }, "aliases": ["-V"] },
+    { "name": "--quiet", "description": "隐藏非错误日志", "descriptions": { "zh-CN": "隐藏非错误日志", "en-US": "Suppress non-error logs" }, "aliases": ["-q"], "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "运行脚本",
+      "descriptions": { "zh-CN": "运行脚本", "en-US": "Run a script" },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--allow-net", "description": "允许网络访问", "descriptions": { "zh-CN": "允许网络访问", "en-US": "Allow network access" }, "aliases": ["-N"] },
+        { "name": "--allow-read", "description": "允许读取文件", "descriptions": { "zh-CN": "允许读取文件", "en-US": "Allow file reads" }, "aliases": ["-R"] },
+        { "name": "--allow-write", "description": "允许写入文件", "descriptions": { "zh-CN": "允许写入文件", "en-US": "Allow file writes" }, "aliases": ["-W"] },
+        { "name": "--allow-env", "description": "允许访问环境变量", "descriptions": { "zh-CN": "允许访问环境变量", "en-US": "Allow environment variable access" }, "aliases": ["-E"] },
+        { "name": "--allow-run", "description": "允许启动子进程", "descriptions": { "zh-CN": "允许启动子进程", "en-US": "Allow subprocesses" } },
+        { "name": "--allow-all", "description": "授予全部权限", "descriptions": { "zh-CN": "授予全部权限", "en-US": "Grant all permissions" }, "aliases": ["-A"] },
+        { "name": "--no-prompt", "description": "禁止交互式权限提示", "descriptions": { "zh-CN": "禁止交互式权限提示", "en-US": "Disable interactive permission prompts" } },
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--watch", "description": "文件变更后重新运行", "descriptions": { "zh-CN": "文件变更后重新运行", "en-US": "Rerun on file changes" } },
+        { "name": "--node-modules-dir=", "description": "选择本地 node_modules 目录模式", "descriptions": { "zh-CN": "选择本地 node_modules 目录模式", "en-US": "Choose how to manage the local node_modules directory" }, "choices": ["auto", "manual", "none"] },
+        { "name": "--reload", "description": "重新下载缓存的依赖", "descriptions": { "zh-CN": "重新下载缓存的依赖", "en-US": "Reload cached dependencies" }, "aliases": ["-r"] },
+        { "name": "--cached-only", "description": "只使用已缓存的依赖", "descriptions": { "zh-CN": "只使用已缓存的依赖", "en-US": "Use only cached dependencies" } },
+        { "name": "--check", "description": "运行前检查类型", "descriptions": { "zh-CN": "运行前检查类型", "en-US": "Check types before running" } },
+        { "name": "--no-check", "description": "跳过类型检查", "descriptions": { "zh-CN": "跳过类型检查", "en-US": "Skip type checking" } },
+        { "name": "--import-map", "description": "指定导入映射文件", "descriptions": { "zh-CN": "指定导入映射文件", "en-US": "Use an import map" }, "value": "path" },
+        { "name": "--env-file=", "description": "读取环境变量文件", "descriptions": { "zh-CN": "读取环境变量文件", "en-US": "Load environment variables from a file" }, "value": "path" }
+      ],
+      "positionals": [
+        { "description": "入口脚本路径", "descriptions": { "zh-CN": "入口脚本路径", "en-US": "Entry point path" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "task",
+      "description": "运行配置文件中的任务",
+      "descriptions": { "zh-CN": "运行配置文件中的任务", "en-US": "Run a task from the configuration file" },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--cwd", "description": "指定任务工作目录", "descriptions": { "zh-CN": "指定任务工作目录", "en-US": "Set the task working directory" }, "value": "path" },
+        { "name": "--filter", "description": "筛选工作区成员", "descriptions": { "zh-CN": "筛选工作区成员", "en-US": "Filter workspace members" }, "aliases": ["-f"], "value": "text" },
+        { "name": "--recursive", "description": "在各工作区成员中运行任务", "descriptions": { "zh-CN": "在各工作区成员中运行任务", "en-US": "Run tasks across workspace members" }, "aliases": ["-r"] },
+        { "name": "--node-modules-dir=", "description": "选择本地 node_modules 目录模式", "descriptions": { "zh-CN": "选择本地 node_modules 目录模式", "en-US": "Choose how to manage the local node_modules directory" }, "choices": ["auto", "manual", "none"] }
+      ],
+      "positionals": [
+        { "description": "任务名", "descriptions": { "zh-CN": "任务名", "en-US": "Task name" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "运行测试",
+      "descriptions": { "zh-CN": "运行测试", "en-US": "Run tests" },
+      "options": [
+        { "name": "--allow-net", "description": "允许网络访问", "descriptions": { "zh-CN": "允许网络访问", "en-US": "Allow network access" }, "aliases": ["-N"] },
+        { "name": "--allow-read", "description": "允许读取文件", "descriptions": { "zh-CN": "允许读取文件", "en-US": "Allow file reads" }, "aliases": ["-R"] },
+        { "name": "--allow-write", "description": "允许写入文件", "descriptions": { "zh-CN": "允许写入文件", "en-US": "Allow file writes" }, "aliases": ["-W"] },
+        { "name": "--allow-env", "description": "允许访问环境变量", "descriptions": { "zh-CN": "允许访问环境变量", "en-US": "Allow environment variable access" }, "aliases": ["-E"] },
+        { "name": "--allow-run", "description": "允许启动子进程", "descriptions": { "zh-CN": "允许启动子进程", "en-US": "Allow subprocesses" } },
+        { "name": "--allow-all", "description": "授予全部权限", "descriptions": { "zh-CN": "授予全部权限", "en-US": "Grant all permissions" }, "aliases": ["-A"] },
+        { "name": "--no-prompt", "description": "禁止交互式权限提示", "descriptions": { "zh-CN": "禁止交互式权限提示", "en-US": "Disable interactive permission prompts" } },
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--watch", "description": "文件变更后重新运行", "descriptions": { "zh-CN": "文件变更后重新运行", "en-US": "Rerun on file changes" } },
+        { "name": "--no-check", "description": "跳过类型检查", "descriptions": { "zh-CN": "跳过类型检查", "en-US": "Skip type checking" } },
+        { "name": "--reload", "description": "重新下载缓存的依赖", "descriptions": { "zh-CN": "重新下载缓存的依赖", "en-US": "Reload cached dependencies" }, "aliases": ["-r"] },
+        { "name": "--filter", "description": "按名称筛选测试", "descriptions": { "zh-CN": "按名称筛选测试", "en-US": "Filter tests by name" }, "value": "text" },
+        { "name": "--reporter", "description": "选择测试报告格式", "descriptions": { "zh-CN": "选择测试报告格式", "en-US": "Choose the test report format" }, "choices": ["pretty", "dot", "junit", "tap"] },
+        { "name": "--coverage=", "description": "指定覆盖率输出目录", "descriptions": { "zh-CN": "指定覆盖率输出目录", "en-US": "Save coverage profiles to a directory" }, "value": "path" },
+        { "name": "--parallel", "description": "并行运行测试模块", "descriptions": { "zh-CN": "并行运行测试模块", "en-US": "Run test modules in parallel" } },
+        { "name": "--fail-fast", "description": "失败后提前停止测试", "descriptions": { "zh-CN": "失败后提前停止测试", "en-US": "Stop after a test failure" } }
+      ],
+      "positionals": [
+        { "description": "文件或目录", "descriptions": { "zh-CN": "文件或目录", "en-US": "File or directory" }, "value": "path", "repeatable": true }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "格式化源文件",
+      "descriptions": { "zh-CN": "格式化源文件", "en-US": "Format source files" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--watch", "description": "文件变更后重新运行", "descriptions": { "zh-CN": "文件变更后重新运行", "en-US": "Rerun on file changes" } },
+        { "name": "--check", "description": "只检查格式", "descriptions": { "zh-CN": "只检查格式", "en-US": "Check formatting without writing files" } },
+        { "name": "--line-width", "description": "设置每行最大宽度", "descriptions": { "zh-CN": "设置每行最大宽度", "en-US": "Set the maximum line width" }, "value": "text" },
+        { "name": "--indent-width", "description": "设置缩进宽度", "descriptions": { "zh-CN": "设置缩进宽度", "en-US": "Set the indentation width" }, "value": "text" },
+        { "name": "--single-quote", "description": "使用单引号", "descriptions": { "zh-CN": "使用单引号", "en-US": "Use single quotes" } },
+        { "name": "--prose-wrap", "description": "设置 Markdown 段落换行方式", "descriptions": { "zh-CN": "设置 Markdown 段落换行方式", "en-US": "Set Markdown line wrapping" }, "choices": ["always", "never", "preserve"] }
+      ],
+      "positionals": [
+        { "description": "文件或目录", "descriptions": { "zh-CN": "文件或目录", "en-US": "File or directory" }, "value": "path", "repeatable": true }
+      ]
+    },
+    {
+      "name": "lint",
+      "description": "检查代码风格和潜在问题",
+      "descriptions": { "zh-CN": "检查代码风格和潜在问题", "en-US": "Lint source files" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--watch", "description": "文件变更后重新运行", "descriptions": { "zh-CN": "文件变更后重新运行", "en-US": "Rerun on file changes" } },
+        { "name": "--fix", "description": "自动修复可修复的问题", "descriptions": { "zh-CN": "自动修复可修复的问题", "en-US": "Apply available fixes" } },
+        { "name": "--rules", "description": "列出检查规则", "descriptions": { "zh-CN": "列出检查规则", "en-US": "List lint rules" } },
+        { "name": "--json", "description": "输出 JSON 报告", "descriptions": { "zh-CN": "输出 JSON 报告", "en-US": "Print a JSON report" } }
+      ],
+      "positionals": [
+        { "description": "文件或目录", "descriptions": { "zh-CN": "文件或目录", "en-US": "File or directory" }, "value": "path", "repeatable": true }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "检查模块类型",
+      "descriptions": { "zh-CN": "检查模块类型", "en-US": "Type-check modules" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--reload", "description": "重新下载缓存的依赖", "descriptions": { "zh-CN": "重新下载缓存的依赖", "en-US": "Reload cached dependencies" }, "aliases": ["-r"] },
+        { "name": "--cached-only", "description": "只使用已缓存的依赖", "descriptions": { "zh-CN": "只使用已缓存的依赖", "en-US": "Use only cached dependencies" } },
+        { "name": "--all", "description": "同时检查远程模块", "descriptions": { "zh-CN": "同时检查远程模块", "en-US": "Check remote modules too" } }
+      ],
+      "positionals": [
+        { "description": "文件或目录", "descriptions": { "zh-CN": "文件或目录", "en-US": "File or directory" }, "value": "path", "repeatable": true }
+      ]
+    },
+    {
+      "name": "bench",
+      "description": "运行基准测试",
+      "descriptions": { "zh-CN": "运行基准测试", "en-US": "Run benchmarks" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--watch", "description": "文件变更后重新运行", "descriptions": { "zh-CN": "文件变更后重新运行", "en-US": "Rerun on file changes" } },
+        { "name": "--allow-net", "description": "允许网络访问", "descriptions": { "zh-CN": "允许网络访问", "en-US": "Allow network access" }, "aliases": ["-N"] },
+        { "name": "--allow-read", "description": "允许读取文件", "descriptions": { "zh-CN": "允许读取文件", "en-US": "Allow file reads" }, "aliases": ["-R"] },
+        { "name": "--allow-write", "description": "允许写入文件", "descriptions": { "zh-CN": "允许写入文件", "en-US": "Allow file writes" }, "aliases": ["-W"] },
+        { "name": "--allow-env", "description": "允许访问环境变量", "descriptions": { "zh-CN": "允许访问环境变量", "en-US": "Allow environment variable access" }, "aliases": ["-E"] },
+        { "name": "--allow-run", "description": "允许启动子进程", "descriptions": { "zh-CN": "允许启动子进程", "en-US": "Allow subprocesses" } },
+        { "name": "--allow-all", "description": "授予全部权限", "descriptions": { "zh-CN": "授予全部权限", "en-US": "Grant all permissions" }, "aliases": ["-A"] },
+        { "name": "--no-prompt", "description": "禁止交互式权限提示", "descriptions": { "zh-CN": "禁止交互式权限提示", "en-US": "Disable interactive permission prompts" } },
+        { "name": "--filter", "description": "按名称筛选基准测试", "descriptions": { "zh-CN": "按名称筛选基准测试", "en-US": "Filter benchmarks by name" }, "value": "text" },
+        { "name": "--json", "description": "输出 JSON 结果", "descriptions": { "zh-CN": "输出 JSON 结果", "en-US": "Print results as JSON" } }
+      ],
+      "positionals": [
+        { "description": "文件或目录", "descriptions": { "zh-CN": "文件或目录", "en-US": "File or directory" }, "value": "path", "repeatable": true }
+      ]
+    },
+    {
+      "name": "compile",
+      "description": "编译为独立可执行文件",
+      "descriptions": { "zh-CN": "编译为独立可执行文件", "en-US": "Compile a standalone executable" },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--allow-net", "description": "允许网络访问", "descriptions": { "zh-CN": "允许网络访问", "en-US": "Allow network access" }, "aliases": ["-N"] },
+        { "name": "--allow-read", "description": "允许读取文件", "descriptions": { "zh-CN": "允许读取文件", "en-US": "Allow file reads" }, "aliases": ["-R"] },
+        { "name": "--allow-write", "description": "允许写入文件", "descriptions": { "zh-CN": "允许写入文件", "en-US": "Allow file writes" }, "aliases": ["-W"] },
+        { "name": "--allow-env", "description": "允许访问环境变量", "descriptions": { "zh-CN": "允许访问环境变量", "en-US": "Allow environment variable access" }, "aliases": ["-E"] },
+        { "name": "--allow-run", "description": "允许启动子进程", "descriptions": { "zh-CN": "允许启动子进程", "en-US": "Allow subprocesses" } },
+        { "name": "--allow-all", "description": "授予全部权限", "descriptions": { "zh-CN": "授予全部权限", "en-US": "Grant all permissions" }, "aliases": ["-A"] },
+        { "name": "--no-prompt", "description": "禁止交互式权限提示", "descriptions": { "zh-CN": "禁止交互式权限提示", "en-US": "Disable interactive permission prompts" } },
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--no-check", "description": "跳过类型检查", "descriptions": { "zh-CN": "跳过类型检查", "en-US": "Skip type checking" } },
+        { "name": "--output", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output path" }, "aliases": ["-o"], "value": "path" },
+        { "name": "--include", "description": "打包额外文件或目录", "descriptions": { "zh-CN": "打包额外文件或目录", "en-US": "Include an extra file or directory" }, "value": "path" },
+        { "name": "--target", "description": "选择目标平台", "descriptions": { "zh-CN": "选择目标平台", "en-US": "Choose the target platform" }, "choices": ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc", "x86_64-apple-darwin", "aarch64-apple-darwin", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"] }
+      ],
+      "positionals": [
+        { "description": "入口脚本路径", "descriptions": { "zh-CN": "入口脚本路径", "en-US": "Entry point path" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "serve",
+      "description": "启动 HTTP 服务",
+      "descriptions": { "zh-CN": "启动 HTTP 服务", "en-US": "Start an HTTP server" },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--allow-net", "description": "允许网络访问", "descriptions": { "zh-CN": "允许网络访问", "en-US": "Allow network access" }, "aliases": ["-N"] },
+        { "name": "--allow-read", "description": "允许读取文件", "descriptions": { "zh-CN": "允许读取文件", "en-US": "Allow file reads" }, "aliases": ["-R"] },
+        { "name": "--allow-write", "description": "允许写入文件", "descriptions": { "zh-CN": "允许写入文件", "en-US": "Allow file writes" }, "aliases": ["-W"] },
+        { "name": "--allow-env", "description": "允许访问环境变量", "descriptions": { "zh-CN": "允许访问环境变量", "en-US": "Allow environment variable access" }, "aliases": ["-E"] },
+        { "name": "--allow-run", "description": "允许启动子进程", "descriptions": { "zh-CN": "允许启动子进程", "en-US": "Allow subprocesses" } },
+        { "name": "--allow-all", "description": "授予全部权限", "descriptions": { "zh-CN": "授予全部权限", "en-US": "Grant all permissions" }, "aliases": ["-A"] },
+        { "name": "--no-prompt", "description": "禁止交互式权限提示", "descriptions": { "zh-CN": "禁止交互式权限提示", "en-US": "Disable interactive permission prompts" } },
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--watch", "description": "文件变更后重新运行", "descriptions": { "zh-CN": "文件变更后重新运行", "en-US": "Rerun on file changes" } },
+        { "name": "--node-modules-dir=", "description": "选择本地 node_modules 目录模式", "descriptions": { "zh-CN": "选择本地 node_modules 目录模式", "en-US": "Choose how to manage the local node_modules directory" }, "choices": ["auto", "manual", "none"] },
+        { "name": "--reload", "description": "重新下载缓存的依赖", "descriptions": { "zh-CN": "重新下载缓存的依赖", "en-US": "Reload cached dependencies" }, "aliases": ["-r"] },
+        { "name": "--cached-only", "description": "只使用已缓存的依赖", "descriptions": { "zh-CN": "只使用已缓存的依赖", "en-US": "Use only cached dependencies" } },
+        { "name": "--check", "description": "运行前检查类型", "descriptions": { "zh-CN": "运行前检查类型", "en-US": "Check types before running" } },
+        { "name": "--no-check", "description": "跳过类型检查", "descriptions": { "zh-CN": "跳过类型检查", "en-US": "Skip type checking" } },
+        { "name": "--import-map", "description": "指定导入映射文件", "descriptions": { "zh-CN": "指定导入映射文件", "en-US": "Use an import map" }, "value": "path" },
+        { "name": "--env-file=", "description": "读取环境变量文件", "descriptions": { "zh-CN": "读取环境变量文件", "en-US": "Load environment variables from a file" }, "value": "path" },
+        { "name": "--port", "description": "设置监听端口", "descriptions": { "zh-CN": "设置监听端口", "en-US": "Set the listening port" }, "value": "text" },
+        { "name": "--host", "description": "设置监听地址", "descriptions": { "zh-CN": "设置监听地址", "en-US": "Set the listening address" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "入口脚本路径", "descriptions": { "zh-CN": "入口脚本路径", "en-US": "Entry point path" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "创建项目",
+      "descriptions": { "zh-CN": "创建项目", "en-US": "Create a project" },
+      "options": [
+        { "name": "--lib", "description": "初始化库项目", "descriptions": { "zh-CN": "初始化库项目", "en-US": "Initialize a library" } },
+        { "name": "--serve", "description": "创建 HTTP 服务示例", "descriptions": { "zh-CN": "创建 HTTP 服务示例", "en-US": "Create an HTTP server example" } },
+        { "name": "--empty", "description": "创建最简项目", "descriptions": { "zh-CN": "创建最简项目", "en-US": "Create a minimal project" } }
+      ],
+      "positionals": [
+        { "description": "项目目录", "descriptions": { "zh-CN": "项目目录", "en-US": "Project directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "添加项目依赖",
+      "descriptions": { "zh-CN": "添加项目依赖", "en-US": "Add project dependencies" },
+      "options": [
+        { "name": "--dev", "description": "添加开发依赖", "descriptions": { "zh-CN": "添加开发依赖", "en-US": "Add a development dependency" }, "aliases": ["-D"] }
+      ],
+      "positionals": [
+        { "description": "软件包名", "descriptions": { "zh-CN": "软件包名", "en-US": "Package name" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "移除项目依赖",
+      "descriptions": { "zh-CN": "移除项目依赖", "en-US": "Remove project dependencies" },
+      "positionals": [
+        { "description": "软件包名", "descriptions": { "zh-CN": "软件包名", "en-US": "Package name" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "安装依赖或全局脚本",
+      "descriptions": { "zh-CN": "安装依赖或全局脚本", "en-US": "Install dependencies or a global script" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--reload", "description": "重新下载缓存的依赖", "descriptions": { "zh-CN": "重新下载缓存的依赖", "en-US": "Reload cached dependencies" }, "aliases": ["-r"] },
+        { "name": "--global", "description": "全局安装可执行脚本", "descriptions": { "zh-CN": "全局安装可执行脚本", "en-US": "Install a script globally" }, "aliases": ["-g"] },
+        { "name": "--frozen-lockfile", "description": "锁文件过期时停止安装", "descriptions": { "zh-CN": "锁文件过期时停止安装", "en-US": "Fail if the lock file is out of date" } },
+        { "name": "--dev", "description": "添加开发依赖", "descriptions": { "zh-CN": "添加开发依赖", "en-US": "Add a development dependency" }, "aliases": ["-D"] },
+        { "name": "--prod", "description": "仅安装生产依赖", "descriptions": { "zh-CN": "仅安装生产依赖", "en-US": "Install only production dependencies" }, "excludes": ["--global", "--dev"] },
+        { "name": "--root", "description": "指定安装根目录", "descriptions": { "zh-CN": "指定安装根目录", "en-US": "Set the installation root" }, "value": "path" },
+        { "name": "--name", "description": "指定可执行文件名", "descriptions": { "zh-CN": "指定可执行文件名", "en-US": "Set the executable name" }, "aliases": ["-n"], "value": "text" }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "查看依赖图和缓存位置",
+      "descriptions": { "zh-CN": "查看依赖图和缓存位置", "en-US": "Show the dependency graph and cache locations" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--json", "description": "以 JSON 显示依赖信息", "descriptions": { "zh-CN": "以 JSON 显示依赖信息", "en-US": "Print dependency information as JSON" } }
+      ],
+      "positionals": [
+        { "description": "入口脚本路径", "descriptions": { "zh-CN": "入口脚本路径", "en-US": "Entry point path" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "doc",
+      "description": "查看模块文档",
+      "descriptions": { "zh-CN": "查看模块文档", "en-US": "Show module documentation" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--html", "description": "生成 HTML 文档", "descriptions": { "zh-CN": "生成 HTML 文档", "en-US": "Generate HTML documentation" } }
+      ],
+      "positionals": [
+        { "description": "文件或目录", "descriptions": { "zh-CN": "文件或目录", "en-US": "File or directory" }, "value": "path", "repeatable": true }
+      ]
+    },
+    {
+      "name": "repl",
+      "description": "启动交互式解释器",
+      "descriptions": { "zh-CN": "启动交互式解释器", "en-US": "Start an interactive session" },
+      "options": [
+        { "name": "--config", "description": "指定 Deno 配置文件", "descriptions": { "zh-CN": "指定 Deno 配置文件", "en-US": "Use a Deno configuration file" }, "aliases": ["-c"], "value": "path" },
+        { "name": "--allow-net", "description": "允许网络访问", "descriptions": { "zh-CN": "允许网络访问", "en-US": "Allow network access" }, "aliases": ["-N"] },
+        { "name": "--allow-read", "description": "允许读取文件", "descriptions": { "zh-CN": "允许读取文件", "en-US": "Allow file reads" }, "aliases": ["-R"] },
+        { "name": "--allow-write", "description": "允许写入文件", "descriptions": { "zh-CN": "允许写入文件", "en-US": "Allow file writes" }, "aliases": ["-W"] },
+        { "name": "--allow-env", "description": "允许访问环境变量", "descriptions": { "zh-CN": "允许访问环境变量", "en-US": "Allow environment variable access" }, "aliases": ["-E"] },
+        { "name": "--allow-run", "description": "允许启动子进程", "descriptions": { "zh-CN": "允许启动子进程", "en-US": "Allow subprocesses" } },
+        { "name": "--allow-all", "description": "授予全部权限", "descriptions": { "zh-CN": "授予全部权限", "en-US": "Grant all permissions" }, "aliases": ["-A"] },
+        { "name": "--no-prompt", "description": "禁止交互式权限提示", "descriptions": { "zh-CN": "禁止交互式权限提示", "en-US": "Disable interactive permission prompts" } }
+      ]
+    },
+    {
+      "name": "eval",
+      "description": "执行一段代码",
+      "descriptions": { "zh-CN": "执行一段代码", "en-US": "Evaluate a code snippet" },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--print", "description": "输出表达式结果", "descriptions": { "zh-CN": "输出表达式结果", "en-US": "Print the expression result" }, "aliases": ["-p"] }
+      ],
+      "positionals": [
+        { "description": "代码片段", "descriptions": { "zh-CN": "代码片段", "en-US": "Code snippet" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "升级 Deno",
+      "descriptions": { "zh-CN": "升级 Deno", "en-US": "Upgrade Deno" }
+    },
+    {
+      "name": "publish",
+      "description": "发布工作区中的软件包",
+      "descriptions": { "zh-CN": "发布工作区中的软件包", "en-US": "Publish workspace packages" },
+      "options": [
+        { "name": "--dry-run", "description": "检查发布内容并跳过上传", "descriptions": { "zh-CN": "检查发布内容并跳过上传", "en-US": "Check package contents without uploading" } }
+      ]
+    }
+  ]
+}

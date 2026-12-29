@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "dism",
+  "options": [
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show DISM help" } },
+    { "name": "/Online", "description": "操作当前运行的 Windows 映像", "descriptions": { "zh-CN": "操作当前运行的 Windows 映像", "en-US": "Service the running Windows image" }, "repeatable": false, "excludes": ["/Image"] },
+    { "name": "/English", "description": "以英文显示命令行输出", "descriptions": { "zh-CN": "以英文显示命令行输出", "en-US": "Display command-line output in English" } },
+    { "name": "/Quiet", "description": "只显示错误信息", "descriptions": { "zh-CN": "只显示错误信息", "en-US": "Suppress output except for errors" } },
+    { "name": "/NoRestart", "description": "阻止操作后自动重启", "descriptions": { "zh-CN": "阻止操作后自动重启", "en-US": "Prevent automatic restart after the operation" } },
+    { "name": "/Get-Help", "description": "查看当前操作的帮助", "descriptions": { "zh-CN": "查看当前操作的帮助", "en-US": "Show help for the selected operation" } },
+    { "name": "/Get-Features", "description": "列出映像中的可选 Windows 功能", "descriptions": { "zh-CN": "列出映像中的可选 Windows 功能", "en-US": "List optional Windows features in the image" } },
+    { "name": "/Get-FeatureInfo", "description": "查看 Windows 功能及其状态", "descriptions": { "zh-CN": "查看 Windows 功能及其状态", "en-US": "Show details and status of a Windows feature" } },
+    { "name": "/Enable-Feature", "description": "启用指定的 Windows 功能", "descriptions": { "zh-CN": "启用指定的 Windows 功能", "en-US": "Enable a Windows feature" } },
+    { "name": "/Disable-Feature", "description": "关闭指定的 Windows 功能", "descriptions": { "zh-CN": "关闭指定的 Windows 功能", "en-US": "Disable a Windows feature" } },
+    { "name": "/Get-Packages", "description": "列出映像中的软件包", "descriptions": { "zh-CN": "列出映像中的软件包", "en-US": "List packages in the image" } },
+    { "name": "/Get-PackageInfo", "description": "查看指定软件包的详细信息", "descriptions": { "zh-CN": "查看指定软件包的详细信息", "en-US": "Show details for a package" } },
+    { "name": "/Add-Package", "description": "将软件包安装到映像", "descriptions": { "zh-CN": "将软件包安装到映像", "en-US": "Install packages in the image" } },
+    { "name": "/Remove-Package", "description": "从映像卸载软件包", "descriptions": { "zh-CN": "从映像卸载软件包", "en-US": "Remove packages from the image" } },
+    { "name": "/Cleanup-Image", "description": "检查、修复或清理映像组件存储", "descriptions": { "zh-CN": "检查、修复或清理映像组件存储", "en-US": "Check, repair, or clean up the image component store" } },
+    { "name": "/CheckHealth", "description": "查看映像是否已被标记为损坏", "descriptions": { "zh-CN": "查看映像是否已被标记为损坏", "en-US": "Check whether the image was flagged as corrupted" } },
+    { "name": "/ScanHealth", "description": "扫描组件存储是否损坏", "descriptions": { "zh-CN": "扫描组件存储是否损坏", "en-US": "Scan the component store for corruption" } },
+    { "name": "/RestoreHealth", "description": "扫描并修复组件存储", "descriptions": { "zh-CN": "扫描并修复组件存储", "en-US": "Scan and repair the component store" } },
+    { "name": "/StartComponentCleanup", "description": "删除已被替换的组件版本", "descriptions": { "zh-CN": "删除已被替换的组件版本", "en-US": "Remove superseded components" } },
+    { "name": "/LimitAccess", "description": "修复时不访问 Windows 更新", "descriptions": { "zh-CN": "修复时不访问 Windows 更新", "en-US": "Prevent Windows Update access during repair" } },
+    { "name": "/Image", "value": "path", "description": "指定离线映像路径", "descriptions": { "zh-CN": "指定离线映像路径", "en-US": "Set the offline image path" }, "repeatable": false, "excludes": ["/Online"] },
+    { "name": "/LogPath", "description": "指定 DISM 日志文件路径", "descriptions": { "zh-CN": "指定 DISM 日志文件路径", "en-US": "Set the DISM log file path" }, "value": "path" },
+    { "name": "/LogLevel", "description": "设置 DISM 日志详细程度", "descriptions": { "zh-CN": "设置 DISM 日志详细程度", "en-US": "Set the DISM logging level" }, "value": "text" },
+    { "name": "/Source", "description": "指定用于修复的源文件位置", "descriptions": { "zh-CN": "指定用于修复的源文件位置", "en-US": "Set the source location for repair files" }, "value": "path" },
+    { "name": "/FeatureName:", "value": "text", "description": "指定 Windows 功能名称", "descriptions": { "zh-CN": "指定 Windows 功能名称", "en-US": "Set the Windows feature name" } },
+    { "name": "/PackagePath:", "value": "path", "description": "指定包文件路径", "descriptions": { "zh-CN": "指定包文件路径", "en-US": "Set the package file path" } }
+  ],
+  "description": "部署和维护 Windows 映像",
+  "descriptions": {
+    "zh-CN": "部署和维护 Windows 映像",
+    "en-US": "Deploy and service Windows images"
+  },
+  "ignoreCase": true
+}

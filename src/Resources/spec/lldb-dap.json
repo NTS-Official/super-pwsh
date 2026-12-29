@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "lldb-dap",
+  "description": "通过调试适配器协议向编辑器提供 LLDB 调试",
+  "descriptions": {
+    "zh-CN": "通过调试适配器协议向编辑器提供 LLDB 调试",
+    "en-US": "Expose LLDB debugging through the Debug Adapter Protocol"
+  },
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示适配器的用法", "descriptions": { "zh-CN": "显示适配器的用法", "en-US": "Show adapter help" } },
+    { "name": "--version", "aliases": ["-v"],"description": "显示适配器版本", "descriptions": { "zh-CN": "显示适配器版本", "en-US": "Show the adapter version" } },
+    { "name": "--connection", "value": "text", "description": "设置适配器监听使用的连接地址", "descriptions": { "zh-CN": "设置适配器监听使用的连接地址", "en-US": "Set the adapter connection URI" } },
+    { "name": "--connection-timeout", "value": "text", "description": "设置等待客户端连接的秒数", "descriptions": { "zh-CN": "设置等待客户端连接的秒数", "en-US": "Set the client connection timeout in seconds" } },
+    { "name": "--pre-init-command", "aliases": ["-c"],"value": "text", "description": "在初始化前执行一条调试命令", "descriptions": { "zh-CN": "在初始化前执行一条调试命令", "en-US": "Run a debugger command before initialization" } },
+    { "name": "--repl-mode", "choices": ["variable", "command", "auto"],"description": "选择如何处理交互式求值请求", "descriptions": { "zh-CN": "选择如何处理交互式求值请求", "en-US": "Select how interactive evaluation requests are handled" } },
+    { "name": "--no-lldbinit", "aliases": ["-x"],"description": "跳过 .lldbinit 初始化脚本", "descriptions": { "zh-CN": "跳过 .lldbinit 初始化脚本", "en-US": "Skip .lldbinit startup scripts" } },
+    { "name": "--wait-for-debugger", "aliases": ["-g"],"description": "启动时暂停以等待调试器", "descriptions": { "zh-CN": "启动时暂停以等待调试器", "en-US": "Pause at startup for a debugger" } },
+    { "name": "--check-python", "description": "显示检测到的 Python DLL 路径", "descriptions": { "zh-CN": "显示检测到的 Python DLL 路径", "en-US": "Print the detected Python DLL path" } },
+    { "name": "--list-processes", "description": "以 JSON 列出目标平台上的进程", "descriptions": { "zh-CN": "以 JSON 列出目标平台上的进程", "en-US": "List processes on the target platform as JSON" } },
+    { "name": "--platform", "value": "text", "description": "指定用于列出进程等操作的平台", "descriptions": { "zh-CN": "指定用于列出进程等操作的平台", "en-US": "Select the platform for operations such as listing processes" } },
+    { "name": "--platform-url", "value": "text", "description": "连接指定的平台地址", "descriptions": { "zh-CN": "连接指定的平台地址", "en-US": "Connect to the selected platform URL" } },
+    { "name": "--client", "choices": ["vscode"],"description": "启动受支持的 DAP 客户端", "descriptions": { "zh-CN": "启动受支持的 DAP 客户端", "en-US": "Launch a supported DAP client" } },
+    { "name": "--launch-target", "value": "path", "description": "通过 launchInTerminal 请求启动目标", "descriptions": { "zh-CN": "通过 launchInTerminal 请求启动目标", "en-US": "Launch a target for a launchInTerminal request" } },
+    { "name": "--comm-file", "value": "path", "description": "指定与适配器通信的 FIFO 文件", "descriptions": { "zh-CN": "指定与适配器通信的 FIFO 文件", "en-US": "Set the FIFO for communicating with the adapter" } },
+    { "name": "--debugger-pid", "value": "text", "description": "指定发起启动请求的适配器 PID", "descriptions": { "zh-CN": "指定发起启动请求的适配器 PID", "en-US": "Set the PID of the adapter that requested the launch" } },
+    { "name": "--stdio", "value": "text", "description": "指定标准输入、输出和错误的重定向路径", "descriptions": { "zh-CN": "指定标准输入、输出和错误的重定向路径", "en-US": "Set standard stream redirection paths" } }
+  ]
+}

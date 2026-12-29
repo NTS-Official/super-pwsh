@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "sc",
+  "description": "查询和管理 Windows 服务",
+  "descriptions": {
+    "zh-CN": "查询和管理 Windows 服务",
+    "en-US": "Query and manage Windows services"
+  },
+  "ignoreCase": true,
+  "executableOnly": true,
+  "subcommands": [
+    {
+      "name": "query",
+      "description": "查询服务状态",
+      "descriptions": {
+        "zh-CN": "查询服务状态",
+        "en-US": "Query service status"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "type=", "description": "按服务或驱动程序类型筛选", "descriptions": { "zh-CN": "按服务或驱动程序类型筛选", "en-US": "Filter by service or driver type" }, "choices": ["driver", "service", "all", "own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "state=", "choices": ["active", "inactive", "all"], "description": "按服务状态筛选", "descriptions": { "zh-CN": "按服务状态筛选", "en-US": "Filter by service state" } },
+        { "name": "bufsize=", "description": "设置服务枚举缓冲区的字节数", "descriptions": { "zh-CN": "设置服务枚举缓冲区的字节数", "en-US": "Set the service enumeration buffer size in bytes" }, "value": "text" },
+        { "name": "ri=", "description": "指定继续枚举服务的起始索引", "descriptions": { "zh-CN": "指定继续枚举服务的起始索引", "en-US": "Set the index where service enumeration resumes" }, "value": "text" },
+        { "name": "group=", "description": "按服务加载顺序组筛选", "descriptions": { "zh-CN": "按服务加载顺序组筛选", "en-US": "Filter by service load-order group" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "queryex",
+      "description": "查询服务扩展状态",
+      "descriptions": {
+        "zh-CN": "查询服务扩展状态",
+        "en-US": "Query extended service status, including the process ID"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "type=", "description": "按服务或驱动程序类型筛选", "descriptions": { "zh-CN": "按服务或驱动程序类型筛选", "en-US": "Filter by service or driver type" }, "choices": ["driver", "service", "all", "own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "state=", "choices": ["active", "inactive", "all"], "description": "按服务状态筛选", "descriptions": { "zh-CN": "按服务状态筛选", "en-US": "Filter by service state" } },
+        { "name": "bufsize=", "description": "设置服务枚举缓冲区的字节数", "descriptions": { "zh-CN": "设置服务枚举缓冲区的字节数", "en-US": "Set the service enumeration buffer size in bytes" }, "value": "text" },
+        { "name": "ri=", "description": "指定继续枚举服务的起始索引", "descriptions": { "zh-CN": "指定继续枚举服务的起始索引", "en-US": "Set the index where service enumeration resumes" }, "value": "text" },
+        { "name": "group=", "description": "按服务加载顺序组筛选", "descriptions": { "zh-CN": "按服务加载顺序组筛选", "en-US": "Filter by service load-order group" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "创建服务",
+      "descriptions": {
+        "zh-CN": "创建服务",
+        "en-US": "Register a Windows service"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "type=", "description": "设置服务或驱动程序的类型", "descriptions": { "zh-CN": "设置服务或驱动程序的类型", "en-US": "Set the service or driver type" }, "choices": ["own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "start=", "choices": ["boot", "system", "auto", "demand", "disabled", "delayed-auto"], "description": "设置服务启动类型", "descriptions": { "zh-CN": "设置服务启动类型", "en-US": "Set the service startup type" } },
+        { "name": "error=", "description": "设置启动失败时系统的处理方式", "descriptions": { "zh-CN": "设置启动失败时系统的处理方式", "en-US": "Set how the system handles a service startup failure" }, "choices": ["normal", "severe", "critical", "ignore"] },
+        { "name": "tag=", "description": "设置是否分配加载顺序标记", "descriptions": { "zh-CN": "设置是否分配加载顺序标记", "en-US": "Choose whether to assign a load-order tag" }, "choices": ["yes", "no"] },
+        { "name": "binPath=", "description": "指定服务可执行文件的路径和参数", "descriptions": { "zh-CN": "指定服务可执行文件的路径和参数", "en-US": "Specify the service executable path and arguments" }, "value": "path" },
+        { "name": "group=", "description": "设置服务所属的加载顺序组", "descriptions": { "zh-CN": "设置服务所属的加载顺序组", "en-US": "Set the service load-order group" }, "value": "text" },
+        { "name": "depend=", "description": "指定服务依赖的服务或组", "descriptions": { "zh-CN": "指定服务依赖的服务或组", "en-US": "Specify the services or groups this service depends on" }, "value": "text" },
+        { "name": "obj=", "description": "指定运行服务的账户", "descriptions": { "zh-CN": "指定运行服务的账户", "en-US": "Specify the account that runs the service" }, "value": "text" },
+        { "name": "DisplayName=", "description": "设置服务的显示名称", "descriptions": { "zh-CN": "设置服务的显示名称", "en-US": "Set the service display name" }, "value": "text" },
+        { "name": "password=", "description": "指定服务账户的密码", "descriptions": { "zh-CN": "指定服务账户的密码", "en-US": "Specify the service account password" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "修改服务配置",
+      "descriptions": {
+        "zh-CN": "修改服务配置",
+        "en-US": "Change the service configuration"
+      },
+      "argument": "native",
+      "options": [
+        { "name": "type=", "description": "设置服务或驱动程序的类型", "descriptions": { "zh-CN": "设置服务或驱动程序的类型", "en-US": "Set the service or driver type" }, "choices": ["own", "share", "interact", "kernel", "filesys", "rec", "adapt"] },
+        { "name": "start=", "choices": ["boot", "system", "auto", "demand", "disabled", "delayed-auto"], "description": "设置服务启动类型", "descriptions": { "zh-CN": "设置服务启动类型", "en-US": "Set the service startup type" } },
+        { "name": "error=", "description": "设置启动失败时系统的处理方式", "descriptions": { "zh-CN": "设置启动失败时系统的处理方式", "en-US": "Set how the system handles a service startup failure" }, "choices": ["normal", "severe", "critical", "ignore"] },
+        { "name": "tag=", "description": "设置是否分配加载顺序标记", "descriptions": { "zh-CN": "设置是否分配加载顺序标记", "en-US": "Choose whether to assign a load-order tag" }, "choices": ["yes", "no"] },
+        { "name": "binPath=", "description": "指定服务可执行文件的路径和参数", "descriptions": { "zh-CN": "指定服务可执行文件的路径和参数", "en-US": "Specify the service executable path and arguments" }, "value": "path" },
+        { "name": "group=", "description": "设置服务所属的加载顺序组", "descriptions": { "zh-CN": "设置服务所属的加载顺序组", "en-US": "Set the service load-order group" }, "value": "text" },
+        { "name": "depend=", "description": "指定服务依赖的服务或组", "descriptions": { "zh-CN": "指定服务依赖的服务或组", "en-US": "Specify the services or groups this service depends on" }, "value": "text" },
+        { "name": "obj=", "description": "指定运行服务的账户", "descriptions": { "zh-CN": "指定运行服务的账户", "en-US": "Specify the account that runs the service" }, "value": "text" },
+        { "name": "DisplayName=", "description": "设置服务的显示名称", "descriptions": { "zh-CN": "设置服务的显示名称", "en-US": "Set the service display name" }, "value": "text" },
+        { "name": "password=", "description": "指定服务账户的密码", "descriptions": { "zh-CN": "指定服务账户的密码", "en-US": "Specify the service account password" }, "value": "text" }
+      ]
+    },
+    { "name": "start", "description": "启动服务", "descriptions": { "zh-CN": "启动服务", "en-US": "Start a service" }, "argument": "native" },
+    { "name": "stop", "description": "停止服务", "descriptions": { "zh-CN": "停止服务", "en-US": "Stop a service" }, "argument": "native" },
+    { "name": "qc", "description": "查看服务的当前配置", "descriptions": { "zh-CN": "查看服务的当前配置", "en-US": "Show the current service configuration" }, "argument": "native" },
+    { "name": "delete", "description": "删除服务注册项", "descriptions": { "zh-CN": "删除服务注册项", "en-US": "Remove a service registration" }, "argument": "native" },
+    { "name": "description", "description": "修改服务说明", "descriptions": { "zh-CN": "修改服务说明", "en-US": "Change a service description" }, "argument": "native" },
+    { "name": "pause", "description": "暂停服务", "descriptions": { "zh-CN": "暂停服务", "en-US": "Pause a service" }, "argument": "native" },
+    { "name": "continue", "description": "恢复已暂停的服务", "descriptions": { "zh-CN": "恢复已暂停的服务", "en-US": "Resume a paused service" }, "argument": "native" },
+    { "name": "interrogate", "description": "请求服务报告当前状态", "descriptions": { "zh-CN": "请求服务报告当前状态", "en-US": "Ask a service to report its current status" }, "argument": "native" },
+    { "name": "enumdepend", "description": "列出依赖此服务的服务", "descriptions": { "zh-CN": "列出依赖此服务的服务", "en-US": "List the services that depend on this service" }, "argument": "native" },
+    { "name": "qdescription", "description": "查看服务说明", "descriptions": { "zh-CN": "查看服务说明", "en-US": "Show a service description" }, "argument": "native" },
+    { "name": "qfailure", "description": "查看服务失败后的处理操作", "descriptions": { "zh-CN": "查看服务失败后的处理操作", "en-US": "Show the actions configured for service failures" }, "argument": "native" }
+  ]
+}

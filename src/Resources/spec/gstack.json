@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "gstack",
+  "description": "用 GDB 打印指定进程各线程的调用栈",
+  "descriptions": {"zh-CN":"用 GDB 打印指定进程各线程的调用栈","en-US":"Print thread backtraces for a process with GDB"},
+  "positionals": [
+    { "description": "要检查的进程 ID", "descriptions": {"zh-CN": "要检查的进程 ID", "en-US": "Process ID to inspect"},"value": "text" }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "gcc-ranlib",
+  "description": "用 GCC 的 LTO 插件运行 GNU ranlib",
+  "descriptions": {"zh-CN":"用 GCC 的 LTO 插件运行 GNU ranlib","en-US":"Run GNU ranlib with the GCC LTO plugin"},
+  "aliases": ["x86_64-w64-mingw32-gcc-ranlib","i686-w64-mingw32-gcc-ranlib"],
+  "positionals": [
+    { "description": "要索引的静态档案", "descriptions": {"zh-CN": "要索引的静态档案", "en-US": "Static archives to index"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "-D", "description": "归零索引的 UID、GID 和时间戳以获得可复现输出", "descriptions": {"zh-CN": "归零索引的 UID、GID 和时间戳以获得可复现输出", "en-US": "Zero the index UID, GID, and timestamp for reproducible output"} },
+    { "name": "-U", "description": "在索引中保留当前 UID、GID 和时间戳", "descriptions": {"zh-CN": "在索引中保留当前 UID、GID 和时间戳", "en-US": "Use the current UID, GID, and timestamp in the index"} },
+    { "name": "-t", "description": "更新已有符号索引的时间戳", "descriptions": {"zh-CN": "更新已有符号索引的时间戳", "en-US": "Update the timestamp of an existing symbol index"} },
+    { "name": "--plugin", "description": "加载处理特殊目标文件格式的插件", "descriptions": {"zh-CN": "加载处理特殊目标文件格式的插件", "en-US": "Load a plugin for special object formats"},"value": "path" }
+  ]
+}

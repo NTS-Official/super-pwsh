@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "uuidgen",
+  "description": "生成可用于 C 或 IDL 的 UUID",
+  "descriptions": {
+    "zh-CN": "生成可用于 C 或 IDL 的 UUID",
+    "en-US": "Generate UUIDs for C or IDL use"
+  },
+  "options": [
+    {"name": "-?", "description": "显示 UUID 生成工具帮助", "descriptions": {"zh-CN": "显示 UUID 生成工具帮助", "en-US": "Show UUID generator help"}, "aliases": ["-h"]},
+    {"name": "-x", "description": "生成顺序的版本 1 UUID", "descriptions": {"zh-CN": "生成顺序的版本 1 UUID", "en-US": "Generate sequential version 1 UUIDs"}},
+    {"name": "-i", "description": "输出 IDL 接口模板", "descriptions": {"zh-CN": "输出 IDL 接口模板", "en-US": "Output an IDL interface template"}},
+    {"name": "-s", "description": "输出已初始化的 C 结构体", "descriptions": {"zh-CN": "输出已初始化的 C 结构体", "en-US": "Output an initialized C structure"}},
+    {"name": "-c", "description": "用大写字母输出 UUID", "descriptions": {"zh-CN": "用大写字母输出 UUID", "en-US": "Print UUIDs in uppercase"}},
+    {"name": "-o", "description": "将 UUID 写入紧跟选项的文件名", "descriptions": {"zh-CN": "将 UUID 写入紧跟选项的文件名", "en-US": "Write UUIDs to the filename immediately following the option"}, "value": "path", "joined": true},
+    {"name": "-n", "description": "设置要生成的 UUID 数量", "descriptions": {"zh-CN": "设置要生成的 UUID 数量", "en-US": "Set the number of UUIDs to generate"}, "value": "text", "joined": true},
+    {"name": "-v", "description": "显示 UUID 生成工具版本", "descriptions": {"zh-CN": "显示 UUID 生成工具版本", "en-US": "Show the UUID generator version"}}
+  ]
+}

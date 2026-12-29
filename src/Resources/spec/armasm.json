@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "armasm",
+  "description": "将 ARMv7 或 Thumb 汇编转换为 COFF 目标文件",
+  "descriptions": {
+    "zh-CN": "将 ARMv7 或 Thumb 汇编转换为 COFF 目标文件",
+    "en-US": "Assemble ARMv7 or Thumb sources into COFF object files"
+  },
+  "positionals": [
+    {"value": "path", "description": "输入汇编源文件", "descriptions": {"zh-CN": "输入汇编源文件", "en-US": "Input assembly source file"}},
+    {"value": "path", "description": "输出目标文件", "descriptions": {"zh-CN": "输出目标文件", "en-US": "Output object file"}}
+  ],
+  "options": [
+    {"name": "-help", "description": "显示 ARM 汇编器帮助", "descriptions": {"zh-CN": "显示 ARM 汇编器帮助", "en-US": "Show ARM assembler help"}, "aliases": ["-h"]},
+    {"name": "-errors", "description": "将警告和错误写入日志", "descriptions": {"zh-CN": "将警告和错误写入日志", "en-US": "Write warnings and errors to a file"}, "value": "path", "aliases": ["-e"]},
+    {"name": "-g", "description": "生成调试信息", "descriptions": {"zh-CN": "生成调试信息", "en-US": "Generate debug information"}},
+    {"name": "-gh:", "description": "选择调试信息中的源文件校验算法", "descriptions": {"zh-CN": "选择调试信息中的源文件校验算法", "en-US": "Select the source checksum algorithm in debug information"}, "choices": ["SHA1", "SHA256"]},
+    {"name": "-i", "description": "添加汇编包含文件目录", "descriptions": {"zh-CN": "添加汇编包含文件目录", "en-US": "Add an assembler include directory"}, "value": "path"},
+    {"name": "-ignore", "description": "屏蔽指定编号的汇编警告", "descriptions": {"zh-CN": "屏蔽指定编号的汇编警告", "en-US": "Suppress an assembler warning by number"}, "value": "text"},
+    {"name": "-list", "description": "生成汇编清单并可指定文件名", "descriptions": {"zh-CN": "生成汇编清单并可指定文件名", "en-US": "Generate an assembly listing with an optional filename"}, "value": "path"},
+    {"name": "-noesc", "description": "不处理 C 风格的转义字符", "descriptions": {"zh-CN": "不处理 C 风格的转义字符", "en-US": "Ignore C-style escape sequences"}, "aliases": ["-noe"]},
+    {"name": "-nologo", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "-nowarn", "description": "关闭汇编警告", "descriptions": {"zh-CN": "关闭汇编警告", "en-US": "Disable assembler warnings"}, "aliases": ["-now"]},
+    {"name": "-o", "description": "指定目标文件路径", "descriptions": {"zh-CN": "指定目标文件路径", "en-US": "Set the object file path"}, "value": "path"},
+    {"name": "-predefine", "description": "通过 SETA、SETL 或 SETS 预定义符号", "descriptions": {"zh-CN": "通过 SETA、SETL 或 SETS 预定义符号", "en-US": "Predefine a symbol using SETA, SETL, or SETS"}, "value": "text", "aliases": ["-pd"]},
+    {"name": "-sourcelink:", "description": "在调试信息中加入 Source Link 映射", "descriptions": {"zh-CN": "在调试信息中加入 Source Link 映射", "en-US": "Embed Source Link mapping in debug information"}, "value": "path"},
+    {"name": "-via", "description": "从文件读取其他汇编器参数", "descriptions": {"zh-CN": "从文件读取其他汇编器参数", "en-US": "Read extra assembler arguments from a file"}, "value": "path"},
+    {"name": "-16", "description": "生成 16 位 Thumb 指令", "descriptions": {"zh-CN": "生成 16 位 Thumb 指令", "en-US": "Assemble 16-bit Thumb instructions"}},
+    {"name": "-32", "description": "生成 32 位 ARM 指令", "descriptions": {"zh-CN": "生成 32 位 ARM 指令", "en-US": "Assemble 32-bit ARM instructions"}},
+    {"name": "-coff_thumb2_only", "description": "只允许 Thumb-2 指令", "descriptions": {"zh-CN": "只允许 Thumb-2 指令", "en-US": "Restrict assembly to Thumb-2 instructions"}},
+    {"name": "-machine", "description": "设置目标文件的机器类型", "descriptions": {"zh-CN": "设置目标文件的机器类型", "en-US": "Set the machine type in the object header"}, "choices": ["ARM", "THUMB"]},
+    {"name": "-oldit", "description": "使用 ARMv7 风格的 IT 指令块", "descriptions": {"zh-CN": "使用 ARMv7 风格的 IT 指令块", "en-US": "Generate ARMv7-style IT blocks"}}
+  ]
+}

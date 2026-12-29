@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "clang-tblgen",
+  "description": "从 TableGen 描述生成 Clang 的 C++ 代码",
+  "descriptions": {
+    "zh-CN": "从 TableGen 描述生成 Clang 的 C++ 代码",
+    "en-US": "Generate Clang C++ from TableGen descriptions"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "TableGen 描述文件", "descriptions": { "zh-CN": "TableGen 描述文件", "en-US": "TableGen description file" } }
+  ],
+  "options": [
+    { "name": "-gen-clang-attr-classes", "description": "生成属性类", "descriptions": { "zh-CN": "生成属性类", "en-US": "Generate attribute classes" } },
+    { "name": "-gen-clang-attr-list", "description": "列出已定义的属性", "descriptions": { "zh-CN": "列出已定义的属性", "en-US": "Generate the attribute list" } },
+    { "name": "-gen-clang-attr-impl", "description": "生成属性的实现代码", "descriptions": { "zh-CN": "生成属性的实现代码", "en-US": "Generate attribute implementations" } },
+    { "name": "-gen-clang-decl-nodes", "description": "生成声明节点表", "descriptions": { "zh-CN": "生成声明节点表", "en-US": "Generate declaration nodes" } },
+    { "name": "-gen-clang-stmt-nodes", "description": "生成语句节点表", "descriptions": { "zh-CN": "生成语句节点表", "en-US": "Generate statement nodes" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-help", "aliases": ["--help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show usage" } },
+    { "name": "-version", "aliases": ["--version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-d", "value": "path", "description": "将依赖关系写入文件", "descriptions": { "zh-CN": "将依赖关系写入文件", "en-US": "Write dependencies to a file" } },
+    { "name": "-I", "value": "path", "description": "添加包含文件的搜索目录", "descriptions": { "zh-CN": "添加包含文件的搜索目录", "en-US": "Add a search directory for included files" },"joined": true },
+    { "name": "-print-records", "description": "输出所有记录", "descriptions": { "zh-CN": "输出所有记录", "en-US": "Print all records" } },
+    { "name": "-print-detailed-records", "description": "显示记录及其字段细节", "descriptions": { "zh-CN": "显示记录及其字段细节", "en-US": "Print records with field details" } },
+    { "name": "-dump-json", "description": "将记录导出为 JSON", "descriptions": { "zh-CN": "将记录导出为 JSON", "en-US": "Dump records as JSON" } },
+    { "name": "-null-backend", "description": "只解析并检查输入", "descriptions": { "zh-CN": "只解析并检查输入", "en-US": "Parse and validate input only" } },
+    { "name": "-time-phases", "description": "统计各阶段耗时", "descriptions": { "zh-CN": "统计各阶段耗时", "en-US": "Report time spent in each phase" } },
+    { "name": "-write-if-changed", "description": "仅当内容发生变化时写文件", "descriptions": { "zh-CN": "仅当内容发生变化时写文件", "en-US": "Write only changed output" } },
+    { "name": "-stats", "description": "显示统计数据", "descriptions": { "zh-CN": "显示统计数据", "en-US": "Display statistics" } }
+  ]
+}

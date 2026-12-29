@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "llvm-calc-occupancy",
+  "description": "估算 AMD GPU 内核的占用率",
+  "descriptions": {
+    "zh-CN": "估算 AMD GPU 内核的占用率",
+    "en-US": "Estimate AMD GPU kernel occupancy"
+  },
+  "options": [
+    { "name": "-mcpu=", "value": "text", "description": "指定 AMD GPU 型号", "descriptions": { "zh-CN": "指定 AMD GPU 型号", "en-US": "Select an AMD GPU model" } },
+    { "name": "-mtriple=", "value": "text", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Set the target triple" } },
+    { "name": "-mattr=", "value": "text", "description": "设置目标特性", "descriptions": { "zh-CN": "设置目标特性", "en-US": "Set target features" } },
+    { "name": "--wg-size=", "aliases": ["--flat-workgroup-size="],"value": "text", "description": "设置工作组大小或范围", "descriptions": { "zh-CN": "设置工作组大小或范围", "en-US": "Set the workgroup size or range" } },
+    { "name": "--vgprs=", "value": "text", "description": "指定向量寄存器用量", "descriptions": { "zh-CN": "指定向量寄存器用量", "en-US": "Set vector register usage" } },
+    { "name": "--sgprs=", "value": "text", "description": "指定标量寄存器用量", "descriptions": { "zh-CN": "指定标量寄存器用量", "en-US": "Set scalar register usage" } },
+    { "name": "--lds=", "value": "text", "description": "指定本地数据共享内存用量", "descriptions": { "zh-CN": "指定本地数据共享内存用量", "en-US": "Set local data share usage" } },
+    { "name": "--dynamic-vgpr-block-size=", "value": "text", "description": "指定向量寄存器动态分配块大小", "descriptions": { "zh-CN": "指定向量寄存器动态分配块大小", "en-US": "Set the dynamic VGPR allocation block size" } },
+    { "name": "--limits", "description": "显示限制占用率的因素", "descriptions": { "zh-CN": "显示限制占用率的因素", "en-US": "Show the factors limiting occupancy" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

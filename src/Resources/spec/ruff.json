@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "name": "ruff",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-V"] },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "增加输出详情", "en-US": "Increase output verbosity" }, "aliases": ["-v"] },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少日志输出", "en-US": "Reduce log output" }, "aliases": ["-q"] },
+    { "name": "--silent", "description": "关闭日志和检查结果输出", "descriptions": { "zh-CN": "关闭日志和检查结果输出", "en-US": "Suppress logging and lint output" }, "aliases": ["-s"] },
+    { "name": "--isolated", "description": "忽略配置文件", "descriptions": { "zh-CN": "忽略配置文件", "en-US": "Ignore configuration files" } },
+    { "name": "--config", "description": "指定配置文件或目录", "descriptions": { "zh-CN": "指定配置文件或传入单项配置", "en-US": "Use a configuration file or pass an individual setting" }, "value": "path" },
+    { "name": "--color", "description": "控制彩色输出", "descriptions": { "zh-CN": "控制彩色输出", "en-US": "Control colored output" }, "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "check",
+      "description": "检查 Python 代码中的问题",
+      "descriptions": {
+        "zh-CN": "检查 Python 代码中的问题",
+        "en-US": "Check Python code for lint violations"
+      },
+      "options": [
+        { "name": "--fix", "description": "自动修复支持的问题", "descriptions": { "zh-CN": "自动修复支持的问题", "en-US": "Automatically fix supported violations" } },
+        { "name": "--no-fix", "description": "关闭自动修复", "descriptions": { "zh-CN": "关闭自动修复", "en-US": "Disable automatic fixes" } },
+        { "name": "--unsafe-fixes", "description": "允许可能改变代码行为的修复", "descriptions": { "zh-CN": "允许可能改变代码行为的修复", "en-US": "Allow fixes that may change code behavior" } },
+        { "name": "--no-unsafe-fixes", "description": "禁用可能改变代码行为的修复", "descriptions": { "zh-CN": "禁用可能改变代码行为的修复", "en-US": "Disable fixes that may change code behavior" } },
+        { "name": "--show-fixes", "description": "列出已应用的修复", "descriptions": { "zh-CN": "列出已应用的修复", "en-US": "List the fixes that were applied" } },
+        { "name": "--diff", "description": "预览自动修复的差异", "descriptions": { "zh-CN": "预览自动修复的差异", "en-US": "Preview changes from automatic fixes" } },
+        { "name": "--watch", "description": "文件变化时重新运行检查", "descriptions": { "zh-CN": "文件变化时重新运行检查", "en-US": "Run the checks again when files change" }, "aliases": ["-w"] },
+        { "name": "--fix-only", "description": "只应用可用修复并隐藏剩余问题", "descriptions": { "zh-CN": "只应用可用修复并隐藏剩余问题", "en-US": "Apply available fixes and hide remaining violations" } },
+        { "name": "--ignore-noqa", "description": "忽略代码中的 noqa 抑制注释", "descriptions": { "zh-CN": "忽略代码中的 noqa 抑制注释", "en-US": "Ignore noqa suppression comments" } },
+        { "name": "--preview", "description": "启用预览功能", "descriptions": { "zh-CN": "启用预览功能", "en-US": "Enable preview features" } },
+        { "name": "--no-preview", "description": "关闭预览功能", "descriptions": { "zh-CN": "关闭预览功能", "en-US": "Disable preview features" } },
+        { "name": "--statistics", "description": "按规则统计问题数量", "descriptions": { "zh-CN": "按规则统计问题数量", "en-US": "Summarize violations by rule" } },
+        { "name": "--show-files", "description": "列出将要检查的文件", "descriptions": { "zh-CN": "列出将要检查的文件", "en-US": "List files that would be checked" } },
+        { "name": "--show-settings", "description": "显示为指定文件解析出的设置", "descriptions": { "zh-CN": "显示为指定文件解析出的设置", "en-US": "Show the resolved settings for a given file" } },
+        { "name": "--no-cache", "description": "禁用缓存", "descriptions": { "zh-CN": "禁用缓存读取", "en-US": "Disable cache reads" }, "aliases": ["-n"] },
+        { "name": "--exit-zero", "description": "发现问题时仍返回成功", "descriptions": { "zh-CN": "发现问题时仍返回成功", "en-US": "Exit successfully when violations are found" } },
+        { "name": "--exit-non-zero-on-fix", "description": "即使已修复所有问题也用非零状态退出", "descriptions": { "zh-CN": "即使已修复所有问题也用非零状态退出", "en-US": "Exit with a nonzero status even when all violations were fixed" } },
+        { "name": "--respect-gitignore", "description": "遵守 Git 忽略文件中的规则", "descriptions": { "zh-CN": "遵守 Git 忽略文件中的规则", "en-US": "Honor Git ignore rules" } },
+        { "name": "--no-respect-gitignore", "description": "跳过 Git 忽略文件中的规则", "descriptions": { "zh-CN": "跳过 Git 忽略文件中的规则", "en-US": "Skip Git ignore rules" } },
+        { "name": "--force-exclude", "description": "对显式传入的文件也应用排除规则", "descriptions": { "zh-CN": "对显式传入的文件也应用排除规则", "en-US": "Apply exclusion rules to explicitly named files" } },
+        { "name": "--output-format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Select the output format" }, "choices": ["concise", "full", "json", "json-lines", "junit", "grouped", "github", "gitlab", "pylint", "rdjson", "azure", "sarif"] },
+        { "name": "--output-file", "description": "指定输出文件", "descriptions": { "zh-CN": "将检查结果写到指定文件", "en-US": "Write lint results to the specified file" }, "value": "path", "aliases": ["-o"] },
+        { "name": "--target-version", "description": "指定须兼容的最低 Python 版本", "descriptions": { "zh-CN": "指定须兼容的最低 Python 版本", "en-US": "Set the minimum supported Python version" }, "value": "text" },
+        { "name": "--extension", "description": "将文件扩展名映射到语言", "descriptions": { "zh-CN": "将文件扩展名映射到语言", "en-US": "Map file extensions to languages" }, "value": "text" },
+        { "name": "--select", "description": "启用指定的检查规则", "descriptions": { "zh-CN": "启用指定的检查规则", "en-US": "Enable the selected lint rules" }, "value": "text" },
+        { "name": "--ignore", "description": "禁用指定的检查规则", "descriptions": { "zh-CN": "禁用指定的检查规则", "en-US": "Disable the selected lint rules" }, "value": "text" },
+        { "name": "--extend-select", "description": "在已有规则之外启用更多规则", "descriptions": { "zh-CN": "在已有规则之外启用更多规则", "en-US": "Enable additional lint rules" }, "value": "text" },
+        { "name": "--per-file-ignores", "description": "按文件模式设置忽略的规则", "descriptions": { "zh-CN": "按文件模式设置忽略的规则", "en-US": "Set the rules to ignore for each file pattern" }, "value": "text" },
+        { "name": "--extend-per-file-ignores", "description": "为指定文件模式追加要忽略的规则", "descriptions": { "zh-CN": "为指定文件模式追加要忽略的规则", "en-US": "Add rules to ignore for selected file patterns" }, "value": "text" },
+        { "name": "--fixable", "description": "指定允许自动修复的规则", "descriptions": { "zh-CN": "指定允许自动修复的规则", "en-US": "Select which rules can be fixed automatically" }, "value": "text" },
+        { "name": "--unfixable", "description": "指定禁止自动修复的规则", "descriptions": { "zh-CN": "指定禁止自动修复的规则", "en-US": "Select which rules cannot be fixed automatically" }, "value": "text" },
+        { "name": "--exclude", "description": "指定要跳过的文件或目录模式", "descriptions": { "zh-CN": "指定要跳过的文件或目录模式", "en-US": "Set file and directory patterns to exclude" }, "value": "text" },
+        { "name": "--extend-exclude", "description": "追加要排除的文件或目录模式", "descriptions": { "zh-CN": "追加要排除的文件或目录模式", "en-US": "Add file and directory patterns to exclude" }, "value": "text" },
+        { "name": "--line-length", "description": "设置目标行长度", "descriptions": { "zh-CN": "设置目标行长度", "en-US": "Set the target line length" }, "value": "text" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the cache directory" }, "value": "path" },
+        { "name": "--stdin-filename", "description": "指定标准输入内容对应的文件名", "descriptions": { "zh-CN": "指定标准输入内容对应的文件名", "en-US": "Set the filename associated with standard input" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "format",
+      "description": "格式化 Python 源码",
+      "descriptions": {
+        "zh-CN": "格式化 Python 源码",
+        "en-US": "Format Python source files"
+      },
+      "options": [
+        { "name": "--check", "description": "只检查", "descriptions": { "zh-CN": "检查文件是否需要格式化", "en-US": "Check whether files need formatting" } },
+        { "name": "--diff", "description": "预览格式化的差异", "descriptions": { "zh-CN": "预览格式化的差异", "en-US": "Preview formatting changes" } },
+        { "name": "--preview", "description": "启用预览功能", "descriptions": { "zh-CN": "启用预览功能", "en-US": "Enable preview features" } },
+        { "name": "--no-preview", "description": "关闭预览功能", "descriptions": { "zh-CN": "关闭预览功能", "en-US": "Disable preview features" } },
+        { "name": "--no-cache", "description": "禁用缓存", "descriptions": { "zh-CN": "禁用缓存读取", "en-US": "Disable cache reads" }, "aliases": ["-n"] },
+        { "name": "--exit-non-zero-on-format", "description": "格式化了文件时用非零状态退出", "descriptions": { "zh-CN": "格式化了文件时用非零状态退出", "en-US": "Exit with a nonzero status if files were reformatted" } },
+        { "name": "--respect-gitignore", "description": "遵守 Git 忽略文件中的规则", "descriptions": { "zh-CN": "遵守 Git 忽略文件中的规则", "en-US": "Honor Git ignore rules" } },
+        { "name": "--no-respect-gitignore", "description": "跳过 Git 忽略文件中的规则", "descriptions": { "zh-CN": "跳过 Git 忽略文件中的规则", "en-US": "Skip Git ignore rules" } },
+        { "name": "--force-exclude", "description": "对显式传入的文件也应用排除规则", "descriptions": { "zh-CN": "对显式传入的文件也应用排除规则", "en-US": "Apply exclusion rules to explicitly named files" } },
+        { "name": "--extension", "description": "将文件扩展名映射到语言", "descriptions": { "zh-CN": "将文件扩展名映射到语言", "en-US": "Map file extensions to languages" }, "value": "text" },
+        { "name": "--target-version", "description": "指定须兼容的最低 Python 版本", "descriptions": { "zh-CN": "指定须兼容的最低 Python 版本", "en-US": "Set the minimum supported Python version" }, "value": "text" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the cache directory" }, "value": "path" },
+        { "name": "--stdin-filename", "description": "指定标准输入内容对应的文件名", "descriptions": { "zh-CN": "指定标准输入内容对应的文件名", "en-US": "Set the filename associated with standard input" }, "value": "path" },
+        { "name": "--exclude", "description": "指定要跳过的文件或目录模式", "descriptions": { "zh-CN": "指定要跳过的文件或目录模式", "en-US": "Set file and directory patterns to exclude" }, "value": "text" },
+        { "name": "--extend-exclude", "description": "追加要排除的文件或目录模式", "descriptions": { "zh-CN": "追加要排除的文件或目录模式", "en-US": "Add file and directory patterns to exclude" }, "value": "text" },
+        { "name": "--line-length", "description": "设置目标行长度", "descriptions": { "zh-CN": "设置目标行长度", "en-US": "Set the target line length" }, "value": "text" },
+        { "name": "--range", "description": "格式化单个文件中指定的行列范围", "descriptions": { "zh-CN": "格式化单个文件中指定的行列范围", "en-US": "Format a line and column range within one file" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "rule",
+      "description": "说明检查规则及其修复方式",
+      "descriptions": {
+        "zh-CN": "说明检查规则及其修复方式",
+        "en-US": "Explain lint rules and how to fix violations"
+      },
+      "options": [
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "显示所有检查规则", "en-US": "Show all lint rules" } },
+        { "name": "--output-format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Select the output format" }, "choices": ["text", "json"] }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "查看 Ruff 配置项说明",
+      "descriptions": {
+        "zh-CN": "查看 Ruff 配置项说明",
+        "en-US": "Show documentation for Ruff settings"
+      },
+      "options": [
+        { "name": "--output-format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Select the output format" }, "choices": ["text", "json"] }
+      ]
+    },
+    {
+      "name": "linter",
+      "description": "列出支持的检查规则来源",
+      "descriptions": {
+        "zh-CN": "列出支持的检查规则来源",
+        "en-US": "List the supported sources of lint rules"
+      },
+      "options": [
+        { "name": "--output-format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Select the output format" }, "choices": ["text", "json"] }
+      ]
+    },
+    { "name": "clean", "description": "清除当前目录及子目录中的 Ruff 缓存", "descriptions": { "zh-CN": "清除当前目录及子目录中的 Ruff 缓存", "en-US": "Clear Ruff caches in the current directory and its subdirectories" } },
+    { "name": "server", "description": "启动 Ruff 语言服务器", "descriptions": { "zh-CN": "启动 Ruff 语言服务器", "en-US": "Start the Ruff language server" } },
+    {
+      "name": "version",
+      "description": "显示 Ruff 版本",
+      "descriptions": {
+        "zh-CN": "显示 Ruff 版本",
+        "en-US": "Show the Ruff version"
+      },
+      "options": [
+        { "name": "--output-format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Select the output format" }, "choices": ["text", "json"] }
+      ]
+    }
+  ],
+  "description": "检查和格式化 Python 代码",
+  "descriptions": {
+    "zh-CN": "检查和格式化 Python 代码",
+    "en-US": "Lint and format Python code"
+  }
+}

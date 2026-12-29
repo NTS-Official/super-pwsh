@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "yaml2macho-core",
+  "description": "从 YAML 创建 Mach-O 核心转储",
+  "descriptions": { "zh-CN": "从 YAML 创建 Mach-O 核心转储", "en-US": "Build a Mach-O core file from YAML" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "-i", "description": "读取 YAML 文件", "descriptions": { "zh-CN": "读取 YAML 文件", "en-US": "Read YAML input" }, "value": "path" },
+    { "name": "-o", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+    { "name": "-A", "description": "指定地址位数", "descriptions": { "zh-CN": "指定地址位数", "en-US": "Set the address width in bits" }, "value": "text" },
+    { "name": "-L", "description": "指定 UUID 和加载地址", "descriptions": { "zh-CN": "指定 UUID 和加载地址", "en-US": "Provide a UUID and load address" }, "value": "text" },
+    { "name": "-u", "description": "指定未偏移映像的 UUID", "descriptions": { "zh-CN": "指定未偏移映像的 UUID", "en-US": "Specify the UUID of the unshifted image" }, "value": "text" },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

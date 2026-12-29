@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "lib",
+  "description": "创建、检查和修改 COFF 静态库及导入库",
+  "descriptions": {
+    "zh-CN": "创建、检查和修改 COFF 静态库及导入库",
+    "en-US": "Create, inspect, and modify COFF static and import libraries"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "目标文件或 COFF 库", "descriptions": {"zh-CN": "目标文件或 COFF 库", "en-US": "Object files or COFF libraries"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}, "aliases": ["-?"]},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}, "aliases": ["-NOLOGO"]},
+    {"name": "/OUT:", "description": "指定输出文件路径", "descriptions": {"zh-CN": "指定输出文件路径", "en-US": "Set the output file path"}, "value": "path", "aliases": ["-OUT:"]},
+    {"name": "/MACHINE:", "description": "指定目标机器架构", "descriptions": {"zh-CN": "指定目标机器架构", "en-US": "Set the target machine architecture"}, "choices": ["ARM64", "ARM64X", "EBC", "X64", "X86"], "aliases": ["-MACHINE:"]},
+    {"name": "/SUBSYSTEM:", "description": "指定二进制文件的目标子系统", "descriptions": {"zh-CN": "指定二进制文件的目标子系统", "en-US": "Set the binary subsystem"}, "choices": ["BOOT_APPLICATION", "CONSOLE", "EFI_APPLICATION", "EFI_BOOT_SERVICE_DRIVER", "EFI_ROM", "EFI_RUNTIME_DRIVER", "NATIVE", "POSIX", "WINDOWS", "WINDOWSCE"], "aliases": ["-SUBSYSTEM:"]},
+    {"name": "/LIBPATH:", "description": "添加库搜索目录", "descriptions": {"zh-CN": "添加库搜索目录", "en-US": "Add a library search directory"}, "value": "path", "aliases": ["-LIBPATH:"]},
+    {"name": "/WX", "description": "将链接警告视为错误", "descriptions": {"zh-CN": "将链接警告视为错误", "en-US": "Treat linker warnings as errors"}, "aliases": ["-WX"]},
+    {"name": "/WX:NO", "description": "不将链接警告视为错误", "descriptions": {"zh-CN": "不将链接警告视为错误", "en-US": "Keep linker warnings from becoming errors"}, "aliases": ["-WX:NO"]},
+    {"name": "/LINKREPRO:", "description": "将重现链接所需的输入保存到指定目录", "descriptions": {"zh-CN": "将重现链接所需的输入保存到指定目录", "en-US": "Save inputs needed to reproduce the link to a directory"}, "value": "path", "aliases": ["-LINKREPRO:"]},
+    {"name": "/LINKREPROFULLPATHRSP:", "description": "生成包含绝对路径的链接响应文件", "descriptions": {"zh-CN": "生成包含绝对路径的链接响应文件", "en-US": "Generate a linker response file containing absolute paths"}, "value": "path", "aliases": ["-LINKREPROFULLPATHRSP:"]},
+    {"name": "/LINKREPROTARGET:", "description": "只为指定目标文件收集链接复现资料", "descriptions": {"zh-CN": "只为指定目标文件收集链接复现资料", "en-US": "Collect link reproduction inputs only for the named target"}, "value": "path", "aliases": ["-LINKREPROTARGET:"]},
+    {"name": "/ERRORREPORT:", "description": "设置内部工具错误的报告方式", "descriptions": {"zh-CN": "设置内部工具错误的报告方式", "en-US": "Select how to report internal tool errors"}, "choices": ["NONE", "PROMPT", "QUEUE", "SEND"], "aliases": ["-ERRORREPORT:"]},
+    {"name": "/LIST:", "description": "列出库成员并可将结果写入指定文件", "descriptions": {"zh-CN": "列出库成员并可将结果写入指定文件", "en-US": "List library members with optional output to a file"}, "value": "path", "aliases": ["-LIST:"]},
+    {"name": "/EXTRACT:", "description": "提取指定库成员", "descriptions": {"zh-CN": "提取指定库成员", "en-US": "Extract a named library member"}, "value": "text", "aliases": ["-EXTRACT:"]},
+    {"name": "/REMOVE:", "description": "从库中删除指定成员", "descriptions": {"zh-CN": "从库中删除指定成员", "en-US": "Remove a named member from the library"}, "value": "text", "aliases": ["-REMOVE:"]},
+    {"name": "/DEF:", "description": "从模块定义文件或目标文件生成导入库", "descriptions": {"zh-CN": "从模块定义文件或目标文件生成导入库", "en-US": "Build an import library from a module definition file or object files"}, "value": "path", "aliases": ["-DEF:"]},
+    {"name": "/EXPORT:", "description": "为导入库指定导出符号", "descriptions": {"zh-CN": "为导入库指定导出符号", "en-US": "Specify an exported symbol for an import library"}, "value": "text", "aliases": ["-EXPORT:"]},
+    {"name": "/INCLUDE:", "description": "在输出库中强制包含指定符号", "descriptions": {"zh-CN": "在输出库中强制包含指定符号", "en-US": "Force a symbol to be included in the output library"}, "value": "text", "aliases": ["-INCLUDE:"]},
+    {"name": "/NAME:", "description": "指定导入库引用的 DLL 文件名", "descriptions": {"zh-CN": "指定导入库引用的 DLL 文件名", "en-US": "Set the DLL filename referenced by the import library"}, "value": "path", "aliases": ["-NAME:"]},
+    {"name": "/NODEFAULTLIB:", "description": "忽略所有默认链接库，或仅忽略指定库", "descriptions": {"zh-CN": "忽略所有默认链接库，或仅忽略指定库", "en-US": "Ignore all default libraries or just the specified library"}, "value": "path", "aliases": ["-NODEFAULTLIB:"]},
+    {"name": "/LTCG", "description": "接受用于链接时代码生成的输入", "descriptions": {"zh-CN": "接受用于链接时代码生成的输入", "en-US": "Accept inputs for link-time code generation"}, "aliases": ["-LTCG"]},
+    {"name": "/VERBOSE", "description": "显示处理过程的详细信息", "descriptions": {"zh-CN": "显示处理过程的详细信息", "en-US": "Show verbose processing information"}, "aliases": ["-VERBOSE"]}
+  ]
+}

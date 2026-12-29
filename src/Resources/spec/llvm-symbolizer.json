@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "llvm-symbolizer",
+  "description": "将代码地址映射到源码位置",
+  "descriptions": { "zh-CN": "将代码地址映射到源码位置", "en-US": "Map code addresses to source locations" },
+  "options": [
+    { "name": "--obj=", "aliases": ["--exe=", "-e"], "description": "指定含调试信息的程序", "descriptions": { "zh-CN": "指定含调试信息的程序", "en-US": "Choose the executable with debug information" }, "value": "path" },
+    { "name": "--functions=", "description": "选择函数名显示方式", "descriptions": { "zh-CN": "选择函数名显示方式", "en-US": "Choose how to display function names" }, "choices": ["none", "short", "linkage"] },
+    { "name": "--inlines", "aliases": ["--inlining", "-i"], "description": "展开内联函数调用链", "descriptions": { "zh-CN": "展开内联函数调用链", "en-US": "Show inlined call frames" } },
+    { "name": "--no-inlines", "description": "隐藏内联调用帧", "descriptions": { "zh-CN": "隐藏内联调用帧", "en-US": "Omit inline frames" } },
+    { "name": "--addresses", "aliases": ["--print-address", "-a"], "description": "显示输入地址", "descriptions": { "zh-CN": "显示输入地址", "en-US": "Show input addresses" } },
+    { "name": "--basenames", "aliases": ["-s"], "description": "只显示文件名", "descriptions": { "zh-CN": "只显示文件名", "en-US": "Print only base filenames" } },
+    { "name": "--pretty-print", "aliases": ["-p"], "description": "每个位置显示一行", "descriptions": { "zh-CN": "每个位置显示一行", "en-US": "Print one line per location" } },
+    { "name": "--demangle", "aliases": ["-C"], "description": "还原符号名", "descriptions": { "zh-CN": "还原符号名", "en-US": "Demangle symbol names" } },
+    { "name": "--no-demangle", "description": "保留修饰后的符号", "descriptions": { "zh-CN": "保留修饰后的符号", "en-US": "Keep mangled names" } },
+    { "name": "--output-style=", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Choose an output format" }, "choices": ["LLVM", "GNU", "JSON"] },
+    { "name": "--relative-address", "description": "将地址解释为相对地址", "descriptions": { "zh-CN": "将地址解释为相对地址", "en-US": "Interpret relative addresses" } },
+    { "name": "--default-arch=", "description": "指定默认架构", "descriptions": { "zh-CN": "指定默认架构", "en-US": "Choose the default architecture" }, "value": "text" },
+    { "name": "--print-source-context-lines=", "description": "显示指定行数的源码上下文", "descriptions": { "zh-CN": "显示指定行数的源码上下文", "en-US": "Set the number of surrounding source lines" }, "value": "text" },
+    { "name": "--debug-file-directory", "description": "添加调试文件搜索目录", "descriptions": { "zh-CN": "添加调试文件搜索目录", "en-US": "Add a debug file search directory" }, "value": "path" },
+    { "name": "--dwp=", "description": "指定 DWP 调试包", "descriptions": { "zh-CN": "指定 DWP 调试包", "en-US": "Select a DWP debug package" }, "value": "path" },
+    { "name": "--verbose", "aliases": ["-v"], "description": "显示详细位置信息", "descriptions": { "zh-CN": "显示详细位置信息", "en-US": "Show detailed locations" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } },
+    { "name": "--pdb=", "description": "指定 PDB 文件", "descriptions": { "zh-CN": "指定 PDB 文件", "en-US": "Select a PDB file" }, "value": "path" },
+    { "name": "--dia", "description": "使用 DIA 读取 PDB", "descriptions": { "zh-CN": "使用 DIA 读取 PDB", "en-US": "Read PDB data with DIA" } },
+    { "name": "--filter-markup", "description": "处理符号化标记", "descriptions": { "zh-CN": "处理符号化标记", "en-US": "Interpret symbolization markup" } },
+    { "name": "--build-id=", "description": "按构建标识查找调试信息", "descriptions": { "zh-CN": "按构建标识查找调试信息", "en-US": "Find debug data by build ID" }, "value": "text" }
+  ]
+}

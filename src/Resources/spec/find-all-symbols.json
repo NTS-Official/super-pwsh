@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "find-all-symbols",
+  "description": "为 clang-include-fixer 收集符号与头文件的对应关系",
+  "descriptions": {
+    "zh-CN": "为 clang-include-fixer 收集符号与头文件的对应关系",
+    "en-US": "Collect symbol-to-header mappings for clang-include-fixer"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--merge-dir=", "value": "path", "description": "读取该目录中的符号文件并合并", "descriptions": { "zh-CN": "读取该目录中的符号文件并合并", "en-US": "Merge symbol files from this directory" } },
+    { "name": "--output-dir=", "value": "path", "description": "设置符号文件的输出目录", "descriptions": { "zh-CN": "设置符号文件的输出目录", "en-US": "Set the output directory for symbol files" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

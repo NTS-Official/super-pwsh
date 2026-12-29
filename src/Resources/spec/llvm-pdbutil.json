@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "name": "llvm-pdbutil",
+  "description": "查看和转换 Microsoft PDB 调试文件",
+  "descriptions": { "zh-CN": "查看和转换 Microsoft PDB 调试文件", "en-US": "Inspect and convert Microsoft PDB debug files" },
+  "subcommands": [
+    {
+      "name": "dump",
+      "description": "查看 PDB 流和 CodeView 记录",
+      "descriptions": { "zh-CN": "查看 PDB 流和 CodeView 记录", "en-US": "Inspect PDB streams and CodeView records" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--all", "description": "显示全部记录", "descriptions": { "zh-CN": "显示全部记录", "en-US": "Show all records" } },
+        { "name": "--summary", "description": "显示文件摘要", "descriptions": { "zh-CN": "显示文件摘要", "en-US": "Show a file summary" } },
+        { "name": "--streams", "description": "列出流及其大小", "descriptions": { "zh-CN": "列出流及其大小", "en-US": "List streams and their sizes" } },
+        { "name": "--named-streams", "description": "列出命名流", "descriptions": { "zh-CN": "列出命名流", "en-US": "List named streams" } },
+        { "name": "--modules", "description": "列出编译模块", "descriptions": { "zh-CN": "列出编译模块", "en-US": "List compiled modules" } },
+        { "name": "--modi", "description": "限制到指定模块", "descriptions": { "zh-CN": "限制到指定模块", "en-US": "Select a module by index" }, "value": "text" },
+        { "name": "--types", "description": "显示类型记录", "descriptions": { "zh-CN": "显示类型记录", "en-US": "List type records" } },
+        { "name": "--symbols", "description": "显示模块符号", "descriptions": { "zh-CN": "显示模块符号", "en-US": "Show module symbols" } },
+        { "name": "--publics", "description": "列出公共符号", "descriptions": { "zh-CN": "列出公共符号", "en-US": "List public symbols" } },
+        { "name": "--globals", "description": "显示全局符号", "descriptions": { "zh-CN": "显示全局符号", "en-US": "List global symbols" } },
+        { "name": "--files", "description": "列出源文件", "descriptions": { "zh-CN": "列出源文件", "en-US": "List source files" } },
+        { "name": "--ids", "description": "列出标识记录", "descriptions": { "zh-CN": "列出标识记录", "en-US": "Show ID records" } },
+        { "name": "--type-index", "description": "按索引筛选类型", "descriptions": { "zh-CN": "按索引筛选类型", "en-US": "Select a type by index" }, "value": "text" },
+        { "name": "--string-table", "description": "显示字符串表", "descriptions": { "zh-CN": "显示字符串表", "en-US": "Show the string table" } },
+        { "name": "--section-map", "description": "显示节映射", "descriptions": { "zh-CN": "显示节映射", "en-US": "Show the section map" } },
+        { "name": "--section-headers", "description": "显示节头", "descriptions": { "zh-CN": "显示节头", "en-US": "Display section headers" } },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "pretty",
+      "description": "按名称和类型查看调试信息",
+      "descriptions": { "zh-CN": "按名称和类型查看调试信息", "en-US": "Browse named symbols and types" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--all", "description": "显示全部记录", "descriptions": { "zh-CN": "显示全部记录", "en-US": "Show all records" } },
+        { "name": "--types", "description": "显示类型记录", "descriptions": { "zh-CN": "显示类型记录", "en-US": "List type records" } },
+        { "name": "--globals", "description": "显示全局符号", "descriptions": { "zh-CN": "显示全局符号", "en-US": "List global symbols" } },
+        { "name": "--classes", "description": "查看类和结构体", "descriptions": { "zh-CN": "查看类和结构体", "en-US": "Show classes and structures" } },
+        { "name": "--compilands", "description": "显示编译单元", "descriptions": { "zh-CN": "显示编译单元", "en-US": "Show compilation units" } },
+        { "name": "--lines", "description": "显示源码行信息", "descriptions": { "zh-CN": "显示源码行信息", "en-US": "Show line information" } },
+        { "name": "--native", "description": "用 LLVM 原生读取器解析", "descriptions": { "zh-CN": "用 LLVM 原生读取器解析", "en-US": "Use the LLVM native reader" } },
+        { "name": "--include-symbols", "description": "只显示匹配的符号", "descriptions": { "zh-CN": "只显示匹配的符号", "en-US": "Include matching symbols only" }, "value": "text" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "bytes",
+      "description": "读取指定区域的原始字节",
+      "descriptions": { "zh-CN": "读取指定区域的原始字节", "en-US": "Inspect raw PDB bytes" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--block-range", "description": "指定块范围", "descriptions": { "zh-CN": "指定块范围", "en-US": "Select a block range" }, "value": "text" },
+        { "name": "--byte-range", "description": "指定字节范围", "descriptions": { "zh-CN": "指定字节范围", "en-US": "Select a byte range" }, "value": "text" },
+        { "name": "--stream-data", "description": "选择流及其范围", "descriptions": { "zh-CN": "选择流及其范围", "en-US": "Choose a stream and range" }, "value": "text" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "diadump",
+      "description": "用 DIA 风格的接口读取符号",
+      "descriptions": { "zh-CN": "用 DIA 风格的接口读取符号", "en-US": "Read symbols through a DIA-style interface" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--arrays", "description": "显示数组类型", "descriptions": { "zh-CN": "显示数组类型", "en-US": "List array types" } },
+        { "name": "--compilands", "description": "显示编译单元", "descriptions": { "zh-CN": "显示编译单元", "en-US": "Show compilation units" } },
+        { "name": "--enums", "description": "显示枚举", "descriptions": { "zh-CN": "显示枚举", "en-US": "List enums" } },
+        { "name": "--udts", "description": "显示用户定义类型", "descriptions": { "zh-CN": "显示用户定义类型", "en-US": "List user-defined types" } },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "explain",
+      "description": "解释文件偏移量对应的记录",
+      "descriptions": { "zh-CN": "解释文件偏移量对应的记录", "en-US": "Explain a record at a file offset" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--offset", "description": "指定文件偏移量", "descriptions": { "zh-CN": "指定文件偏移量", "en-US": "Set the file offset" }, "value": "text" },
+        { "name": "--input-type=", "description": "指定输入类型", "descriptions": { "zh-CN": "指定输入类型", "en-US": "Choose the input type" }, "choices": ["pdb-file", "pdb-stream", "dbi-stream", "names-stream", "mod-stream"] },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "把指定流写入文件",
+      "descriptions": { "zh-CN": "把指定流写入文件", "en-US": "Export a PDB stream to a file" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--out", "description": "指定输出路径", "descriptions": { "zh-CN": "指定输出路径", "en-US": "Set the output path" }, "value": "path" },
+        { "name": "--stream", "description": "指定流名称或编号", "descriptions": { "zh-CN": "指定流名称或编号", "en-US": "Choose a stream by name or index" }, "value": "text" },
+        { "name": "--name", "description": "强制按名称解析流", "descriptions": { "zh-CN": "强制按名称解析流", "en-US": "Interpret the stream selector as a name" } },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "merge",
+      "description": "合并多个 PDB 文件",
+      "descriptions": { "zh-CN": "合并多个 PDB 文件", "en-US": "Combine multiple PDB files" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--pdb", "description": "指定输出 PDB 文件", "descriptions": { "zh-CN": "指定输出 PDB 文件", "en-US": "Choose the output PDB file" }, "value": "path" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "pdb2yaml",
+      "description": "将 PDB 内容转为 YAML",
+      "descriptions": { "zh-CN": "将 PDB 内容转为 YAML", "en-US": "Describe a PDB in YAML" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--all", "description": "显示全部记录", "descriptions": { "zh-CN": "显示全部记录", "en-US": "Show all records" } },
+        { "name": "--modules", "description": "列出编译模块", "descriptions": { "zh-CN": "列出编译模块", "en-US": "List compiled modules" } },
+        { "name": "--section-headers", "description": "显示节头", "descriptions": { "zh-CN": "显示节头", "en-US": "Display section headers" } },
+        { "name": "--minimal", "description": "只输出必要字段", "descriptions": { "zh-CN": "只输出必要字段", "en-US": "Keep essential fields only" } },
+        { "name": "--stream-directory", "description": "显示流目录", "descriptions": { "zh-CN": "显示流目录", "en-US": "Include the stream directory" } },
+        { "name": "--tpi-stream", "description": "导出类型信息流", "descriptions": { "zh-CN": "导出类型信息流", "en-US": "Include the type information stream" } },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    },
+    {
+      "name": "yaml2pdb",
+      "description": "用 YAML 生成 PDB 文件",
+      "descriptions": { "zh-CN": "用 YAML 生成 PDB 文件", "en-US": "Create a PDB from YAML" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--pdb", "description": "指定输出 PDB 文件", "descriptions": { "zh-CN": "指定输出 PDB 文件", "en-US": "Choose the output PDB file" }, "value": "path" },
+        { "name": "--docnum", "description": "选择 YAML 文档编号", "descriptions": { "zh-CN": "选择 YAML 文档编号", "en-US": "Choose a YAML document by number" }, "value": "text" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"], "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

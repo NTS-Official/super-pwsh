@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "cpp",
+  "description": "运行 GNU C 预处理器",
+  "descriptions": {"zh-CN":"运行 GNU C 预处理器","en-US":"Run the GNU C preprocessor"},
+  "positionals": [
+    { "description": "输入源文件", "descriptions": {"zh-CN": "输入源文件", "en-US": "Input source file"},"value": "path" },
+    { "description": "预处理后的输出文件", "descriptions": {"zh-CN": "预处理后的输出文件", "en-US": "Preprocessed output file"},"value": "path" }
+  ],
+  "options": [
+    { "name": "-D", "description": "定义预处理宏", "descriptions": {"zh-CN": "定义预处理宏", "en-US": "Define a preprocessor macro"},"value": "text", "joined": true },
+    { "name": "-U", "description": "取消预处理宏定义", "descriptions": {"zh-CN": "取消预处理宏定义", "en-US": "Undefine a preprocessor macro"},"value": "text", "joined": true },
+    { "name": "-I", "description": "添加头文件搜索目录", "descriptions": {"zh-CN": "添加头文件搜索目录", "en-US": "Add a header search directory"},"value": "path", "joined": true },
+    { "name": "-isystem", "description": "添加系统头文件目录", "descriptions": {"zh-CN": "添加系统头文件目录", "en-US": "Add a system header directory"},"value": "path" },
+    { "name": "-iquote", "description": "添加双引号包含的搜索目录", "descriptions": {"zh-CN": "添加双引号包含的搜索目录", "en-US": "Add a search directory for quoted includes"},"value": "path" },
+    { "name": "-idirafter", "description": "在系统目录之后搜索指定目录", "descriptions": {"zh-CN": "在系统目录之后搜索指定目录", "en-US": "Search a directory after the system directories"},"value": "path" },
+    { "name": "-iprefix", "description": "指定后续头文件目录选项的前缀", "descriptions": {"zh-CN": "指定后续头文件目录选项的前缀", "en-US": "Set the prefix for following include directory options"},"value": "path" },
+    { "name": "-include", "description": "在主输入之前包含指定文件", "descriptions": {"zh-CN": "在主输入之前包含指定文件", "en-US": "Include a file before the main input"},"value": "path" },
+    { "name": "-imacros", "description": "读取指定文件中的宏定义", "descriptions": {"zh-CN": "读取指定文件中的宏定义", "en-US": "Read macro definitions from a file"},"value": "path" },
+    { "name": "-nostdinc", "description": "跳过标准头文件目录", "descriptions": {"zh-CN": "跳过标准头文件目录", "en-US": "Skip standard header directories"} },
+    { "name": "-M", "description": "输出所有头文件依赖", "descriptions": {"zh-CN": "输出所有头文件依赖", "en-US": "Print all header dependencies"} },
+    { "name": "-MM", "description": "输出用户头文件依赖", "descriptions": {"zh-CN": "输出用户头文件依赖", "en-US": "Print dependencies on user headers"} },
+    { "name": "-MD", "description": "编译时生成包含系统头文件的依赖文件", "descriptions": {"zh-CN": "编译时生成包含系统头文件的依赖文件", "en-US": "Generate dependencies including system headers during compilation"} },
+    { "name": "-MMD", "description": "编译时生成用户头文件的依赖文件", "descriptions": {"zh-CN": "编译时生成用户头文件的依赖文件", "en-US": "Generate user header dependencies during compilation"} },
+    { "name": "-MF", "description": "指定依赖文件的输出路径", "descriptions": {"zh-CN": "指定依赖文件的输出路径", "en-US": "Set the dependency output path"},"value": "path", "joined": true },
+    { "name": "-MT", "description": "指定生成规则中的目标名", "descriptions": {"zh-CN": "指定生成规则中的目标名", "en-US": "Set the target name in the generated rule"},"value": "text", "joined": true },
+    { "name": "-MQ", "description": "指定生成规则中的目标名并转义特殊字符", "descriptions": {"zh-CN": "指定生成规则中的目标名并转义特殊字符", "en-US": "Set and escape the target name in the generated rule"},"value": "text", "joined": true },
+    { "name": "-MP", "description": "为依赖的头文件添加空规则", "descriptions": {"zh-CN": "为依赖的头文件添加空规则", "en-US": "Add dummy rules for header dependencies"} },
+    { "name": "-P", "description": "省略预处理输出中的行号指令", "descriptions": {"zh-CN": "省略预处理输出中的行号指令", "en-US": "Omit line markers from preprocessed output"} },
+    { "name": "-C", "description": "在预处理输出中保留注释", "descriptions": {"zh-CN": "在预处理输出中保留注释", "en-US": "Preserve comments in preprocessed output"} },
+    { "name": "-CC", "description": "保留注释，包括宏展开产生的注释", "descriptions": {"zh-CN": "保留注释，包括宏展开产生的注释", "en-US": "Preserve comments including those from macro expansion"} },
+    { "name": "-dM", "description": "输出预处理宏定义", "descriptions": {"zh-CN": "输出预处理宏定义", "en-US": "Print preprocessor macro definitions"} },
+    { "name": "-dD", "description": "输出宏定义和预处理结果", "descriptions": {"zh-CN": "输出宏定义和预处理结果", "en-US": "Print macro definitions alongside preprocessed output"} },
+    { "name": "-H", "description": "显示头文件包含树", "descriptions": {"zh-CN": "显示头文件包含树", "en-US": "Print the header include tree"} },
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "-x", "aliases": ["--language="],"description": "指定后续文件的语言，可用 none 恢复自动识别", "descriptions": {"zh-CN": "指定后续文件的语言，可用 none 恢复自动识别", "en-US": "Set the language for following inputs or use none to restore suffix detection"},"choices": ["c", "c-header", "c++", "c++-header", "objective-c", "objective-c++", "assembler", "assembler-with-cpp", "ada", "fortran", "fortran-cpp-input", "none"] },
+    { "name": "-std=", "description": "选择语言标准", "descriptions": {"zh-CN": "选择语言标准", "en-US": "Select the language standard"},"choices": ["c89", "c90", "c99", "c11", "c17", "c23", "gnu89", "gnu99", "gnu11", "gnu17", "gnu23"] },
+    { "name": "-o", "aliases": ["--output="],"description": "指定预处理输出文件", "descriptions": {"zh-CN": "指定预处理输出文件", "en-US": "Set the preprocessed output file"},"value": "path", "joined": true }
+  ]
+}

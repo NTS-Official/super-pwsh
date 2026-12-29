@@ -22,8 +22,8 @@ jobs:
 
       - name: Check tag and package versions
         run: |
-          $version = (Import-PowerShellDataFile ./module/SuperPwsh.psd1).ModuleVersion
-          $project = [xml](Get-Content ./src/SuperPwsh/SuperPwsh.csproj -Raw)
+          $version = (Import-PowerShellDataFile ./resources/module/SuperPwsh.psd1).ModuleVersion
+          $project = [xml](Get-Content ./SuperPwsh.fsproj -Raw)
           if ($env:GITHUB_REF_NAME -cne "v$version" -or $project.Project.PropertyGroup.Version -cne $version) {
             throw "Tag $env:GITHUB_REF_NAME must match module $version and project $($project.Project.PropertyGroup.Version)."
           }

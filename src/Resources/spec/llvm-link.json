@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "llvm-link",
+  "description": "将多个 LLVM IR 模块合成一个模块",
+  "descriptions": {
+    "zh-CN": "将多个 LLVM IR 模块合成一个模块",
+    "en-US": "Link LLVM IR modules into one module"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入 LLVM IR 文件（.ll 或 .bc）", "descriptions": { "zh-CN": "输入 LLVM IR 文件（.ll 或 .bc）", "en-US": "Input LLVM IR file (.ll or .bc)" },"repeatable": true }
+  ],
+  "options": [
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-f", "description": "允许向终端写入二进制位码", "descriptions": { "zh-CN": "允许向终端写入二进制位码", "en-US": "Allow binary bitcode output to a terminal" } },
+    { "name": "-S", "description": "输出可读的 LLVM IR 文本", "descriptions": { "zh-CN": "输出可读的 LLVM IR 文本", "en-US": "Write textual LLVM IR" } },
+    { "name": "-d", "description": "将链接结果以可读格式写到标准错误", "descriptions": { "zh-CN": "将链接结果以可读格式写到标准错误", "en-US": "Dump linked output in readable form to standard error" } },
+    { "name": "-v", "description": "显示所链接的文件和库", "descriptions": { "zh-CN": "显示所链接的文件和库", "en-US": "Report files and libraries as they are linked" } },
+    { "name": "--override", "aliases": ["-override"],"value": "path", "description": "用指定模块中的定义覆盖已有符号", "descriptions": { "zh-CN": "用指定模块中的定义覆盖已有符号", "en-US": "Override existing symbols with definitions from this module" } },
+    { "name": "--import", "aliases": ["-import"],"value": "text", "description": "指定 ThinLTO 要导入的函数和来源，格式为函数名:文件名", "descriptions": { "zh-CN": "指定 ThinLTO 要导入的函数和来源，格式为函数名:文件名", "en-US": "Import a ThinLTO function in function:filename form" } },
+    { "name": "--summary-index", "aliases": ["-summary-index"],"value": "path", "description": "读取此前 ThinLTO 链接产生的模块摘要索引", "descriptions": { "zh-CN": "读取此前 ThinLTO 链接产生的模块摘要索引", "en-US": "Read the module summary index from an earlier ThinLTO link" } },
+    { "name": "--internalize", "aliases": ["-internalize"],"description": "将后续输入中符合条件的符号改为内部链接", "descriptions": { "zh-CN": "将后续输入中符合条件的符号改为内部链接", "en-US": "Give eligible symbols from later inputs internal linkage" } },
+    { "name": "--only-needed", "aliases": ["-only-needed"],"description": "只链接需要的符号", "descriptions": { "zh-CN": "只链接需要的符号", "en-US": "Link only needed symbols" } },
+    { "name": "--disable-debug-info-type-map", "aliases": ["-disable-debug-info-type-map"],"description": "禁用调试信息类型去重", "descriptions": { "zh-CN": "禁用调试信息类型去重", "en-US": "Disable uniquing for debug information types" } },
+    { "name": "--disable-lazy-loading", "aliases": ["-disable-lazy-loading"],"description": "关闭模块延迟加载", "descriptions": { "zh-CN": "关闭模块延迟加载", "en-US": "Disable lazy module loading" } },
+    { "name": "--suppress-warnings", "aliases": ["-suppress-warnings"],"description": "隐藏链接器警告", "descriptions": { "zh-CN": "隐藏链接器警告", "en-US": "Suppress linker warnings" } },
+    { "name": "--preserve-bc-uselistorder", "aliases": ["-preserve-bc-uselistorder"],"description": "在位码输出中保留使用列表顺序", "descriptions": { "zh-CN": "在位码输出中保留使用列表顺序", "en-US": "Preserve use-list order in bitcode output" } },
+    { "name": "--preserve-ll-uselistorder", "aliases": ["-preserve-ll-uselistorder"],"description": "在 IR 文本输出中保留使用列表顺序", "descriptions": { "zh-CN": "在 IR 文本输出中保留使用列表顺序", "en-US": "Preserve use-list order in textual IR" } },
+    { "name": "--ignore-non-bitcode", "aliases": ["-ignore-non-bitcode"],"description": "处理归档时跳过非位码成员", "descriptions": { "zh-CN": "处理归档时跳过非位码成员", "en-US": "Skip archive members that do not contain LLVM bitcode" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

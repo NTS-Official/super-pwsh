@@ -1,18 +1,22 @@
 [CmdletBinding()]
-param([string]$ModulePath = (Join-Path $PSScriptRoot '../.artifacts/live/SuperPwsh/SuperPwsh.psd1'), [string]$Signal)
+param([string]$ModulePath = (Get-Module -ListAvailable SuperPwsh | Select-Object -First 1).Path, [string]$Signal)
 $ErrorActionPreference='Stop'
 if (!$Signal) {
+    if (!$ModulePath) { throw 'Install SuperPwsh or pass -ModulePath with a module that includes PSES.' }
     $name = 'super-pwsh-' + [guid]::NewGuid()
+    $path = Join-Path $PSScriptRoot "../.tmp/$name.txt"
     $event = [Threading.EventWaitHandle]::new($false, 'ManualReset', $name)
     try {
         $target = (Resolve-Path -LiteralPath $ModulePath).Path
         & wt.exe -w new new-tab --title SuperPwsh-Integration pwsh.exe -NoLogo -NoProfile -File $PSCommandPath -ModulePath $target -Signal $name
         if (!$event.WaitOne(45000)) { throw 'No test result from Windows Terminal.' }
-        $path = Join-Path ([IO.Path]::GetTempPath()) "$name.txt"
         $report = [IO.File]::ReadAllText($path)
         if (!$report.StartsWith('PASS')) { throw $report }
         $report
-    } finally { $event.Dispose() }
+    } finally {
+        $event.Dispose()
+        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
+    }
     return
 }
 $event = [Threading.EventWaitHandle]::OpenExisting($Signal)
@@ -20,7 +24,7 @@ try {
     if (!$env:WT_SESSION) { throw 'Missing WT_SESSION.' }
     Import-Module PSReadLine
     Import-Module $ModulePath
-    Set-SuperPwshOption @{HistoryMode='MemoryOnly'}
+    Set-SuperPwshOption @{HistoryMode='MemoryOnly'; Language='en-US'}
     Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
@@ -64,7 +68,8 @@ public static class ConsoleSample {
     $report = "PASS Windows Terminal, $status, inline completion and signature, exact input"
 } catch { $report = $_.ToString() }
 finally {
-    [IO.File]::WriteAllText((Join-Path ([IO.Path]::GetTempPath()) "$Signal.txt"),$report)
+    $directory = [IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '../.tmp'))
+    [IO.File]::WriteAllText((Join-Path $directory.FullName "$Signal.txt"),$report)
     $null = $event.Set()
     $event.Dispose()
 }

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "clang-offload-bundler",
+  "description": "打包或拆分 Clang 的设备端与主机端产物",
+  "descriptions": {
+    "zh-CN": "打包或拆分 Clang 的设备端与主机端产物",
+    "en-US": "Bundle or unbundle Clang host and device artifacts"
+  },
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--type=", "choices": ["i", "ii", "cui", "hipi", "d", "ll", "bc", "s", "o", "a", "gch", "ast"],"description": "选择输入文件类型", "descriptions": { "zh-CN": "选择输入文件类型", "en-US": "Select the input file type" } },
+    { "name": "--targets=", "value": "text", "description": "指定卸载类型和目标三元组的列表", "descriptions": { "zh-CN": "指定卸载类型和目标三元组的列表", "en-US": "Set the list of offload kinds and target triples" } },
+    { "name": "--input=", "aliases": ["--inputs="], "value": "path", "description": "添加输入文件，使用 --inputs 可传逗号分隔的清单", "descriptions": { "zh-CN": "添加输入文件，使用 --inputs 可传逗号分隔的清单", "en-US": "Add an input file, or use --inputs for a comma-separated list" } },
+    { "name": "--output=", "aliases": ["--outputs="], "value": "path", "description": "指定输出文件，使用 --outputs 可传逗号分隔的清单", "descriptions": { "zh-CN": "指定输出文件，使用 --outputs 可传逗号分隔的清单", "en-US": "Set an output file, or use --outputs for a comma-separated list" } },
+    { "name": "--unbundle", "description": "拆分已打包的文件", "descriptions": { "zh-CN": "拆分已打包的文件", "en-US": "Unbundle a previously bundled file" } },
+    { "name": "--list", "description": "列出文件中的包标识", "descriptions": { "zh-CN": "列出文件中的包标识", "en-US": "List bundle IDs in the input file" } },
+    { "name": "--compress", "description": "压缩打包后的文件", "descriptions": { "zh-CN": "压缩打包后的文件", "en-US": "Compress the bundle" } },
+    { "name": "--compression-level=", "value": "text", "description": "指定压缩级别", "descriptions": { "zh-CN": "指定压缩级别", "en-US": "Set the compression level" } },
+    { "name": "--bundle-align=", "value": "text", "description": "设置二进制包的对齐方式", "descriptions": { "zh-CN": "设置二进制包的对齐方式", "en-US": "Set the alignment of binary bundles" } },
+    { "name": "--allow-missing-bundles", "description": "缺少指定目标的包时生成空文件", "descriptions": { "zh-CN": "缺少指定目标的包时生成空文件", "en-US": "Create empty output files for missing bundles" } },
+    { "name": "--check-input-archive", "description": "检查输入归档是否符合目标标识规则", "descriptions": { "zh-CN": "检查输入归档是否符合目标标识规则", "en-US": "Check that the input archive follows target ID rules" } },
+    { "name": "--###", "description": "显示计划调用的外部命令", "descriptions": { "zh-CN": "显示计划调用的外部命令", "en-US": "Print planned external commands without running them" } },
+    { "name": "--verbose", "description": "显示详细的打包信息", "descriptions": { "zh-CN": "显示详细的打包信息", "en-US": "Show verbose bundling information" } },
+    {"name":"--hip-openmp-compatible","description":"允许 HIP 与 OpenMP 设备映像互用","descriptions":{"zh-CN":"允许 HIP 与 OpenMP 设备映像互用","en-US":"Treat HIP and OpenMP offload kinds as compatible"}}
+  ]
+}

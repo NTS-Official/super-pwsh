@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "spddump",
+  "description": "查看采样分析数据库的结构",
+  "descriptions": {
+    "zh-CN": "查看采样分析数据库的结构",
+    "en-US": "Inspect a sample profile database"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入 SPD 文件", "descriptions": {"zh-CN": "输入 SPD 文件", "en-US": "Input SPD file"}}
+  ],
+  "options": [
+    {"name": "/help", "description": "显示转储工具帮助", "descriptions": {"zh-CN": "显示转储工具帮助", "en-US": "Show database dump help"}},
+    {"name": "/all", "description": "显示数据库所有内容", "descriptions": {"zh-CN": "显示数据库所有内容", "en-US": "Show all database information"}},
+    {"name": "/header", "description": "显示数据库标头", "descriptions": {"zh-CN": "显示数据库标头", "en-US": "Show the database header"}},
+    {"name": "/module", "description": "列出数据库中的模块", "descriptions": {"zh-CN": "列出数据库中的模块", "en-US": "List database modules"}},
+    {"name": "/symbol", "description": "显示模块中的符号", "descriptions": {"zh-CN": "显示模块中的符号", "en-US": "Show module symbols"}},
+    {"name": "/func", "description": "列出模块中的函数", "descriptions": {"zh-CN": "列出模块中的函数", "en-US": "List module functions"}},
+    {"name": "/funcid:", "description": "转储指定 ID 的函数", "descriptions": {"zh-CN": "转储指定 ID 的函数", "en-US": "Dump a function by ID"}, "value": "text"},
+    {"name": "/cg", "description": "显示函数调用图", "descriptions": {"zh-CN": "显示函数调用图", "en-US": "Show the function call graph"}},
+    {"name": "/fg", "description": "显示函数流图", "descriptions": {"zh-CN": "显示函数流图", "en-US": "Show the function flow graph"}},
+    {"name": "/coverage", "description": "显示分析覆盖情况", "descriptions": {"zh-CN": "显示分析覆盖情况", "en-US": "Show profile coverage"}}
+  ]
+}

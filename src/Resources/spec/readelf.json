@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "readelf",
+  "description": "检查 ELF 的文件头、符号和调试信息",
+  "descriptions": {"zh-CN":"检查 ELF 的文件头、符号和调试信息","en-US":"Inspect ELF headers, symbols, and debugging information"},
+  "aliases": ["x86_64-w64-mingw32-readelf","i686-w64-mingw32-readelf"],
+  "positionals": [
+    { "description": "ELF 文件或包含 ELF 成员的档案", "descriptions": {"zh-CN": "ELF 文件或包含 ELF 成员的档案", "en-US": "ELF files or archives with ELF members"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-H"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--all", "aliases": ["-a"],"description": "显示完整的 ELF 信息", "descriptions": {"zh-CN": "显示完整的 ELF 信息", "en-US": "Display comprehensive ELF information"} },
+    { "name": "--file-header", "aliases": ["-h"],"description": "显示 ELF 文件头", "descriptions": {"zh-CN": "显示 ELF 文件头", "en-US": "Display the ELF file header"} },
+    { "name": "--program-headers", "aliases": ["-l", "--segments"],"description": "显示程序头和段映射", "descriptions": {"zh-CN": "显示程序头和段映射", "en-US": "Display program headers and segment mappings"} },
+    { "name": "--section-headers", "aliases": ["-S", "--sections"],"description": "显示节头", "descriptions": {"zh-CN": "显示节头", "en-US": "Display section headers"} },
+    { "name": "--headers", "aliases": ["-e"],"description": "同时显示文件头、程序头和节头", "descriptions": {"zh-CN": "同时显示文件头、程序头和节头", "en-US": "Display file, program, and section headers"} },
+    { "name": "--section-groups", "aliases": ["-g"],"description": "显示节组", "descriptions": {"zh-CN": "显示节组", "en-US": "Display section groups"} },
+    { "name": "--section-details", "aliases": ["-t"],"description": "详细显示节头信息", "descriptions": {"zh-CN": "详细显示节头信息", "en-US": "Display detailed section headers"} },
+    { "name": "--symbols", "aliases": ["-s", "--syms"],"description": "显示符号表", "descriptions": {"zh-CN": "显示符号表", "en-US": "Display symbol tables"} },
+    { "name": "--dyn-syms", "description": "显示动态符号表", "descriptions": {"zh-CN": "显示动态符号表", "en-US": "Display dynamic symbol tables"} },
+    { "name": "--relocs", "aliases": ["-r"],"description": "显示重定位记录", "descriptions": {"zh-CN": "显示重定位记录", "en-US": "Display relocations"} },
+    { "name": "--dynamic", "aliases": ["-d"],"description": "显示动态节", "descriptions": {"zh-CN": "显示动态节", "en-US": "Display the dynamic section"} },
+    { "name": "--notes", "aliases": ["-n"],"description": "显示 ELF 注记内容", "descriptions": {"zh-CN": "显示 ELF 注记内容", "en-US": "Display ELF notes"} },
+    { "name": "--version-info", "aliases": ["-V"],"description": "显示符号版本信息", "descriptions": {"zh-CN": "显示符号版本信息", "en-US": "Display symbol version information"} },
+    { "name": "--arch-specific", "aliases": ["-A"],"description": "显示架构专用信息", "descriptions": {"zh-CN": "显示架构专用信息", "en-US": "Display architecture-specific information"} },
+    { "name": "--hex-dump", "aliases": ["-x"],"description": "用十六进制显示指定节", "descriptions": {"zh-CN": "用十六进制显示指定节", "en-US": "Display a section in hexadecimal"},"value": "text" },
+    { "name": "--string-dump", "aliases": ["-p"],"description": "显示指定节的字符串", "descriptions": {"zh-CN": "显示指定节的字符串", "en-US": "Display strings from a section"},"value": "text" },
+    { "name": "--relocated-dump", "aliases": ["-R"],"description": "重定位后以十六进制输出指定节", "descriptions": {"zh-CN": "重定位后以十六进制输出指定节", "en-US": "Display a relocated section in hexadecimal"},"value": "text" },
+    { "name": "--debug-dump", "aliases": ["-w"],"description": "显示 DWARF 调试节", "descriptions": {"zh-CN": "显示 DWARF 调试节", "en-US": "Display DWARF debugging sections"} },
+    { "name": "--wide", "aliases": ["-W"],"description": "避免截断长名称和表格行", "descriptions": {"zh-CN": "避免截断长名称和表格行", "en-US": "Keep long names and table rows untruncated"} },
+    { "name": "--demangle", "aliases": ["-C"],"description": "将修饰的符号名解码为原名", "descriptions": {"zh-CN": "将修饰的符号名解码为原名", "en-US": "Demangle encoded symbol names"} }
+  ]
+}

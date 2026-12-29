@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "clang-check",
+  "description": "用 Clang 分析源文件并查看语法树",
+  "descriptions": {
+    "zh-CN": "用 Clang 分析源文件并查看语法树",
+    "en-US": "Analyze source files with Clang and inspect their syntax trees"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--analyze", "description": "运行静态分析器", "descriptions": { "zh-CN": "运行静态分析器", "en-US": "Run the static analyzer" } },
+    { "name": "--analyzer-output-path=", "value": "path", "description": "指定分析报告的输出路径", "descriptions": { "zh-CN": "指定分析报告的输出路径", "en-US": "Set the analyzer output path" } },
+    { "name": "--ast-dump", "description": "输出抽象语法树", "descriptions": { "zh-CN": "输出抽象语法树", "en-US": "Dump the abstract syntax tree" } },
+    { "name": "--ast-list", "description": "列出声明的限定名称", "descriptions": { "zh-CN": "列出声明的限定名称", "en-US": "List qualified names of declarations" } },
+    { "name": "--ast-print", "description": "以便于阅读的格式输出抽象语法树", "descriptions": { "zh-CN": "以便于阅读的格式输出抽象语法树", "en-US": "Pretty-print the abstract syntax tree" } },
+    { "name": "--ast-dump-filter=", "value": "text", "description": "按声明限定名中的片段筛选语法树", "descriptions": { "zh-CN": "按声明限定名中的片段筛选语法树", "en-US": "Filter AST declarations by a substring in their qualified name" } },
+    { "name": "--syntax-tree-dump", "description": "输出具体语法树", "descriptions": { "zh-CN": "输出具体语法树", "en-US": "Dump the concrete syntax tree" } },
+    { "name": "--tokens-dump", "description": "输出预处理后的词法单元", "descriptions": { "zh-CN": "输出预处理后的词法单元", "en-US": "Dump the preprocessed tokens" } },
+    { "name": "--fixit", "description": "应用可用的编译修复", "descriptions": { "zh-CN": "应用可用的编译修复", "en-US": "Apply available compiler fixes" } },
+    { "name": "--fix-what-you-can", "description": "遇到不可修复的错误时仍应用其他修复", "descriptions": { "zh-CN": "遇到不可修复的错误时仍应用其他修复", "en-US": "Apply available fixes even when some errors cannot be fixed" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

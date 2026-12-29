@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "name": "android",
+  "options": [
+    {
+      "name": "--sdk",
+      "description": "指定 Android SDK 目录",
+      "descriptions": {
+        "zh-CN": "指定 Android SDK 目录",
+        "en-US": "Set the Android SDK directory"
+      },
+      "value": "path",
+      "global": true
+    },
+    {
+      "name": "--help",
+      "description": "显示帮助",
+      "descriptions": {
+        "zh-CN": "显示帮助",
+        "en-US": "Show Android CLI help"
+      },
+      "aliases": [
+        "-h"
+      ],
+      "global": true
+    },
+    {
+      "name": "--verbose",
+      "description": "显示详细输出",
+      "descriptions": {
+        "zh-CN": "显示详细输出",
+        "en-US": "Show detailed output"
+      },
+      "aliases": [
+        "-v"
+      ],
+      "global": true
+    },
+    {
+      "name": "--version",
+      "description": "显示版本",
+      "descriptions": {
+        "zh-CN": "显示版本",
+        "en-US": "Show the Android CLI version"
+      },
+      "aliases": [
+        "-V"
+      ],
+      "global": true
+    }
+  ],
+  "description": "Google Android CLI",
+  "descriptions": {
+    "zh-CN": "构建 Android 应用并管理开发环境",
+    "en-US": "Build Android apps and manage the development environment"
+  },
+  "subcommands": [
+    {
+      "name": "sdk",
+      "description": "管理 Android SDK 软件包",
+      "descriptions": {
+        "zh-CN": "管理 Android SDK 软件包",
+        "en-US": "Manage Android SDK packages"
+      },
+      "options": [
+        {
+          "name": "--ignore-outdated-xmls",
+          "description": "安装或更新时跳过其他软件包的 XML 更新",
+          "descriptions": {
+            "zh-CN": "安装或更新时跳过其他软件包的 XML 更新",
+            "en-US": "Skip XML updates for other packages during install or update"
+          },
+          "global": true
+        },
+        {
+          "name": "--platform",
+          "description": "选择 SDK 软件包的目标系统和架构",
+          "descriptions": {
+            "zh-CN": "选择 SDK 软件包的目标系统和架构",
+            "en-US": "Select the target OS and architecture for SDK packages"
+          },
+          "value": "text",
+          "global": true
+        }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出已安装和可用的 SDK 软件包",
+          "descriptions": {
+            "zh-CN": "列出已安装和可用的 SDK 软件包",
+            "en-US": "List installed and available SDK packages"
+          },
+          "options": [
+            {
+              "name": "--all",
+              "description": "包含远程仓库中的可用软件包",
+              "descriptions": {
+                "zh-CN": "包含远程仓库中的可用软件包",
+                "en-US": "Include available packages from remote repositories"
+              }
+            },
+            {
+              "name": "--all-versions",
+              "description": "显示各软件包的所有可用版本",
+              "descriptions": {
+                "zh-CN": "显示各软件包的所有可用版本",
+                "en-US": "Show all available versions of each package"
+              }
+            },
+            {
+              "name": "--beta",
+              "description": "包含 Beta 渠道的软件包",
+              "descriptions": {
+                "zh-CN": "包含 Beta 渠道的软件包",
+                "en-US": "Include packages from the beta channel"
+              }
+            },
+            {
+              "name": "--canary",
+              "description": "包含 Canary 渠道的软件包",
+              "descriptions": {
+                "zh-CN": "包含 Canary 渠道的软件包",
+                "en-US": "Include packages from the canary channel"
+              }
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "安装指定的 SDK 软件包",
+          "descriptions": {
+            "zh-CN": "安装指定的 SDK 软件包",
+            "en-US": "Install Android SDK packages"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "remove",
+          "description": "卸载指定的 SDK 软件包",
+          "descriptions": {
+            "zh-CN": "卸载指定的 SDK 软件包",
+            "en-US": "Uninstall Android SDK packages"
+          },
+          "argument": "native"
+        },
+        {
+          "name": "update",
+          "description": "更新已安装的 SDK 软件包",
+          "descriptions": {
+            "zh-CN": "更新已安装的 SDK 软件包",
+            "en-US": "Update installed Android SDK packages"
+          },
+          "argument": "native"
+        }
+      ]
+    },
+    {
+      "name": "emulator",
+      "description": "创建和管理 Android 虚拟设备",
+      "descriptions": {
+        "zh-CN": "创建和管理 Android 虚拟设备",
+        "en-US": "Create and manage Android virtual devices"
+      },
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出本机虚拟设备",
+          "descriptions": {
+            "zh-CN": "列出本机虚拟设备",
+            "en-US": "List local Android virtual devices"
+          }
+        },
+        {
+          "name": "start",
+          "description": "启动 Android 虚拟设备",
+          "descriptions": {
+            "zh-CN": "启动 Android 虚拟设备",
+            "en-US": "Start an Android virtual device"
+          },
+          "options": [
+            { "name": "--cold", "description": "冷启动设备并跳过快照加载", "descriptions": { "zh-CN": "冷启动设备并跳过快照加载", "en-US": "Cold boot the device without loading a snapshot" } },
+            { "name": "--headless", "description": "启动时不打开模拟器窗口", "descriptions": { "zh-CN": "启动时不打开模拟器窗口", "en-US": "Start the emulator without opening a window" } }
+          ],
+          "positionals": [
+            {
+              "value": "native",
+              "description": "要启动的虚拟设备名称",
+              "descriptions": {
+                "zh-CN": "要启动的虚拟设备名称",
+                "en-US": "Name of the virtual device to start"
+              }
+            }
+          ]
+        },
+        {
+          "name": "stop",
+          "description": "停止正在运行的虚拟设备",
+          "descriptions": {
+            "zh-CN": "停止正在运行的虚拟设备",
+            "en-US": "Stop a running Android virtual device"
+          },
+          "positionals": [
+            {
+              "value": "native",
+              "description": "要停止的虚拟设备名称",
+              "descriptions": {
+                "zh-CN": "要停止的虚拟设备名称",
+                "en-US": "Name of the virtual device to stop"
+              }
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "删除指定的虚拟设备",
+          "descriptions": {
+            "zh-CN": "删除指定的虚拟设备",
+            "en-US": "Delete an Android virtual device"
+          },
+          "options": [
+            { "name": "--force", "description": "跳过删除虚拟设备的确认", "descriptions": { "zh-CN": "跳过删除虚拟设备的确认", "en-US": "Skip confirmation when removing the virtual device" } }
+          ],
+          "positionals": [
+            {
+              "value": "native",
+              "description": "要删除的虚拟设备名称",
+              "descriptions": {
+                "zh-CN": "要删除的虚拟设备名称",
+                "en-US": "Name of the virtual device to delete"
+              }
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "创建 Android 虚拟设备",
+          "descriptions": {
+            "zh-CN": "创建 Android 虚拟设备",
+            "en-US": "Create an Android virtual device"
+          }
+        }
+      ]
+    },
+    {
+      "name": "device",
+      "description": "管理实体设备和虚拟设备",
+      "descriptions": {
+        "zh-CN": "管理实体设备和虚拟设备",
+        "en-US": "Manage physical and virtual Android devices"
+      },
+      "subcommands": [
+        { "name": "hub", "description": "在桌面窗口中查看和控制设备", "descriptions": { "zh-CN": "在桌面窗口中查看和控制设备", "en-US": "Mirror and control devices in a desktop window" }, "argument": "native" },
+        { "name": "remote", "description": "管理远程实体设备的预约和连接", "descriptions": { "zh-CN": "管理远程实体设备的预约和连接", "en-US": "Manage reservations and connections for remote physical devices" }, "argument": "native" }
+      ]
+    },
+    {
+      "name": "skills",
+      "description": "管理 Android CLI 提供的代理技能",
+      "descriptions": {
+        "zh-CN": "管理 Android CLI 提供的代理技能",
+        "en-US": "Manage agent skills provided by the Android CLI"
+      },
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "为编程代理安装 Android CLI 技能",
+          "descriptions": {
+            "zh-CN": "为编程代理安装 Android CLI 技能",
+            "en-US": "Install Android CLI skills for a coding agent"
+          }
+        },
+        {
+          "name": "remove",
+          "description": "移除已安装的 Android CLI 技能",
+          "descriptions": {
+            "zh-CN": "移除已安装的 Android CLI 技能",
+            "en-US": "Remove installed Android CLI skills"
+          }
+        },
+        {
+          "name": "search",
+          "description": "按关键字搜索技能",
+          "descriptions": {
+            "zh-CN": "按关键字搜索技能",
+            "en-US": "Search for skills by keyword"
+          }
+        },
+        {
+          "name": "list",
+          "description": "列出可用的 Android CLI 技能",
+          "descriptions": {
+            "zh-CN": "列出可用的 Android CLI 技能",
+            "en-US": "List available Android CLI skills"
+          }
+        }
+      ]
+    },
+    {
+      "name": "analyze",
+      "description": "检查 APK、AAB、JAR 或 AAR 的内容",
+      "descriptions": {
+        "zh-CN": "检查 APK、AAB、JAR 或 AAR 的内容",
+        "en-US": "Inspect the contents of an APK, AAB, JAR, or AAR"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要检查的 Android 构建产物路径",
+          "descriptions": {
+            "zh-CN": "要检查的 Android 构建产物路径",
+            "en-US": "Path to the Android build artifact to inspect"
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "describe",
+      "description": "输出项目的构建目标和产物位置",
+      "descriptions": {
+        "zh-CN": "输出项目的构建目标和产物位置",
+        "en-US": "Report the project's build targets and output locations"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要检查的 Android 项目目录",
+          "descriptions": {
+            "zh-CN": "要检查的 Android 项目目录",
+            "en-US": "Android project directory to inspect"
+          }
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "description": "构建 Android 项目的产物",
+      "descriptions": {
+        "zh-CN": "构建 Android 项目的产物",
+        "en-US": "Build artifacts for an Android project"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "run",
+      "description": "在设备上安装并启动应用",
+      "descriptions": {
+        "zh-CN": "在设备上安装并启动应用",
+        "en-US": "Install and launch an app on a device"
+      },
+      "argument": "native"
+    },
+    {
+      "name": "install",
+      "description": "把 APK 安装到已连接的设备",
+      "descriptions": {
+        "zh-CN": "把 APK 安装到已连接的设备",
+        "en-US": "Install APKs on a connected device"
+      },
+      "positionals": [
+        {
+          "value": "path",
+          "description": "要安装的 APK 文件",
+          "descriptions": {
+            "zh-CN": "要安装的 APK 文件",
+            "en-US": "APK file to install"
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "description": "管理 Android CLI 的 Google 服务登录",
+      "descriptions": {
+        "zh-CN": "管理 Android CLI 的 Google 服务登录",
+        "en-US": "Manage Google service sign-in for Android CLI"
+      }
+    },
+    {
+      "name": "completion",
+      "description": "为当前用户安装 Shell 补全",
+      "descriptions": {
+        "zh-CN": "为当前用户安装 Shell 补全",
+        "en-US": "Install shell completion for the current user"
+      }
+    },
+    {
+      "name": "create",
+      "description": "从模板创建 Android 项目",
+      "descriptions": {
+        "zh-CN": "从模板创建 Android 项目",
+        "en-US": "Create an Android project from a template"
+      }
+    },
+    {
+      "name": "docs",
+      "description": "搜索和读取 Android 开发文档",
+      "descriptions": {
+        "zh-CN": "搜索和读取 Android 开发文档",
+        "en-US": "Search and read Android developer documentation"
+      }
+    },
+    {
+      "name": "help",
+      "description": "查看命令用法和参数",
+      "descriptions": {
+        "zh-CN": "查看命令用法和参数",
+        "en-US": "Show command usage and options"
+      }
+    },
+    {
+      "name": "info",
+      "description": "查看 SDK 位置、连接设备和环境配置",
+      "descriptions": {
+        "zh-CN": "查看 SDK 位置、连接设备和环境配置",
+        "en-US": "Show the SDK location, connected devices, and environment settings"
+      }
+    },
+    {
+      "name": "init",
+      "description": "为当前代理配置 Android CLI 技能",
+      "descriptions": {
+        "zh-CN": "为当前代理配置 Android CLI 技能",
+        "en-US": "Set up Android CLI skills for the agent"
+      }
+    },
+    {
+      "name": "input",
+      "description": "向设备发送触摸、按键和文本输入",
+      "descriptions": {
+        "zh-CN": "向设备发送触摸、按键和文本输入",
+        "en-US": "Send taps, key presses, and text input to a device"
+      }
+    },
+    {
+      "name": "layout",
+      "description": "读取当前应用的界面布局",
+      "descriptions": {
+        "zh-CN": "读取当前应用的界面布局",
+        "en-US": "Read the current app's UI hierarchy"
+      }
+    },
+    {
+      "name": "preview",
+      "description": "生成 Compose 界面预览",
+      "descriptions": {
+        "zh-CN": "生成 Compose 界面预览",
+        "en-US": "Render a Compose UI preview"
+      }
+    },
+    {
+      "name": "profiler",
+      "description": "记录和分析应用性能",
+      "descriptions": {
+        "zh-CN": "记录和分析应用性能",
+        "en-US": "Record and analyze app performance"
+      }
+    },
+    {
+      "name": "screen",
+      "description": "截取并检查设备屏幕",
+      "descriptions": {
+        "zh-CN": "截取并检查设备屏幕",
+        "en-US": "Capture and inspect a device's screen"
+      }
+    },
+    {
+      "name": "signals",
+      "description": "查询 Crashlytics 中的应用稳定性数据",
+      "descriptions": {
+        "zh-CN": "查询 Crashlytics 中的应用稳定性数据",
+        "en-US": "Query app stability data in Crashlytics"
+      }
+    },
+    {
+      "name": "studio",
+      "description": "连接正在运行的 Android Studio 实例",
+      "descriptions": {
+        "zh-CN": "连接正在运行的 Android Studio 实例",
+        "en-US": "Connect to a running Android Studio instance"
+      }
+    },
+    {
+      "name": "update",
+      "description": "更新 Android CLI",
+      "descriptions": {
+        "zh-CN": "更新 Android CLI",
+        "en-US": "Update the Android CLI"
+      }
+    }
+  ]
+}

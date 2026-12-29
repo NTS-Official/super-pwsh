@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "llvm-dwp",
+  "description": "将分离的 DWARF 信息打包成 DWP 文件",
+  "descriptions": { "zh-CN": "将分离的 DWARF 信息打包成 DWP 文件", "en-US": "Package split DWARF records into a DWP file" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "options": [
+    { "name": "-o", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write to the specified file" }, "value": "path" },
+    { "name": "-e", "description": "从程序或库读取 DWO 文件列表", "descriptions": { "zh-CN": "从程序或库读取 DWO 文件列表", "en-US": "Find DWO inputs in an executable or library" }, "value": "path" },
+    { "name": "-continue-on-cu-index-overflow=", "description": "设置编译单元索引溢出策略", "descriptions": { "zh-CN": "设置编译单元索引溢出策略", "en-US": "Choose how to handle compilation unit index overflow" }, "choices": ["continue", "soft-stop"] },
+    { "name": "-dwarf64-str-offsets-promotion=", "description": "设置字符串偏移量的位宽转换方式", "descriptions": { "zh-CN": "设置字符串偏移量的位宽转换方式", "en-US": "Select DWARF string offset promotion" }, "choices": ["enabled", "disabled", "always"] },
+    { "name": "-prioritize-discard-path=", "description": "优先丢弃指定目录下的输入", "descriptions": { "zh-CN": "优先丢弃指定目录下的输入", "en-US": "Prefer discarding inputs under a given path" }, "value": "path" },
+    { "name": "-help", "aliases": ["-h"], "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } },
+    { "name": "-version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

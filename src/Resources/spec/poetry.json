@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "name": "poetry",
+  "description": "用 Poetry 管理 Python 项目和依赖",
+  "descriptions": { "zh-CN": "用 Poetry 管理 Python 项目和依赖", "en-US": "Manage Python projects and dependencies with Poetry" },
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" }, "aliases": ["-h"], "global": true },
+    { "name": "--version", "description": "显示 Poetry 版本", "descriptions": { "zh-CN": "显示 Poetry 版本", "en-US": "Show the Poetry version" }, "aliases": ["-V"], "global": true },
+    { "name": "--directory", "description": "指定工作目录", "descriptions": { "zh-CN": "指定工作目录", "en-US": "Set the working directory" }, "aliases": ["-C"], "value": "path", "global": true },
+    { "name": "--project", "description": "指定项目根目录", "descriptions": { "zh-CN": "指定项目根目录", "en-US": "Set the project root directory" }, "aliases": ["-P"], "value": "path", "global": true },
+    { "name": "--no-interaction", "description": "禁用交互提示", "descriptions": { "zh-CN": "禁用交互提示", "en-US": "Disable interactive prompts" }, "aliases": ["-n"], "global": true },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" }, "aliases": ["-q"], "global": true },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" }, "aliases": ["-v"], "global": true },
+    { "name": "--no-ansi", "description": "禁用 ANSI 样式", "descriptions": { "zh-CN": "禁用 ANSI 样式", "en-US": "Disable ANSI styling" }, "global": true },
+    { "name": "--no-cache", "description": "禁用软件源缓存", "descriptions": { "zh-CN": "禁用软件源缓存", "en-US": "Disable source caches" }, "global": true },
+    { "name": "--no-plugins", "description": "禁用插件", "descriptions": { "zh-CN": "禁用插件", "en-US": "Disable plugins" }, "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "new",
+      "description": "创建 Python 项目",
+      "descriptions": { "zh-CN": "创建 Python 项目", "en-US": "Create a Python project" },
+      "options": [
+        { "name": "--name", "description": "指定包名", "descriptions": { "zh-CN": "指定包名", "en-US": "Set the package name" }, "value": "text" },
+        { "name": "--flat", "description": "使用平铺目录结构", "descriptions": { "zh-CN": "使用平铺目录结构", "en-US": "Use a flat directory layout" } }
+      ],
+      "positionals": [
+        { "description": "新项目目录", "descriptions": { "zh-CN": "新项目目录", "en-US": "New project directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "交互式创建 pyproject.toml",
+      "descriptions": { "zh-CN": "交互式创建 pyproject.toml", "en-US": "Create pyproject.toml interactively" },
+      "options": [
+        { "name": "--name", "description": "指定项目名", "descriptions": { "zh-CN": "指定项目名", "en-US": "Set the project name" }, "value": "text" },
+        { "name": "--python", "description": "设置 Python 版本约束", "descriptions": { "zh-CN": "设置 Python 版本约束", "en-US": "Set the Python version constraint" }, "value": "text" },
+        { "name": "--dependency", "description": "添加项目依赖", "descriptions": { "zh-CN": "添加项目依赖", "en-US": "Add a project dependency" }, "value": "text" },
+        { "name": "--dev-dependency", "description": "添加开发依赖", "descriptions": { "zh-CN": "添加开发依赖", "en-US": "Add a development dependency" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "安装项目依赖",
+      "descriptions": { "zh-CN": "安装项目依赖", "en-US": "Install project dependencies" },
+      "options": [
+        { "name": "--with", "description": "额外安装指定依赖组", "descriptions": { "zh-CN": "额外安装指定依赖组", "en-US": "Include optional dependency groups" }, "value": "text" },
+        { "name": "--without", "description": "排除指定依赖组", "descriptions": { "zh-CN": "排除指定依赖组", "en-US": "Exclude dependency groups" }, "value": "text" },
+        { "name": "--only", "description": "仅安装指定依赖组", "descriptions": { "zh-CN": "仅安装指定依赖组", "en-US": "Install only the selected groups" }, "value": "text" },
+        { "name": "--only-root", "description": "只安装当前项目", "descriptions": { "zh-CN": "只安装当前项目", "en-US": "Install only the root package" } },
+        { "name": "--no-root", "description": "跳过当前项目本身", "descriptions": { "zh-CN": "跳过当前项目本身", "en-US": "Skip the root package" }, "excludes": ["--only-root"] },
+        { "name": "--no-directory", "description": "跳过本地目录依赖", "descriptions": { "zh-CN": "跳过本地目录依赖", "en-US": "Skip directory dependencies" } },
+        { "name": "--extras", "description": "启用指定的可选功能", "descriptions": { "zh-CN": "启用指定的可选功能", "en-US": "Enable named extras" }, "aliases": ["-E"], "value": "text" },
+        { "name": "--all-extras", "description": "启用全部可选功能", "descriptions": { "zh-CN": "启用全部可选功能", "en-US": "Enable all extras" }, "excludes": ["--extras"] },
+        { "name": "--all-groups", "description": "安装所有依赖组", "descriptions": { "zh-CN": "安装所有依赖组", "en-US": "Include all dependency groups" }, "excludes": ["--only", "--with", "--without"] },
+        { "name": "--compile", "description": "安装时编译 Python 字节码", "descriptions": { "zh-CN": "安装时编译 Python 字节码", "en-US": "Compile Python bytecode during installation" } },
+        { "name": "--dry-run", "description": "预览操作，不修改项目", "descriptions": { "zh-CN": "预览操作，不修改项目", "en-US": "Preview changes without applying them" } }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "按锁文件同步虚拟环境",
+      "descriptions": { "zh-CN": "按锁文件同步虚拟环境", "en-US": "Synchronize the environment with the lock file" },
+      "options": [
+        { "name": "--with", "description": "额外安装指定依赖组", "descriptions": { "zh-CN": "额外安装指定依赖组", "en-US": "Include optional dependency groups" }, "value": "text" },
+        { "name": "--without", "description": "排除指定依赖组", "descriptions": { "zh-CN": "排除指定依赖组", "en-US": "Exclude dependency groups" }, "value": "text" },
+        { "name": "--only", "description": "仅安装指定依赖组", "descriptions": { "zh-CN": "仅安装指定依赖组", "en-US": "Install only the selected groups" }, "value": "text" },
+        { "name": "--only-root", "description": "只安装当前项目", "descriptions": { "zh-CN": "只安装当前项目", "en-US": "Install only the root package" } },
+        { "name": "--no-root", "description": "跳过当前项目本身", "descriptions": { "zh-CN": "跳过当前项目本身", "en-US": "Skip the root package" }, "excludes": ["--only-root"] },
+        { "name": "--no-directory", "description": "跳过本地目录依赖", "descriptions": { "zh-CN": "跳过本地目录依赖", "en-US": "Skip directory dependencies" } },
+        { "name": "--extras", "description": "启用指定的可选功能", "descriptions": { "zh-CN": "启用指定的可选功能", "en-US": "Enable named extras" }, "aliases": ["-E"], "value": "text" },
+        { "name": "--all-extras", "description": "启用全部可选功能", "descriptions": { "zh-CN": "启用全部可选功能", "en-US": "Enable all extras" }, "excludes": ["--extras"] },
+        { "name": "--all-groups", "description": "安装所有依赖组", "descriptions": { "zh-CN": "安装所有依赖组", "en-US": "Include all dependency groups" }, "excludes": ["--only", "--with", "--without"] },
+        { "name": "--compile", "description": "安装时编译 Python 字节码", "descriptions": { "zh-CN": "安装时编译 Python 字节码", "en-US": "Compile Python bytecode during installation" } },
+        { "name": "--dry-run", "description": "预览操作，不修改项目", "descriptions": { "zh-CN": "预览操作，不修改项目", "en-US": "Preview changes without applying them" } }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "添加项目依赖",
+      "descriptions": { "zh-CN": "添加项目依赖", "en-US": "Add project dependencies" },
+      "options": [
+        { "name": "--group", "description": "指定依赖组", "descriptions": { "zh-CN": "指定依赖组", "en-US": "Choose the dependency group" }, "aliases": ["-G"], "value": "text" },
+        { "name": "--editable", "description": "以可编辑模式安装", "descriptions": { "zh-CN": "以可编辑模式安装", "en-US": "Install in editable mode" }, "aliases": ["-e"] },
+        { "name": "--source", "description": "指定软件源", "descriptions": { "zh-CN": "指定软件源", "en-US": "Choose the package source" }, "value": "text" },
+        { "name": "--extras", "description": "启用包的可选功能", "descriptions": { "zh-CN": "启用包的可选功能", "en-US": "Enable package extras" }, "aliases": ["-E"], "value": "text" },
+        { "name": "--allow-prereleases", "description": "允许预发布版本", "descriptions": { "zh-CN": "允许预发布版本", "en-US": "Allow pre-release versions" } },
+        { "name": "--lock", "description": "只更新锁文件，不安装", "descriptions": { "zh-CN": "只更新锁文件，不安装", "en-US": "Update the lock file without installing" } },
+        { "name": "--dry-run", "description": "预览操作，不修改项目", "descriptions": { "zh-CN": "预览操作，不修改项目", "en-US": "Preview changes without applying them" } }
+      ],
+      "positionals": [
+        { "description": "包名、版本约束或源地址", "descriptions": { "zh-CN": "包名、版本约束或源地址", "en-US": "Package name, version constraint or source URL" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "移除项目依赖",
+      "descriptions": { "zh-CN": "移除项目依赖", "en-US": "Remove project dependencies" },
+      "options": [
+        { "name": "--group", "description": "指定依赖组", "descriptions": { "zh-CN": "指定依赖组", "en-US": "Choose the dependency group" }, "aliases": ["-G"], "value": "text" },
+        { "name": "--dry-run", "description": "预览操作，不修改项目", "descriptions": { "zh-CN": "预览操作，不修改项目", "en-US": "Preview changes without applying them" } }
+      ],
+      "positionals": [
+        { "description": "要移除的包名", "descriptions": { "zh-CN": "要移除的包名", "en-US": "Package to remove" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新依赖和锁文件",
+      "descriptions": { "zh-CN": "更新依赖和锁文件", "en-US": "Update dependencies and the lock file" },
+      "options": [
+        { "name": "--with", "description": "额外安装指定依赖组", "descriptions": { "zh-CN": "额外安装指定依赖组", "en-US": "Include optional dependency groups" }, "value": "text" },
+        { "name": "--without", "description": "排除指定依赖组", "descriptions": { "zh-CN": "排除指定依赖组", "en-US": "Exclude dependency groups" }, "value": "text" },
+        { "name": "--only", "description": "仅安装指定依赖组", "descriptions": { "zh-CN": "仅安装指定依赖组", "en-US": "Install only the selected groups" }, "value": "text" },
+        { "name": "--dry-run", "description": "预览操作，不修改项目", "descriptions": { "zh-CN": "预览操作，不修改项目", "en-US": "Preview changes without applying them" } },
+        { "name": "--lock", "description": "只更新锁文件，不安装", "descriptions": { "zh-CN": "只更新锁文件，不安装", "en-US": "Update the lock file without installing" } }
+      ],
+      "positionals": [
+        { "description": "要更新的包名", "descriptions": { "zh-CN": "要更新的包名", "en-US": "Package to update" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "lock",
+      "description": "锁定依赖版本",
+      "descriptions": { "zh-CN": "锁定依赖版本", "en-US": "Lock dependency versions" },
+      "options": [
+        { "name": "--regenerate", "description": "重新解析所有依赖", "descriptions": { "zh-CN": "重新解析所有依赖", "en-US": "Resolve all dependencies from scratch" } }
+      ]
+    },
+    {
+      "name": "show",
+      "description": "查看软件包和依赖关系",
+      "descriptions": { "zh-CN": "查看软件包和依赖关系", "en-US": "Show packages and dependencies" },
+      "options": [
+        { "name": "--tree", "description": "以树状图显示依赖", "descriptions": { "zh-CN": "以树状图显示依赖", "en-US": "Show the dependency tree" }, "aliases": ["-t"] },
+        { "name": "--latest", "description": "显示最新可用版本", "descriptions": { "zh-CN": "显示最新可用版本", "en-US": "Show the latest available versions" }, "aliases": ["-l"] },
+        { "name": "--outdated", "description": "只列出可更新的包", "descriptions": { "zh-CN": "只列出可更新的包", "en-US": "List only outdated packages" }, "aliases": ["-o"] },
+        { "name": "--format", "description": "选择输出格式", "descriptions": { "zh-CN": "选择输出格式", "en-US": "Select the output format" }, "aliases": ["-f"], "choices": ["text", "json"] }
+      ]
+    },
+    { "name": "run", "description": "在项目环境中执行命令", "descriptions": { "zh-CN": "在项目环境中执行命令", "en-US": "Run a command in the project environment" }, "argument": "native", "stopAtPositional": true },
+    {
+      "name": "build",
+      "description": "构建分发包",
+      "descriptions": { "zh-CN": "构建分发包", "en-US": "Build distribution packages" },
+      "options": [
+        { "name": "--format", "description": "选择分发包格式", "descriptions": { "zh-CN": "选择分发包格式", "en-US": "Choose the distribution format" }, "aliases": ["-f"], "choices": ["wheel", "sdist"] },
+        { "name": "--output", "description": "指定构建产物目录", "descriptions": { "zh-CN": "指定构建产物目录", "en-US": "Set the output directory" }, "aliases": ["-o"], "value": "path" },
+        { "name": "--clean", "description": "构建前清空输出目录", "descriptions": { "zh-CN": "构建前清空输出目录", "en-US": "Clear the output directory before building" } }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "校验项目配置和锁文件",
+      "descriptions": { "zh-CN": "校验项目配置和锁文件", "en-US": "Validate the project and lock file" },
+      "options": [
+        { "name": "--lock", "description": "要求存在锁文件", "descriptions": { "zh-CN": "要求存在锁文件", "en-US": "Require a lock file" } },
+        { "name": "--strict", "description": "将警告视为错误", "descriptions": { "zh-CN": "将警告视为错误", "en-US": "Treat warnings as errors" } }
+      ]
+    },
+    {
+      "name": "env",
+      "description": "管理项目虚拟环境",
+      "descriptions": { "zh-CN": "管理项目虚拟环境", "en-US": "Manage project environments" },
+      "subcommands": [
+        {
+          "name": "use",
+          "description": "选择 Python 解释器",
+          "descriptions": { "zh-CN": "选择 Python 解释器", "en-US": "Select the Python interpreter" },
+          "positionals": [
+            { "description": "Python 解释器路径", "descriptions": { "zh-CN": "Python 解释器路径", "en-US": "Path to a Python interpreter" }, "value": "path" }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "列出虚拟环境",
+          "descriptions": { "zh-CN": "列出虚拟环境", "en-US": "List environments" },
+          "options": [
+            { "name": "--full-path", "description": "显示完整路径", "descriptions": { "zh-CN": "显示完整路径", "en-US": "Show full paths" } }
+          ]
+        },
+        {
+          "name": "info",
+          "description": "显示当前虚拟环境信息",
+          "descriptions": { "zh-CN": "显示当前虚拟环境信息", "en-US": "Show the active environment" },
+          "options": [
+            { "name": "--path", "description": "仅显示环境路径", "descriptions": { "zh-CN": "仅显示环境路径", "en-US": "Print only the environment path" }, "aliases": ["-p"] }
+          ]
+        },
+        { "name": "activate", "description": "显示激活虚拟环境的命令", "descriptions": { "zh-CN": "显示激活虚拟环境的命令", "en-US": "Print the environment activation command" } },
+        {
+          "name": "remove",
+          "description": "删除项目虚拟环境",
+          "descriptions": { "zh-CN": "删除项目虚拟环境", "en-US": "Remove a project environment" },
+          "options": [
+            { "name": "--all", "description": "删除此项目的所有虚拟环境", "descriptions": { "zh-CN": "删除此项目的所有虚拟环境", "en-US": "Remove all environments for this project" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "读写 Poetry 配置",
+      "descriptions": { "zh-CN": "读写 Poetry 配置", "en-US": "Read and write Poetry settings" },
+      "options": [
+        { "name": "--list", "description": "列出配置项", "descriptions": { "zh-CN": "列出配置项", "en-US": "List settings" } },
+        { "name": "--local", "description": "使用项目配置", "descriptions": { "zh-CN": "使用项目配置", "en-US": "Use project-local settings" } }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "查看或更新项目版本",
+      "descriptions": { "zh-CN": "查看或更新项目版本", "en-US": "Show or bump the project version" },
+      "positionals": [
+        { "description": "版本号或递增方式", "descriptions": { "zh-CN": "版本号或递增方式", "en-US": "Version number or bump rule" }, "choices": ["major", "minor", "patch", "premajor", "preminor", "prepatch", "prerelease"] }
+      ]
+    },
+    {
+      "name": "publish",
+      "description": "上传构建好的分发包",
+      "descriptions": { "zh-CN": "上传构建好的分发包", "en-US": "Upload built distributions" },
+      "options": [
+        { "name": "--repository", "description": "选择上传仓库", "descriptions": { "zh-CN": "选择上传仓库", "en-US": "Choose the destination repository" }, "aliases": ["-r"], "value": "text" },
+        { "name": "--build", "description": "上传前构建分发包", "descriptions": { "zh-CN": "上传前构建分发包", "en-US": "Build distributions before uploading" } },
+        { "name": "--dry-run", "description": "预览操作，不修改项目", "descriptions": { "zh-CN": "预览操作，不修改项目", "en-US": "Preview changes without applying them" } }
+      ]
+    }
+  ]
+}

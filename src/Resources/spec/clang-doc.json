@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "clang-doc",
+  "description": "从 C 和 C++ 源文件及注释生成文档",
+  "descriptions": {
+    "zh-CN": "从 C 和 C++ 源文件及注释生成文档",
+    "en-US": "Generate documentation from C and C++ source and comments"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--format=", "choices": ["md", "html", "json"],"description": "选择生成的文档格式", "descriptions": { "zh-CN": "选择生成的文档格式", "en-US": "Select the documentation format" } },
+    { "name": "--output=", "value": "path", "description": "指定文档输出目录", "descriptions": { "zh-CN": "指定文档输出目录", "en-US": "Set the documentation output directory" } },
+    { "name": "--base=", "value": "path", "description": "设置生成文档时使用的基准目录", "descriptions": { "zh-CN": "设置生成文档时使用的基准目录", "en-US": "Set the base directory for the generated documentation" } },
+    { "name": "--doxygen", "description": "仅使用 Doxygen 风格的注释", "descriptions": { "zh-CN": "仅使用 Doxygen 风格的注释", "en-US": "Use only Doxygen-style comments" } },
+    { "name": "--public", "description": "仅为公开声明生成文档", "descriptions": { "zh-CN": "仅为公开声明生成文档", "en-US": "Document public declarations only" } },
+    { "name": "--pretty-json", "description": "缩进 JSON 文档", "descriptions": { "zh-CN": "缩进 JSON 文档", "en-US": "Pretty-print JSON documentation" } },
+    { "name": "--project-name=", "value": "text", "description": "指定文档中的项目名称", "descriptions": { "zh-CN": "指定文档中的项目名称", "en-US": "Set the project name in the documentation" } },
+    { "name": "--source-root=", "value": "path", "description": "指定源文件根目录", "descriptions": { "zh-CN": "指定源文件根目录", "en-US": "Set the root directory for sources" } },
+    { "name": "--asset=", "value": "path", "description": "为 HTML 文档指定自定义资源路径", "descriptions": { "zh-CN": "为 HTML 文档指定自定义资源路径", "en-US": "Set a custom asset path for HTML documentation" } },
+    { "name": "--stylesheets=", "value": "path", "description": "为 HTML 文档添加 CSS 样式表", "descriptions": { "zh-CN": "为 HTML 文档添加 CSS 样式表", "en-US": "Add a CSS stylesheet to the HTML documentation" } },
+    { "name": "--repository=", "value": "text", "description": "指定源代码仓库地址", "descriptions": { "zh-CN": "指定源代码仓库地址", "en-US": "Set the source repository URL" } },
+    { "name": "--ignore-map-errors", "description": "部分输入文件处理失败时继续生成文档", "descriptions": { "zh-CN": "部分输入文件处理失败时继续生成文档", "en-US": "Continue generating documentation after mapping errors" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

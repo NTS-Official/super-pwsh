@@ -1,0 +1,74 @@
+# SuperPwsh 配置，保存后重开终端，或执行 Set-SuperPwshOption -Path (Get-SuperPwshStatus).ConfigPath
+# 路径支持 ~/、绝对路径和相对于本文件的路径。只加载你信任的脚本。
+startup:
+  autoEnable: true     # 自动接管读行，关闭后可手动运行 Enable-SuperPwsh
+  specs: []            # 按顺序注册自定义 JSON 补全规则
+  scripts: []          # 由安装程序写入的 PowerShell 启动区块依次点加载 .ps1
+
+# 语言服务，关闭 enabled 后保留本地补全、编辑和语法高亮
+lsp:
+  enabled: true
+  semanticHighlighting: true
+  documentHighlights: true
+  diagnostics: true
+  inlineDiagnostics: true
+  inlayHints: true
+  inlineValues: true
+  autoSignatureHelp: true
+  hoverDelay: 0        # 毫秒，0 为立即显示
+
+# 候选和提示面板
+panel:
+  layoutMode: SinglePaneSwitch
+  maxRows: 8
+  heightPercent: null  # 1 到 100，null 沿用窗口高度的三分之一
+  menuWidthPercent: 60 # 左栏占比，1 到 99，窗口不足 57 列时上下排列
+  maxColumns: 6
+  maxColumnWidth: 36
+  tipRows: 3
+  expandedTipRows: 8   # 不小于 tipRows
+  showHeaders: true
+  showHints: true
+  showTooltips: true
+
+# 外观，颜色值请用引号括起，例如 { ValidCommand: "#A6E3A1" }
+appearance:
+  language: Auto
+  theme: CatppuccinMocha
+  glyphMode: Unicode
+  colors: {}
+
+# 编辑和快捷键，例如 keyMap: { Ctrl+G: History }
+editor:
+  inputMode: Win32
+  enterBehaviorWhenSelected: Confirm
+  liveInsertOnNavigate: true
+  autoAppendDirectorySeparator: true
+  keyMap: {}
+
+# 补全来源，星号表示全部内置规则
+completion:
+  spec: true
+  builtInSpecs: ["*"]
+  history: true
+  native: true
+
+# 外部命令适配器，仅添加可信的命令和脚本
+native:
+  autoLoad: true
+  adapters: [git, dotnet, winget, gh, docker, ssh, taskkill, sc, schtasks, wsl,
+             npm, pnpm, bun, cmake, gradle, android, adb, emulator, avdmanager, sdkmanager]
+  helpCommands: []
+  scripts: {}
+  timeoutMs: 1500
+
+# 历史记录，省略 mode 可继承 PSReadLine 的 SaveNothing 偏好
+history:
+  # mode: File         # 另可选 MemoryOnly、Disabled
+  # path: ~/.config/super-pwsh-history.jsonl
+  maxEntries: 5000
+  match: Fuzzy
+  duplicates: Consecutive
+  skipCommands: []
+  memoryOnlyCommands:
+    - 'password|passwd|access.?token|api.?key|secret|asplaintext|bearer\s'

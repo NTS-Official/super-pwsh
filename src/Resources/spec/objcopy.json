@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "objcopy",
+  "description": "复制或转换二进制文件及其中的段",
+  "descriptions": {"zh-CN":"复制或转换二进制文件及其中的段","en-US":"Copy or convert binary files and their sections"},
+  "aliases": ["x86_64-w64-mingw32-objcopy","i686-w64-mingw32-objcopy"],
+  "positionals": [
+    { "description": "输入文件", "descriptions": {"zh-CN": "输入文件", "en-US": "Input file"},"value": "path" },
+    { "description": "输出文件", "descriptions": {"zh-CN": "输出文件", "en-US": "Output file"},"value": "path" }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--preserve-dates", "aliases": ["-p"],"description": "保留输入文件的时间戳", "descriptions": {"zh-CN": "保留输入文件的时间戳", "en-US": "Preserve input file timestamps"} },
+    { "name": "--input-target", "aliases": ["-I"],"description": "指定输入文件的 BFD 格式", "descriptions": {"zh-CN": "指定输入文件的 BFD 格式", "en-US": "Set the input BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--output-target", "aliases": ["-O"],"description": "指定输出文件的 BFD 格式", "descriptions": {"zh-CN": "指定输出文件的 BFD 格式", "en-US": "Set the output BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--target", "aliases": ["-F"],"description": "设置输入和输出的 BFD 格式", "descriptions": {"zh-CN": "设置输入和输出的 BFD 格式", "en-US": "Set the BFD format for input and output"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--only-section", "aliases": ["-j"],"description": "只复制符合名称模式的段", "descriptions": {"zh-CN": "只复制符合名称模式的段", "en-US": "Copy only sections matching a name pattern"},"value": "text" },
+    { "name": "--remove-section", "aliases": ["-R"],"description": "移除符合名称模式的段", "descriptions": {"zh-CN": "移除符合名称模式的段", "en-US": "Remove sections matching a name pattern"},"value": "text" },
+    { "name": "--strip-all", "aliases": ["-S"],"description": "移除全部符号和重定位信息", "descriptions": {"zh-CN": "移除全部符号和重定位信息", "en-US": "Remove all symbols and relocation information"} },
+    { "name": "--strip-debug", "aliases": ["-g"],"description": "移除调试符号和调试段", "descriptions": {"zh-CN": "移除调试符号和调试段", "en-US": "Remove debugging symbols and sections"} },
+    { "name": "--strip-unneeded", "description": "移除重定位不需要的符号", "descriptions": {"zh-CN": "移除重定位不需要的符号", "en-US": "Remove symbols not needed for relocations"} },
+    { "name": "--keep-symbol", "aliases": ["-K"],"description": "保留指定符号", "descriptions": {"zh-CN": "保留指定符号", "en-US": "Keep the selected symbol"},"value": "text" },
+    { "name": "--strip-symbol", "aliases": ["-N"],"description": "移除指定符号", "descriptions": {"zh-CN": "移除指定符号", "en-US": "Remove the selected symbol"},"value": "text" },
+    { "name": "--wildcard", "aliases": ["-w"],"description": "允许符号参数使用通配符", "descriptions": {"zh-CN": "允许符号参数使用通配符", "en-US": "Allow wildcards in symbol arguments"} },
+    { "name": "--verbose", "aliases": ["-v"],"description": "显示处理的文件", "descriptions": {"zh-CN": "显示处理的文件", "en-US": "List files as they are processed"} },
+    { "name": "--binary-architecture", "aliases": ["-B"],"description": "转换无架构标记的输入时指定处理器架构", "descriptions": {"zh-CN": "转换无架构标记的输入时指定处理器架构", "en-US": "Set the processor architecture for input without an architecture"},"value": "text" },
+    { "name": "--add-section", "description": "从文件读取内容并创建指定段", "descriptions": {"zh-CN": "从文件读取内容并创建指定段", "en-US": "Create a named section from a file"},"value": "text" },
+    { "name": "--update-section", "description": "用指定文件的内容替换一个段", "descriptions": {"zh-CN": "用指定文件的内容替换一个段", "en-US": "Replace a section's contents with data from a file"},"value": "text" },
+    { "name": "--dump-section", "description": "将指定段的内容写入文件", "descriptions": {"zh-CN": "将指定段的内容写入文件", "en-US": "Write a named section's contents to a file"},"value": "text" },
+    { "name": "--rename-section", "description": "重命名指定段，可同时设置段标志", "descriptions": {"zh-CN": "重命名指定段，可同时设置段标志", "en-US": "Rename a section and optionally set its flags"},"value": "text" },
+    { "name": "--set-section-flags", "description": "为指定段设置标志", "descriptions": {"zh-CN": "为指定段设置标志", "en-US": "Set flags on a named section"},"value": "text" },
+    { "name": "--change-section-address", "description": "修改指定段的装载及运行地址", "descriptions": {"zh-CN": "修改指定段的装载及运行地址", "en-US": "Change the load and run addresses of a section"},"value": "text" },
+    { "name": "--change-addresses", "description": "调整文件中各段的地址", "descriptions": {"zh-CN": "调整文件中各段的地址", "en-US": "Adjust addresses of all sections"},"value": "text" },
+    { "name": "--only-keep-debug", "description": "保留调试信息，用于生成单独的调试文件", "descriptions": {"zh-CN": "保留调试信息，用于生成单独的调试文件", "en-US": "Keep debugging information for a separate debug file"} },
+    { "name": "--add-gnu-debuglink", "description": "关联单独的调试信息文件", "descriptions": {"zh-CN": "关联单独的调试信息文件", "en-US": "Link to a separate debug information file"},"value": "path" },
+    { "name": "--redefine-sym", "description": "重命名符号", "descriptions": {"zh-CN": "重命名符号", "en-US": "Rename a symbol"},"value": "text" },
+    { "name": "--prefix-symbols", "description": "为所有符号添加前缀", "descriptions": {"zh-CN": "为所有符号添加前缀", "en-US": "Prefix all symbol names"},"value": "text" },
+    { "name": "--set-start", "description": "指定输出映像入口地址", "descriptions": {"zh-CN": "指定输出映像入口地址", "en-US": "Set the output image entry address"},"value": "text" }
+  ]
+}

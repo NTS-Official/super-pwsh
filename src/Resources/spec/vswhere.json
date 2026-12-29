@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "vswhere",
+  "description": "查找已安装的 Visual Studio 实例及工具",
+  "descriptions": {
+    "zh-CN": "查找已安装的 Visual Studio 实例及工具",
+    "en-US": "Locate installed Visual Studio instances and tools"
+  },
+  "options": [
+    {"name": "-?", "description": "显示查找工具的帮助", "descriptions": {"zh-CN": "显示查找工具的帮助", "en-US": "Show locator help"}, "aliases": ["-h", "-help"]},
+    {"name": "-all", "description": "包含未完成或不能启动的实例", "descriptions": {"zh-CN": "包含未完成或不能启动的实例", "en-US": "Include incomplete or nonlaunchable instances"}},
+    {"name": "-prerelease", "description": "包含预览版实例", "descriptions": {"zh-CN": "包含预览版实例", "en-US": "Include prerelease instances"}},
+    {"name": "-products", "description": "按 Visual Studio 产品 ID 筛选", "descriptions": {"zh-CN": "按 Visual Studio 产品 ID 筛选", "en-US": "Filter by Visual Studio product IDs"}, "value": "text"},
+    {"name": "-requires", "description": "筛选安装了指定组件的实例", "descriptions": {"zh-CN": "筛选安装了指定组件的实例", "en-US": "Filter for instances with the specified components"}, "value": "text"},
+    {"name": "-requiresAny", "description": "匹配任意一个指定组件", "descriptions": {"zh-CN": "匹配任意一个指定组件", "en-US": "Match any of the specified components"}},
+    {"name": "-version", "description": "按 Visual Studio 版本范围筛选", "descriptions": {"zh-CN": "按 Visual Studio 版本范围筛选", "en-US": "Filter by Visual Studio version range"}, "value": "text"},
+    {"name": "-latest", "description": "只返回匹配的最新实例", "descriptions": {"zh-CN": "只返回匹配的最新实例", "en-US": "Return only the newest matching instance"}},
+    {"name": "-sort", "description": "按版本和安装时间从新到旧排序", "descriptions": {"zh-CN": "按版本和安装时间从新到旧排序", "en-US": "Sort by version and installation time, newest first"}},
+    {"name": "-legacy", "description": "还搜索 Visual Studio 2015 及更早版本", "descriptions": {"zh-CN": "还搜索 Visual Studio 2015 及更早版本", "en-US": "Also search for Visual Studio 2015 and earlier"}},
+    {"name": "-path", "description": "获取与当前目录对应的实例", "descriptions": {"zh-CN": "获取与当前目录对应的实例", "en-US": "Get the instance associated with the current directory"}},
+    {"name": "-format", "description": "选择查找结果的输出格式", "descriptions": {"zh-CN": "选择查找结果的输出格式", "en-US": "Select the result output format"}, "choices": ["json", "text", "value", "xml"]},
+    {"name": "-property", "description": "只返回指定属性的值", "descriptions": {"zh-CN": "只返回指定属性的值", "en-US": "Return only the value of the selected property"}, "value": "text"},
+    {"name": "-include", "description": "将安装包清单加入结构化输出", "descriptions": {"zh-CN": "将安装包清单加入结构化输出", "en-US": "Include installed packages in structured output"}, "choices": ["packages"]},
+    {"name": "-find", "description": "使用指定模式在安装目录中查找文件", "descriptions": {"zh-CN": "使用指定模式在安装目录中查找文件", "en-US": "Find matching files beneath the installation directory"}, "value": "text"},
+    {"name": "-nocolor", "description": "禁用彩色输出", "descriptions": {"zh-CN": "禁用彩色输出", "en-US": "Disable colored output"}},
+    {"name": "-nologo", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "-utf8", "description": "以 UTF-8 编码输出结果", "descriptions": {"zh-CN": "以 UTF-8 编码输出结果", "en-US": "Output results in UTF-8"}}
+  ]
+}

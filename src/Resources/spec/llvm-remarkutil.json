@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "name": "llvm-remarkutil",
+  "description": "转换和汇总 LLVM 优化记录",
+  "descriptions": {
+    "zh-CN": "转换和汇总 LLVM 优化记录",
+    "en-US": "Convert and summarize LLVM optimization remarks"
+  },
+  "subcommands": [
+    {
+      "name": "bitstream2yaml",
+      "description": "将二进制优化记录转换为 YAML",
+      "descriptions": {
+        "zh-CN": "将二进制优化记录转换为 YAML",
+        "en-US": "Convert bitstream remarks to YAML"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } }
+      ]
+    },
+    {
+      "name": "yaml2bitstream",
+      "description": "将 YAML 优化记录转换为二进制格式",
+      "descriptions": {
+        "zh-CN": "将 YAML 优化记录转换为二进制格式",
+        "en-US": "Convert YAML remarks to bitstream format"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } }
+      ]
+    },
+    {
+      "name": "instruction-count",
+      "description": "统计指令数量",
+      "descriptions": {
+        "zh-CN": "统计指令数量",
+        "en-US": "Count instructions"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "--parser=", "choices": ["yaml", "bitstream"],"description": "选择优化记录的输入格式", "descriptions": { "zh-CN": "选择优化记录的输入格式", "en-US": "Select the input remark format" } },
+        { "name": "--use-debug-loc", "description": "按调试信息中的源码位置统计", "descriptions": { "zh-CN": "按调试信息中的源码位置统计", "en-US": "Count by source location in debug information" } },
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } }
+      ]
+    },
+    {
+      "name": "annotation-count",
+      "description": "统计指定类型的注解",
+      "descriptions": {
+        "zh-CN": "统计指定类型的注解",
+        "en-US": "Count annotations of a selected type"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "--parser=", "choices": ["yaml", "bitstream"],"description": "选择优化记录的输入格式", "descriptions": { "zh-CN": "选择优化记录的输入格式", "en-US": "Select the input remark format" } },
+        { "name": "--use-debug-loc", "description": "按调试信息中的源码位置统计", "descriptions": { "zh-CN": "按调试信息中的源码位置统计", "en-US": "Count by source location in debug information" } },
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+        { "name": "--annotation-type=", "value": "text", "description": "选择要统计的注解类型", "descriptions": { "zh-CN": "选择要统计的注解类型", "en-US": "Select an annotation type" } }
+      ]
+    },
+    {
+      "name": "count",
+      "description": "按条件统计优化记录",
+      "descriptions": {
+        "zh-CN": "按条件统计优化记录",
+        "en-US": "Count selected optimization remarks"
+      },
+      "positionals": [
+        { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+      ],
+      "options": [
+        { "name": "--parser=", "choices": ["yaml", "bitstream"],"description": "选择优化记录的输入格式", "descriptions": { "zh-CN": "选择优化记录的输入格式", "en-US": "Select the input remark format" } },
+        { "name": "--count-by=", "choices": ["remark-name", "arg"],"description": "指定统计对象", "descriptions": { "zh-CN": "指定统计对象", "en-US": "Choose what to count" } },
+        { "name": "--group-by=", "choices": ["source", "function", "function-with-loc", "Total"],"description": "按源文件或函数汇总", "descriptions": { "zh-CN": "按源文件或函数汇总", "en-US": "Group by source or function" } },
+        { "name": "--remark-type=", "choices": ["unknown", "passed", "missed", "analysis", "analysis-fp-commute", "analysis-aliasing", "failure"],"description": "按优化结果筛选", "descriptions": { "zh-CN": "按优化结果筛选", "en-US": "Filter by remark type" } },
+        { "name": "--pass-name=", "value": "text", "description": "按优化阶段筛选", "descriptions": { "zh-CN": "按优化阶段筛选", "en-US": "Select remarks from a named pass" } },
+        { "name": "--remark-name=", "value": "text", "description": "按优化记录名称筛选", "descriptions": { "zh-CN": "按优化记录名称筛选", "en-US": "Filter by remark name" } }
+      ]
+    },
+    {
+      "name": "size-diff",
+      "description": "比较两份优化记录中的代码大小",
+      "descriptions": {
+        "zh-CN": "比较两份优化记录中的代码大小",
+        "en-US": "Compare code sizes in two sets of remarks"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+      ],
+      "options": [
+        { "name": "--parser=", "choices": ["yaml", "bitstream"],"description": "选择优化记录的输入格式", "descriptions": { "zh-CN": "选择优化记录的输入格式", "en-US": "Select the input remark format" } },
+        { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+        { "name": "--report-style=", "choices": ["human", "json"],"description": "选择差异报告格式", "descriptions": { "zh-CN": "选择差异报告格式", "en-US": "Choose a difference report format" } },
+        { "name": "--pretty", "description": "缩进 JSON 输出", "descriptions": { "zh-CN": "缩进 JSON 输出", "en-US": "Indent JSON output" } }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

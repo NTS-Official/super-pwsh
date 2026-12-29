@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "rc",
+  "description": "将 Windows 资源脚本编译为 .res 文件",
+  "descriptions": {
+    "zh-CN": "将 Windows 资源脚本编译为 .res 文件",
+    "en-US": "Compile Windows resource scripts into .res files"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输入 .rc 资源脚本", "descriptions": {"zh-CN": "输入 .rc 资源脚本", "en-US": "Input .rc resource script"}}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}},
+    {"name": "/nologo", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "/fo", "description": "指定编译后的资源文件路径", "descriptions": {"zh-CN": "指定编译后的资源文件路径", "en-US": "Set the compiled resource file path"}, "value": "path", "aliases": ["-fo"], "joined": true},
+    {"name": "/i", "description": "添加资源包含文件搜索目录", "descriptions": {"zh-CN": "添加资源包含文件搜索目录", "en-US": "Add a resource include search directory"}, "value": "path", "aliases": ["-i"], "joined": true},
+    {"name": "/d", "description": "定义预处理符号", "descriptions": {"zh-CN": "定义预处理符号", "en-US": "Define a preprocessor symbol"}, "value": "text", "aliases": ["-d"], "joined": true},
+    {"name": "/u", "description": "取消预处理符号的定义", "descriptions": {"zh-CN": "取消预处理符号的定义", "en-US": "Undefine a preprocessor symbol"}, "value": "text", "aliases": ["-u"], "joined": true},
+    {"name": "/x", "description": "忽略 INCLUDE 环境变量", "descriptions": {"zh-CN": "忽略 INCLUDE 环境变量", "en-US": "Ignore the INCLUDE environment variable"}},
+    {"name": "/l", "description": "用语言标识符选择资源的默认语言", "descriptions": {"zh-CN": "用语言标识符选择资源的默认语言", "en-US": "Select the default resource language by language ID"}, "value": "text", "aliases": ["-l"], "joined": true},
+    {"name": "/ln", "description": "用语言名称选择资源的默认语言", "descriptions": {"zh-CN": "用语言名称选择资源的默认语言", "en-US": "Select the default resource language by name"}, "value": "text"},
+    {"name": "/c", "description": "设置资源编译使用的代码页", "descriptions": {"zh-CN": "设置资源编译使用的代码页", "en-US": "Set the code page used for resource compilation"}, "value": "text", "aliases": ["-c"], "joined": true},
+    {"name": "/8", "description": "使用 UTF-8 模式读取源脚本", "descriptions": {"zh-CN": "使用 UTF-8 模式读取源脚本", "en-US": "Read resource scripts in UTF-8-only mode"}},
+    {"name": "/w", "description": "将无效代码页诊断降为警告", "descriptions": {"zh-CN": "将无效代码页诊断降为警告", "en-US": "Warn about invalid code pages instead of reporting an error"}},
+    {"name": "/v", "description": "显示详细的编译过程", "descriptions": {"zh-CN": "显示详细的编译过程", "en-US": "Show resource compilation progress"}},
+    {"name": "/y", "description": "不警告控件标识符重复", "descriptions": {"zh-CN": "不警告控件标识符重复", "en-US": "Suppress warnings about duplicate control IDs"}},
+    {"name": "/n", "description": "用空字符终止字符串表中的字符串", "descriptions": {"zh-CN": "用空字符终止字符串表中的字符串", "en-US": "Terminate strings in string tables with a NUL"}},
+    {"name": "/fm", "description": "指定仅含本地化资源的输出文件", "descriptions": {"zh-CN": "指定仅含本地化资源的输出文件", "en-US": "Set the output file for localizable resources"}, "value": "path"},
+    {"name": "/q", "description": "指定资源配置文件", "descriptions": {"zh-CN": "指定资源配置文件", "en-US": "Set the resource configuration file"}, "value": "path"},
+    {"name": "/g", "description": "用语言标识符设置最终回退语言", "descriptions": {"zh-CN": "用语言标识符设置最终回退语言", "en-US": "Set the ultimate fallback language by language ID"}, "value": "text"},
+    {"name": "/gn", "description": "用语言名设置最终回退语言", "descriptions": {"zh-CN": "用语言名设置最终回退语言", "en-US": "Set the ultimate fallback language by name"}, "value": "text"},
+    {"name": "/g1", "description": "在只有版本资源时仍生成 MUI 文件", "descriptions": {"zh-CN": "在只有版本资源时仍生成 MUI 文件", "en-US": "Generate a MUI file when only a version resource is localizable"}},
+    {"name": "/g2", "description": "用自定义版本信息计算 MUI 校验和", "descriptions": {"zh-CN": "用自定义版本信息计算 MUI 校验和", "en-US": "Use a custom file version for the MUI checksum"}, "value": "text"},
+    {"name": "/sl", "description": "按百分比设定资源字符串的长度上限", "descriptions": {"zh-CN": "按百分比设定资源字符串的长度上限", "en-US": "Set the resource string length limit as a percentage"}, "value": "text"},
+    {"name": "/r", "description": "输出编译得到的 .res 文件", "descriptions": {"zh-CN": "输出编译得到的 .res 文件", "en-US": "Emit the compiled .res file"}, "aliases": ["-r"]}
+  ]
+}

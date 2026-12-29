@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "gcov-tool",
+  "description": "离线合并、缩放和改写 GCC 运行数据",
+  "descriptions": {"zh-CN":"离线合并、缩放和改写 GCC 运行数据","en-US":"Merge, scale, and rewrite GCC profile data offline"},
+  "subcommands": [
+    {
+      "name": "merge",
+      "description": "合并两个运行数据目录",
+      "descriptions": {"zh-CN":"合并两个运行数据目录","en-US":"Merge two profile directories"},
+      "positionals": [
+        { "description": "第一组运行数据目录", "descriptions": {"zh-CN": "第一组运行数据目录", "en-US": "First profile directory"},"value": "path" },
+        { "description": "第二组运行数据目录", "descriptions": {"zh-CN": "第二组运行数据目录", "en-US": "Second profile directory"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--output", "aliases": ["-o"],"description": "指定合并或改写后的数据目录", "descriptions": {"zh-CN": "指定合并或改写后的数据目录", "en-US": "Set the destination for the processed profiles"},"value": "path" },
+        { "name": "--verbose", "aliases": ["-v"],"description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "--weight", "aliases": ["-w"],"description": "为两组运行数据指定合并权重", "descriptions": {"zh-CN": "为两组运行数据指定合并权重", "en-US": "Set merge weights for the two input profiles"},"value": "text" }
+      ]
+    },
+    {
+      "name": "merge-stream",
+      "description": "将 GCOV 数据流合并到现有运行数据",
+      "descriptions": {"zh-CN":"将 GCOV 数据流合并到现有运行数据","en-US":"Merge a GCOV data stream into existing profile data"},
+      "positionals": [
+        { "description": "数据流文件，省略时读取标准输入", "descriptions": {"zh-CN": "数据流文件，省略时读取标准输入", "en-US": "Data stream file, or standard input when omitted"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--verbose", "aliases": ["-v"],"description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "--weight", "aliases": ["-w"],"description": "为两组运行数据指定合并权重", "descriptions": {"zh-CN": "为两组运行数据指定合并权重", "en-US": "Set merge weights for the two input profiles"},"value": "text" }
+      ]
+    },
+    {
+      "name": "rewrite",
+      "description": "按比例或计数上限改写运行数据",
+      "descriptions": {"zh-CN":"按比例或计数上限改写运行数据","en-US":"Rewrite profile data using a scale or counter limit"},
+      "positionals": [
+        { "description": "要改写的运行数据目录", "descriptions": {"zh-CN": "要改写的运行数据目录", "en-US": "Profile directory to rewrite"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--output", "aliases": ["-o"],"description": "指定合并或改写后的数据目录", "descriptions": {"zh-CN": "指定合并或改写后的数据目录", "en-US": "Set the destination for the processed profiles"},"value": "path" },
+        { "name": "--verbose", "aliases": ["-v"],"description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "--normalize", "aliases": ["-n"],"description": "将最大计数归一化到指定值", "descriptions": {"zh-CN": "将最大计数归一化到指定值", "en-US": "Normalize the largest counter to a given value"},"value": "text" },
+        { "name": "--scale", "aliases": ["-s"],"description": "按比例缩放所有执行计数", "descriptions": {"zh-CN": "按比例缩放所有执行计数", "en-US": "Scale all execution counts by a factor"},"value": "text" }
+      ]
+    },
+    {
+      "name": "overlap",
+      "description": "比较两个运行数据目录的计数重叠情况",
+      "descriptions": {"zh-CN":"比较两个运行数据目录的计数重叠情况","en-US":"Compare counter overlap between two profile directories"},
+      "positionals": [
+        { "description": "第一组运行数据目录", "descriptions": {"zh-CN": "第一组运行数据目录", "en-US": "First profile directory"},"value": "path" },
+        { "description": "第二组运行数据目录", "descriptions": {"zh-CN": "第二组运行数据目录", "en-US": "Second profile directory"},"value": "path" }
+      ],
+      "options": [
+        { "name": "--verbose", "aliases": ["-v"],"description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show processing details"} },
+        { "name": "--function", "aliases": ["-f"],"description": "显示函数级重叠分数", "descriptions": {"zh-CN": "显示函数级重叠分数", "en-US": "Print function-level overlap scores"} },
+        { "name": "--object", "aliases": ["-o"],"description": "显示目标文件级重叠分数", "descriptions": {"zh-CN": "显示目标文件级重叠分数", "en-US": "Print object-level overlap scores"} },
+        { "name": "--hotonly", "aliases": ["-h"],"description": "只报告热点对象和函数", "descriptions": {"zh-CN": "只报告热点对象和函数", "en-US": "Report only hot objects and functions"} },
+        { "name": "--threshold", "aliases": ["-t"],"description": "指定热点计数阈值", "descriptions": {"zh-CN": "指定热点计数阈值", "en-US": "Set the hot count threshold"},"value": "text" }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} }
+  ]
+}

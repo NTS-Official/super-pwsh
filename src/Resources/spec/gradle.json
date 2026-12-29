@@ -1,0 +1,780 @@
+{
+  "version": 1,
+  "name": "gradle",
+  "options": [
+    {
+      "name": "--help",
+      "description": "显示帮助",
+      "descriptions": {
+        "zh-CN": "显示帮助",
+        "en-US": "Show Gradle command-line help"
+      },
+      "aliases": [
+        "-h",
+        "-?"
+      ]
+    },
+    {
+      "name": "--version",
+      "description": "显示 Gradle 版本和运行环境后退出",
+      "descriptions": {
+        "zh-CN": "显示 Gradle 版本和运行环境后退出",
+        "en-US": "Show the Gradle version and runtime details, then exit"
+      },
+      "aliases": [
+        "-v"
+      ]
+    },
+    {
+      "name": "--show-version",
+      "description": "显示 Gradle 版本后继续执行",
+      "descriptions": {
+        "zh-CN": "显示 Gradle 版本后继续执行",
+        "en-US": "Show the Gradle version and continue execution"
+      },
+      "aliases": [
+        "-V"
+      ]
+    },
+    {
+      "name": "--daemon",
+      "description": "使用 Gradle 后台进程运行构建",
+      "descriptions": {
+        "zh-CN": "使用 Gradle 后台进程运行构建",
+        "en-US": "Run the build using the Gradle Daemon"
+      },
+      "global": true
+    },
+    {
+      "name": "--no-daemon",
+      "description": "为本次构建停用常驻后台进程",
+      "descriptions": {
+        "zh-CN": "为本次构建停用常驻后台进程",
+        "en-US": "Disable use of a persistent Gradle Daemon for this build"
+      },
+      "global": true
+    },
+    {
+      "name": "--status",
+      "description": "显示 Gradle 后台进程状态",
+      "descriptions": {
+        "zh-CN": "显示 Gradle 后台进程状态",
+        "en-US": "Show Gradle Daemon status"
+      },
+      "global": true
+    },
+    {
+      "name": "--stop",
+      "description": "停止此版本的 Gradle 后台进程",
+      "descriptions": {
+        "zh-CN": "停止此版本的 Gradle 后台进程",
+        "en-US": "Stop daemons for this Gradle version"
+      },
+      "global": true
+    },
+    {
+      "name": "--foreground",
+      "description": "在前台运行 Gradle 后台服务",
+      "descriptions": {
+        "zh-CN": "在前台运行 Gradle 后台服务",
+        "en-US": "Run the Gradle Daemon in the foreground"
+      },
+      "global": true
+    },
+    {
+      "name": "--configuration-cache",
+      "description": "启用配置缓存",
+      "descriptions": {
+        "zh-CN": "启用配置缓存",
+        "en-US": "Enable the configuration cache"
+      },
+      "global": true
+    },
+    {
+      "name": "--no-configuration-cache",
+      "description": "关闭配置缓存",
+      "descriptions": {
+        "zh-CN": "关闭配置缓存",
+        "en-US": "Disable the configuration cache"
+      },
+      "global": true
+    },
+    {
+      "name": "--build-cache",
+      "description": "启用构建缓存",
+      "descriptions": {
+        "zh-CN": "启用构建缓存",
+        "en-US": "Enable the build cache"
+      },
+      "global": true
+    },
+    {
+      "name": "--no-build-cache",
+      "description": "关闭构建缓存",
+      "descriptions": {
+        "zh-CN": "关闭构建缓存",
+        "en-US": "Disable the build cache"
+      },
+      "global": true
+    },
+    {
+      "name": "--parallel",
+      "description": "允许独立项目的任务并行运行",
+      "descriptions": {
+        "zh-CN": "允许独立项目的任务并行运行",
+        "en-US": "Allow tasks from independent projects to run in parallel"
+      },
+      "global": true
+    },
+    {
+      "name": "--no-parallel",
+      "description": "关闭跨项目任务并行执行",
+      "descriptions": {
+        "zh-CN": "关闭跨项目任务并行执行",
+        "en-US": "Disable parallel task execution across projects"
+      },
+      "global": true
+    },
+    {
+      "name": "--offline",
+      "description": "使用本地缓存解析依赖",
+      "descriptions": {
+        "zh-CN": "使用本地缓存解析依赖",
+        "en-US": "Resolve dependencies using the local cache"
+      },
+      "global": true
+    },
+    {
+      "name": "--refresh-dependencies",
+      "description": "刷新缓存中的依赖信息",
+      "descriptions": {
+        "zh-CN": "刷新缓存中的依赖信息",
+        "en-US": "Refresh cached dependency information"
+      },
+      "global": true
+    },
+    {
+      "name": "--rerun-tasks",
+      "description": "忽略任务的最新状态并重新执行",
+      "descriptions": {
+        "zh-CN": "忽略任务的最新状态并重新执行",
+        "en-US": "Rerun tasks regardless of their up-to-date status"
+      },
+      "global": true
+    },
+    {
+      "name": "--continue",
+      "description": "有任务失败时继续运行其他可执行任务",
+      "descriptions": {
+        "zh-CN": "有任务失败时继续运行其他可执行任务",
+        "en-US": "Continue running eligible tasks after a failure"
+      },
+      "global": true
+    },
+    {
+      "name": "--scan",
+      "description": "生成构建扫描报告",
+      "descriptions": {
+        "zh-CN": "生成构建扫描报告",
+        "en-US": "Generate a Build Scan for the build"
+      },
+      "global": true
+    },
+    {
+      "name": "--no-scan",
+      "description": "关闭构建扫描报告",
+      "descriptions": {
+        "zh-CN": "关闭构建扫描报告",
+        "en-US": "Disable Build Scan generation"
+      },
+      "global": true
+    },
+    {
+      "name": "--profile",
+      "description": "生成本地构建性能报告",
+      "descriptions": {
+        "zh-CN": "生成本地构建性能报告",
+        "en-US": "Generate a local build performance report"
+      },
+      "global": true
+    },
+    {
+      "name": "--write-locks",
+      "description": "将已解析的依赖版本写入锁文件",
+      "descriptions": {
+        "zh-CN": "将已解析的依赖版本写入锁文件",
+        "en-US": "Write resolved dependency versions to lock files"
+      },
+      "global": true
+    },
+    {
+      "name": "--watch-fs",
+      "description": "监视文件变化以便跨构建复用缓存信息",
+      "descriptions": {
+        "zh-CN": "监视文件变化以便跨构建复用缓存信息",
+        "en-US": "Watch file changes to reuse file system information between builds"
+      },
+      "global": true
+    },
+    {
+      "name": "--no-watch-fs",
+      "description": "关闭文件系统监视",
+      "descriptions": {
+        "zh-CN": "关闭文件系统监视",
+        "en-US": "Disable file system watching"
+      },
+      "global": true
+    },
+    {
+      "name": "--no-rebuild",
+      "description": "跳过任务依赖项目的重新构建",
+      "descriptions": {
+        "zh-CN": "跳过任务依赖项目的重新构建",
+        "en-US": "Skip rebuilding project dependencies"
+      },
+      "global": true
+    },
+    {
+      "name": "--dry-run",
+      "description": "预览要运行的任务",
+      "descriptions": {
+        "zh-CN": "预览要运行的任务",
+        "en-US": "Preview the tasks scheduled for execution"
+      },
+      "global": true,
+      "aliases": [
+        "-m"
+      ]
+    },
+    {
+      "name": "--stacktrace",
+      "description": "打印错误堆栈",
+      "descriptions": {
+        "zh-CN": "打印错误堆栈",
+        "en-US": "Print stack traces for errors"
+      },
+      "aliases": [
+        "-s"
+      ],
+      "global": true
+    },
+    {
+      "name": "--full-stacktrace",
+      "description": "打印完整堆栈",
+      "descriptions": {
+        "zh-CN": "打印完整堆栈",
+        "en-US": "Print full error stack traces"
+      },
+      "aliases": [
+        "-S"
+      ],
+      "global": true
+    },
+    {
+      "name": "--quiet",
+      "description": "将日志级别设为 QUIET",
+      "descriptions": {
+        "zh-CN": "将日志级别设为 QUIET",
+        "en-US": "Set the log level to QUIET"
+      },
+      "aliases": [
+        "-q"
+      ],
+      "global": true
+    },
+    {
+      "name": "--warn",
+      "description": "将日志级别设为 WARN",
+      "descriptions": {
+        "zh-CN": "将日志级别设为 WARN",
+        "en-US": "Set the log level to WARN"
+      },
+      "aliases": [
+        "-w"
+      ],
+      "global": true
+    },
+    {
+      "name": "--info",
+      "description": "将日志级别设为 INFO",
+      "descriptions": {
+        "zh-CN": "将日志级别设为 INFO",
+        "en-US": "Set the log level to INFO"
+      },
+      "aliases": [
+        "-i"
+      ],
+      "global": true
+    },
+    {
+      "name": "--debug",
+      "description": "将日志级别设为 DEBUG",
+      "descriptions": {
+        "zh-CN": "将日志级别设为 DEBUG",
+        "en-US": "Set the log level to DEBUG"
+      },
+      "aliases": [
+        "-d"
+      ],
+      "global": true
+    },
+    {
+      "name": "--project-dir",
+      "description": "切换项目目录",
+      "descriptions": {
+        "zh-CN": "切换项目目录",
+        "en-US": "Set the project directory"
+      },
+      "value": "path",
+      "aliases": [
+        "-p"
+      ],
+      "global": true
+    },
+    {
+      "name": "--gradle-user-home",
+      "description": "指定 Gradle 用户目录",
+      "descriptions": {
+        "zh-CN": "指定 Gradle 用户目录",
+        "en-US": "Set the Gradle user home directory"
+      },
+      "value": "path",
+      "aliases": [
+        "-g"
+      ],
+      "global": true
+    },
+    {
+      "name": "--init-script",
+      "description": "指定初始化脚本",
+      "descriptions": {
+        "zh-CN": "指定初始化脚本",
+        "en-US": "Load the specified initialization script"
+      },
+      "value": "path",
+      "aliases": [
+        "-I"
+      ],
+      "global": true
+    },
+    {
+      "name": "--project-cache-dir",
+      "description": "指定项目缓存",
+      "descriptions": {
+        "zh-CN": "指定项目缓存",
+        "en-US": "Set the project cache directory"
+      },
+      "value": "path",
+      "global": true
+    },
+    {
+      "name": "--include-build",
+      "description": "包含另一个构建",
+      "descriptions": {
+        "zh-CN": "包含另一个构建",
+        "en-US": "Include another build in a composite build"
+      },
+      "value": "path",
+      "global": true
+    },
+    {
+      "name": "--exclude-task",
+      "description": "排除任务",
+      "descriptions": {
+        "zh-CN": "排除任务",
+        "en-US": "Exclude a task from execution"
+      },
+      "value": "native",
+      "aliases": [
+        "-x"
+      ],
+      "global": true
+    },
+    {
+      "name": "--max-workers",
+      "description": "限制并行工作进程",
+      "descriptions": {
+        "zh-CN": "限制同时运行的工作单元数量",
+        "en-US": "Limit the number of concurrent Gradle workers"
+      },
+      "value": "text",
+      "global": true
+    },
+    {
+      "name": "--console",
+      "description": "指定控制台输出格式",
+      "descriptions": {
+        "zh-CN": "指定控制台输出格式",
+        "en-US": "Choose the console output format"
+      },
+      "choices": [
+        "auto",
+        "plain",
+        "rich",
+        "verbose"
+      ],
+      "global": true
+    },
+    {
+      "name": "--warning-mode",
+      "description": "指定警告处理方式",
+      "descriptions": {
+        "zh-CN": "指定警告处理方式",
+        "en-US": "Choose how Gradle reports warnings"
+      },
+      "choices": [
+        "all",
+        "fail",
+        "summary",
+        "none"
+      ],
+      "global": true
+    },
+    {
+      "name": "--configuration-cache-problems",
+      "description": "指定配置缓存问题的处理方式",
+      "descriptions": {
+        "zh-CN": "指定配置缓存问题的处理方式",
+        "en-US": "Choose how Gradle handles configuration cache problems"
+      },
+      "choices": [
+        "fail",
+        "warn"
+      ],
+      "global": true
+    }
+  ],
+  "description": "构建和管理 Gradle 项目",
+  "descriptions": {
+    "zh-CN": "构建和管理 Gradle 项目",
+    "en-US": "Build and manage Gradle projects"
+  },
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "生成构建产物并运行项目检查",
+      "descriptions": {
+        "zh-CN": "生成构建产物并运行项目检查",
+        "en-US": "Assemble the project and run its checks"
+      }
+    },
+    {
+      "name": "assemble",
+      "description": "生成项目的构建产物",
+      "descriptions": {
+        "zh-CN": "生成项目的构建产物",
+        "en-US": "Assemble the project's build artifacts"
+      }
+    },
+    {
+      "name": "check",
+      "description": "运行项目的验证任务",
+      "descriptions": {
+        "zh-CN": "运行项目的验证任务",
+        "en-US": "Run project verification tasks"
+      }
+    },
+    {
+      "name": "clean",
+      "description": "删除项目的构建产物",
+      "descriptions": {
+        "zh-CN": "删除项目的构建产物",
+        "en-US": "Delete the project's build outputs"
+      }
+    },
+    {
+      "name": "test",
+      "description": "运行项目测试",
+      "descriptions": {
+        "zh-CN": "运行项目测试",
+        "en-US": "Run the project tests"
+      }
+    },
+    {
+      "name": "projects",
+      "description": "列出构建中的项目和子项目",
+      "descriptions": {
+        "zh-CN": "列出构建中的项目和子项目",
+        "en-US": "List the projects and subprojects in the build"
+      }
+    },
+    {
+      "name": "properties",
+      "description": "显示项目属性",
+      "descriptions": {
+        "zh-CN": "显示项目属性",
+        "en-US": "Show project properties"
+      }
+    },
+    {
+      "name": "resolvableConfigurations",
+      "description": "列出项目中可解析的依赖配置",
+      "descriptions": {
+        "zh-CN": "列出项目中可解析的依赖配置",
+        "en-US": "List the project's resolvable configurations"
+      }
+    },
+    {
+      "name": "outgoingVariants",
+      "description": "查看项目向依赖方提供的变体",
+      "descriptions": {
+        "zh-CN": "查看项目向依赖方提供的变体",
+        "en-US": "Show the variants this project exposes to consumers"
+      }
+    },
+    {
+      "name": "buildEnvironment",
+      "description": "显示构建脚本的类路径依赖",
+      "descriptions": {
+        "zh-CN": "显示构建脚本的类路径依赖",
+        "en-US": "Show the build script's classpath dependencies"
+      }
+    },
+    {
+      "name": "init",
+      "description": "生成新 Gradle 项目的初始文件",
+      "descriptions": {
+        "zh-CN": "生成新 Gradle 项目的初始文件",
+        "en-US": "Generate the initial files for a Gradle project"
+      }
+    },
+    {
+      "name": "installDebug",
+      "description": "在设备或模拟器上安装调试版应用",
+      "descriptions": {
+        "zh-CN": "在设备或模拟器上安装调试版应用",
+        "en-US": "Install the debug app on a device or emulator"
+      }
+    },
+    {
+      "name": "assembleDebug",
+      "description": "构建调试版 APK",
+      "descriptions": {
+        "zh-CN": "构建调试版 APK",
+        "en-US": "Build the debug APK"
+      }
+    },
+    {
+      "name": "assembleRelease",
+      "description": "构建发布版 APK",
+      "descriptions": {
+        "zh-CN": "构建发布版 APK",
+        "en-US": "Build the release APK"
+      }
+    },
+    {
+      "name": "bundleDebug",
+      "description": "构建调试版 Android App Bundle",
+      "descriptions": {
+        "zh-CN": "构建调试版 Android App Bundle",
+        "en-US": "Build the debug Android App Bundle"
+      }
+    },
+    {
+      "name": "bundleRelease",
+      "description": "构建发布版 Android App Bundle",
+      "descriptions": {
+        "zh-CN": "构建发布版 Android App Bundle",
+        "en-US": "Build the release Android App Bundle"
+      }
+    },
+    {
+      "name": "lint",
+      "description": "运行 Android Lint 检查",
+      "descriptions": {
+        "zh-CN": "运行 Android Lint 检查",
+        "en-US": "Run Android Lint checks"
+      }
+    },
+    {
+      "name": "lintDebug",
+      "description": "对调试变体运行 Android Lint 检查",
+      "descriptions": {
+        "zh-CN": "对调试变体运行 Android Lint 检查",
+        "en-US": "Run Android Lint checks for the debug variant"
+      }
+    },
+    {
+      "name": "testDebugUnitTest",
+      "description": "运行调试变体的本地单元测试",
+      "descriptions": {
+        "zh-CN": "运行调试变体的本地单元测试",
+        "en-US": "Run local unit tests for the debug variant"
+      }
+    },
+    {
+      "name": "connectedAndroidTest",
+      "description": "在已连接的设备或模拟器上运行插桩测试",
+      "descriptions": {
+        "zh-CN": "在已连接的设备或模拟器上运行插桩测试",
+        "en-US": "Run instrumented tests on connected devices or emulators"
+      }
+    },
+    {
+      "name": "tasks",
+      "options": [
+        {
+          "name": "--all",
+          "description": "显示所有可见任务",
+          "descriptions": {
+            "zh-CN": "显示所有可见任务",
+            "en-US": "Include tasks outside the default groups"
+          }
+        },
+        {
+          "name": "--group",
+          "description": "只列出指定任务组",
+          "descriptions": {
+            "zh-CN": "只列出指定任务组",
+            "en-US": "List tasks in the specified group"
+          },
+          "value": "text"
+        }
+      ],
+      "description": "列出项目任务",
+      "descriptions": {
+        "zh-CN": "列出项目任务",
+        "en-US": "List project tasks"
+      }
+    },
+    {
+      "name": "help",
+      "description": "显示 Gradle 帮助",
+      "descriptions": {
+        "zh-CN": "显示 Gradle 帮助",
+        "en-US": "Show Gradle help"
+      },
+      "options": [
+        {
+          "name": "--task",
+          "description": "查看指定任务帮助",
+          "descriptions": {
+            "zh-CN": "查看指定任务帮助",
+            "en-US": "Show help for the specified task"
+          },
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "dependencies",
+      "description": "查看项目的依赖关系",
+      "descriptions": {
+        "zh-CN": "查看项目的依赖关系",
+        "en-US": "Show the project's dependency graph"
+      },
+      "options": [
+        {
+          "name": "--configuration",
+          "description": "选择依赖配置",
+          "descriptions": {
+            "zh-CN": "选择要查看的依赖配置",
+            "en-US": "Select the dependency configuration to inspect"
+          },
+          "value": "native"
+        }
+      ]
+    },
+    {
+      "name": "dependencyInsight",
+      "description": "查看依赖的来源及版本选择原因",
+      "descriptions": {
+        "zh-CN": "查看依赖的来源及版本选择原因",
+        "en-US": "Show where a dependency comes from and why its version was selected"
+      },
+      "options": [
+        {
+          "name": "--dependency",
+          "description": "选择要分析的依赖",
+          "descriptions": {
+            "zh-CN": "选择要分析的依赖",
+            "en-US": "Select the dependency to inspect"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--configuration",
+          "description": "选择要查看的依赖配置",
+          "descriptions": {
+            "zh-CN": "选择要查看的依赖配置",
+            "en-US": "Select the dependency configuration to inspect"
+          },
+          "value": "native"
+        },
+        {
+          "name": "--single-path",
+          "description": "每个依赖只显示一条传入路径",
+          "descriptions": {
+            "zh-CN": "每个依赖只显示一条传入路径",
+            "en-US": "Show a single incoming path per dependency"
+          }
+        },
+        {
+          "name": "--all-variants",
+          "description": "显示依赖的所有可用变体",
+          "descriptions": {
+            "zh-CN": "显示依赖的所有可用变体",
+            "en-US": "Show all available variants of the dependency"
+          }
+        }
+      ]
+    },
+    {
+      "name": "wrapper",
+      "description": "生成或更新 Gradle Wrapper",
+      "descriptions": {
+        "zh-CN": "生成或更新 Gradle Wrapper",
+        "en-US": "Generate or update the Gradle Wrapper"
+      },
+      "options": [
+        {
+          "name": "--gradle-version",
+          "description": "指定 Wrapper 使用的 Gradle 版本",
+          "descriptions": {
+            "zh-CN": "指定 Wrapper 使用的 Gradle 版本",
+            "en-US": "Set the Gradle version for the Wrapper"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--distribution-type",
+          "description": "选择仅含二进制或包含源码和文档的发行包",
+          "descriptions": {
+            "zh-CN": "选择仅含二进制或包含源码和文档的发行包",
+            "en-US": "Choose a binary-only or complete Gradle distribution"
+          },
+          "choices": [
+            "bin",
+            "all"
+          ]
+        },
+        {
+          "name": "--gradle-distribution-url",
+          "description": "指定 Gradle 发行包的下载地址",
+          "descriptions": {
+            "zh-CN": "指定 Gradle 发行包的下载地址",
+            "en-US": "Set the Gradle distribution download URL"
+          },
+          "value": "text"
+        },
+        {
+          "name": "--gradle-distribution-sha256-sum",
+          "description": "指定发行包的 SHA-256 校验值",
+          "descriptions": {
+            "zh-CN": "指定发行包的 SHA-256 校验值",
+            "en-US": "Set the expected SHA-256 checksum of the distribution"
+          },
+          "value": "text"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "gradle.bat",
+    "gradle.cmd",
+    "gradlew",
+    "gradlew.bat",
+    "gradlew.cmd"
+  ],
+  "argument": "native"
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "clang-ssaf-linker",
+  "description": "合并 SSAF 静态分析摘要",
+  "descriptions": {
+    "zh-CN": "合并 SSAF 静态分析摘要",
+    "en-US": "Link SSAF static analysis summaries"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--time", "description": "统计处理耗时", "descriptions": { "zh-CN": "统计处理耗时", "en-US": "Report processing time" } },
+    { "name": "--verbose", "description": "显示详细链接信息", "descriptions": { "zh-CN": "显示详细链接信息", "en-US": "Show verbose link information" } }
+  ]
+}

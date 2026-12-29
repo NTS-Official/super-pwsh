@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "name": "emulator",
+  "options": [
+    {
+      "name": "-avd",
+      "description": "选择 AVD",
+      "descriptions": {
+        "zh-CN": "选择 AVD",
+        "en-US": "Select the Android virtual device"
+      },
+      "value": "native"
+    },
+    {
+      "name": "-list-avds",
+      "description": "列出可启动的虚拟设备",
+      "descriptions": {
+        "zh-CN": "列出可启动的虚拟设备",
+        "en-US": "List available Android virtual devices"
+      }
+    },
+    {
+      "name": "-no-window",
+      "description": "不打开模拟器窗口",
+      "descriptions": {
+        "zh-CN": "不打开模拟器窗口",
+        "en-US": "Run without an emulator window"
+      }
+    },
+    {
+      "name": "-no-audio",
+      "description": "关闭音频支持",
+      "descriptions": {
+        "zh-CN": "关闭音频支持",
+        "en-US": "Disable audio support"
+      }
+    },
+    {
+      "name": "-no-boot-anim",
+      "description": "跳过 Android 启动动画",
+      "descriptions": {
+        "zh-CN": "跳过 Android 启动动画",
+        "en-US": "Skip the Android boot animation"
+      }
+    },
+    {
+      "name": "-no-snapshot",
+      "description": "关闭快照的加载和保存",
+      "descriptions": {
+        "zh-CN": "关闭快照的加载和保存",
+        "en-US": "Disable loading and saving snapshots"
+      }
+    },
+    {
+      "name": "-no-snapshot-load",
+      "description": "冷启动并跳过快照加载",
+      "descriptions": {
+        "zh-CN": "冷启动并跳过快照加载",
+        "en-US": "Cold boot without loading a snapshot"
+      }
+    },
+    {
+      "name": "-no-snapshot-save",
+      "description": "退出时跳过快照保存",
+      "descriptions": {
+        "zh-CN": "退出时跳过快照保存",
+        "en-US": "Skip saving a snapshot on exit"
+      }
+    },
+    {
+      "name": "-wipe-data",
+      "description": "把虚拟设备的用户数据恢复到初始状态",
+      "descriptions": {
+        "zh-CN": "把虚拟设备的用户数据恢复到初始状态",
+        "en-US": "Reset the virtual device's user data to its initial state"
+      }
+    },
+    {
+      "name": "-read-only",
+      "description": "以只读模式运行虚拟设备",
+      "descriptions": {
+        "zh-CN": "以只读模式运行虚拟设备",
+        "en-US": "Run the virtual device in read-only mode"
+      }
+    },
+    {
+      "name": "-verbose",
+      "description": "显示模拟器详细输出",
+      "descriptions": {
+        "zh-CN": "显示模拟器详细输出",
+        "en-US": "Show detailed emulator output"
+      }
+    },
+    {
+      "name": "-version",
+      "description": "显示模拟器版本",
+      "descriptions": {
+        "zh-CN": "显示模拟器版本",
+        "en-US": "Show the emulator version"
+      }
+    },
+    {
+      "name": "-help",
+      "description": "查看模拟器的命令行选项",
+      "descriptions": {
+        "zh-CN": "查看模拟器的命令行选项",
+        "en-US": "Show emulator command-line options"
+      }
+    },
+    {
+      "name": "-writable-system",
+      "description": "启动时提供可写的系统镜像副本",
+      "descriptions": {
+        "zh-CN": "启动时提供可写的系统镜像副本",
+        "en-US": "Start with a writable copy of the system image"
+      }
+    },
+    {
+      "name": "-show-kernel",
+      "description": "显示系统内核日志",
+      "descriptions": {
+        "zh-CN": "显示系统内核日志",
+        "en-US": "Show guest kernel messages"
+      }
+    },
+    {
+      "name": "-no-accel",
+      "description": "关闭 CPU 硬件加速",
+      "descriptions": {
+        "zh-CN": "关闭 CPU 硬件加速",
+        "en-US": "Disable CPU hardware acceleration"
+      }
+    },
+    {
+      "name": "-accel-check",
+      "description": "检查主机是否支持虚拟化加速",
+      "descriptions": {
+        "zh-CN": "检查主机是否支持虚拟化加速",
+        "en-US": "Check whether the host supports VM acceleration"
+      }
+    },
+    {
+      "name": "-gpu",
+      "description": "选择图形后端",
+      "descriptions": {
+        "zh-CN": "选择图形后端",
+        "en-US": "Select the graphics backend"
+      },
+      "choices": [
+        "auto",
+        "host",
+        "software",
+        "swiftshader",
+        "lavapipe",
+        "swangle",
+        "guest"
+      ]
+    },
+    {
+      "name": "-accel",
+      "description": "设置硬件加速",
+      "descriptions": {
+        "zh-CN": "设置硬件加速",
+        "en-US": "Set the hardware acceleration mode"
+      },
+      "choices": [
+        "auto",
+        "off",
+        "on"
+      ]
+    },
+    {
+      "name": "-netdelay",
+      "description": "模拟指定的网络延迟",
+      "descriptions": {
+        "zh-CN": "模拟指定的网络延迟",
+        "en-US": "Simulate a network latency profile"
+      },
+      "choices": [
+        "none",
+        "gprs",
+        "edge",
+        "umts",
+        "lte",
+        "evdo"
+      ]
+    },
+    {
+      "name": "-netspeed",
+      "description": "模拟指定的网络带宽",
+      "descriptions": {
+        "zh-CN": "模拟指定的网络带宽",
+        "en-US": "Simulate a network speed profile"
+      },
+      "choices": [
+        "full",
+        "gsm",
+        "hscsd",
+        "gprs",
+        "edge",
+        "umts",
+        "hsdpa",
+        "lte",
+        "evdo"
+      ]
+    },
+    {
+      "name": "-memory",
+      "description": "设置虚拟设备的内存大小",
+      "descriptions": {
+        "zh-CN": "设置虚拟设备的内存大小",
+        "en-US": "Set the amount of RAM for the virtual device"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-cores",
+      "description": "设置虚拟设备的 CPU 核数",
+      "descriptions": {
+        "zh-CN": "设置虚拟设备的 CPU 核数",
+        "en-US": "Set the number of virtual CPU cores"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-port",
+      "description": "设置模拟器的控制台端口",
+      "descriptions": {
+        "zh-CN": "设置模拟器的控制台端口",
+        "en-US": "Set the emulator console port"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-ports",
+      "description": "分别设置控制台和 adb 端口",
+      "descriptions": {
+        "zh-CN": "分别设置控制台和 adb 端口",
+        "en-US": "Set the console and adb ports separately"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-timezone",
+      "description": "指定模拟器内的时区",
+      "descriptions": {
+        "zh-CN": "指定模拟器内的时区",
+        "en-US": "Set the guest time zone"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-http-proxy",
+      "description": "将网络请求通过指定的 HTTP 代理发送",
+      "descriptions": {
+        "zh-CN": "将网络请求通过指定的 HTTP 代理发送",
+        "en-US": "Route network traffic through the specified HTTP proxy"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-snapshot",
+      "description": "选择要使用的快照名称",
+      "descriptions": {
+        "zh-CN": "选择要使用的快照名称",
+        "en-US": "Select a snapshot by name"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-camera-front",
+      "description": "指定前置摄像头的输入来源",
+      "descriptions": {
+        "zh-CN": "指定前置摄像头的输入来源",
+        "en-US": "Set the input source for the front camera"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-camera-back",
+      "description": "指定后置摄像头的输入来源",
+      "descriptions": {
+        "zh-CN": "指定后置摄像头的输入来源",
+        "en-US": "Set the input source for the rear camera"
+      },
+      "value": "text"
+    },
+    {
+      "name": "-datadir",
+      "description": "指定可写数据镜像的目录",
+      "descriptions": {
+        "zh-CN": "指定可写数据镜像的目录",
+        "en-US": "Set the directory for writable data images"
+      },
+      "value": "path"
+    },
+    {
+      "name": "-sysdir",
+      "description": "指定系统镜像目录",
+      "descriptions": {
+        "zh-CN": "指定系统镜像目录",
+        "en-US": "Set the system image directory"
+      },
+      "value": "path"
+    },
+    {
+      "name": "-sdcard",
+      "description": "加载指定的 SD 卡镜像",
+      "descriptions": {
+        "zh-CN": "加载指定的 SD 卡镜像",
+        "en-US": "Load an SD card image"
+      },
+      "value": "path"
+    },
+    {
+      "name": "-kernel",
+      "description": "从指定的内核镜像启动",
+      "descriptions": {
+        "zh-CN": "从指定的内核镜像启动",
+        "en-US": "Boot with a specific kernel image"
+      },
+      "value": "path"
+    },
+    {
+      "name": "-system",
+      "description": "指定 Android 系统镜像",
+      "descriptions": {
+        "zh-CN": "指定 Android 系统镜像",
+        "en-US": "Set the Android system image"
+      },
+      "value": "path"
+    },
+    {
+      "name": "-ramdisk",
+      "description": "指定启动使用的 RAM 磁盘镜像",
+      "descriptions": {
+        "zh-CN": "指定启动使用的 RAM 磁盘镜像",
+        "en-US": "Set the boot RAM disk image"
+      },
+      "value": "path"
+    },
+    {
+      "name": "-initdata",
+      "description": "指定用于初始化用户数据分区的镜像",
+      "descriptions": {
+        "zh-CN": "指定用于初始化用户数据分区的镜像",
+        "en-US": "Set the image used to initialize user data"
+      },
+      "value": "path"
+    }
+  ],
+  "description": "启动 Android 模拟器",
+  "descriptions": {
+    "zh-CN": "启动 Android 模拟器",
+    "en-US": "Start the Android emulator"
+  },
+  "argument": "native"
+}

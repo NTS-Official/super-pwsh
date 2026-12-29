@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "dumpbin",
+  "description": "查看 COFF 目标文件、库和 PE 映像的结构",
+  "descriptions": {
+    "zh-CN": "查看 COFF 目标文件、库和 PE 映像的结构",
+    "en-US": "Inspect COFF object files, libraries, and PE images"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "COFF 目标文件、库或 PE 映像", "descriptions": {"zh-CN": "COFF 目标文件、库或 PE 映像", "en-US": "COFF object files, libraries, or PE images"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}, "aliases": ["-?"]},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}, "aliases": ["-NOLOGO"]},
+    {"name": "/OUT:", "description": "指定输出文件路径", "descriptions": {"zh-CN": "指定输出文件路径", "en-US": "Set the output file path"}, "value": "path", "aliases": ["-OUT:"]},
+    {"name": "/ERRORREPORT:", "description": "设置内部工具错误的报告方式", "descriptions": {"zh-CN": "设置内部工具错误的报告方式", "en-US": "Select how to report internal tool errors"}, "choices": ["NONE", "PROMPT", "QUEUE", "SEND"], "aliases": ["-ERRORREPORT:"]},
+    {"name": "/ALL", "description": "显示可用的文件信息", "descriptions": {"zh-CN": "显示可用的文件信息", "en-US": "Display all available file information"}, "aliases": ["-ALL"]},
+    {"name": "/ARCHIVEMEMBERS", "description": "列出 COFF 库归档成员", "descriptions": {"zh-CN": "列出 COFF 库归档成员", "en-US": "List COFF library archive members"}, "aliases": ["-ARCHIVEMEMBERS"]},
+    {"name": "/CLRHEADER", "description": "显示 CLR 标头", "descriptions": {"zh-CN": "显示 CLR 标头", "en-US": "Display the CLR header"}, "aliases": ["-CLRHEADER"]},
+    {"name": "/DEPENDENTS", "description": "列出映像直接依赖的 DLL", "descriptions": {"zh-CN": "列出映像直接依赖的 DLL", "en-US": "List the DLLs directly required by the image"}, "aliases": ["-DEPENDENTS"]},
+    {"name": "/DIRECTIVES", "description": "显示编译器写入的链接器指令", "descriptions": {"zh-CN": "显示编译器写入的链接器指令", "en-US": "Show linker directives emitted by the compiler"}, "aliases": ["-DIRECTIVES"]},
+    {"name": "/DISASM:", "description": "反汇编代码并设置输出格式", "descriptions": {"zh-CN": "反汇编代码并设置输出格式", "en-US": "Disassemble code and select the output format"}, "choices": ["BYTES", "NOBYTES", "NOWIDE", "WIDE"], "aliases": ["-DISASM:"]},
+    {"name": "/EXPORTS", "description": "列出映像导出的符号", "descriptions": {"zh-CN": "列出映像导出的符号", "en-US": "List symbols exported by an image"}, "aliases": ["-EXPORTS"]},
+    {"name": "/FPO", "description": "显示省略帧指针的调试信息", "descriptions": {"zh-CN": "显示省略帧指针的调试信息", "en-US": "Show frame pointer omission information"}, "aliases": ["-FPO"]},
+    {"name": "/HEADERS", "description": "显示文件标头和节标头", "descriptions": {"zh-CN": "显示文件标头和节标头", "en-US": "Display file and section headers"}, "aliases": ["-HEADERS"]},
+    {"name": "/IMPORTS:", "description": "显示导入项并可按 DLL 筛选", "descriptions": {"zh-CN": "显示导入项并可按 DLL 筛选", "en-US": "Show imports, optionally filtered by DLL"}, "value": "path", "aliases": ["-IMPORTS:"]},
+    {"name": "/LINENUMBERS", "description": "显示 COFF 行号记录", "descriptions": {"zh-CN": "显示 COFF 行号记录", "en-US": "Show COFF line number records"}, "aliases": ["-LINENUMBERS"]},
+    {"name": "/LINKERMEMBER:", "description": "选择库公共符号索引的输出格式", "descriptions": {"zh-CN": "选择库公共符号索引的输出格式", "en-US": "Select the layout for a library's public symbol index"}, "choices": ["1", "2", "4", "8", "16", "32"], "aliases": ["-LINKERMEMBER:"]},
+    {"name": "/LOADCONFIG", "description": "显示映像的加载配置结构", "descriptions": {"zh-CN": "显示映像的加载配置结构", "en-US": "Display the image load configuration structure"}, "aliases": ["-LOADCONFIG"]},
+    {"name": "/NOPDB", "description": "不读取程序数据库", "descriptions": {"zh-CN": "不读取程序数据库", "en-US": "Skip reading program database files"}, "aliases": ["-NOPDB"]},
+    {"name": "/NOSECTION:", "description": "从输出中排除指定节", "descriptions": {"zh-CN": "从输出中排除指定节", "en-US": "Exclude a named section from the output"}, "value": "text", "aliases": ["-NOSECTION:"]},
+    {"name": "/OTHERARCHEXPORTS", "description": "和 /EXPORTS 一起显示其他架构的导出项", "descriptions": {"zh-CN": "和 /EXPORTS 一起显示其他架构的导出项", "en-US": "Show the other architecture's exports with /EXPORTS"}, "aliases": ["-OTHERARCHEXPORTS"]},
+    {"name": "/OTHERARCHMETADATA:", "description": "和 /LOADCONFIG 一起显示其他架构的元数据", "descriptions": {"zh-CN": "和 /LOADCONFIG 一起显示其他架构的元数据", "en-US": "Show other-architecture metadata with /LOADCONFIG"}, "choices": ["REDIRECTION", "THUNKMAPPINGS", "ALL"], "aliases": ["-OTHERARCHMETADATA:"]},
+    {"name": "/OTHERLOADCONFIG", "description": "和 /LOADCONFIG 一起显示其他架构的加载配置", "descriptions": {"zh-CN": "和 /LOADCONFIG 一起显示其他架构的加载配置", "en-US": "Show the other architecture's load configuration with /LOADCONFIG"}, "aliases": ["-OTHERLOADCONFIG"]},
+    {"name": "/PDATA", "description": "显示异常处理函数表", "descriptions": {"zh-CN": "显示异常处理函数表", "en-US": "Show the exception handling function table"}, "aliases": ["-PDATA"]},
+    {"name": "/PDBPATH:", "description": "查找对应的程序数据库并可显示搜索详情", "descriptions": {"zh-CN": "查找对应的程序数据库并可显示搜索详情", "en-US": "Locate the matching program database with optional search details"}, "choices": ["VERBOSE"], "aliases": ["-PDBPATH:"]},
+    {"name": "/RANGE:", "description": "将输出限制在指定虚拟地址范围", "descriptions": {"zh-CN": "将输出限制在指定虚拟地址范围", "en-US": "Limit output to a virtual address range"}, "value": "text", "aliases": ["-RANGE:"]},
+    {"name": "/RAWDATA:", "description": "选择原始节数据的粒度", "descriptions": {"zh-CN": "选择原始节数据的粒度", "en-US": "Choose the display unit for raw section data"}, "choices": ["NONE", "1", "2", "4", "8"], "aliases": ["-RAWDATA:"]},
+    {"name": "/RELOCATIONS", "description": "显示重定位记录", "descriptions": {"zh-CN": "显示重定位记录", "en-US": "Show relocation records"}, "aliases": ["-RELOCATIONS"]},
+    {"name": "/SECTION:", "description": "将转储限定为指定节", "descriptions": {"zh-CN": "将转储限定为指定节", "en-US": "Limit the dump to a named section"}, "value": "text", "aliases": ["-SECTION:"]},
+    {"name": "/SUMMARY", "description": "显示各节的汇总大小", "descriptions": {"zh-CN": "显示各节的汇总大小", "en-US": "Show a summary of section sizes"}, "aliases": ["-SUMMARY"]},
+    {"name": "/SYMBOLS", "description": "显示 COFF 符号表", "descriptions": {"zh-CN": "显示 COFF 符号表", "en-US": "Display the COFF symbol table"}, "aliases": ["-SYMBOLS"]},
+    {"name": "/TLS", "description": "显示线程本地存储目录", "descriptions": {"zh-CN": "显示线程本地存储目录", "en-US": "Display the thread-local storage directory"}, "aliases": ["-TLS"]},
+    {"name": "/UNWINDINFO", "description": "显示异常展开信息", "descriptions": {"zh-CN": "显示异常展开信息", "en-US": "Display exception unwind information"}, "aliases": ["-UNWINDINFO"]}
+  ]
+}

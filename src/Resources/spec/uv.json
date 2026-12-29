@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "name": "uv",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-V"] },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" }, "aliases": ["-q"], "global": true },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" }, "aliases": ["-v"], "global": true },
+    { "name": "--offline", "description": "离线运行", "descriptions": { "zh-CN": "离线运行", "en-US": "Run without network access" }, "global": true },
+    { "name": "--no-cache", "description": "禁用缓存", "descriptions": { "zh-CN": "禁用缓存", "en-US": "Avoid the persistent cache for this invocation" }, "global": true },
+    { "name": "--directory", "description": "指定工作目录", "descriptions": { "zh-CN": "指定工作目录", "en-US": "Set the working directory" }, "value": "path", "global": true },
+    { "name": "--project", "description": "指定项目路径", "descriptions": { "zh-CN": "指定项目路径", "en-US": "Set the project directory" }, "value": "path", "global": true },
+    { "name": "--config-file", "description": "指定配置文件", "descriptions": { "zh-CN": "指定配置文件", "en-US": "Specify the uv configuration file" }, "value": "path", "global": true },
+    { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the cache directory" }, "value": "path", "global": true },
+    { "name": "--color", "description": "控制彩色输出", "descriptions": { "zh-CN": "控制彩色输出", "en-US": "Control when to use colored output" }, "value": "text", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "init",
+      "description": "创建 Python 项目",
+      "descriptions": {
+        "zh-CN": "创建 Python 项目",
+        "en-US": "Create a Python project"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--lib", "description": "创建库项目", "descriptions": { "zh-CN": "创建库项目", "en-US": "Create a library project" } },
+        { "name": "--app", "description": "创建应用项目", "descriptions": { "zh-CN": "创建应用项目", "en-US": "Create an application project" } },
+        { "name": "--bare", "description": "只创建项目元数据文件", "descriptions": { "zh-CN": "只创建项目元数据文件", "en-US": "Create only the project metadata file" } },
+        { "name": "--name", "description": "指定项目名称", "descriptions": { "zh-CN": "指定项目名称", "en-US": "Set the project name" }, "value": "text" },
+        { "name": "--python", "description": "指定项目支持的 Python 版本", "descriptions": { "zh-CN": "指定项目支持的 Python 版本", "en-US": "Set the Python version requirement for the project" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "向项目添加依赖",
+      "descriptions": {
+        "zh-CN": "向项目添加依赖",
+        "en-US": "Add dependencies to the project"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--dev", "description": "添加到开发依赖组", "descriptions": { "zh-CN": "添加到开发依赖组", "en-US": "Add dependencies to the development group" } },
+        { "name": "--no-sync", "description": "跳过虚拟环境同步", "descriptions": { "zh-CN": "跳过虚拟环境同步", "en-US": "Skip syncing the virtual environment" } },
+        { "name": "--optional", "description": "指定可选依赖组", "descriptions": { "zh-CN": "指定可选依赖组", "en-US": "Select an optional dependency extra" }, "value": "text" },
+        { "name": "--group", "description": "指定要添加依赖的组", "descriptions": { "zh-CN": "指定要添加依赖的组", "en-US": "Select the group to add dependencies to" }, "value": "text" },
+        { "name": "--index", "description": "指定解析依赖时使用的软件包索引", "descriptions": { "zh-CN": "指定解析依赖时使用的软件包索引", "en-US": "Specify a package index for dependency resolution" }, "value": "text" },
+        { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "从项目中移除依赖",
+      "descriptions": {
+        "zh-CN": "从项目中移除依赖",
+        "en-US": "Remove dependencies from the project"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--dev", "description": "从开发依赖组移除软件包", "descriptions": { "zh-CN": "从开发依赖组移除软件包", "en-US": "Remove packages from the development dependency group" } },
+        { "name": "--no-sync", "description": "跳过虚拟环境同步", "descriptions": { "zh-CN": "跳过虚拟环境同步", "en-US": "Skip syncing the virtual environment" } },
+        { "name": "--group", "description": "指定要移除依赖的组", "descriptions": { "zh-CN": "指定要移除依赖的组", "en-US": "Select the group to remove dependencies from" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "按项目依赖同步虚拟环境",
+      "descriptions": {
+        "zh-CN": "按项目依赖同步虚拟环境",
+        "en-US": "Sync the virtual environment with the project dependencies"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--frozen", "description": "直接使用现有锁文件", "descriptions": { "zh-CN": "直接使用现有锁文件", "en-US": "Use the existing lockfile without checking for updates" } },
+        { "name": "--locked", "description": "要求现有锁文件与项目配置一致", "descriptions": { "zh-CN": "要求现有锁文件与项目配置一致", "en-US": "Require an up-to-date lockfile" } },
+        { "name": "--all-extras", "description": "安装所有可选依赖组", "descriptions": { "zh-CN": "安装所有可选依赖组", "en-US": "Install all optional dependency extras" } },
+        { "name": "--no-dev", "description": "跳过开发依赖组", "descriptions": { "zh-CN": "跳过开发依赖组", "en-US": "Exclude the development dependency group" } },
+        { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" },
+        { "name": "--group", "description": "同步时纳入指定依赖组", "descriptions": { "zh-CN": "同步时纳入指定依赖组", "en-US": "Include the specified dependency group when syncing" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "lock",
+      "description": "解析项目依赖并生成或更新锁文件",
+      "descriptions": {
+        "zh-CN": "解析项目依赖并生成或更新锁文件",
+        "en-US": "Resolve project dependencies and write or update the lockfile"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--upgrade", "description": "允许升级锁定的依赖版本", "descriptions": { "zh-CN": "允许升级锁定的依赖版本", "en-US": "Allow upgrades to locked dependencies" } },
+        { "name": "--check", "description": "只检查", "descriptions": { "zh-CN": "检查锁文件是否需要更新", "en-US": "Check whether the lockfile is up to date" } },
+        { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" },
+        { "name": "--upgrade-package", "description": "允许升级指定的软件包", "descriptions": { "zh-CN": "允许升级指定的软件包", "en-US": "Allow the specified package to be upgraded" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "在项目环境中运行命令或脚本",
+      "descriptions": {
+        "zh-CN": "在项目环境中运行命令或脚本",
+        "en-US": "Run a command or script in the project environment"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--frozen", "description": "直接使用现有锁文件", "descriptions": { "zh-CN": "直接使用现有锁文件", "en-US": "Use the existing lockfile without checking for updates" } },
+        { "name": "--locked", "description": "要求现有锁文件与项目配置一致", "descriptions": { "zh-CN": "要求现有锁文件与项目配置一致", "en-US": "Require an up-to-date lockfile" } },
+        { "name": "--no-sync", "description": "跳过虚拟环境同步", "descriptions": { "zh-CN": "跳过虚拟环境同步", "en-US": "Skip syncing the virtual environment" } },
+        { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" },
+        { "name": "--with", "description": "为本次运行添加额外依赖", "descriptions": { "zh-CN": "为本次运行添加额外依赖", "en-US": "Add dependencies for this invocation" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "venv",
+      "description": "创建 Python 虚拟环境",
+      "descriptions": {
+        "zh-CN": "创建 Python 虚拟环境",
+        "en-US": "Create a Python virtual environment"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--seed", "description": "在虚拟环境中预装基础软件包", "descriptions": { "zh-CN": "在虚拟环境中预装基础软件包", "en-US": "Install seed packages in the virtual environment" } },
+        { "name": "--clear", "description": "创建虚拟环境前清空目标目录", "descriptions": { "zh-CN": "创建虚拟环境前清空目标目录", "en-US": "Clear the target directory before creating the virtual environment" } },
+        { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" },
+        { "name": "--prompt", "description": "设置激活虚拟环境后的提示名称", "descriptions": { "zh-CN": "设置激活虚拟环境后的提示名称", "en-US": "Set the prompt label shown when the virtual environment is activated" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "python",
+      "description": "管理 Python 解释器",
+      "descriptions": {
+        "zh-CN": "管理 Python 解释器",
+        "en-US": "Manage Python interpreters"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出已安装和可用的 Python 版本",
+          "descriptions": {
+            "zh-CN": "列出已安装和可用的 Python 版本",
+            "en-US": "List installed and available Python versions"
+          },
+          "options": [
+            { "name": "--installed", "description": "仅显示已安装的 Python 版本", "descriptions": { "zh-CN": "仅显示已安装的 Python 版本", "en-US": "Show installed Python versions only" } }
+          ]
+        },
+        { "name": "install", "description": "安装由 uv 管理的 Python 解释器", "descriptions": { "zh-CN": "安装由 uv 管理的 Python 解释器", "en-US": "Install Python interpreters managed by uv" } },
+        { "name": "find", "description": "查找符合条件的 Python 解释器", "descriptions": { "zh-CN": "查找符合条件的 Python 解释器", "en-US": "Find a matching Python interpreter" } },
+        { "name": "pin", "description": "固定项目使用的 Python 版本", "descriptions": { "zh-CN": "固定项目使用的 Python 版本", "en-US": "Pin the Python version used by the project" } },
+        { "name": "uninstall", "description": "卸载由 uv 管理的 Python 解释器", "descriptions": { "zh-CN": "卸载由 uv 管理的 Python 解释器", "en-US": "Uninstall Python interpreters managed by uv" } }
+      ]
+    },
+    {
+      "name": "tool",
+      "description": "运行和管理 Python 命令行工具",
+      "descriptions": {
+        "zh-CN": "运行和管理 Python 命令行工具",
+        "en-US": "Run and manage Python command-line tools"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "run",
+          "description": "运行 Python 软件包提供的命令",
+          "descriptions": {
+            "zh-CN": "运行 Python 软件包提供的命令",
+            "en-US": "Run a command provided by a Python package"
+          },
+          "stopAtPositional": true,
+          "options": [
+            { "name": "--from", "description": "指定提供该命令的软件包", "descriptions": { "zh-CN": "指定提供该命令的软件包", "en-US": "Specify the package that provides the command" }, "value": "text" },
+            { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "将 Python 命令行工具安装到独立环境",
+          "descriptions": {
+            "zh-CN": "将 Python 命令行工具安装到独立环境",
+            "en-US": "Install a Python command-line tool into its own environment"
+          },
+          "options": [
+            { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" }
+          ]
+        },
+        { "name": "list", "description": "列出已安装的 Python 工具", "descriptions": { "zh-CN": "列出已安装的 Python 工具", "en-US": "List installed Python tools" } },
+        { "name": "uninstall", "description": "卸载指定的 Python 工具", "descriptions": { "zh-CN": "卸载指定的 Python 工具", "en-US": "Uninstall a Python tool" } },
+        {
+          "name": "upgrade",
+          "description": "升级已安装的 Python 工具",
+          "descriptions": {
+            "zh-CN": "升级已安装的 Python 工具",
+            "en-US": "Upgrade installed Python tools"
+          },
+          "options": [
+            { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "升级所有已安装的工具", "en-US": "Upgrade all installed tools" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pip",
+      "description": "用 pip 风格的命令管理 Python 软件包",
+      "descriptions": {
+        "zh-CN": "用 pip 风格的命令管理 Python 软件包",
+        "en-US": "Manage Python packages through a pip-compatible interface"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "install",
+          "description": "安装 Python 软件包",
+          "descriptions": {
+            "zh-CN": "安装 Python 软件包",
+            "en-US": "Install Python packages"
+          },
+          "options": [
+            { "name": "--upgrade", "description": "更新满足要求的已安装软件包", "descriptions": { "zh-CN": "更新满足要求的已安装软件包", "en-US": "Upgrade installed packages that match the requirements" } },
+            { "name": "--no-deps", "description": "跳过软件包的依赖", "descriptions": { "zh-CN": "跳过软件包的依赖", "en-US": "Skip installing package dependencies" } },
+            { "name": "--system", "description": "在系统 Python 环境中执行操作", "descriptions": { "zh-CN": "在系统 Python 环境中执行操作", "en-US": "Use the system Python environment" } },
+            { "name": "--requirement", "description": "读取依赖文件", "descriptions": { "zh-CN": "读取依赖文件", "en-US": "Read package requirements from a file" }, "value": "path" },
+            { "name": "-r", "description": "从文件读取软件包依赖", "descriptions": { "zh-CN": "从文件读取软件包依赖", "en-US": "Read package requirements from a file" }, "value": "text" },
+            { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" }
+          ]
+        },
+        { "name": "list", "description": "列出当前环境中已安装的软件包", "descriptions": { "zh-CN": "列出当前环境中已安装的软件包", "en-US": "List packages installed in the current environment" } },
+        { "name": "freeze", "description": "按依赖文件格式显示已安装的软件包及其版本", "descriptions": { "zh-CN": "按依赖文件格式显示已安装的软件包及其版本", "en-US": "Print installed packages and versions in requirements format" } },
+        { "name": "uninstall", "description": "卸载 Python 软件包", "descriptions": { "zh-CN": "卸载 Python 软件包", "en-US": "Uninstall Python packages" } },
+        { "name": "check", "description": "检查已安装软件包的依赖是否兼容", "descriptions": { "zh-CN": "检查已安装软件包的依赖是否兼容", "en-US": "Check that installed packages have compatible dependencies" } },
+        {
+          "name": "compile",
+          "description": "解析依赖并生成固定版本的依赖列表",
+          "descriptions": {
+            "zh-CN": "解析依赖并生成固定版本的依赖列表",
+            "en-US": "Resolve dependencies into pinned requirements"
+          },
+          "options": [
+            { "name": "--output-file", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Write the resolved requirements to a file" }, "value": "path" },
+            { "name": "-o", "description": "将解析后的依赖列表写入文件", "descriptions": { "zh-CN": "将解析后的依赖列表写入文件", "en-US": "Write the resolved requirements to a file" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "sync",
+          "description": "将 Python 环境同步到指定的依赖列表",
+          "descriptions": {
+            "zh-CN": "将 Python 环境同步到指定的依赖列表",
+            "en-US": "Sync the Python environment to the specified requirements"
+          },
+          "options": [
+            { "name": "--python", "description": "选择使用的 Python 解释器或版本", "descriptions": { "zh-CN": "选择使用的 Python 解释器或版本", "en-US": "Select a Python interpreter or version" }, "value": "text" }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "管理 Python 项目及其依赖",
+  "descriptions": {
+    "zh-CN": "管理 Python 项目及其依赖",
+    "en-US": "Manage Python projects and their dependencies"
+  }
+}

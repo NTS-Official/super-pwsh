@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "cmake",
+  "description": "配置和构建 CMake 项目",
+  "descriptions": {
+    "zh-CN": "配置和构建 CMake 项目",
+    "en-US": "Configure and build CMake projects"
+  },
+  "argument": "path",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show CMake help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the CMake version" } },
+    { "name": "--list-presets", "description": "列出预设", "descriptions": { "zh-CN": "列出预设", "en-US": "List available presets" } },
+    { "name": "--fresh", "description": "从空缓存重新配置", "descriptions": { "zh-CN": "从空缓存重新配置", "en-US": "Reconfigure with a fresh cache" } },
+    { "name": "--preset", "value": "native", "description": "选择项目中的预设", "descriptions": { "zh-CN": "选择项目中的预设", "en-US": "Select a preset from the project" } },
+    { "name": "-S", "value": "path", "description": "源代码目录", "descriptions": { "zh-CN": "源代码目录", "en-US": "Set the source directory" } },
+    { "name": "-B", "value": "path", "description": "构建目录", "descriptions": { "zh-CN": "构建目录", "en-US": "Set the build directory" } },
+    { "name": "-G", "choices": ["Ninja", "Ninja Multi-Config", "Visual Studio 18 2026", "Visual Studio 17 2022", "Visual Studio 16 2019", "NMake Makefiles", "NMake Makefiles JOM", "MinGW Makefiles", "MSYS Makefiles", "Unix Makefiles"], "description": "选择 CMake 生成器", "descriptions": { "zh-CN": "选择 CMake 生成器", "en-US": "Select the CMake generator" }, "repeatable": false },
+    { "name": "-A", "choices": ["Win32", "x64", "ARM", "ARM64"], "description": "选择生成器平台", "descriptions": { "zh-CN": "选择生成器平台", "en-US": "Select the generator platform" }, "repeatable": false },
+    { "name": "-T", "value": "text", "description": "选择生成器工具集", "descriptions": { "zh-CN": "选择生成器工具集", "en-US": "Select the generator toolset" }, "repeatable": false },
+    { "name": "-D", "value": "text", "description": "设置 CMake 缓存变量", "descriptions": { "zh-CN": "设置 CMake 缓存变量", "en-US": "Set a CMake cache variable" }, "repeatable": true },
+    { "name": "-U", "value": "text", "description": "从缓存移除指定变量", "descriptions": { "zh-CN": "从缓存移除指定变量", "en-US": "Remove matching variables from the cache" }, "repeatable": true },
+    { "name": "-C", "value": "path", "description": "读取初始缓存脚本", "descriptions": { "zh-CN": "读取初始缓存脚本", "en-US": "Load an initial cache script" } },
+    { "name": "--toolchain", "value": "path", "description": "指定工具链文件", "descriptions": { "zh-CN": "指定工具链文件", "en-US": "Set the toolchain file" } },
+    { "name": "--install-prefix", "description": "在配置时设置默认安装路径", "descriptions": { "zh-CN": "在配置时设置默认安装路径", "en-US": "Set the default installation prefix at configure time" }, "value": "path" },
+    { "name": "--build", "description": "构建项目", "descriptions": { "zh-CN": "构建项目", "en-US": "Build a configured project" }, "value": "path", "repeatable": false },
+    { "name": "--install", "description": "安装已构建的项目", "descriptions": { "zh-CN": "安装已构建的项目", "en-US": "Install a built project" }, "value": "path", "repeatable": false },
+    { "name": "--config", "description": "选择构建配置", "descriptions": { "zh-CN": "选择构建配置", "en-US": "Select the build configuration" }, "choices": ["Debug", "Release", "RelWithDebInfo", "MinSizeRel"] },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show detailed output" } },
+    { "name": "--parallel", "value": "text", "aliases": ["-j"], "description": "并行构建任务数", "descriptions": { "zh-CN": "并行构建任务数", "en-US": "Set the number of parallel build jobs" } },
+    { "name": "--target", "description": "选择构建目标", "descriptions": { "zh-CN": "选择构建目标", "en-US": "Select the build target" }, "value": "native" },
+    { "name": "--clean-first", "description": "先清理再构建", "descriptions": { "zh-CN": "先清理再构建", "en-US": "Clean the build before compiling" } },
+    { "name": "--component", "value": "text", "description": "只安装指定组件", "descriptions": { "zh-CN": "只安装指定组件", "en-US": "Install only the selected component" } },
+    { "name": "--prefix", "description": "指定安装前缀", "descriptions": { "zh-CN": "指定安装前缀", "en-US": "Set the installation prefix" }, "value": "path" },
+    { "name": "-P", "value": "path", "description": "执行 CMake 脚本", "descriptions": { "zh-CN": "执行 CMake 脚本", "en-US": "Run a CMake script" } },
+    { "name": "-E", "value": "text", "description": "运行 CMake 内置命令", "descriptions": { "zh-CN": "运行 CMake 内置命令", "en-US": "Run a built-in CMake command" } }
+  ]
+}

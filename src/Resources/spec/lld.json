@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "lld",
+  "description": "按输出格式选择 LLVM 链接器驱动",
+  "descriptions": {
+    "zh-CN": "按输出格式选择 LLVM 链接器驱动",
+    "en-US": "Select an LLVM linker driver by output format"
+  },
+  "positionals": [
+    { "value": "native", "repeatable": true,"description": "传给所选链接器的参数", "descriptions": { "zh-CN": "传给所选链接器的参数", "en-US": "Arguments passed to the selected linker" } }
+  ],
+  "options": [
+    { "name": "-flavor", "choices": ["gnu", "link", "darwin", "wasm"],"description": "选择底层链接器的命令行方言", "descriptions": { "zh-CN": "选择底层链接器的命令行方言", "en-US": "Select the linker driver flavor" } }
+  ]
+}

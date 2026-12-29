@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "taskkill",
+  "description": "按进程名或进程 ID 结束任务",
+  "descriptions": {
+    "zh-CN": "按进程名或进程 ID 结束任务",
+    "en-US": "End tasks by process name or ID"
+  },
+  "ignoreCase": true,
+  "options": [
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "/F", "description": "强制结束进程", "descriptions": { "zh-CN": "强制结束进程", "en-US": "Force processes to terminate" } },
+    { "name": "/T", "description": "同时结束目标进程启动的子进程", "descriptions": { "zh-CN": "同时结束目标进程启动的子进程", "en-US": "Also terminate child processes started by the target" } },
+    { "name": "/S", "description": "指定远程计算机的名称或地址", "descriptions": { "zh-CN": "指定远程计算机的名称或地址", "en-US": "Specify the remote computer name or address" }, "value": "text" },
+    { "name": "/U", "description": "指定运行此命令的账户", "descriptions": { "zh-CN": "指定运行此命令的账户", "en-US": "Specify the account used to run this command" }, "value": "text" },
+    { "name": "/P", "description": "指定 /U 账户的密码", "descriptions": { "zh-CN": "指定 /U 账户的密码", "en-US": "Specify the password for the /U account" }, "value": "text" },
+    { "name": "/PID", "value": "native", "description": "指定进程 ID", "descriptions": { "zh-CN": "指定进程 ID", "en-US": "Specify the process ID" } },
+    { "name": "/IM", "value": "native", "description": "指定进程映像名", "descriptions": { "zh-CN": "指定进程映像名", "en-US": "Specify the process image name" } },
+    { "name": "/FI", "value": "text", "repeatable": true, "description": "按条件筛选进程", "descriptions": { "zh-CN": "按条件筛选进程", "en-US": "Filter processes by a condition" } }
+  ]
+}

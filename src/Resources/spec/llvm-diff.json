@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "llvm-diff",
+  "description": "比较两个 LLVM 模块中的函数和全局符号",
+  "descriptions": {
+    "zh-CN": "比较两个 LLVM 模块中的函数和全局符号",
+    "en-US": "Compare functions and globals in two LLVM modules"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "LLVM IR 或位码文件", "descriptions": { "zh-CN": "LLVM IR 或位码文件", "en-US": "LLVM IR or bitcode file" } },
+    { "value": "path", "description": "LLVM IR 或位码文件", "descriptions": { "zh-CN": "LLVM IR 或位码文件", "en-US": "LLVM IR or bitcode file" } },
+    { "value": "text", "repeatable": true,"description": "仅比较指定全局符号", "descriptions": { "zh-CN": "仅比较指定全局符号", "en-US": "Restrict comparison to these globals" } }
+  ]
+}

@@ -63,7 +63,7 @@ public static class Phase3
             Run("Fast preview stays selected through native merge; per-item ranges, exact Esc", () =>
             {
                 var e = new LineEditor(h,options:o,fast:fast); Type(e,"git st");
-                var q = Pending(e,"status","stage") with { ReplacementIndex=4, ReplacementLength=2 };
+                var q = Pending(e,"status","stage").Copy(replacementIndex: 4, replacementLength: 2);
                 Check(e.AwaitingCompletion && e.Menu.CurrentItemCount == 2, "fast tier not immediately selectable");
                 Press(e,Down); State(e,"git stash",true); Check(e.Apply(q),"native rejected"); State(e,"git stash",true);
                 Check(e.Menu.CurrentItemCount == 3 && !e.AwaitingCompletion, "duplicate edit or failed native merge");
@@ -74,7 +74,7 @@ public static class Phase3
             {
                 var e = new LineEditor(h,fast:fast); Type(e,"git st"); var q = Pending(e,"old"); Press(e,Down); Press(e,Enter); State(e,"git stash");
                 Type(e,"!"); Check(!e.Apply(q),"native clobbered confirmed edit");
-                var x = new LineEditor(h,fast:fast); Type(x,"git st"); Press(x,Down); q = Pending(x,"bad") with { ReplacementIndex=-1 };
+                var x = new LineEditor(h,fast:fast); Type(x,"git st"); Press(x,Down); q = Pending(x,"bad").Copy(replacementIndex: -1);
                 State(x,"git stash",true); x.Apply(q); State(x,"git stash",true); Press(x,Esc); State(x,"git st");
                 Press(x,'R',true); Press(x,Down); State(x,"git stash",true); Press(x,Esc); State(x,"git st");
             });
@@ -135,7 +135,7 @@ public static class Phase3
                 foreach (string line in new[]{"git add ","git status sr","git status .\\","git status -- ","git status src ","git status '","agy --add-dir "})
                     Check(Hint(line) is NativePathHint.Lookup, "Expected path lookup: " + line);
                 foreach (string line in new[]{"cd E:","git status --unknown ","agy --model ","unknown-tool "})
-                    Check(Hint(line) is null, "Changed native-only slot: " + line);
+                    Check(Hint(line) == NativePathHint.Native, "Changed native-only slot: " + line);
             });
             Run("Atomic spec overrides, safe quoted choices and current-provider path hints", () =>
             {
@@ -144,17 +144,17 @@ public static class Phase3
                 try { registry.Register(raw.Replace("\"path\"","\"script\""),true); } catch(ArgumentException){ rejected=true; }
                 Check(rejected,"accepted arbitrary provider"); catalog=registry.Snapshot(o);
                 var q=Predict("teamctl --choice 'a"); var val=q.Items.Single();
-                Check(val.CompletionText=="'a''b $(x)'" && q.RangeOf(val)==new EditRange(17,2),"choice not quoted as literal");
+                Check(val.CompletionText=="'a''b $(x)'" && q.RangeOf(val).Equals(new EditRange(17,2)),"choice not quoted as literal");
                 var f=new FastCompletion(h,o,catalog); const string line="teamctl --config=.\\sr";
                 f.Complete(new(line,line.Length,1),out var hint);
-                Check(hint==new NativePathHint.Lookup(".\\sr",new(17,4)),"attached path provider range");
-                f.Complete(new("teamctl --target d",18,2),out hint); Check(hint==null,"dynamic value mistaken for a file");
+                Check(hint.Equals(NativePathHint.NewLookup(".\\sr",new(17,4))),"attached path provider range");
+                f.Complete(new("teamctl --target d",18,2),out hint); Check(hint == NativePathHint.Native,"dynamic value mistaken for a file");
                 registry.Remove("teamctl"); Check(!registry.Snapshot(o).ContainsKey("teamctl") && catalog.ContainsKey("teamctl"),"changed an in-flight catalog");
             });
             Run("Native arriving during history preview or highlight-only selection preserves focus", () =>
             {
                 var highlight = new EditorOptions { LiveInsertOnNavigate=false }; var e=new LineEditor(h,options:highlight,fast:new(h,highlight,catalog));
-                Type(e,"git st"); var native=Pending(e,"status","stage") with { ReplacementIndex=4,ReplacementLength=2 }; Press(e,Down); State(e,"git st",true);
+                Type(e,"git st"); var native=Pending(e,"status","stage").Copy(replacementIndex: 4, replacementLength: 2); Press(e,Down); State(e,"git st",true);
                 e.Apply(native); State(e,"git st",true); Press(e,Enter); State(e,"git status");
                 e=new(h,options:o,fast:new(h,o,catalog)); Type(e,"git st"); native=Pending(e,"stage"); Press(e,'R',true); Press(e,Down); State(e,"git stash",true);
                 Check(e.Apply(native) && e.Menu.Mode==MenuMode.HistoryList,"native stole focus"); State(e,"git stash",true); Press(e,Esc); State(e,"git st");

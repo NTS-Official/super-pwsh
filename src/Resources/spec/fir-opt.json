@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "fir-opt",
+  "description": "对 Fortran 中间表示运行 MLIR 转换",
+  "descriptions": {
+    "zh-CN": "对 Fortran 中间表示运行 MLIR 转换",
+    "en-US": "Run MLIR transformations on Fortran intermediate representation"
+  },
+  "positionals": [
+    { "value": "path", "description": "要处理的输入文件", "descriptions": { "zh-CN": "要处理的输入文件", "en-US": "Input file to process" } }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--pass-pipeline=", "value": "text", "description": "指定要运行的转换过程链", "descriptions": { "zh-CN": "指定要运行的转换过程链", "en-US": "Set the transformation pass pipeline" } },
+    { "name": "--canonicalize", "description": "将中间表示转换为规范形式", "descriptions": { "zh-CN": "将中间表示转换为规范形式", "en-US": "Canonicalize the intermediate representation" } },
+    { "name": "--cse", "description": "消除公共子表达式", "descriptions": { "zh-CN": "消除公共子表达式", "en-US": "Eliminate common subexpressions" } },
+    { "name": "--mlir-print-ir-before-all", "description": "在每个转换之前显示 MLIR", "descriptions": { "zh-CN": "在每个转换之前显示 MLIR", "en-US": "Print MLIR before each pass" } },
+    { "name": "--mlir-print-ir-after-all", "description": "在每个转换之后显示 MLIR", "descriptions": { "zh-CN": "在每个转换之后显示 MLIR", "en-US": "Print MLIR after each pass" } },
+    { "name": "--mlir-disable-threading", "description": "关闭 MLIR 的多线程处理", "descriptions": { "zh-CN": "关闭 MLIR 的多线程处理", "en-US": "Disable multithreading in MLIR" } },
+    { "name": "--show-dialects", "description": "显示可用的 MLIR 方言", "descriptions": { "zh-CN": "显示可用的 MLIR 方言", "en-US": "Show available MLIR dialects" } },
+    { "name": "--emit-bytecode", "description": "输出 MLIR 字节码", "descriptions": { "zh-CN": "输出 MLIR 字节码", "en-US": "Emit MLIR bytecode" } },
+    { "name": "--verify-each", "description": "在每个转换之后验证中间表示", "descriptions": { "zh-CN": "在每个转换之后验证中间表示", "en-US": "Verify the intermediate representation after each pass" } },
+    { "name": "--split-input-file", "description": "按输入分段逐个运行转换", "descriptions": { "zh-CN": "按输入分段逐个运行转换", "en-US": "Run transformations separately on each input section" } }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "llvm-mt",
+  "description": "合并 Windows 应用程序清单",
+  "descriptions": { "zh-CN": "合并 Windows 应用程序清单", "en-US": "Merge Windows application manifests" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "ignoreCase": true,
+  "options": [
+    { "name": "/manifest", "description": "指定输入清单文件", "descriptions": { "zh-CN": "指定输入清单文件", "en-US": "Read the specified manifest" }, "value": "path" },
+    { "name": "/out:", "description": "指定合并后的清单路径", "descriptions": { "zh-CN": "指定合并后的清单路径", "en-US": "Write the merged manifest to a file" }, "value": "path" },
+    { "name": "/notify_update", "description": "输出改变时使用特殊退出码", "descriptions": { "zh-CN": "输出改变时使用特殊退出码", "en-US": "Return a distinct exit code if the output changes" } },
+    { "name": "/nologo", "description": "兼容 Microsoft 清单工具的无标题模式", "descriptions": { "zh-CN": "兼容 Microsoft 清单工具的无标题模式", "en-US": "Accept the Microsoft manifest tool banner switch" } },
+    { "name": "/?", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

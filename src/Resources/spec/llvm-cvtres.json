@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "llvm-cvtres",
+  "description": "将 Windows 资源文件转换为 COFF 目标文件",
+  "descriptions": {
+    "zh-CN": "将 Windows 资源文件转换为 COFF 目标文件",
+    "en-US": "Convert Windows resources into a COFF object"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "输入资源文件", "descriptions": { "zh-CN": "输入资源文件", "en-US": "Input resource files" } }
+  ],
+  "options": [
+    { "name": "/MACHINE:", "aliases": ["-MACHINE:"],"choices": ["ARM", "ARM64", "X86", "X64"],"description": "选择目标机器架构", "descriptions": { "zh-CN": "选择目标机器架构", "en-US": "Select the target machine" } },
+    { "name": "/OUT:", "aliases": ["-OUT:"],"value": "path", "description": "指定输出目标文件", "descriptions": { "zh-CN": "指定输出目标文件", "en-US": "Set the output object file" } },
+    { "name": "/TIMESTAMP:", "aliases": ["-TIMESTAMP:"],"value": "text", "description": "指定 COFF 文件头的时间戳", "descriptions": { "zh-CN": "指定 COFF 文件头的时间戳", "en-US": "Set the COFF header timestamp" } },
+    { "name": "/VERBOSE", "aliases": ["-VERBOSE"],"description": "显示转换细节", "descriptions": { "zh-CN": "显示转换细节", "en-US": "Show conversion details" } },
+    { "name": "/HELP", "aliases": ["/?", "/H", "-HELP", "-?", "-H"],"description": "显示转换选项", "descriptions": { "zh-CN": "显示转换选项", "en-US": "Show conversion options" } }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "yarn",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the Yarn version" }, "aliases": ["-v"] }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "安装项目依赖",
+      "descriptions": {
+        "zh-CN": "安装项目依赖",
+        "en-US": "Install project dependencies"
+      },
+      "options": [
+        { "name": "--immutable", "description": "锁文件需要修改时中止安装", "descriptions": { "zh-CN": "锁文件需要修改时中止安装", "en-US": "Abort if installation would modify the lockfile" } },
+        { "name": "--immutable-cache", "description": "缓存需要增删文件时中止安装", "descriptions": { "zh-CN": "缓存需要增删文件时中止安装", "en-US": "Abort if installation would add or remove cache files" } },
+        { "name": "--check-cache", "description": "重新下载并校验软件包的缓存内容", "descriptions": { "zh-CN": "重新下载并校验软件包的缓存内容", "en-US": "Refetch packages and verify cached contents" } }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "向项目添加依赖",
+      "descriptions": {
+        "zh-CN": "向项目添加依赖",
+        "en-US": "Add dependencies to the project"
+      },
+      "options": [
+        { "name": "--dev", "description": "添加为开发依赖", "descriptions": { "zh-CN": "添加为开发依赖", "en-US": "Add packages as development dependencies" }, "aliases": ["-D"] },
+        { "name": "--peer", "description": "添加为对等依赖", "descriptions": { "zh-CN": "添加为对等依赖", "en-US": "Add packages as peer dependencies" } },
+        { "name": "-P", "description": "添加为对等依赖", "descriptions": { "zh-CN": "添加为对等依赖", "en-US": "Add packages as peer dependencies" } },
+        { "name": "--exact", "description": "使用确切版本，不使用版本范围", "descriptions": { "zh-CN": "使用确切版本，不使用版本范围", "en-US": "Record an exact version rather than a range" } },
+        { "name": "-E", "description": "使用确切版本，不使用版本范围", "descriptions": { "zh-CN": "使用确切版本，不使用版本范围", "en-US": "Record an exact version rather than a range" } }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "移除项目依赖",
+      "descriptions": {
+        "zh-CN": "移除项目依赖",
+        "en-US": "Remove project dependencies"
+      },
+      "options": [
+        { "name": "--all", "description": "包含所有项", "descriptions": { "zh-CN": "从项目中的所有工作区移除匹配的依赖", "en-US": "Remove matching dependencies from every project workspace" } }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "运行项目脚本或依赖提供的命令",
+      "descriptions": {
+        "zh-CN": "运行项目脚本或依赖提供的命令",
+        "en-US": "Run a project script or a command provided by a dependency"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "argument": "native"
+    },
+    {
+      "name": "exec",
+      "description": "在项目环境中执行命令",
+      "descriptions": {
+        "zh-CN": "在项目环境中执行命令",
+        "en-US": "Execute a shell command in the project environment"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "运行项目的 test 脚本",
+      "descriptions": {
+        "zh-CN": "运行项目的 test 脚本",
+        "en-US": "Run the project's test script"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "dlx",
+      "description": "临时安装软件包并运行它提供的命令",
+      "descriptions": {
+        "zh-CN": "临时安装软件包并运行它提供的命令",
+        "en-US": "Run a command from a temporarily installed package"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "up",
+      "description": "升级项目中的依赖",
+      "descriptions": {
+        "zh-CN": "升级项目中的依赖",
+        "en-US": "Upgrade dependencies across the project"
+      },
+      "options": [
+        { "name": "--interactive", "description": "启用交互输入", "descriptions": { "zh-CN": "交互式选择依赖升级方案", "en-US": "Choose dependency updates interactively" } },
+        { "name": "-i", "description": "交互式选择依赖升级方案", "descriptions": { "zh-CN": "交互式选择依赖升级方案", "en-US": "Choose dependency updates interactively" } }
+      ]
+    },
+    {
+      "name": "why",
+      "description": "查看项目为何依赖某个软件包",
+      "descriptions": {
+        "zh-CN": "查看项目为何依赖某个软件包",
+        "en-US": "Show why the project depends on a package"
+      },
+      "options": [
+        { "name": "--recursive", "description": "递归处理", "descriptions": { "zh-CN": "列出从各工作区到该软件包的依赖路径", "en-US": "List the dependency paths from each workspace to the package" } },
+        { "name": "-R", "description": "列出从各工作区到该软件包的依赖路径", "descriptions": { "zh-CN": "列出从各工作区到该软件包的依赖路径", "en-US": "List the dependency paths from each workspace to the package" } }
+      ]
+    },
+    {
+      "name": "workspace",
+      "description": "在指定工作区运行命令",
+      "descriptions": {
+        "zh-CN": "在指定工作区运行命令",
+        "en-US": "Run a command in one workspace"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "workspaces",
+      "description": "列出或操作项目中的多个工作区",
+      "descriptions": {
+        "zh-CN": "列出或操作项目中的多个工作区",
+        "en-US": "List or work with multiple project workspaces"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    }
+  ],
+  "description": "管理 Node.js 软件包",
+  "descriptions": {
+    "zh-CN": "管理 Node.js 软件包",
+    "en-US": "Manage Node.js packages"
+  },
+  "aliases": ["yarn.cmd", "yarn.ps1"]
+}

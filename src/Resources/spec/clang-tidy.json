@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "clang-tidy",
+  "description": "检查 C++ 代码中的常见问题并提供修复",
+  "descriptions": {
+    "zh-CN": "检查 C++ 代码中的常见问题并提供修复",
+    "en-US": "Check C++ code for common problems and offer fixes"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--checks=", "value": "text", "description": "选择要启用或禁用的检查", "descriptions": { "zh-CN": "选择要启用或禁用的检查", "en-US": "Select the checks to enable or disable" } },
+    { "name": "--config=", "value": "text", "description": "通过命令行传入 YAML 或 JSON 配置", "descriptions": { "zh-CN": "通过命令行传入 YAML 或 JSON 配置", "en-US": "Pass a YAML or JSON configuration on the command line" } },
+    { "name": "--config-file=", "value": "path", "description": "从指定文件读取检查配置", "descriptions": { "zh-CN": "从指定文件读取检查配置", "en-US": "Read the check configuration from a file" } },
+    { "name": "--dump-config", "description": "输出实际生效的检查配置", "descriptions": { "zh-CN": "输出实际生效的检查配置", "en-US": "Print the effective check configuration" } },
+    { "name": "--verify-config", "description": "检查配置中的检查名和选项", "descriptions": { "zh-CN": "检查配置中的检查名和选项", "en-US": "Validate check names and options in the configuration" } },
+    { "name": "--explain-config", "description": "说明每项检查由哪处配置启用", "descriptions": { "zh-CN": "说明每项检查由哪处配置启用", "en-US": "Explain where each check was enabled" } },
+    { "name": "--list-checks", "description": "列出已启用的检查", "descriptions": { "zh-CN": "列出已启用的检查", "en-US": "List enabled checks" } },
+    { "name": "--allow-no-checks", "description": "允许在没有启用检查时运行", "descriptions": { "zh-CN": "允许在没有启用检查时运行", "en-US": "Allow runs with no checks enabled" } },
+    { "name": "--warnings-as-errors=", "value": "text", "description": "把匹配的检查警告转换为错误", "descriptions": { "zh-CN": "把匹配的检查警告转换为错误", "en-US": "Treat warnings from matching checks as errors" } },
+    { "name": "--header-filter=", "value": "text", "description": "为匹配的头文件显示诊断", "descriptions": { "zh-CN": "为匹配的头文件显示诊断", "en-US": "Show diagnostics from headers matching this expression" } },
+    { "name": "--exclude-header-filter=", "value": "text", "description": "隐藏匹配的头文件诊断", "descriptions": { "zh-CN": "隐藏匹配的头文件诊断", "en-US": "Hide diagnostics from headers matching this expression" } },
+    { "name": "--system-headers", "description": "显示系统头文件中的诊断", "descriptions": { "zh-CN": "显示系统头文件中的诊断", "en-US": "Show diagnostics from system headers" } },
+    { "name": "--line-filter=", "value": "text", "description": "用 JSON 指定要报告的文件和行号范围", "descriptions": { "zh-CN": "用 JSON 指定要报告的文件和行号范围", "en-US": "Use a JSON filter for the files and lines to report" } },
+    { "name": "--fix", "description": "应用可用的修复", "descriptions": { "zh-CN": "应用可用的修复", "en-US": "Apply available fixes" } },
+    { "name": "--fix-errors", "description": "同时应用编译错误的修复", "descriptions": { "zh-CN": "同时应用编译错误的修复", "en-US": "Apply compiler error fixes as well" } },
+    { "name": "--fix-notes", "description": "应用诊断备注中的修复建议", "descriptions": { "zh-CN": "应用诊断备注中的修复建议", "en-US": "Apply fixes suggested by diagnostic notes" } },
+    { "name": "--export-fixes=", "value": "path", "description": "将建议的修复写入 YAML 文件", "descriptions": { "zh-CN": "将建议的修复写入 YAML 文件", "en-US": "Write proposed fixes to a YAML file" } },
+    { "name": "--format-style=", "choices": ["none", "file", "LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit"],"description": "设置应用修复时使用的格式风格", "descriptions": { "zh-CN": "设置应用修复时使用的格式风格", "en-US": "Select the formatting style for applied fixes" } },
+    { "name": "--quiet", "description": "隐藏诊断统计信息", "descriptions": { "zh-CN": "隐藏诊断统计信息", "en-US": "Suppress diagnostic counts" } },
+    { "name": "--use-color", "description": "使用彩色诊断", "descriptions": { "zh-CN": "使用彩色诊断", "en-US": "Use colors in diagnostics" } },
+    { "name": "--enable-check-profile", "description": "记录每项检查的耗时", "descriptions": { "zh-CN": "记录每项检查的耗时", "en-US": "Record timing for individual checks" } },
+    { "name": "--store-check-profile=", "value": "path", "description": "使用指定路径前缀保存检查耗时报告", "descriptions": { "zh-CN": "使用指定路径前缀保存检查耗时报告", "en-US": "Save check timing reports with the given path prefix" } },
+    { "name": "--load=", "value": "path", "description": "加载 clang-tidy 插件", "descriptions": { "zh-CN": "加载 clang-tidy 插件", "en-US": "Load a clang-tidy plugin" } },
+    { "name": "--removed-arg=", "value": "text", "description": "从编译命令删除匹配的参数", "descriptions": { "zh-CN": "从编译命令删除匹配的参数", "en-US": "Remove a matching argument from compilation commands" } }
+  ]
+}

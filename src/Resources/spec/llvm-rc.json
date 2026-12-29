@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "llvm-rc",
+  "description": "将 Windows 资源脚本编译为资源文件",
+  "descriptions": { "zh-CN": "将 Windows 资源脚本编译为资源文件", "en-US": "Compile Windows resource scripts" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "ignoreCase": true,
+  "options": [
+    { "name": "/FO", "description": "指定输出资源文件", "descriptions": { "zh-CN": "指定输出资源文件", "en-US": "Set the output resource file" }, "joined": true, "value": "path" },
+    { "name": "/I", "description": "添加头文件搜索目录", "descriptions": { "zh-CN": "添加头文件搜索目录", "en-US": "Add an include directory" }, "joined": true, "value": "path" },
+    { "name": "/D", "description": "定义预处理宏", "descriptions": { "zh-CN": "定义预处理宏", "en-US": "Define a preprocessor macro" }, "joined": true, "value": "text" },
+    { "name": "/U", "description": "取消宏定义", "descriptions": { "zh-CN": "取消宏定义", "en-US": "Undefine a macro" }, "joined": true, "value": "text" },
+    { "name": "/C", "description": "设置输入代码页", "descriptions": { "zh-CN": "设置输入代码页", "en-US": "Set the input code page" }, "value": "text" },
+    { "name": "/L", "description": "指定默认语言标识", "descriptions": { "zh-CN": "指定默认语言标识", "en-US": "Set the default language identifier" }, "value": "text" },
+    { "name": "/LN", "description": "指定默认语言名称", "descriptions": { "zh-CN": "指定默认语言名称", "en-US": "Set the default language name" }, "value": "text" },
+    { "name": "/N", "description": "为字符串表中的字符串添加空字符结尾", "descriptions": { "zh-CN": "为字符串表中的字符串添加空字符结尾", "en-US": "Terminate resource strings with a null character" } },
+    { "name": "/V", "description": "输出详细信息", "descriptions": { "zh-CN": "输出详细信息", "en-US": "Show detailed progress" } },
+    { "name": "/X", "description": "忽略 INCLUDE 环境变量", "descriptions": { "zh-CN": "忽略 INCLUDE 环境变量", "en-US": "Ignore the INCLUDE environment variable" } },
+    { "name": "/Y", "description": "忽略重复资源标识警告", "descriptions": { "zh-CN": "忽略重复资源标识警告", "en-US": "Suppress duplicate resource ID warnings" } },
+    { "name": "/dry-run", "description": "只解析资源脚本", "descriptions": { "zh-CN": "只解析资源脚本", "en-US": "Parse the resource script without compiling it" } },
+    { "name": "/no-preprocess", "description": "跳过预处理", "descriptions": { "zh-CN": "跳过预处理", "en-US": "Skip preprocessing" } },
+    { "name": "/?", "aliases": ["/H"], "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show command help" } }
+  ]
+}

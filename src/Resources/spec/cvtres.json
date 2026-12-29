@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "cvtres",
+  "description": "将编译后的 Windows 资源转换为 COFF 目标文件",
+  "descriptions": {
+    "zh-CN": "将编译后的 Windows 资源转换为 COFF 目标文件",
+    "en-US": "Convert compiled Windows resources to a COFF object file"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "编译后的 .res 资源文件", "descriptions": {"zh-CN": "编译后的 .res 资源文件", "en-US": "Compiled .res resource files"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}, "aliases": ["-?"]},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}, "aliases": ["-NOLOGO"]},
+    {"name": "/OUT:", "description": "指定输出文件路径", "descriptions": {"zh-CN": "指定输出文件路径", "en-US": "Set the output file path"}, "value": "path", "aliases": ["-OUT:"]},
+    {"name": "/MACHINE:", "description": "指定目标机器架构", "descriptions": {"zh-CN": "指定目标机器架构", "en-US": "Set the target machine architecture"}, "choices": ["ARM", "ARM64", "ARM64EC", "ARM64X", "EBC", "IA64", "X64", "X86"], "aliases": ["-MACHINE:"]},
+    {"name": "/DEFINE:", "description": "为生成的目标文件定义符号", "descriptions": {"zh-CN": "为生成的目标文件定义符号", "en-US": "Define a symbol in the generated object file"}, "value": "text", "aliases": ["-DEFINE:"]},
+    {"name": "/FOLDDUPS", "description": "合并重复的资源数据", "descriptions": {"zh-CN": "合并重复的资源数据", "en-US": "Fold duplicate resource data"}, "aliases": ["-FOLDDUPS"]},
+    {"name": "/READONLY", "description": "将资源节标记为只读", "descriptions": {"zh-CN": "将资源节标记为只读", "en-US": "Mark the resource section as read-only"}, "aliases": ["-READONLY"]},
+    {"name": "/VERBOSE", "description": "显示详细转换信息", "descriptions": {"zh-CN": "显示详细转换信息", "en-US": "Show verbose conversion information"}, "aliases": ["-VERBOSE"]}
+  ]
+}

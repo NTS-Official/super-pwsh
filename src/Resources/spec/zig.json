@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "name": "zig",
+  "description": "构建、测试和运行 Zig 程序",
+  "descriptions": {
+    "zh-CN": "构建、测试和运行 Zig 程序",
+    "en-US": "Build, test, and run Zig programs"
+  },
+  "options": [
+    { "name": "--help", "aliases": ["-h"], "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "运行项目构建脚本",
+      "descriptions": {
+        "zh-CN": "运行项目构建脚本",
+        "en-US": "Run the project's build script"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别", "descriptions": { "zh-CN": "指定优化和安全检查级别", "en-US": "Select the optimization and safety-check mode" } },
+        { "name": "--summary", "choices": ["all", "new", "failures", "none"], "description": "设置构建摘要的显示范围", "descriptions": { "zh-CN": "设置构建摘要的显示范围", "en-US": "Choose when to show the build summary" } },
+        { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose build output" } },
+        { "name": "--watch", "description": "监视源文件变化并重新构建", "descriptions": { "zh-CN": "监视源文件变化并重新构建", "en-US": "Watch for source changes and rebuild" } },
+        { "name": "--fetch", "description": "只下载项目依赖", "descriptions": { "zh-CN": "只下载项目依赖", "en-US": "Fetch project dependencies without building" } },
+        { "name": "-j", "description": "限制并行构建任务数", "descriptions": { "zh-CN": "限制并行构建任务数", "en-US": "Limit the number of parallel build jobs" }, "value": "text" },
+        { "name": "--maxrss", "description": "限制构建进程合计占用的内存", "descriptions": { "zh-CN": "限制构建进程合计占用的内存", "en-US": "Limit the build's total resident memory usage" }, "value": "text" },
+        { "name": "--build-file", "description": "指定构建脚本文件", "descriptions": { "zh-CN": "指定构建脚本文件", "en-US": "Specify the build script file" }, "value": "path" },
+        { "name": "--prefix", "description": "指定安装前缀", "descriptions": { "zh-CN": "指定安装前缀", "en-US": "Set the installation prefix" }, "value": "path", "aliases": ["-p"] },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the local cache directory" }, "value": "path" },
+        { "name": "--global-cache-dir", "description": "指定全局构建缓存目录", "descriptions": { "zh-CN": "指定全局构建缓存目录", "en-US": "Set the global build cache directory" }, "value": "path" },
+        { "name": "-Dtarget", "description": "设置目标架构、操作系统和 ABI", "descriptions": { "zh-CN": "设置目标架构、操作系统和 ABI", "en-US": "Set the target architecture, operating system, and ABI" }, "value": "text" },
+        { "name": "-Doptimize", "description": "选择项目构建的优化模式", "descriptions": { "zh-CN": "选择项目构建的优化模式", "en-US": "Choose the project's build optimization mode" }, "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"] }
+      ]
+    },
+    {
+      "name": "build-exe",
+      "description": "编译可执行文件",
+      "descriptions": {
+        "zh-CN": "编译可执行文件",
+        "en-US": "Compile an executable"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别", "descriptions": { "zh-CN": "指定优化和安全检查级别", "en-US": "Select the optimization and safety-check mode" } },
+        { "name": "-fPIC", "description": "生成位置无关代码", "descriptions": { "zh-CN": "生成位置无关代码", "en-US": "Generate position-independent code" } },
+        { "name": "-fno-pic", "description": "禁用位置无关代码生成", "descriptions": { "zh-CN": "禁用位置无关代码生成", "en-US": "Disable position-independent code generation" } },
+        { "name": "-lc", "description": "链接 C 标准库", "descriptions": { "zh-CN": "链接 C 标准库", "en-US": "Link the C standard library" } },
+        { "name": "-target", "description": "指定编译目标的平台和 ABI", "descriptions": { "zh-CN": "指定编译目标的平台和 ABI", "en-US": "Specify the compilation target platform and ABI" }, "value": "text" },
+        { "name": "-mcpu", "description": "指定目标 CPU 型号及其特性", "descriptions": { "zh-CN": "指定目标 CPU 型号及其特性", "en-US": "Specify the target CPU model and features" }, "value": "text" },
+        { "name": "-femit-bin=", "description": "指定编译产物的输出路径", "descriptions": { "zh-CN": "指定编译产物的输出路径", "en-US": "Specify the path for the compiled output" }, "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the local cache directory" }, "value": "path" },
+        { "name": "--global-cache-dir", "description": "指定全局构建缓存目录", "descriptions": { "zh-CN": "指定全局构建缓存目录", "en-US": "Set the global build cache directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "build-lib",
+      "description": "编译静态库或共享库",
+      "descriptions": {
+        "zh-CN": "编译静态库或共享库",
+        "en-US": "Compile a static or shared library"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别", "descriptions": { "zh-CN": "指定优化和安全检查级别", "en-US": "Select the optimization and safety-check mode" } },
+        { "name": "-fPIC", "description": "生成位置无关代码", "descriptions": { "zh-CN": "生成位置无关代码", "en-US": "Generate position-independent code" } },
+        { "name": "-fno-pic", "description": "禁用位置无关代码生成", "descriptions": { "zh-CN": "禁用位置无关代码生成", "en-US": "Disable position-independent code generation" } },
+        { "name": "-lc", "description": "链接 C 标准库", "descriptions": { "zh-CN": "链接 C 标准库", "en-US": "Link the C standard library" } },
+        { "name": "-target", "description": "指定编译目标的平台和 ABI", "descriptions": { "zh-CN": "指定编译目标的平台和 ABI", "en-US": "Specify the compilation target platform and ABI" }, "value": "text" },
+        { "name": "-mcpu", "description": "指定目标 CPU 型号及其特性", "descriptions": { "zh-CN": "指定目标 CPU 型号及其特性", "en-US": "Specify the target CPU model and features" }, "value": "text" },
+        { "name": "-femit-bin=", "description": "指定编译产物的输出路径", "descriptions": { "zh-CN": "指定编译产物的输出路径", "en-US": "Specify the path for the compiled output" }, "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the local cache directory" }, "value": "path" },
+        { "name": "--global-cache-dir", "description": "指定全局构建缓存目录", "descriptions": { "zh-CN": "指定全局构建缓存目录", "en-US": "Set the global build cache directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "build-obj",
+      "description": "编译目标文件",
+      "descriptions": {
+        "zh-CN": "编译目标文件",
+        "en-US": "Compile an object file"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别", "descriptions": { "zh-CN": "指定优化和安全检查级别", "en-US": "Select the optimization and safety-check mode" } },
+        { "name": "-fPIC", "description": "生成位置无关代码", "descriptions": { "zh-CN": "生成位置无关代码", "en-US": "Generate position-independent code" } },
+        { "name": "-fno-pic", "description": "禁用位置无关代码生成", "descriptions": { "zh-CN": "禁用位置无关代码生成", "en-US": "Disable position-independent code generation" } },
+        { "name": "-lc", "description": "链接 C 标准库", "descriptions": { "zh-CN": "链接 C 标准库", "en-US": "Link the C standard library" } },
+        { "name": "-target", "description": "指定编译目标的平台和 ABI", "descriptions": { "zh-CN": "指定编译目标的平台和 ABI", "en-US": "Specify the compilation target platform and ABI" }, "value": "text" },
+        { "name": "-mcpu", "description": "指定目标 CPU 型号及其特性", "descriptions": { "zh-CN": "指定目标 CPU 型号及其特性", "en-US": "Specify the target CPU model and features" }, "value": "text" },
+        { "name": "-femit-bin=", "description": "指定编译产物的输出路径", "descriptions": { "zh-CN": "指定编译产物的输出路径", "en-US": "Specify the path for the compiled output" }, "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the local cache directory" }, "value": "path" },
+        { "name": "--global-cache-dir", "description": "指定全局构建缓存目录", "descriptions": { "zh-CN": "指定全局构建缓存目录", "en-US": "Set the global build cache directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "编译并运行 Zig 测试",
+      "descriptions": {
+        "zh-CN": "编译并运行 Zig 测试",
+        "en-US": "Compile and run Zig tests"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别", "descriptions": { "zh-CN": "指定优化和安全检查级别", "en-US": "Select the optimization and safety-check mode" } },
+        { "name": "-fPIC", "description": "生成位置无关代码", "descriptions": { "zh-CN": "生成位置无关代码", "en-US": "Generate position-independent code" } },
+        { "name": "-fno-pic", "description": "禁用位置无关代码生成", "descriptions": { "zh-CN": "禁用位置无关代码生成", "en-US": "Disable position-independent code generation" } },
+        { "name": "-lc", "description": "链接 C 标准库", "descriptions": { "zh-CN": "链接 C 标准库", "en-US": "Link the C standard library" } },
+        { "name": "-target", "description": "指定编译目标的平台和 ABI", "descriptions": { "zh-CN": "指定编译目标的平台和 ABI", "en-US": "Specify the compilation target platform and ABI" }, "value": "text" },
+        { "name": "-mcpu", "description": "指定目标 CPU 型号及其特性", "descriptions": { "zh-CN": "指定目标 CPU 型号及其特性", "en-US": "Specify the target CPU model and features" }, "value": "text" },
+        { "name": "-femit-bin=", "description": "指定编译产物的输出路径", "descriptions": { "zh-CN": "指定编译产物的输出路径", "en-US": "Specify the path for the compiled output" }, "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the local cache directory" }, "value": "path" },
+        { "name": "--global-cache-dir", "description": "指定全局构建缓存目录", "descriptions": { "zh-CN": "指定全局构建缓存目录", "en-US": "Set the global build cache directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "编译并运行 Zig 程序",
+      "descriptions": {
+        "zh-CN": "编译并运行 Zig 程序",
+        "en-US": "Compile and run a Zig program"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "-O", "choices": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"], "description": "指定优化和安全检查级别", "descriptions": { "zh-CN": "指定优化和安全检查级别", "en-US": "Select the optimization and safety-check mode" } },
+        { "name": "-fPIC", "description": "生成位置无关代码", "descriptions": { "zh-CN": "生成位置无关代码", "en-US": "Generate position-independent code" } },
+        { "name": "-fno-pic", "description": "禁用位置无关代码生成", "descriptions": { "zh-CN": "禁用位置无关代码生成", "en-US": "Disable position-independent code generation" } },
+        { "name": "-lc", "description": "链接 C 标准库", "descriptions": { "zh-CN": "链接 C 标准库", "en-US": "Link the C standard library" } },
+        { "name": "-target", "description": "指定编译目标的平台和 ABI", "descriptions": { "zh-CN": "指定编译目标的平台和 ABI", "en-US": "Specify the compilation target platform and ABI" }, "value": "text" },
+        { "name": "-mcpu", "description": "指定目标 CPU 型号及其特性", "descriptions": { "zh-CN": "指定目标 CPU 型号及其特性", "en-US": "Specify the target CPU model and features" }, "value": "text" },
+        { "name": "-femit-bin=", "description": "指定编译产物的输出路径", "descriptions": { "zh-CN": "指定编译产物的输出路径", "en-US": "Specify the path for the compiled output" }, "value": "path" },
+        { "name": "--cache-dir", "description": "指定缓存目录", "descriptions": { "zh-CN": "指定缓存目录", "en-US": "Set the local cache directory" }, "value": "path" },
+        { "name": "--global-cache-dir", "description": "指定全局构建缓存目录", "descriptions": { "zh-CN": "指定全局构建缓存目录", "en-US": "Set the global build cache directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "格式化 Zig 源代码",
+      "descriptions": {
+        "zh-CN": "格式化 Zig 源代码",
+        "en-US": "Format Zig source code"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--check", "description": "只检查", "descriptions": { "zh-CN": "检查源文件格式，不写回文件", "en-US": "Check source formatting without changing files" } },
+        { "name": "--stdin", "description": "从标准输入读取 Zig 源代码", "descriptions": { "zh-CN": "从标准输入读取 Zig 源代码", "en-US": "Read Zig source code from standard input" } }
+      ],
+      "argument": "path"
+    },
+    {
+      "name": "ast-check",
+      "description": "检查 Zig 源代码中的语法和结构问题",
+      "descriptions": {
+        "zh-CN": "检查 Zig 源代码中的语法和结构问题",
+        "en-US": "Check Zig source for syntax and structural errors"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--check", "description": "只检查", "descriptions": { "zh-CN": "检查源代码中的语法和结构问题", "en-US": "Check Zig source for syntax and structural errors" } },
+        { "name": "--stdin", "description": "从标准输入读取 Zig 源代码", "descriptions": { "zh-CN": "从标准输入读取 Zig 源代码", "en-US": "Read Zig source code from standard input" } }
+      ],
+      "argument": "path"
+    },
+    { "name": "cc", "description": "使用兼容 Clang 的命令行编译 C 代码", "descriptions": { "zh-CN": "使用兼容 Clang 的命令行编译 C 代码", "en-US": "Compile C code with a Clang-compatible command line" } },
+    { "name": "c++", "description": "使用兼容 Clang 的命令行编译 C++ 代码", "descriptions": { "zh-CN": "使用兼容 Clang 的命令行编译 C++ 代码", "en-US": "Compile C++ code with a Clang-compatible command line" } },
+    { "name": "dlltool", "description": "为 DLL 生成导入库", "descriptions": { "zh-CN": "为 DLL 生成导入库", "en-US": "Generate an import library for a DLL" } },
+    { "name": "lib", "description": "创建或管理 Windows 静态库", "descriptions": { "zh-CN": "创建或管理 Windows 静态库", "en-US": "Create or manage Windows static libraries" } },
+    { "name": "objdump", "description": "查看目标文件和可执行文件的内容", "descriptions": { "zh-CN": "查看目标文件和可执行文件的内容", "en-US": "Inspect object files and executables" } },
+    { "name": "rc", "description": "编译 Windows 资源文件", "descriptions": { "zh-CN": "编译 Windows 资源文件", "en-US": "Compile Windows resources" } },
+    { "name": "translate-c", "description": "将 C 代码转换为 Zig 代码", "descriptions": { "zh-CN": "将 C 代码转换为 Zig 代码", "en-US": "Translate C code into Zig source" } },
+    { "name": "objcopy", "description": "复制或转换目标文件", "descriptions": { "zh-CN": "复制或转换目标文件", "en-US": "Copy or convert an object file" } },
+    { "name": "libc", "description": "生成或检查 C 标准库配置", "descriptions": { "zh-CN": "生成或检查 C 标准库配置", "en-US": "Generate or validate a C library configuration" } },
+    { "name": "env", "description": "显示 Zig 安装路径和环境信息", "descriptions": { "zh-CN": "显示 Zig 安装路径和环境信息", "en-US": "Show Zig installation paths and environment information" } },
+    { "name": "version", "description": "显示 Zig 版本", "descriptions": { "zh-CN": "显示 Zig 版本", "en-US": "Show the Zig version" } },
+    { "name": "targets", "description": "列出支持的编译目标", "descriptions": { "zh-CN": "列出支持的编译目标", "en-US": "List supported compilation targets" } },
+    { "name": "init", "description": "在当前目录创建 Zig 项目", "descriptions": { "zh-CN": "在当前目录创建 Zig 项目", "en-US": "Create a Zig project in the current directory" } },
+    { "name": "fetch", "description": "获取软件包并将其保存到全局缓存", "descriptions": { "zh-CN": "获取软件包并将其保存到全局缓存", "en-US": "Fetch a package into the global cache" } },
+    { "name": "ar", "description": "创建或修改静态库归档", "descriptions": { "zh-CN": "创建或修改静态库归档", "en-US": "Create or modify a static library archive" } },
+    { "name": "ranlib", "description": "生成静态库归档的符号索引", "descriptions": { "zh-CN": "生成静态库归档的符号索引", "en-US": "Generate a symbol index for a static library archive" } }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "llvm-gsymutil",
+  "description": "创建和查询 GSYM 调试符号文件",
+  "descriptions": {
+    "zh-CN": "创建和查询 GSYM 调试符号文件",
+    "en-US": "Create and query GSYM symbol files"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+  ],
+  "options": [
+    { "name": "--convert=", "value": "path", "description": "将目标文件的调试信息转换为 GSYM", "descriptions": { "zh-CN": "将目标文件的调试信息转换为 GSYM", "en-US": "Convert object debug information to GSYM" } },
+    { "name": "--symtab-file=", "value": "path", "description": "读取额外的符号表文件", "descriptions": { "zh-CN": "读取额外的符号表文件", "en-US": "Read an additional symbol table" } },
+    { "name": "--arch=", "choices": ["arm64", "arm64e", "x86_64", "x86_64h", "i386", "armv7"],"description": "选择要转换的架构", "descriptions": { "zh-CN": "选择要转换的架构", "en-US": "Choose an architecture to convert" } },
+    { "name": "--out-file=", "aliases": ["-o"],"value": "path", "description": "指定 GSYM 输出文件", "descriptions": { "zh-CN": "指定 GSYM 输出文件", "en-US": "Set the GSYM output path" } },
+    { "name": "--verify", "description": "校验生成的符号信息", "descriptions": { "zh-CN": "校验生成的符号信息", "en-US": "Verify the generated symbol data" } },
+    { "name": "--num-threads=", "value": "text", "description": "设置转换线程数", "descriptions": { "zh-CN": "设置转换线程数", "en-US": "Set the conversion thread count" } },
+    { "name": "--address=", "value": "text", "description": "查询地址对应的符号", "descriptions": { "zh-CN": "查询地址对应的符号", "en-US": "Look up a symbol by address" } },
+    { "name": "--addresses-from-stdin", "description": "从标准输入读取待查地址", "descriptions": { "zh-CN": "从标准输入读取待查地址", "en-US": "Read addresses from standard input" } },
+    { "name": "--json-summary-file=", "value": "path", "description": "将转换摘要写入 JSON 文件", "descriptions": { "zh-CN": "将转换摘要写入 JSON 文件", "en-US": "Write a JSON conversion summary" } },
+    { "name": "--verbose", "description": "显示详细诊断", "descriptions": { "zh-CN": "显示详细诊断", "en-US": "Display detailed diagnostics" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

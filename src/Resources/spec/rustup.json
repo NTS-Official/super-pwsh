@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "name": "rustup",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "-V", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "增加输出详情", "en-US": "Increase output verbosity" } },
+    { "name": "-v", "description": "增加输出详情", "descriptions": { "zh-CN": "增加输出详情", "en-US": "Increase output verbosity" } },
+    { "name": "--quiet", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" } },
+    { "name": "-q", "description": "减少输出", "descriptions": { "zh-CN": "减少输出", "en-US": "Reduce output" } }
+  ],
+  "subcommands": [
+    {
+      "name": "show",
+      "description": "显示已安装和当前启用的工具链",
+      "descriptions": {
+        "zh-CN": "显示已安装和当前启用的工具链",
+        "en-US": "Show installed and active toolchains"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        { "name": "active-toolchain", "description": "显示当前启用的工具链", "descriptions": { "zh-CN": "显示当前启用的工具链", "en-US": "Show the active toolchain" } },
+        { "name": "home", "description": "显示 rustup 数据目录", "descriptions": { "zh-CN": "显示 rustup 数据目录", "en-US": "Show the rustup home directory" } }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "更新指定工具链或已安装的发布通道",
+      "descriptions": {
+        "zh-CN": "更新指定工具链或已安装的发布通道",
+        "en-US": "Update selected toolchains or installed release channels"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--no-self-update", "description": "更新工具链时跳过 rustup 自身更新", "descriptions": { "zh-CN": "更新工具链时跳过 rustup 自身更新", "en-US": "Skip updating rustup itself" } }
+      ]
+    },
+    {
+      "name": "default",
+      "description": "查看或设置默认工具链",
+      "descriptions": {
+        "zh-CN": "查看或设置默认工具链",
+        "en-US": "Show or set the default toolchain"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "toolchain",
+      "description": "管理已安装的 Rust 工具链",
+      "descriptions": {
+        "zh-CN": "管理已安装的 Rust 工具链",
+        "en-US": "Manage installed Rust toolchains"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        { "name": "list", "description": "列出已安装的工具链", "descriptions": { "zh-CN": "列出已安装的工具链", "en-US": "List installed toolchains" } },
+        {
+          "name": "install",
+          "description": "安装或更新指定工具链",
+          "descriptions": {
+            "zh-CN": "安装或更新指定工具链",
+            "en-US": "Install or update the selected toolchain"
+          },
+          "options": [
+            { "name": "--profile", "description": "选择预设的组件组合", "descriptions": { "zh-CN": "选择预设的组件组合", "en-US": "Select a predefined set of components" }, "value": "text" },
+            { "name": "--component", "description": "安装时添加指定组件", "descriptions": { "zh-CN": "安装时添加指定组件", "en-US": "Add the selected component during installation" }, "value": "text" },
+            { "name": "--target", "description": "指定目标", "descriptions": { "zh-CN": "安装时添加指定目标平台", "en-US": "Add the selected target platform during installation" }, "value": "text" }
+          ]
+        },
+        { "name": "uninstall", "description": "卸载指定工具链", "descriptions": { "zh-CN": "卸载指定工具链", "en-US": "Uninstall the selected toolchain" } }
+      ]
+    },
+    {
+      "name": "target",
+      "description": "管理工具链支持的目标平台",
+      "descriptions": {
+        "zh-CN": "管理工具链支持的目标平台",
+        "en-US": "Manage toolchain target platforms"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出可用的目标平台",
+          "descriptions": {
+            "zh-CN": "列出可用的目标平台",
+            "en-US": "List available target platforms"
+          },
+          "options": [
+            { "name": "--installed", "description": "只显示已安装的目标平台", "descriptions": { "zh-CN": "只显示已安装的目标平台", "en-US": "Show installed targets only" } }
+          ]
+        },
+        {
+          "name": "add",
+          "description": "为工具链安装指定目标平台的标准库",
+          "descriptions": {
+            "zh-CN": "为工具链安装指定目标平台的标准库",
+            "en-US": "Install the standard library for the selected target"
+          },
+          "options": [
+            { "name": "--toolchain", "description": "指定要操作的工具链", "descriptions": { "zh-CN": "指定要操作的工具链", "en-US": "Select the toolchain to modify" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "移除指定目标平台的标准库",
+          "descriptions": {
+            "zh-CN": "移除指定目标平台的标准库",
+            "en-US": "Remove the standard library for the selected target"
+          },
+          "options": [
+            { "name": "--toolchain", "description": "指定要操作的工具链", "descriptions": { "zh-CN": "指定要操作的工具链", "en-US": "Select the toolchain to modify" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "component",
+      "description": "管理工具链的可选组件",
+      "descriptions": {
+        "zh-CN": "管理工具链的可选组件",
+        "en-US": "Manage optional toolchain components"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ],
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出可用的工具链组件",
+          "descriptions": {
+            "zh-CN": "列出可用的工具链组件",
+            "en-US": "List available toolchain components"
+          },
+          "options": [
+            { "name": "--installed", "description": "只显示已安装的组件", "descriptions": { "zh-CN": "只显示已安装的组件", "en-US": "Show installed components only" } }
+          ]
+        },
+        {
+          "name": "add",
+          "description": "为工具链安装组件",
+          "descriptions": {
+            "zh-CN": "为工具链安装组件",
+            "en-US": "Add a component to a toolchain"
+          },
+          "options": [
+            { "name": "--toolchain", "description": "指定要操作的工具链", "descriptions": { "zh-CN": "指定要操作的工具链", "en-US": "Select the toolchain to modify" }, "value": "text" }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "从工具链移除组件",
+          "descriptions": {
+            "zh-CN": "从工具链移除组件",
+            "en-US": "Remove a component from a toolchain"
+          },
+          "options": [
+            { "name": "--toolchain", "description": "指定要操作的工具链", "descriptions": { "zh-CN": "指定要操作的工具链", "en-US": "Select the toolchain to modify" }, "value": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "在指定工具链的环境中运行命令",
+      "descriptions": {
+        "zh-CN": "在指定工具链的环境中运行命令",
+        "en-US": "Run a command in the selected toolchain's environment"
+      },
+      "stopAtPositional": true,
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--install", "description": "缺少指定工具链时先安装", "descriptions": { "zh-CN": "缺少指定工具链时先安装", "en-US": "Install the requested toolchain if needed" } }
+      ]
+    }
+  ],
+  "description": "管理 Rust 工具链",
+  "descriptions": {
+    "zh-CN": "管理 Rust 工具链",
+    "en-US": "Manage Rust toolchains"
+  }
+}

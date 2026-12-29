@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "gendef",
+  "description": "从 Windows DLL 导出表生成模块定义文件",
+  "descriptions": {"zh-CN":"从 Windows DLL 导出表生成模块定义文件","en-US":"Generate module definition files from Windows DLL exports"},
+  "positionals": [
+    { "description": "要读取的 DLL 或 PE 文件", "descriptions": {"zh-CN": "要读取的 DLL 或 PE 文件", "en-US": "DLL or PE files to inspect"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--assume-stdcall", "aliases": ["-a"],"description": "将无法识别调用约定的函数视为 stdcall", "descriptions": {"zh-CN": "将无法识别调用约定的函数视为 stdcall", "en-US": "Assume stdcall for functions with ambiguous calling conventions"} },
+    { "name": "--include-def-path", "aliases": ["-I"],"description": "添加参考 .def 文件的搜索目录", "descriptions": {"zh-CN": "添加参考 .def 文件的搜索目录", "en-US": "Add a search directory for reference .def files"},"value": "path" },
+    { "name": "--no-include-current-dir", "description": "不在当前目录搜索参考 .def 文件", "descriptions": {"zh-CN": "不在当前目录搜索参考 .def 文件", "en-US": "Skip the working directory when searching for reference .def files"} },
+    { "name": "--no-forward-output", "aliases": ["-f"],"description": "省略转发到其他 DLL 的导出项", "descriptions": {"zh-CN": "省略转发到其他 DLL 的导出项", "en-US": "Omit exports forwarded to another DLL"} },
+    { "name": "--disable-fs-redirector", "aliases": ["-r"],"description": "关闭 32 位进程的文件系统重定向", "descriptions": {"zh-CN": "关闭 32 位进程的文件系统重定向", "en-US": "Disable Windows file system redirection for the 32-bit process"} }
+  ]
+}

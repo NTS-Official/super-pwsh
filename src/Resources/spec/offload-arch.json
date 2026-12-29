@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "offload-arch",
+  "description": "检测可用于代码卸载的 GPU 架构",
+  "descriptions": {
+    "zh-CN": "检测可用于代码卸载的 GPU 架构",
+    "en-US": "Detect GPU architectures available for offloading"
+  },
+  "aliases": [
+    "amdgpu-arch",
+    "nvptx-arch"
+  ],
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--only=", "choices": ["all", "amdgpu", "nvptx", "intel"],"description": "按设备厂商筛选 GPU", "descriptions": { "zh-CN": "按设备厂商筛选 GPU", "en-US": "Filter GPUs by vendor" } },
+    { "name": "--hip-api-version=", "choices": ["auto", "r0600", "r0000", "unversioned"],"description": "指定查询 AMD GPU 属性使用的 HIP API 版本", "descriptions": { "zh-CN": "指定查询 AMD GPU 属性使用的 HIP API 版本", "en-US": "Select the HIP API version for AMD GPU properties" } },
+    { "name": "--verbose", "description": "显示详细检测信息", "descriptions": { "zh-CN": "显示详细检测信息", "en-US": "Show verbose detection details" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "llvm-exegesis",
+  "description": "测量机器指令性能并分析调度模型",
+  "descriptions": {
+    "zh-CN": "测量机器指令性能并分析调度模型",
+    "en-US": "Measure instruction performance and analyze scheduling models"
+  },
+  "options": [
+    { "name": "--mode=", "choices": ["latency", "uops", "inverse_throughput", "analysis"],"description": "选择指令测量或结果分析模式", "descriptions": { "zh-CN": "选择指令测量或结果分析模式", "en-US": "Select a measurement or analysis mode" } },
+    { "name": "--opcode-name=", "value": "text", "description": "选择要测量的指令名", "descriptions": { "zh-CN": "选择要测量的指令名", "en-US": "Select instruction names to benchmark" } },
+    { "name": "--opcode-index=", "value": "text", "description": "指定 LLVM 指令编号", "descriptions": { "zh-CN": "指定 LLVM 指令编号", "en-US": "Select an LLVM opcode index" } },
+    { "name": "--snippets-file=", "value": "path", "description": "读入待测的汇编代码片段", "descriptions": { "zh-CN": "读入待测的汇编代码片段", "en-US": "Read assembly snippets to measure" } },
+    { "name": "--benchmarks-file=", "value": "path", "description": "指定测量结果文件", "descriptions": { "zh-CN": "指定测量结果文件", "en-US": "Set the benchmark results file" } },
+    { "name": "--analysis-filter=", "choices": ["all", "reg-only", "mem-only"],"description": "筛选要分析的指令", "descriptions": { "zh-CN": "筛选要分析的指令", "en-US": "Filter instructions for analysis" } },
+    { "name": "--analysis-clustering=", "choices": ["dbscan", "naive"],"description": "选择测量结果的聚类方式", "descriptions": { "zh-CN": "选择测量结果的聚类方式", "en-US": "Choose a clustering method" } },
+    { "name": "--mtriple=", "value": "text", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Select the target triple" } },
+    { "name": "--mcpu=", "value": "text", "description": "指定目标处理器", "descriptions": { "zh-CN": "指定目标处理器", "en-US": "Set the target processor" } },
+    { "name": "--repetition-mode=", "choices": ["duplicate", "loop", "min", "middle-half-duplicate", "middle-half-loop"],"description": "设置指令重复方式", "descriptions": { "zh-CN": "设置指令重复方式", "en-US": "Choose how instructions are repeated" } },
+    { "name": "--min-instructions=", "value": "text", "description": "设置最小指令数", "descriptions": { "zh-CN": "设置最小指令数", "en-US": "Set the minimum instruction count" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

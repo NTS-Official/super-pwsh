@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "flask",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Flask CLI help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show Flask and dependency versions" } },
+    { "name": "--debug", "description": "为应用启用调试模式", "descriptions": { "zh-CN": "为应用启用调试模式", "en-US": "Enable debug mode for the app" } },
+    { "name": "--no-debug", "description": "关闭应用调试模式", "descriptions": { "zh-CN": "关闭应用调试模式", "en-US": "Disable debug mode for the app" } },
+    { "name": "--app", "description": "指定应用模块、实例或工厂函数", "descriptions": { "zh-CN": "指定应用模块、实例或工厂函数", "en-US": "Set the app module, instance, or factory" }, "value": "text", "aliases": ["-A"] },
+    { "name": "--env-file", "description": "从文件加载环境变量", "descriptions": { "zh-CN": "从文件加载环境变量", "en-US": "Load environment variables from a file" }, "value": "path" },
+    { "name": "-e", "description": "从指定文件读取环境变量", "descriptions": { "zh-CN": "从指定文件读取环境变量", "en-US": "Load environment variables from a file" }, "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "启动 Flask 开发服务器",
+      "descriptions": {
+        "zh-CN": "启动 Flask 开发服务器",
+        "en-US": "Start the Flask development server"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Flask CLI help" } },
+        { "name": "--reload", "description": "文件变动时自动重启服务器", "descriptions": { "zh-CN": "文件变动时自动重启服务器", "en-US": "Reload the server when files change" } },
+        { "name": "--no-reload", "description": "关闭开发服务器的自动重载", "descriptions": { "zh-CN": "关闭开发服务器的自动重载", "en-US": "Disable automatic reloading" } },
+        { "name": "--debugger", "description": "启用 Werkzeug 交互式调试器", "descriptions": { "zh-CN": "启用 Werkzeug 交互式调试器", "en-US": "Enable the Werkzeug interactive debugger" } },
+        { "name": "--no-debugger", "description": "停用 Werkzeug 交互式调试器", "descriptions": { "zh-CN": "停用 Werkzeug 交互式调试器", "en-US": "Disable the Werkzeug interactive debugger" } },
+        { "name": "--with-threads", "description": "使用多个线程处理请求", "descriptions": { "zh-CN": "使用多个线程处理请求", "en-US": "Handle requests in multiple threads" } },
+        { "name": "--without-threads", "description": "使用单线程处理请求", "descriptions": { "zh-CN": "使用单线程处理请求", "en-US": "Handle requests in a single thread" } },
+        { "name": "--host", "description": "指定主机", "descriptions": { "zh-CN": "设置服务器的监听地址", "en-US": "Set the server's bind address" }, "value": "text", "aliases": ["-h"] },
+        { "name": "--port", "description": "指定端口", "descriptions": { "zh-CN": "设置服务器的监听端口", "en-US": "Set the server's listening port" }, "value": "text", "aliases": ["-p"] },
+        { "name": "--cert", "description": "指定用于 HTTPS 的证书", "descriptions": { "zh-CN": "指定用于 HTTPS 的证书", "en-US": "Set the certificate for HTTPS" }, "value": "path" },
+        { "name": "--key", "description": "指定 HTTPS 证书的私钥文件", "descriptions": { "zh-CN": "指定 HTTPS 证书的私钥文件", "en-US": "Set the private key file for HTTPS" }, "value": "path" },
+        { "name": "--extra-files", "description": "将额外文件加入自动重载监视", "descriptions": { "zh-CN": "将额外文件加入自动重载监视", "en-US": "Watch additional files for automatic reloading" }, "value": "text" },
+        { "name": "--exclude-patterns", "description": "让自动重载忽略匹配的文件", "descriptions": { "zh-CN": "让自动重载忽略匹配的文件", "en-US": "Exclude matching files from automatic reload" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "routes",
+      "description": "列出应用注册的 URL 路由",
+      "descriptions": {
+        "zh-CN": "列出应用注册的 URL 路由",
+        "en-US": "List the application's URL routes"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Flask CLI help" } },
+        { "name": "--all-methods", "description": "在路由表中包含 HEAD 和 OPTIONS 方法", "descriptions": { "zh-CN": "在路由表中包含 HEAD 和 OPTIONS 方法", "en-US": "Include HEAD and OPTIONS methods in the route list" } },
+        { "name": "--sort", "description": "选择路由列表的排序字段", "descriptions": { "zh-CN": "选择路由列表的排序字段", "en-US": "Choose the sort field for the route list" }, "choices": ["endpoint", "methods", "domain", "rule", "match"] }
+      ]
+    },
+    {
+      "name": "shell",
+      "description": "打开已加载 Flask 应用的 Python 控制台",
+      "descriptions": {
+        "zh-CN": "打开已加载 Flask 应用的 Python 控制台",
+        "en-US": "Open a Python shell with the Flask app loaded"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show Flask CLI help" } }
+      ]
+    }
+  ],
+  "description": "管理 Flask 应用",
+  "descriptions": {
+    "zh-CN": "管理 Flask 应用",
+    "en-US": "Manage Flask applications"
+  }
+}

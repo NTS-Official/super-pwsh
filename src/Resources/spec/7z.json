@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "name": "7z",
+  "description": "创建和解压归档",
+  "descriptions": {
+    "zh-CN": "创建和解压归档",
+    "en-US": "Create and extract archives"
+  },
+  "aliases": ["7za", "7zr"],
+  "options": [
+    { "name": "-h", "description": "显示 7-Zip 帮助", "descriptions": { "zh-CN": "显示 7-Zip 帮助", "en-US": "Show 7-Zip help" }, "aliases": ["-?"] }
+  ],
+  "subcommands": [
+    {
+      "name": "a",
+      "description": "添加到归档",
+      "descriptions": {
+        "zh-CN": "添加到归档",
+        "en-US": "Add files to an archive"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "b",
+      "description": "测试压缩性能",
+      "descriptions": {
+        "zh-CN": "测试压缩性能",
+        "en-US": "Benchmark compression performance"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "d",
+      "description": "删除归档成员",
+      "descriptions": {
+        "zh-CN": "删除归档成员",
+        "en-US": "Delete entries from an archive"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "e",
+      "description": "解压到平面目录",
+      "descriptions": {
+        "zh-CN": "解压文件到同一目录",
+        "en-US": "Extract files into a single directory"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "h",
+      "description": "计算文件哈希",
+      "descriptions": {
+        "zh-CN": "计算文件哈希",
+        "en-US": "Calculate file hashes"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "i",
+      "description": "显示支持格式",
+      "descriptions": {
+        "zh-CN": "显示支持格式",
+        "en-US": "Show supported formats"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "l",
+      "description": "列出归档内容",
+      "descriptions": {
+        "zh-CN": "列出归档内容",
+        "en-US": "List archive contents"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "rn",
+      "description": "重命名归档成员",
+      "descriptions": {
+        "zh-CN": "重命名归档成员",
+        "en-US": "Rename archive entries"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "t",
+      "description": "检查归档完整性",
+      "descriptions": {
+        "zh-CN": "检查归档完整性",
+        "en-US": "Test archive integrity"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "u",
+      "description": "更新归档",
+      "descriptions": {
+        "zh-CN": "更新归档",
+        "en-US": "Update an archive"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    },
+    {
+      "name": "x",
+      "description": "按原路径解压",
+      "descriptions": {
+        "zh-CN": "按原路径解压",
+        "en-US": "Extract files with their original paths"
+      },
+      "argument": "path",
+      "options": [
+        { "name": "-y", "description": "自动确认提示", "descriptions": { "zh-CN": "自动确认提示", "en-US": "Answer yes to prompts" } },
+        { "name": "-r", "description": "递归处理子目录", "descriptions": { "zh-CN": "递归处理子目录", "en-US": "Recurse into subdirectories" } },
+        { "name": "-t", "choices": ["7z", "zip", "tar", "gzip", "bzip2", "xz", "wim"], "description": "指定归档格式", "descriptions": { "zh-CN": "指定归档格式", "en-US": "Select the archive format" } },
+        { "name": "-o", "value": "path", "description": "指定解压输出目录", "descriptions": { "zh-CN": "指定解压输出目录", "en-US": "Set the extraction directory" } },
+        { "name": "-mx=", "choices": ["0", "1", "3", "5", "7", "9"], "description": "设置压缩级别", "descriptions": { "zh-CN": "设置压缩级别", "en-US": "Set the compression level" } },
+        { "name": "-p", "value": "text", "description": "指定密码", "descriptions": { "zh-CN": "指定密码", "en-US": "Set the archive password" } },
+        { "name": "-v", "value": "text", "description": "设置分卷大小", "descriptions": { "zh-CN": "设置分卷大小", "en-US": "Set the size of each archive volume" } },
+        { "name": "-mmt=", "value": "text", "description": "设置 CPU 线程数", "descriptions": { "zh-CN": "设置 CPU 线程数", "en-US": "Set the number of CPU threads" } },
+        { "name": "-x", "value": "text", "description": "排除匹配项", "descriptions": { "zh-CN": "排除匹配项", "en-US": "Exclude matching files" }, "repeatable": true }
+      ]
+    }
+  ]
+}

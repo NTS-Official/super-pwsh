@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "elfedit",
+  "description": "修改 ELF 文件的机器、类型和 ABI 标记",
+  "descriptions": {"zh-CN":"修改 ELF 文件的机器、类型和 ABI 标记","en-US":"Edit ELF machine, type, and ABI fields"},
+  "aliases": ["x86_64-w64-mingw32-elfedit","i686-w64-mingw32-elfedit"],
+  "positionals": [
+    { "description": "要修改的 ELF 文件或档案", "descriptions": {"zh-CN": "要修改的 ELF 文件或档案", "en-US": "ELF files or archives to modify"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-v"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--input-mach", "description": "仅处理指定机器类型的 ELF 文件", "descriptions": {"zh-CN": "仅处理指定机器类型的 ELF 文件", "en-US": "Limit changes to ELF files for a selected machine"},"choices": ["i386", "x86_64", "l1om", "k1om"] },
+    { "name": "--output-mach", "description": "改写 ELF 文件的机器类型", "descriptions": {"zh-CN": "改写 ELF 文件的机器类型", "en-US": "Change the ELF machine type"},"choices": ["i386", "x86_64", "l1om", "k1om"] },
+    { "name": "--input-type", "description": "仅处理指定类型的 ELF 文件", "descriptions": {"zh-CN": "仅处理指定类型的 ELF 文件", "en-US": "Limit changes to a selected ELF file type"},"choices": ["rel", "exec", "dyn"] },
+    { "name": "--output-type", "description": "改写 ELF 文件类型", "descriptions": {"zh-CN": "改写 ELF 文件类型", "en-US": "Change the ELF file type"},"choices": ["rel", "exec", "dyn"] },
+    { "name": "--input-osabi", "description": "仅处理指定 OS ABI 的 ELF 文件", "descriptions": {"zh-CN": "仅处理指定 OS ABI 的 ELF 文件", "en-US": "Limit changes to a selected ELF OS ABI"},"choices": ["none", "gnu", "freebsd", "netbsd", "solaris"] },
+    { "name": "--output-osabi", "description": "改写 ELF 文件的 OS ABI", "descriptions": {"zh-CN": "改写 ELF 文件的 OS ABI", "en-US": "Change the ELF OS ABI"},"choices": ["none", "gnu", "freebsd", "netbsd", "solaris"] },
+    { "name": "--input-abiversion", "description": "仅处理指定 ABI 版本的 ELF 文件", "descriptions": {"zh-CN": "仅处理指定 ABI 版本的 ELF 文件", "en-US": "Limit changes to a selected ELF ABI version"},"value": "text" },
+    { "name": "--output-abiversion", "description": "改写 ELF 文件的 ABI 版本", "descriptions": {"zh-CN": "改写 ELF 文件的 ABI 版本", "en-US": "Change the ELF ABI version"},"value": "text" },
+    { "name": "--enable-x86-feature", "description": "为兼容的 ELF 对象启用指定 x86 特性标记", "descriptions": {"zh-CN": "为兼容的 ELF 对象启用指定 x86 特性标记", "en-US": "Enable an x86 feature flag in compatible ELF objects"},"choices": ["ibt", "shstk", "lam_u48", "lam_u57"] },
+    { "name": "--disable-x86-feature", "description": "为兼容的 ELF 对象关闭指定 x86 特性标记", "descriptions": {"zh-CN": "为兼容的 ELF 对象关闭指定 x86 特性标记", "en-US": "Disable an x86 feature flag in compatible ELF objects"},"choices": ["ibt", "shstk", "lam_u48", "lam_u57"] }
+  ]
+}

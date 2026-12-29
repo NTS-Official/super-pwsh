@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "llvm-windres",
+  "description": "用 GNU windres 语法编译 Windows 资源",
+  "descriptions": {
+    "zh-CN": "用 GNU windres 语法编译 Windows 资源",
+    "en-US": "Compile Windows resources using GNU windres syntax"
+  },
+  "positionals": [
+    { "value": "path", "description": "输入资源文件", "descriptions": { "zh-CN": "输入资源文件", "en-US": "Input resource file" } },
+    { "value": "path", "description": "输出资源文件", "descriptions": { "zh-CN": "输出资源文件", "en-US": "Output resource file" } }
+  ],
+  "options": [
+    { "name": "--input", "aliases": ["-i"],"value": "path", "description": "指定资源输入文件", "descriptions": { "zh-CN": "指定资源输入文件", "en-US": "Select the input resource file" },"joined": true },
+    { "name": "--output", "aliases": ["-o"],"value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Select the output file" },"joined": true },
+    { "name": "--input-format", "aliases": ["-J"],"choices": ["rc", "res"],"description": "指定输入资源格式", "descriptions": { "zh-CN": "指定输入资源格式", "en-US": "Set the input resource format" },"joined": true },
+    { "name": "--output-format", "aliases": ["-O"],"choices": ["res", "coff"],"description": "指定输出资源格式", "descriptions": { "zh-CN": "指定输出资源格式", "en-US": "Set the output resource format" },"joined": true },
+    { "name": "--include-dir", "aliases": ["-I", "--include"],"value": "path", "description": "添加头文件目录", "descriptions": { "zh-CN": "添加头文件目录", "en-US": "Add an include directory" },"joined": true },
+    { "name": "--target", "aliases": ["-F"],"value": "text", "description": "指定目标 BFD 格式", "descriptions": { "zh-CN": "指定目标 BFD 格式", "en-US": "Set the target BFD format" },"joined": true },
+    { "name": "--define", "aliases": ["-D"],"value": "text", "description": "定义预处理宏", "descriptions": { "zh-CN": "定义预处理宏", "en-US": "Define a preprocessor macro" },"joined": true },
+    { "name": "--undefine", "aliases": ["-U"],"value": "text", "description": "取消宏定义", "descriptions": { "zh-CN": "取消宏定义", "en-US": "Undefine a preprocessor macro" },"joined": true },
+    { "name": "--codepage", "aliases": ["-c"],"value": "text", "description": "设置默认代码页", "descriptions": { "zh-CN": "设置默认代码页", "en-US": "Set the default code page" },"joined": true },
+    { "name": "--language", "aliases": ["-l"],"value": "text", "description": "设置默认语言标识符", "descriptions": { "zh-CN": "设置默认语言标识符", "en-US": "Set the default language ID" },"joined": true },
+    { "name": "--preprocessor", "value": "path", "description": "指定预处理器", "descriptions": { "zh-CN": "指定预处理器", "en-US": "Select the preprocessor command" } },
+    { "name": "--preprocessor-arg", "value": "text", "description": "向预处理器传递参数", "descriptions": { "zh-CN": "向预处理器传递参数", "en-US": "Pass an argument to the preprocessor" } },
+    { "name": "--no-preprocess", "description": "跳过预处理", "descriptions": { "zh-CN": "跳过预处理", "en-US": "Skip preprocessing" } },
+    { "name": "--use-temp-file", "description": "按 GNU windres 的方式处理预处理参数", "descriptions": { "zh-CN": "按 GNU windres 的方式处理预处理参数", "en-US": "Use GNU windres escaping for preprocessor options" } },
+    { "name": "--verbose", "aliases": ["-v"],"description": "显示详细处理过程", "descriptions": { "zh-CN": "显示详细处理过程", "en-US": "Show processing details" } },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show version" } },
+    { "name": "--help", "aliases": ["-h"],"description": "显示可用选项", "descriptions": { "zh-CN": "显示可用选项", "en-US": "List available options" } }
+  ]
+}

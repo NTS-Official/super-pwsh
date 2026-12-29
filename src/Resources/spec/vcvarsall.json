@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "vcvarsall",
+  "description": "选择指定主机和目标架构的 MSVC 环境",
+  "descriptions": {
+    "zh-CN": "选择指定主机和目标架构的 MSVC 环境",
+    "en-US": "Configure MSVC for the specified host and target architectures"
+  },
+  "ignoreCase": true,
+  "aliases": ["vcvarsall.bat"],
+  "positionals": [
+    {"choices": ["x64", "x86", "arm64", "x64_x86", "x64_arm64", "x86_x64", "x86_arm64", "arm64_x64", "arm64_x86", "amd64", "amd64_x86", "amd64_arm64", "x86_amd64", "arm64_amd64"], "description": "选择编译器主机与目标组合", "descriptions": {"zh-CN": "选择编译器主机与目标组合", "en-US": "Select the compiler host and target combination"}},
+    {"choices": ["store", "uwp"], "description": "可选的通用 Windows 平台类型", "descriptions": {"zh-CN": "可选的通用 Windows 平台类型", "en-US": "Optional Universal Windows Platform type"}},
+    {"value": "text", "description": "Windows SDK 的完整版本号", "descriptions": {"zh-CN": "Windows SDK 的完整版本号", "en-US": "Full Windows SDK version"}}
+  ],
+  "options": [
+    {"name": "/help", "description": "显示环境脚本的用法", "descriptions": {"zh-CN": "显示环境脚本的用法", "en-US": "Show environment script usage"}},
+    {"name": "-vcvars_ver=", "description": "指定已安装的 MSVC 工具集版本", "descriptions": {"zh-CN": "指定已安装的 MSVC 工具集版本", "en-US": "Select an installed MSVC toolset version"}, "value": "text"},
+    {"name": "-vcvars_spectre_libs=", "description": "选择带 Spectre 缓解措施的运行库", "descriptions": {"zh-CN": "选择带 Spectre 缓解措施的运行库", "en-US": "Select libraries built with Spectre mitigations"}, "choices": ["spectre"]}
+  ]
+}

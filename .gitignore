@@ -3,6 +3,14 @@
 [Oo]bj/
 
 .graphflow/
-.artifacts/
 dist/
 *.user
+
+# Visual Studio
+.vs/
+
+# Pirten
+HANDOFF.md
+
+# Temp directory
+.tmp/

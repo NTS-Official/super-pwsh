@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "pgosweep",
+  "description": "从插桩程序收集代码优化计数",
+  "descriptions": {
+    "zh-CN": "从插桩程序收集代码优化计数",
+    "en-US": "Collect profile-guided optimization counts from an instrumented program"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "插桩后的可执行文件", "descriptions": {"zh-CN": "插桩后的可执行文件", "en-US": "Instrumented executable"}},
+    {"value": "path", "description": "输出 PGC 文件", "descriptions": {"zh-CN": "输出 PGC 文件", "en-US": "Output PGC file"}}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示操作帮助", "descriptions": {"zh-CN": "显示操作帮助", "en-US": "Show command help"}, "aliases": ["/help"]},
+    {"name": "/reset", "description": "收集后将计数清零", "descriptions": {"zh-CN": "收集后将计数清零", "en-US": "Reset counts after collecting profile data"}},
+    {"name": "/noreset", "description": "收集后保留计数", "descriptions": {"zh-CN": "收集后保留计数", "en-US": "Preserve counts after collecting profile data"}},
+    {"name": "/pid:", "description": "只收集指定进程的分析计数", "descriptions": {"zh-CN": "只收集指定进程的分析计数", "en-US": "Collect counts only for the specified process"}, "value": "text"},
+    {"name": "/wait", "description": "等进程退出后再收集计数", "descriptions": {"zh-CN": "等进程退出后再收集计数", "en-US": "Wait for the process to exit before collecting counts"}},
+    {"name": "/onlyzero", "description": "清零计数但不生成 PGC 文件", "descriptions": {"zh-CN": "清零计数但不生成 PGC 文件", "en-US": "Reset counts without writing a PGC file"}},
+    {"name": "/pause", "description": "暂停系统上的分析计数", "descriptions": {"zh-CN": "暂停系统上的分析计数", "en-US": "Pause collection of profile counts on the system"}},
+    {"name": "/resume", "description": "恢复系统上的分析计数", "descriptions": {"zh-CN": "恢复系统上的分析计数", "en-US": "Resume collection of profile counts on the system"}}
+  ]
+}

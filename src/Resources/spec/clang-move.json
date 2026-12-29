@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "clang-move",
+  "description": "把 C++ 声明迁移到新的源文件和头文件",
+  "descriptions": {
+    "zh-CN": "把 C++ 声明迁移到新的源文件和头文件",
+    "en-US": "Move C++ declarations to new source and header files"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--style=", "aliases": ["-style="],"choices": ["file", "LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit"],"description": "选择代码格式风格", "descriptions": { "zh-CN": "选择代码格式风格", "en-US": "Select a formatting style" } },
+    { "name": "--names=", "value": "text", "description": "指定要迁移的声明列表", "descriptions": { "zh-CN": "指定要迁移的声明列表", "en-US": "Set the list of declarations to move" } },
+    { "name": "--old_header=", "value": "path", "description": "指定原头文件", "descriptions": { "zh-CN": "指定原头文件", "en-US": "Set the original header file" } },
+    { "name": "--old_cc=", "value": "path", "description": "指定原源文件", "descriptions": { "zh-CN": "指定原源文件", "en-US": "Set the original source file" } },
+    { "name": "--new_header=", "value": "path", "description": "指定新头文件", "descriptions": { "zh-CN": "指定新头文件", "en-US": "Set the destination header file" } },
+    { "name": "--new_cc=", "value": "path", "description": "指定新源文件", "descriptions": { "zh-CN": "指定新源文件", "en-US": "Set the destination source file" } },
+    { "name": "--old_depend_on_new", "description": "在原头文件中引用新头文件", "descriptions": { "zh-CN": "在原头文件中引用新头文件", "en-US": "Include the new header from the original header" } },
+    { "name": "--new_depend_on_old", "description": "在新头文件中引用原头文件", "descriptions": { "zh-CN": "在新头文件中引用原头文件", "en-US": "Include the original header from the new header" } },
+    { "name": "--dump_decls", "description": "以 JSON 输出原头文件中的声明", "descriptions": { "zh-CN": "以 JSON 输出原头文件中的声明", "en-US": "Print declarations from the original header as JSON" } },
+    { "name": "--dump_result", "description": "以 JSON 输出迁移结果", "descriptions": { "zh-CN": "以 JSON 输出迁移结果", "en-US": "Print the migration results as JSON" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

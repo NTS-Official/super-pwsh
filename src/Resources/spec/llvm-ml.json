@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "llvm-ml",
+  "description": "汇编 MASM 语法的源文件",
+  "descriptions": { "zh-CN": "汇编 MASM 语法的源文件", "en-US": "Assemble source files in MASM syntax" },
+  "argument": "path",
+  "showPathsOnEmpty": false,
+  "aliases": ["llvm-ml64"],
+  "options": [
+    { "name": "/c", "description": "只汇编，跳过链接", "descriptions": { "zh-CN": "只汇编，跳过链接", "en-US": "Assemble without linking" } },
+    { "name": "/Fo", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" }, "joined": true, "value": "path" },
+    { "name": "/D", "description": "定义预处理宏", "descriptions": { "zh-CN": "定义预处理宏", "en-US": "Define a preprocessor macro" }, "joined": true, "value": "text" },
+    { "name": "/I", "description": "添加头文件搜索目录", "descriptions": { "zh-CN": "添加头文件搜索目录", "en-US": "Add an include directory" }, "joined": true, "value": "path" },
+    { "name": "/safeseh", "description": "为 32 位目标标记安全异常处理", "descriptions": { "zh-CN": "为 32 位目标标记安全异常处理", "en-US": "Mark 32-bit objects for safe exception handling" } },
+    { "name": "/Ta", "description": "指定汇编源文件", "descriptions": { "zh-CN": "指定汇编源文件", "en-US": "Select an assembly source file" }, "value": "path" },
+    { "name": "/unwindv3", "description": "使用第三版 x64 展开信息", "descriptions": { "zh-CN": "使用第三版 x64 展开信息", "en-US": "Use version 3 x64 unwind metadata" } },
+    { "name": "/X", "description": "忽略 INCLUDE 环境变量", "descriptions": { "zh-CN": "忽略 INCLUDE 环境变量", "en-US": "Ignore the INCLUDE environment variable" } },
+    { "name": "/Zs", "description": "只检查语法", "descriptions": { "zh-CN": "只检查语法", "en-US": "Check syntax only" } },
+    { "name": "--filetype=", "description": "选择输出类型", "descriptions": { "zh-CN": "选择输出类型", "en-US": "Choose the output type" }, "choices": ["asm", "obj", "null"] },
+    { "name": "--m", "description": "选择目标平台", "descriptions": { "zh-CN": "选择目标平台", "en-US": "Select the target platform" }, "joined": true, "choices": ["x86", "x86-64"] },
+    { "name": "--show-encoding", "description": "显示指令编码", "descriptions": { "zh-CN": "显示指令编码", "en-US": "Show instruction encodings" } },
+    { "name": "--show-inst", "description": "显示内部指令表示", "descriptions": { "zh-CN": "显示内部指令表示", "en-US": "Show the internal instruction form" } },
+    { "name": "--fatal-warnings", "description": "把警告视为错误", "descriptions": { "zh-CN": "把警告视为错误", "en-US": "Treat warnings as errors" } },
+    { "name": "--preserve-comments", "description": "保留汇编注释", "descriptions": { "zh-CN": "保留汇编注释", "en-US": "Preserve assembly comments" } },
+    { "name": "/?", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

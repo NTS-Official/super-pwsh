@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "mt",
+  "description": "合并、验证和嵌入 Windows 程序清单",
+  "descriptions": {
+    "zh-CN": "合并、验证和嵌入 Windows 程序清单",
+    "en-US": "Merge, validate, and embed Windows application manifests"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "要合并的其他输入清单", "descriptions": {"zh-CN": "要合并的其他输入清单", "en-US": "Additional input manifests to merge"}, "repeatable": true}
+  ],
+  "options": [
+    {"name": "-?", "description": "显示清单工具帮助", "descriptions": {"zh-CN": "显示清单工具帮助", "en-US": "Show Manifest Tool help"}},
+    {"name": "-nologo", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "-manifest", "description": "读取一个或多个输入清单", "descriptions": {"zh-CN": "读取一个或多个输入清单", "en-US": "Read one or more input manifest files"}, "value": "path"},
+    {"name": "-identity:", "description": "设置清单中的程序集标识", "descriptions": {"zh-CN": "设置清单中的程序集标识", "en-US": "Set the assembly identity in the manifest"}, "value": "text"},
+    {"name": "-out:", "description": "将处理后的清单写入指定文件", "descriptions": {"zh-CN": "将处理后的清单写入指定文件", "en-US": "Write the processed manifest to a file"}, "value": "path"},
+    {"name": "-inputresource:", "description": "从 PE 文件读取清单资源，可指定资源 ID", "descriptions": {"zh-CN": "从 PE 文件读取清单资源，可指定资源 ID", "en-US": "Read a manifest resource from a PE file, optionally by ID"}, "value": "path"},
+    {"name": "-outputresource:", "description": "将清单嵌入 PE 文件，可指定资源 ID", "descriptions": {"zh-CN": "将清单嵌入 PE 文件，可指定资源 ID", "en-US": "Embed the manifest in a PE file, optionally by resource ID"}, "value": "path"},
+    {"name": "-updateresource:", "description": "用处理后的清单更新 PE 文件中的资源", "descriptions": {"zh-CN": "用处理后的清单更新 PE 文件中的资源", "en-US": "Update a manifest resource in a PE file"}, "value": "path"},
+    {"name": "-rgs:", "description": "指定 COM 注册脚本", "descriptions": {"zh-CN": "指定 COM 注册脚本", "en-US": "Set the COM registration script"}, "value": "path"},
+    {"name": "-tlb:", "description": "读取用于生成清单的类型库", "descriptions": {"zh-CN": "读取用于生成清单的类型库", "en-US": "Read a type library to generate the manifest"}, "value": "path"},
+    {"name": "-winmd:", "description": "读取用于生成清单的 Windows 运行时元数据", "descriptions": {"zh-CN": "读取用于生成清单的 Windows 运行时元数据", "en-US": "Read Windows Runtime metadata to generate the manifest"}, "value": "path"},
+    {"name": "-dll:", "description": "指定关联的 DLL 文件", "descriptions": {"zh-CN": "指定关联的 DLL 文件", "en-US": "Set the associated DLL file"}, "value": "path"},
+    {"name": "-replacements:", "description": "指定替换条目的 XML 文件", "descriptions": {"zh-CN": "指定替换条目的 XML 文件", "en-US": "Set the XML file with replacement entries"}, "value": "path"},
+    {"name": "-managedassemblyname:", "description": "从托管程序集生成清单", "descriptions": {"zh-CN": "从托管程序集生成清单", "en-US": "Generate a manifest from a managed assembly"}, "value": "path"},
+    {"name": "-nodependency", "description": "省略依赖程序集条目", "descriptions": {"zh-CN": "省略依赖程序集条目", "en-US": "Omit dependent assembly entries"}},
+    {"name": "-hashupdate:", "description": "重新计算清单文件条目的哈希值", "descriptions": {"zh-CN": "重新计算清单文件条目的哈希值", "en-US": "Recalculate hashes for manifest file entries"}, "value": "path"},
+    {"name": "-makecdfs", "description": "生成目录定义文件", "descriptions": {"zh-CN": "生成目录定义文件", "en-US": "Generate catalog definition files"}},
+    {"name": "-validate_manifest", "description": "验证清单结构和内容", "descriptions": {"zh-CN": "验证清单结构和内容", "en-US": "Validate manifest structure and content"}},
+    {"name": "-validate_file_hashes:", "description": "在指定目录下核对清单记录的文件哈希", "descriptions": {"zh-CN": "在指定目录下核对清单记录的文件哈希", "en-US": "Verify manifest file hashes against a directory"}, "value": "path"},
+    {"name": "-canonicalize", "description": "使用规范顺序整理清单内容", "descriptions": {"zh-CN": "使用规范顺序整理清单内容", "en-US": "Put manifest content in canonical order"}},
+    {"name": "-check_for_duplicates", "description": "检查清单中的重复条目", "descriptions": {"zh-CN": "检查清单中的重复条目", "en-US": "Check the manifest for duplicate entries"}}
+  ]
+}

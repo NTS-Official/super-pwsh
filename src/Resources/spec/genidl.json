@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "genidl",
+  "description": "从 PE 文件或类型库提取 IDL",
+  "descriptions": {"zh-CN":"从 PE 文件或类型库提取 IDL","en-US":"Extract IDL from PE files or type libraries"},
+  "positionals": [
+    { "description": "要读取的 PE 文件或 .tlb 类型库", "descriptions": {"zh-CN": "要读取的 PE 文件或 .tlb 类型库", "en-US": "PE files or .tlb type libraries to inspect"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-h"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--basedumpname=", "aliases": ["-b"],"description": "指定生成的 IDL 文件名前缀", "descriptions": {"zh-CN": "指定生成的 IDL 文件名前缀", "en-US": "Set a prefix for generated IDL filenames"},"value": "text" },
+    { "name": "--header", "aliases": ["-H"],"description": "生成头文件", "descriptions": {"zh-CN": "生成头文件", "en-US": "Generate a header"} },
+    { "name": "--dump", "aliases": ["-d"],"description": "额外输出供调试的内部数据", "descriptions": {"zh-CN": "额外输出供调试的内部数据", "en-US": "Print additional internal debugging information"} },
+    { "name": "--verbose", "aliases": ["-v"],"description": "显示详细状态", "descriptions": {"zh-CN": "显示详细状态", "en-US": "Show additional status messages"} },
+    { "name": "--disable-fs-redirector", "aliases": ["-r"],"description": "关闭 32 位进程的文件系统重定向", "descriptions": {"zh-CN": "关闭 32 位进程的文件系统重定向", "en-US": "Disable Windows file system redirection for the 32-bit process"} }
+  ]
+}

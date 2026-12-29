@@ -20,6 +20,161 @@ public static class Phase2
             void Run(string name, Action test) { test(); passed.Add(name); }
             static string Bar(EditorOptions options, LineEditor editor) =>
                 TextWidth.WithoutSgr(string.Join('\n', ShortcutBar.Build(options, editor, 100, 2)));
+            Run("Spec and native adapter results retain their C# deconstruction order", () =>
+            {
+                using var session = new EditorSession();
+                var (name, source, enabled) = session.GetSpecs().Single(spec => spec.Name == "git");
+                Check((name, source, enabled) == ("git", "BuiltIn", true), "Spec fields changed order");
+                var adapter = new NativeAdapterInfo("tool", "kind", "generator", "loaded", "path", "source", 3, true);
+                var (tool, kind, generator, state, pathName, origin, count, active) = adapter;
+                Check((tool, kind, generator, state, pathName, origin, count, active) ==
+                    ("tool", "kind", "generator", "loaded", "path", "source", 3, true), "Adapter fields changed order");
+            });
+            Run("Panels switch at 57 cells and preserve the menu, divider and tip widths", () =>
+            {
+                var renderer = new TerminalRenderer(Options("{}"), h);
+                Check(renderer.PanelWidths(56) == (56, 56), "Narrow panels should stack");
+                Check(renderer.PanelWidths(57) == (32, 24), "Minimum paired panel widths");
+                Check(renderer.PanelWidths(101) == (60, 40), "Menu and tips should split the usable width 60/40");
+                for (int width = 58; width <= 200; width++)
+                {
+                    var (menu, tips) = renderer.PanelWidths(width);
+                    Check(menu >= 32 && tips >= 24 && menu + 1 + tips == width, $"Invalid panel widths at {width}");
+                }
+                foreach (var (percent, expected) in new[] { (1, 32), (65, 65), (99, 76) })
+                {
+                    var custom = new TerminalRenderer(Options($"{{\"MenuWidthPercent\":{percent}}}"), h);
+                    Check(custom.PanelWidths(101) == (expected, 100 - expected) && custom.PanelWidths(56) == (56, 56),
+                        $"Incorrect panel ratio at {percent}%");
+                }
+            });
+            Run("Page keys follow the visible candidate rows after a resize", () =>
+            {
+                var options = Options("""{"MaxColumns":1,"MaxRows":6,"HeightPercent":25,"LiveInsertOnNavigate":false}""");
+                var editor = new LineEditor(h, options:options);
+                Type(editor, "go");
+                editor.Apply(Pending(editor, Enumerable.Range(1, 20).Select(i => $"go{i}").ToArray()));
+                var renderer = new TerminalRenderer(options, h);
+                Press(editor, Down);
+                foreach (var (height, rows) in new[] { (20, 5), (12, 3), (60, 6), (5, 1) })
+                {
+                    var (visible, lines, keys) = renderer.BuildPanels(editor, 101, height, 1);
+                    Check(editor.Menu.VisibleRows == rows && visible == 1 && lines.Count + keys.Length < height,
+                        $"Incorrect menu height at {height}");
+                    Press(editor, 34);
+                    Check(editor.Menu.SelectedIndex == rows, $"PageDown at {height}");
+                    Press(editor, 33);
+                    Check(editor.Menu.SelectedIndex == 0, $"PageUp at {height}");
+                }
+                Check(Options("""{"HeightPercent":1}""").PanelRows(10) == 1 &&
+                      Options("""{"HeightPercent":100}""").PanelRows(10) == 8 &&
+                      Options("{}").PanelRows(12) == 4, "Extreme or default height limit");
+            });
+            Run("F1 expands and collapses configured tip rows within the window", () =>
+            {
+                var options = Options("""{"TipRows":2,"ExpandedTipRows":5,"ShowHints":false}""");
+                var editor = new LineEditor(h, options:options);
+                var renderer = new TerminalRenderer(options, h);
+                foreach (int expected in new[] { 2, 5, 2 })
+                {
+                    var tips = new DisplayHints([], [], "one\ntwo\nthree\nfour\nfive\nsix", "", editor.Expanded, "", []);
+                    renderer.Hints = Microsoft.FSharp.Core.FSharpOption<DisplayHints>.Some(tips);
+                    foreach (int width in new[] { 40, 57, 101 })
+                    {
+                        var (_, lines, _) = renderer.BuildPanels(editor, width, 12, 1);
+                        Check(lines.Count == expected, $"Wrong tip limit at width {width}");
+                        var (visible, clipped, _) = renderer.BuildPanels(editor, width, 3, 1);
+                        Check(visible == 1 && clipped.Count <= 2, "Tips hid the input");
+                    }
+                    Press(editor, 112);
+                }
+            });
+            Run("Tips share menu rows, stack before shortcuts and leave the active edit alone", () =>
+            {
+                var options = Options("""{"Language":"zh-CN","MaxColumns":1,"LiveInsertOnNavigate":false}""");
+                var editor = new LineEditor(h, options:options);
+                Type(editor, "go");
+                var snapshot = Pending(editor, "gone", "going");
+                editor.Apply(snapshot);
+                var renderer = new TerminalRenderer(options, h);
+                var tips = new DisplayHints([], [new(0, 1, "其他", 1), new(1, 1, "当前", 2)],
+                    "说明", "go(name)", false, "", []);
+                renderer.Hints = Microsoft.FSharp.Core.FSharpOption<DisplayHints>.Some(tips);
+                var original = editor.Document;
+                foreach (int width in new[] { 56, 57, 101 })
+                {
+                    var (visible, lines, shortcuts) = renderer.BuildPanels(editor, width, 12, 1);
+                    string[] rows = lines.Select(TextWidth.WithoutSgr).ToArray();
+                    Check(visible == 1 && shortcuts.Length == 2 && string.Concat(shortcuts).Contains("提示"),
+                        $"Lost shortcut rows at {width}");
+                    Check(rows.All(line => TextWidth.GetDisplayWidth(line) <= width), $"Wrapped a panel at {width}");
+                    Check(rows[0].Contains("补全候选") && rows[1].Contains("gone") && rows[2].Contains("going"),
+                        $"Menu rows changed at {width}");
+                    int firstTip = width == 56 ? 3 : 0;
+                    Check(rows.Length == firstTip + 3 && rows[firstTip].Contains("警告 · 当前") &&
+                          rows[firstTip + 1].Contains("go(name)") && rows[firstTip + 2].Contains("说明"),
+                        $"Wrong diagnostic, signature or hover order at {width}");
+                    foreach (string row in rows)
+                    {
+                        var parts = row.Split('│');
+                        Check(width == 56 ? parts.Length == 1 :
+                            parts.Length == 2 && TextWidth.GetDisplayWidth(parts[0]) == (width == 57 ? 32 : 60),
+                            $"Misplaced panel divider at {width}");
+                    }
+                }
+                Press(editor, Down);
+                for (int height = 1; height <= 12; height++)
+                foreach (int width in new[] { 12, 31, 56, 57, 80 })
+                {
+                    var (visible, lines, keys) = renderer.BuildPanels(editor, width, height, 4);
+                    Check(visible >= 1 && visible + lines.Count + keys.Length <= height, $"Panels overran {width}x{height}");
+                }
+                Check(editor.Document.Equals(original) && editor.Menu.SelectedIndex == 0 &&
+                      snapshot.RangeOf(snapshot.Items[0]).Equals(new EditRange(0, 2)), "Panel layout changed the draft or edit");
+                Press(editor, Enter);
+                State(editor, "gone");
+            });
+            Run("Inline diagnostics can be hidden independently of underlines, help and selection", () =>
+            {
+                foreach (bool inline in new[] { true, false })
+                {
+                    var options = Options(inline ? "{}" : """{"InlineDiagnostics":false}""");
+                    var editor = new LineEditor(h, options:options);
+                    Type(editor, "abc");
+                    Press(editor, Left, shift:true);
+                    using var signal = new AutoResetEvent(false);
+                    using var engine = new CompletionEngine();
+                    var hints = new LineHints(editor, options, signal);
+                    hints.Update(engine, null!, Environment.CurrentDirectory);
+                    var document = editor.Document;
+                    hints.PublishLocal(new Insights(document.Text, document.Cursor, document.Revision, [],
+                        [new(1, 2, "problem", 2)], "details", "sig", null!, null!, [], [], null!, null!));
+                    hints.Refresh();
+                    var display = hints.Compose();
+                    var colors = new SyntaxHighlighter(document.Text);
+                    colors.SetHints(Microsoft.FSharp.Core.FSharpOption<DisplayHints>.Some(display));
+                    Check(!colors.Underlined(0) && colors.Underlined(1) && colors.Underlined(2) &&
+                        display.Diagnostics.Length == 1 && display.Signature == "sig" && display.Hover == "details",
+                        "Inline diagnostic switch changed other displays");
+                    Check(inline ? display.Decorations is [{ Offset: 3, Text: "problem", Kind: DecorationKind.Warning }] :
+                        display.Decorations.Length == 0, "Unexpected diagnostic annotation");
+                    Check(editor.Buffer.SelectedText == "c" && editor.Buffer.Text == "abc" && editor.Buffer.Cursor == 2,
+                        "Decorations changed input or selection");
+                    hints.Close();
+                }
+            });
+            Run("Chinese shortcuts fit their display columns", () =>
+            {
+                var options = Options("""{"Language":"zh-CN"}""");
+                var editor = new LineEditor(h, options:options);
+                Check(Bar(options, editor).Contains("^R 历史"), "Shortcut bar ignored explicit language");
+                for (int width = 9; width <= 120; width++)
+                {
+                    var lines = ShortcutBar.Build(options, editor, width, 2);
+                    Check(lines.All(line => TextWidth.GetDisplayWidth(TextWidth.WithoutSgr(line)) < width),
+                        $"Wide shortcut text wrapped at {width}");
+                }
+            });
             Run("Nano bar follows bindings and fits narrow screens", () =>
             {
                 var options = Options("""{"KeyMap":{"Ctrl+R":"Ignore","Ctrl+G":"History","F2":"Ignore","Alt+A":"CodeActions"}}""");
@@ -47,7 +202,7 @@ public static class Phase2
                 var original = editor.Document;
                 Press(editor, 0xDC, ctrl:true);
                 State(editor, "one", true);
-                Check(editor.Document == original && !options.ShowHints && options.ShowTooltips && Bar(options, editor) == "", "toggle changed preview");
+                Check(editor.Document.Equals(original) && !options.ShowHints && options.ShowTooltips && Bar(options, editor) == "", "toggle changed preview");
                 Press(editor, Esc);
                 Press(editor, Enter);
                 var next = new LineEditor(h, options:options);
@@ -72,7 +227,7 @@ public static class Phase2
                 State(hist,"go",true); Press(hist,Enter); Check(hist.SubmittedLine == "go recent","history-only execution");
                 var x = new LineEditor(h,options:Options("""{"EnterBehaviorWhenSelected":"ConfirmAndExecute","AutoAppendDirectorySeparator":false}"""));
                 Type(x,"a"); var q = Pending(x); var dir = new CompletionItem("abc","abc","tip",CompletionResultType.ProviderContainer);
-                x.Apply(q with {Items=[dir]}); Press(x,Down); State(x,"abc",true); Press(x,Enter); Check(x.SubmittedLine == "abc","execute/dir policy");
+                x.Apply(q.WithItems([dir])); Press(x,Down); State(x,"abc",true); Press(x,Enter); Check(x.SubmittedLine == "abc","execute/dir policy");
                 var alt = new LineEditor(h,options:Options("""{"KeyMap":{"Alt+G":"History","Ctrl+Alt+M":"History"}}""")); var vt = new VtInputDecoder(alt);
                 foreach (char c in "go\x1bg") vt.Feed(Key(0,c),out _);
                 Check(alt.Menu.Mode == MenuMode.HistoryList && alt.Buffer.Text == "go", "legacy VT Alt binding was split into Esc/text");
@@ -81,7 +236,7 @@ public static class Phase2
                 var stale = new LineEditor(h,options:options); Type(stale,"a"); stale.Apply(Pending(stale,"abc")); Type(stale,"b"); Press(stale,Tab); State(stale,"ab");
                 var hintOpts = Options("""{"EnterBehaviorWhenSelected":"ExecuteHistoryOnly"}""");
                 var hintEd = new LineEditor(h,options:hintOpts); Type(hintEd,"go");
-                var hintQ = Pending(hintEd) with { Items=[new("gone","gone","",CompletionResultType.Command),new("go recent","go recent","History",CompletionResultType.History,new(0,2))] };
+                var hintQ = Pending(hintEd).WithItems([new("gone","gone","",CompletionResultType.Command),new("go recent","go recent","History",CompletionResultType.History,new(0,2))]);
                 hintEd.Apply(hintQ);
                 Press(hintEd,Down);
                 Check(Bar(hintOpts,hintEd).Contains("Enter Confirm"),"ExecuteHistoryOnly dropped Enter confirm for regular completion");
@@ -113,7 +268,7 @@ public static class Phase2
                     var o = Options("""{"ShowPanelHeaders":false,"MaxRows":2,"MaxColumns":1}"""); o.LayoutMode=layout;
                     bool stacked=layout==LayoutMode.StackedSections;
                     var e=new LineEditor(h,options:o); Type(e,"go"); var pending=Pending(e);
-                    e.Apply(pending with { Items=[new("gone","gone","detail",CompletionResultType.Command),new("going","going","",CompletionResultType.Command)] });
+                    e.Apply(pending.WithItems([new("gone","gone","detail",CompletionResultType.Command),new("going","going","",CompletionResultType.Command)]));
                     var renderer=new TerminalRenderer(o,h);
                     string[] Draw(int rows)=>renderer.BuildMenuLines(e.Menu,false,70,30,rows,e.FilterText,e.ShowSecondaryHistory)
                         .Select(s=>TextWidth.WithoutSgr(s).Trim()).ToArray();
@@ -161,7 +316,7 @@ public static class Phase2
                 var store = new HistoryStore(path,o); store.Add(other); for (int i=0;i<12;i++) store.Add(line);
                 var e = new LineEditor(store,options:o,fast:new(store,o)); var renderer = new TerminalRenderer(o,store);
                 string Draw(int rows=8) => TextWidth.WithoutSgr(string.Join('\n',renderer.BuildMenuLines(e.Menu,false,100,30,rows,e.FilterText,e.ShowSecondaryHistory)));
-                Type(e,query); var native=Pending(e,"stage") with { ReplacementIndex=4,ReplacementLength=2 };
+                Type(e,query); var native=Pending(e,"stage").Copy(replacementIndex: 4, replacementLength: 2);
                 string grid=Draw(); Check(grid.Contains("History (1)") && grid.Contains(other) && !grid[..grid.IndexOf("Completions",StringComparison.Ordinal)].Contains(line),"passive history did not backfill after repeated matches");
                 Check(!Draw(2).Contains("History") && e.Menu.CurrentItemCount==1,"short panel spent the selectable row on passive history");
                 Press(e,'R',true); string list=Draw(); Check(!list.Contains("Completions") && e.Menu.VisibleRows>3 && e.Menu.HistoryItems.Count==13,"empty passive grid reserved history rows or deduped active repeats");
@@ -181,8 +336,8 @@ public static class Phase2
                 Type(e,q); var native=Pending(e); string before=Draw();
                 Check(before.Contains("History (3)") && before.Contains(lower) && before.Contains(upper),"disabled history grid lost independent passive history or wrong 3+ count");
                 // Both labels are history strings. Only the first replaces the WHOLE draft.
-                Check(e.Apply(native with { Items=[new(lower,lower,"",CompletionResultType.History,new(0,q.Length)),
-                    new(upper,upper,"",CompletionResultType.History,new(q.Length,0))] }),"native history selection fixture rejected");
+                Check(e.Apply(native.WithItems([new(lower,lower,"",CompletionResultType.History,new(0,q.Length)),
+                    new(upper,upper,"",CompletionResultType.History,new(q.Length,0))])),"native history selection fixture rejected");
                 string after=Draw(); string top=after[..after.IndexOf("Completions",StringComparison.Ordinal)];
                 Check(top.Contains("History (2)") && top.Contains(upper) && !top.Contains(lower),"stale exclusion set, case folding, or excluded a token edit");
                 Press(e,'R',true); string list=Draw(); string bottom=list[list.IndexOf("Completions",StringComparison.Ordinal)..];

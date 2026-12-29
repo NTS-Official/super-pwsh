@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "name": "bazel",
+  "description": "用 Bazel 构建和测试项目",
+  "descriptions": {
+    "zh-CN": "用 Bazel 构建和测试项目",
+    "en-US": "Build and test projects with Bazel"
+  },
+  "options": [
+    { "name": "--bazelrc", "description": "指定启动时读取的配置文件", "descriptions": { "zh-CN": "指定启动时读取的配置文件", "en-US": "Read a startup configuration file" }, "value": "path" },
+    { "name": "--output_base", "description": "指定构建输出根目录", "descriptions": { "zh-CN": "指定构建输出根目录", "en-US": "Set the build output base directory" }, "value": "path" },
+    { "name": "--batch", "description": "在单次进程中执行命令", "descriptions": { "zh-CN": "在单次进程中执行命令", "en-US": "Run in batch mode" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" }, "global": true },
+    { "name": "--color", "description": "控制彩色输出", "descriptions": { "zh-CN": "控制彩色输出", "en-US": "Control colored output" }, "choices": ["yes", "no", "auto"], "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "构建指定目标",
+      "descriptions": { "zh-CN": "构建指定目标", "en-US": "Build the specified targets" },
+      "options": [
+        { "name": "--config", "description": "加载指定的 bazelrc 配置组", "descriptions": { "zh-CN": "加载指定的 bazelrc 配置组", "en-US": "Use a named configuration from bazelrc" }, "value": "text" },
+        { "name": "--compilation_mode", "description": "选择编译模式", "descriptions": { "zh-CN": "选择编译模式", "en-US": "Select the compilation mode" }, "aliases": ["-c"], "choices": ["fastbuild", "dbg", "opt"] },
+        { "name": "--jobs", "description": "设置最大并发任务数", "descriptions": { "zh-CN": "设置最大并发任务数", "en-US": "Limit parallel jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--keep_going", "description": "出错后继续构建其他目标", "descriptions": { "zh-CN": "出错后继续构建其他目标", "en-US": "Keep building independent targets after errors" }, "aliases": ["-k"] },
+        { "name": "--verbose_failures", "description": "显示失败命令的完整参数", "descriptions": { "zh-CN": "显示失败命令的完整参数", "en-US": "Print the full command for failed actions" } },
+        { "name": "--platforms", "description": "指定目标平台标签", "descriptions": { "zh-CN": "指定目标平台标签", "en-US": "Set the target platform label" }, "value": "text" },
+        { "name": "--disk_cache", "description": "指定本地构建缓存目录", "descriptions": { "zh-CN": "指定本地构建缓存目录", "en-US": "Set the local build cache directory" }, "value": "path" },
+        { "name": "--subcommands", "description": "显示执行的构建命令", "descriptions": { "zh-CN": "显示执行的构建命令", "en-US": "Print executed build commands" }, "aliases": ["-s"] }
+      ],
+      "positionals": [
+        { "description": "目标标签或匹配模式", "descriptions": { "zh-CN": "目标标签或匹配模式", "en-US": "Target label or pattern" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "构建并运行测试",
+      "descriptions": { "zh-CN": "构建并运行测试", "en-US": "Build and run tests" },
+      "options": [
+        { "name": "--config", "description": "加载指定的 bazelrc 配置组", "descriptions": { "zh-CN": "加载指定的 bazelrc 配置组", "en-US": "Use a named configuration from bazelrc" }, "value": "text" },
+        { "name": "--compilation_mode", "description": "选择编译模式", "descriptions": { "zh-CN": "选择编译模式", "en-US": "Select the compilation mode" }, "aliases": ["-c"], "choices": ["fastbuild", "dbg", "opt"] },
+        { "name": "--jobs", "description": "设置最大并发任务数", "descriptions": { "zh-CN": "设置最大并发任务数", "en-US": "Limit parallel jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--keep_going", "description": "出错后继续构建其他目标", "descriptions": { "zh-CN": "出错后继续构建其他目标", "en-US": "Keep building independent targets after errors" }, "aliases": ["-k"] },
+        { "name": "--verbose_failures", "description": "显示失败命令的完整参数", "descriptions": { "zh-CN": "显示失败命令的完整参数", "en-US": "Print the full command for failed actions" } },
+        { "name": "--platforms", "description": "指定目标平台标签", "descriptions": { "zh-CN": "指定目标平台标签", "en-US": "Set the target platform label" }, "value": "text" },
+        { "name": "--disk_cache", "description": "指定本地构建缓存目录", "descriptions": { "zh-CN": "指定本地构建缓存目录", "en-US": "Set the local build cache directory" }, "value": "path" },
+        { "name": "--subcommands", "description": "显示执行的构建命令", "descriptions": { "zh-CN": "显示执行的构建命令", "en-US": "Print executed build commands" }, "aliases": ["-s"] },
+        { "name": "--test_output", "description": "选择测试日志输出方式", "descriptions": { "zh-CN": "选择测试日志输出方式", "en-US": "Choose which test logs to print" }, "choices": ["summary", "errors", "all", "streamed"] },
+        { "name": "--test_filter", "description": "筛选测试用例", "descriptions": { "zh-CN": "筛选测试用例", "en-US": "Filter test cases" }, "value": "text" },
+        { "name": "--test_arg", "description": "向测试程序传递参数", "descriptions": { "zh-CN": "向测试程序传递参数", "en-US": "Pass an argument to the test" }, "value": "text" },
+        { "name": "--runs_per_test", "description": "设置每个测试的运行次数", "descriptions": { "zh-CN": "设置每个测试的运行次数", "en-US": "Set runs per test" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "目标标签或匹配模式", "descriptions": { "zh-CN": "目标标签或匹配模式", "en-US": "Target label or pattern" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "构建并运行可执行目标",
+      "descriptions": { "zh-CN": "构建并运行可执行目标", "en-US": "Build and run an executable target" },
+      "options": [
+        { "name": "--config", "description": "加载指定的 bazelrc 配置组", "descriptions": { "zh-CN": "加载指定的 bazelrc 配置组", "en-US": "Use a named configuration from bazelrc" }, "value": "text" },
+        { "name": "--compilation_mode", "description": "选择编译模式", "descriptions": { "zh-CN": "选择编译模式", "en-US": "Select the compilation mode" }, "aliases": ["-c"], "choices": ["fastbuild", "dbg", "opt"] },
+        { "name": "--jobs", "description": "设置最大并发任务数", "descriptions": { "zh-CN": "设置最大并发任务数", "en-US": "Limit parallel jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--keep_going", "description": "出错后继续构建其他目标", "descriptions": { "zh-CN": "出错后继续构建其他目标", "en-US": "Keep building independent targets after errors" }, "aliases": ["-k"] },
+        { "name": "--verbose_failures", "description": "显示失败命令的完整参数", "descriptions": { "zh-CN": "显示失败命令的完整参数", "en-US": "Print the full command for failed actions" } },
+        { "name": "--platforms", "description": "指定目标平台标签", "descriptions": { "zh-CN": "指定目标平台标签", "en-US": "Set the target platform label" }, "value": "text" },
+        { "name": "--disk_cache", "description": "指定本地构建缓存目录", "descriptions": { "zh-CN": "指定本地构建缓存目录", "en-US": "Set the local build cache directory" }, "value": "path" },
+        { "name": "--subcommands", "description": "显示执行的构建命令", "descriptions": { "zh-CN": "显示执行的构建命令", "en-US": "Print executed build commands" }, "aliases": ["-s"] },
+        { "name": "--run_under", "description": "指定运行目标的包装命令", "descriptions": { "zh-CN": "指定运行目标的包装命令", "en-US": "Run the target through a wrapper command" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "可执行目标", "descriptions": { "zh-CN": "可执行目标", "en-US": "Executable target" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "coverage",
+      "description": "生成测试覆盖率报告",
+      "descriptions": { "zh-CN": "生成测试覆盖率报告", "en-US": "Generate a test coverage report" },
+      "options": [
+        { "name": "--config", "description": "加载指定的 bazelrc 配置组", "descriptions": { "zh-CN": "加载指定的 bazelrc 配置组", "en-US": "Use a named configuration from bazelrc" }, "value": "text" },
+        { "name": "--compilation_mode", "description": "选择编译模式", "descriptions": { "zh-CN": "选择编译模式", "en-US": "Select the compilation mode" }, "aliases": ["-c"], "choices": ["fastbuild", "dbg", "opt"] },
+        { "name": "--jobs", "description": "设置最大并发任务数", "descriptions": { "zh-CN": "设置最大并发任务数", "en-US": "Limit parallel jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--keep_going", "description": "出错后继续构建其他目标", "descriptions": { "zh-CN": "出错后继续构建其他目标", "en-US": "Keep building independent targets after errors" }, "aliases": ["-k"] },
+        { "name": "--verbose_failures", "description": "显示失败命令的完整参数", "descriptions": { "zh-CN": "显示失败命令的完整参数", "en-US": "Print the full command for failed actions" } },
+        { "name": "--platforms", "description": "指定目标平台标签", "descriptions": { "zh-CN": "指定目标平台标签", "en-US": "Set the target platform label" }, "value": "text" },
+        { "name": "--disk_cache", "description": "指定本地构建缓存目录", "descriptions": { "zh-CN": "指定本地构建缓存目录", "en-US": "Set the local build cache directory" }, "value": "path" },
+        { "name": "--subcommands", "description": "显示执行的构建命令", "descriptions": { "zh-CN": "显示执行的构建命令", "en-US": "Print executed build commands" }, "aliases": ["-s"] },
+        { "name": "--test_output", "description": "选择测试日志输出方式", "descriptions": { "zh-CN": "选择测试日志输出方式", "en-US": "Choose which test logs to print" }, "choices": ["summary", "errors", "all", "streamed"] },
+        { "name": "--test_filter", "description": "筛选测试用例", "descriptions": { "zh-CN": "筛选测试用例", "en-US": "Filter test cases" }, "value": "text" },
+        { "name": "--test_arg", "description": "向测试程序传递参数", "descriptions": { "zh-CN": "向测试程序传递参数", "en-US": "Pass an argument to the test" }, "value": "text" },
+        { "name": "--runs_per_test", "description": "设置每个测试的运行次数", "descriptions": { "zh-CN": "设置每个测试的运行次数", "en-US": "Set runs per test" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "目标标签或匹配模式", "descriptions": { "zh-CN": "目标标签或匹配模式", "en-US": "Target label or pattern" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "query",
+      "description": "查询目标依赖图",
+      "descriptions": { "zh-CN": "查询目标依赖图", "en-US": "Query the target dependency graph" },
+      "options": [
+        { "name": "--output", "description": "选择查询输出格式", "descriptions": { "zh-CN": "选择查询输出格式", "en-US": "Select the query output format" }, "choices": ["label", "label_kind", "build", "graph", "location", "xml", "proto"] },
+        { "name": "--query_file", "description": "从文件读取查询表达式", "descriptions": { "zh-CN": "从文件读取查询表达式", "en-US": "Read a query from a file" }, "value": "path" }
+      ],
+      "positionals": [
+        { "description": "查询表达式", "descriptions": { "zh-CN": "查询表达式", "en-US": "Query expression" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "cquery",
+      "description": "查询已配置目标",
+      "descriptions": { "zh-CN": "查询已配置目标", "en-US": "Query configured targets" },
+      "options": [
+        { "name": "--config", "description": "加载指定的 bazelrc 配置组", "descriptions": { "zh-CN": "加载指定的 bazelrc 配置组", "en-US": "Use a named configuration from bazelrc" }, "value": "text" },
+        { "name": "--compilation_mode", "description": "选择编译模式", "descriptions": { "zh-CN": "选择编译模式", "en-US": "Select the compilation mode" }, "aliases": ["-c"], "choices": ["fastbuild", "dbg", "opt"] },
+        { "name": "--jobs", "description": "设置最大并发任务数", "descriptions": { "zh-CN": "设置最大并发任务数", "en-US": "Limit parallel jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--keep_going", "description": "出错后继续构建其他目标", "descriptions": { "zh-CN": "出错后继续构建其他目标", "en-US": "Keep building independent targets after errors" }, "aliases": ["-k"] },
+        { "name": "--verbose_failures", "description": "显示失败命令的完整参数", "descriptions": { "zh-CN": "显示失败命令的完整参数", "en-US": "Print the full command for failed actions" } },
+        { "name": "--platforms", "description": "指定目标平台标签", "descriptions": { "zh-CN": "指定目标平台标签", "en-US": "Set the target platform label" }, "value": "text" },
+        { "name": "--disk_cache", "description": "指定本地构建缓存目录", "descriptions": { "zh-CN": "指定本地构建缓存目录", "en-US": "Set the local build cache directory" }, "value": "path" },
+        { "name": "--subcommands", "description": "显示执行的构建命令", "descriptions": { "zh-CN": "显示执行的构建命令", "en-US": "Print executed build commands" }, "aliases": ["-s"] }
+      ],
+      "positionals": [
+        { "description": "查询表达式", "descriptions": { "zh-CN": "查询表达式", "en-US": "Query expression" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "aquery",
+      "description": "查询构建动作",
+      "descriptions": { "zh-CN": "查询构建动作", "en-US": "Query build actions" },
+      "options": [
+        { "name": "--config", "description": "加载指定的 bazelrc 配置组", "descriptions": { "zh-CN": "加载指定的 bazelrc 配置组", "en-US": "Use a named configuration from bazelrc" }, "value": "text" },
+        { "name": "--compilation_mode", "description": "选择编译模式", "descriptions": { "zh-CN": "选择编译模式", "en-US": "Select the compilation mode" }, "aliases": ["-c"], "choices": ["fastbuild", "dbg", "opt"] },
+        { "name": "--jobs", "description": "设置最大并发任务数", "descriptions": { "zh-CN": "设置最大并发任务数", "en-US": "Limit parallel jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--keep_going", "description": "出错后继续构建其他目标", "descriptions": { "zh-CN": "出错后继续构建其他目标", "en-US": "Keep building independent targets after errors" }, "aliases": ["-k"] },
+        { "name": "--verbose_failures", "description": "显示失败命令的完整参数", "descriptions": { "zh-CN": "显示失败命令的完整参数", "en-US": "Print the full command for failed actions" } },
+        { "name": "--platforms", "description": "指定目标平台标签", "descriptions": { "zh-CN": "指定目标平台标签", "en-US": "Set the target platform label" }, "value": "text" },
+        { "name": "--disk_cache", "description": "指定本地构建缓存目录", "descriptions": { "zh-CN": "指定本地构建缓存目录", "en-US": "Set the local build cache directory" }, "value": "path" },
+        { "name": "--subcommands", "description": "显示执行的构建命令", "descriptions": { "zh-CN": "显示执行的构建命令", "en-US": "Print executed build commands" }, "aliases": ["-s"] }
+      ],
+      "positionals": [
+        { "description": "查询表达式", "descriptions": { "zh-CN": "查询表达式", "en-US": "Query expression" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "fetch",
+      "description": "获取外部依赖",
+      "descriptions": { "zh-CN": "获取外部依赖", "en-US": "Fetch external dependencies" },
+      "positionals": [
+        { "description": "目标标签或匹配模式", "descriptions": { "zh-CN": "目标标签或匹配模式", "en-US": "Target label or pattern" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "clean",
+      "description": "清理构建输出",
+      "descriptions": { "zh-CN": "清理构建输出", "en-US": "Clean build outputs" },
+      "options": [
+        { "name": "--expunge", "description": "移除整个输出目录并关闭服务", "descriptions": { "zh-CN": "移除整个输出目录并关闭服务", "en-US": "Remove the output tree and stop the server" } },
+        { "name": "--async", "description": "在后台清理", "descriptions": { "zh-CN": "在后台清理", "en-US": "Clean asynchronously" } }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "显示工作区和构建信息",
+      "descriptions": { "zh-CN": "显示工作区和构建信息", "en-US": "Show workspace and build information" },
+      "positionals": [
+        { "description": "要查询的信息项", "descriptions": { "zh-CN": "要查询的信息项", "en-US": "Information key" }, "choices": ["workspace", "execution_root", "output_base", "bazel-bin", "bazel-testlogs", "release"] }
+      ]
+    },
+    { "name": "version", "description": "查看 Bazel 版本", "descriptions": { "zh-CN": "查看 Bazel 版本", "en-US": "Print the Bazel version" } },
+    { "name": "shutdown", "description": "停止 Bazel 服务", "descriptions": { "zh-CN": "停止 Bazel 服务", "en-US": "Stop the Bazel server" } },
+    {
+      "name": "help",
+      "description": "查看命令用法",
+      "descriptions": { "zh-CN": "查看命令用法", "en-US": "Show command usage" },
+      "positionals": [
+        { "description": "命令或帮助主题", "descriptions": { "zh-CN": "命令或帮助主题", "en-US": "Command or help topic" }, "value": "text" }
+      ]
+    }
+  ]
+}

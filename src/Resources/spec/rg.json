@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "rg",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "aliases": ["-h"] },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" }, "aliases": ["-V"] },
+    { "name": "--ignore-case", "description": "忽略大小写", "descriptions": { "zh-CN": "忽略大小写", "en-US": "Ignore case" }, "aliases": ["-i"], "repeatable": false, "excludes": ["--case-sensitive", "--smart-case"] },
+    { "name": "--case-sensitive", "description": "区分大小写", "descriptions": { "zh-CN": "区分大小写", "en-US": "Match case" }, "aliases": ["-s"], "repeatable": false, "excludes": ["--ignore-case", "--smart-case"] },
+    { "name": "--smart-case", "description": "根据搜索词决定是否区分大小写", "descriptions": { "zh-CN": "搜索模式含大写时才区分大小写", "en-US": "Match case only when the pattern has uppercase letters" }, "aliases": ["-S"], "repeatable": false, "excludes": ["--ignore-case", "--case-sensitive"] },
+    { "name": "--fixed-strings", "description": "按字面文本匹配", "descriptions": { "zh-CN": "按字面文本匹配", "en-US": "Match literal strings" }, "aliases": ["-F"] },
+    { "name": "--line-number", "description": "显示行号", "descriptions": { "zh-CN": "显示行号", "en-US": "Show line numbers" }, "aliases": ["-n"] },
+    { "name": "--files", "description": "列出将被搜索的文件", "descriptions": { "zh-CN": "列出将被搜索的文件", "en-US": "List the files that would be searched" } },
+    { "name": "--hidden", "description": "搜索隐藏文件和目录", "descriptions": { "zh-CN": "搜索隐藏文件和目录", "en-US": "Search hidden files and directories" } },
+    { "name": "--no-ignore", "description": "跳过忽略规则", "descriptions": { "zh-CN": "跳过忽略规则", "en-US": "Disregard ignore rules" } },
+    { "name": "--count", "description": "统计每个文件中匹配的行数", "descriptions": { "zh-CN": "统计每个文件中匹配的行数", "en-US": "Count matching lines per file" }, "aliases": ["-c"] },
+    { "name": "--files-with-matches", "description": "只列出包含匹配项的文件", "descriptions": { "zh-CN": "只列出包含匹配项的文件", "en-US": "List only files with matches" }, "aliases": ["-l"] },
+    { "name": "--invert-match", "description": "选择不匹配的行", "descriptions": { "zh-CN": "选择不匹配的行", "en-US": "Select non-matching lines" }, "aliases": ["-v"] },
+    { "name": "--word-regexp", "description": "匹配完整单词", "descriptions": { "zh-CN": "匹配完整单词", "en-US": "Match whole words" }, "aliases": ["-w"] },
+    { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "按行输出 JSON 事件", "en-US": "Output one JSON event per line" } },
+    { "name": "--pcre2", "description": "使用 PCRE2 正则表达式", "descriptions": { "zh-CN": "使用 PCRE2 正则表达式", "en-US": "Use PCRE2 regular expressions" }, "aliases": ["-P"] },
+    { "name": "--regexp", "description": "指定正则表达式", "descriptions": { "zh-CN": "指定搜索模式", "en-US": "Set a search pattern" }, "value": "text", "aliases": ["-e"] },
+    { "name": "--file", "description": "指定文件", "descriptions": { "zh-CN": "从文件读取搜索模式", "en-US": "Read search patterns from a file" }, "value": "path", "aliases": ["-f"] },
+    { "name": "--glob", "description": "按通配符筛选路径", "descriptions": { "zh-CN": "按通配符筛选路径", "en-US": "Filter paths using a glob" }, "value": "text", "aliases": ["-g"] },
+    { "name": "--type", "description": "只搜索指定类型的文件", "descriptions": { "zh-CN": "只搜索指定类型的文件", "en-US": "Search only the specified file type" }, "value": "text", "aliases": ["-t"] },
+    { "name": "--type-not", "description": "排除指定类型的文件", "descriptions": { "zh-CN": "排除指定类型的文件", "en-US": "Exclude the specified file type" }, "value": "text", "aliases": ["-T"] },
+    { "name": "--context", "description": "指定 Docker context", "descriptions": { "zh-CN": "显示匹配项前后指定行数", "en-US": "Show the specified number of lines before and after matches" }, "value": "text", "aliases": ["-C"] },
+    { "name": "--after-context", "description": "显示匹配项后的指定行数", "descriptions": { "zh-CN": "显示匹配项后的指定行数", "en-US": "Show the specified number of lines after matches" }, "value": "text", "aliases": ["-A"] },
+    { "name": "--before-context", "description": "显示匹配项前的指定行数", "descriptions": { "zh-CN": "显示匹配项前的指定行数", "en-US": "Show the specified number of lines before matches" }, "value": "text", "aliases": ["-B"] },
+    { "name": "--max-count", "description": "限制每个文件匹配的行数", "descriptions": { "zh-CN": "限制每个文件匹配的行数", "en-US": "Limit the number of matching lines per file" }, "value": "text", "aliases": ["-m"] },
+    { "name": "--replace", "description": "用指定文本替换输出中的匹配项", "descriptions": { "zh-CN": "用指定文本替换输出中的匹配项", "en-US": "Replace matches in the output with the specified text" }, "value": "text", "aliases": ["-r"] },
+    { "name": "--encoding", "description": "指定文本编码", "descriptions": { "zh-CN": "指定输入文件的文本编码", "en-US": "Set the text encoding of input files" }, "value": "text" },
+    { "name": "--color=", "description": "设置颜色输出方式", "descriptions": { "zh-CN": "设置颜色输出方式", "en-US": "Choose when to use colored output" }, "choices": ["never", "auto", "always", "ansi"] }
+  ],
+  "description": "在文件中搜索文本",
+  "descriptions": {
+    "zh-CN": "在文件中搜索文本",
+    "en-US": "Search for text in files"
+  },
+  "positionals": [
+    { "value": "text", "description": "第一个位置参数是搜索模式", "descriptions": { "zh-CN": "要匹配的搜索模式", "en-US": "Search pattern to match" } },
+    { "value": "path", "description": "要搜索的文件或目录", "descriptions": { "zh-CN": "要搜索的文件或目录", "en-US": "Files or directories to search" }, "repeatable": true }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "name": "ifc",
+  "description": "在静态库中嵌入或提取 MSVC 模块接口文件",
+  "descriptions": {
+    "zh-CN": "在静态库中嵌入或提取 MSVC 模块接口文件",
+    "en-US": "Embed or extract MSVC module interface files in static libraries"
+  },
+  "ignoreCase": true,
+  "subcommands": [
+    {
+      "name": "obj",
+      "description": "将模块接口转换为可归档的目标文件",
+      "descriptions": {
+        "zh-CN": "将模块接口转换为可归档的目标文件",
+        "en-US": "Convert an interface file into an archivable object file"
+      },
+      "positionals": [
+        {"value": "path", "description": "输入模块接口文件", "descriptions": {"zh-CN": "输入模块接口文件", "en-US": "Input interface file"}},
+        {"value": "path", "description": "输出目标文件", "descriptions": {"zh-CN": "输出目标文件", "en-US": "Output object file"}}
+      ]
+    },
+    {
+      "name": "embed",
+      "description": "将接口文件嵌入静态库并输出新库",
+      "descriptions": {
+        "zh-CN": "将接口文件嵌入静态库并输出新库",
+        "en-US": "Embed an interface file into a static library and write a new library"
+      },
+      "positionals": [
+        {"value": "path", "description": "输入模块接口文件", "descriptions": {"zh-CN": "输入模块接口文件", "en-US": "Input interface file"}},
+        {"value": "path", "description": "原静态库", "descriptions": {"zh-CN": "原静态库", "en-US": "Input static library"}},
+        {"value": "path", "description": "新静态库", "descriptions": {"zh-CN": "新静态库", "en-US": "Output static library"}}
+      ]
+    },
+    {
+      "name": "extract",
+      "description": "从静态库中提取接口文件",
+      "descriptions": {
+        "zh-CN": "从静态库中提取接口文件",
+        "en-US": "Extract an embedded interface file from a static library"
+      },
+      "positionals": [
+        {"value": "path", "description": "输入静态库", "descriptions": {"zh-CN": "输入静态库", "en-US": "Input static library"}},
+        {"value": "path", "description": "输出模块接口文件", "descriptions": {"zh-CN": "输出模块接口文件", "en-US": "Output interface file"}}
+      ]
+    },
+    {
+      "name": "locate",
+      "description": "列出嵌入接口文件的偏移和大小",
+      "descriptions": {
+        "zh-CN": "列出嵌入接口文件的偏移和大小",
+        "en-US": "List offsets and sizes of embedded interface files"
+      },
+      "positionals": [
+        {"value": "path", "description": "输入静态库", "descriptions": {"zh-CN": "输入静态库", "en-US": "Input static library"}}
+      ]
+    }
+  ]
+}

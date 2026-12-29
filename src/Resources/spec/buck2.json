@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "name": "buck2",
+  "description": "用 Buck2 构建和测试项目",
+  "descriptions": {
+    "zh-CN": "用 Buck2 构建和测试项目",
+    "en-US": "Build and test projects with Buck2"
+  },
+  "options": [
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show help for the command" }, "aliases": ["-h"], "global": true },
+    { "name": "--config", "description": "覆盖配置项（节.键=值）", "descriptions": { "zh-CN": "覆盖配置项（节.键=值）", "en-US": "Override a section.key=value setting" }, "aliases": ["-c"], "value": "text", "global": true },
+    { "name": "--config-file", "description": "读取指定配置文件", "descriptions": { "zh-CN": "读取指定配置文件", "en-US": "Read a configuration file" }, "value": "path", "global": true },
+    { "name": "--console", "description": "选择终端显示方式", "descriptions": { "zh-CN": "选择终端显示方式", "en-US": "Choose the console renderer" }, "choices": ["auto", "none", "simple", "simplenotty", "simpletty", "super"], "global": true },
+    { "name": "--verbose", "description": "设置日志详细程度", "descriptions": { "zh-CN": "设置日志详细程度", "en-US": "Set log verbosity" }, "aliases": ["-v"], "value": "text", "global": true },
+    { "name": "--isolation-dir", "description": "指定 buck-out 下的隔离目录名", "descriptions": { "zh-CN": "指定 buck-out 下的隔离目录名", "en-US": "Name the isolation directory under buck-out" }, "value": "text", "global": true },
+    { "name": "--event-log", "description": "将事件写入文件", "descriptions": { "zh-CN": "将事件写入文件", "en-US": "Write events to a log file" }, "value": "path", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "构建指定目标",
+      "descriptions": { "zh-CN": "构建指定目标", "en-US": "Build the specified targets" },
+      "options": [
+        { "name": "--local-only", "description": "仅在本地执行", "descriptions": { "zh-CN": "仅在本地执行", "en-US": "Execute locally only" } },
+        { "name": "--remote-only", "description": "仅在远端执行", "descriptions": { "zh-CN": "仅在远端执行", "en-US": "Execute remotely only" } },
+        { "name": "--jobs", "description": "限制并行任务数", "descriptions": { "zh-CN": "限制并行任务数", "en-US": "Limit concurrent jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--target-platforms", "description": "指定目标平台", "descriptions": { "zh-CN": "指定目标平台", "en-US": "Set the target platform" }, "value": "text" },
+        { "name": "--show-output", "description": "显示输出文件的相对路径", "descriptions": { "zh-CN": "显示输出文件的相对路径", "en-US": "Show relative output paths" } },
+        { "name": "--show-full-output", "description": "显示输出文件的绝对路径", "descriptions": { "zh-CN": "显示输出文件的绝对路径", "en-US": "Show absolute output paths" } },
+        { "name": "--json", "description": "以 JSON 格式显示输出", "descriptions": { "zh-CN": "以 JSON 格式显示输出", "en-US": "Show outputs as JSON" } },
+        { "name": "--out", "description": "复制构建产物到指定路径", "descriptions": { "zh-CN": "复制构建产物到指定路径", "en-US": "Copy the build output to a path" }, "aliases": ["-o"], "value": "path" },
+        { "name": "--keep-going", "description": "失败后继续独立构建", "descriptions": { "zh-CN": "失败后继续独立构建", "en-US": "Continue independent builds after failure" } }
+      ],
+      "positionals": [
+        { "description": "目标标签或匹配模式", "descriptions": { "zh-CN": "目标标签或匹配模式", "en-US": "Target label or pattern" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "构建并运行测试",
+      "descriptions": { "zh-CN": "构建并运行测试", "en-US": "Build and run tests" },
+      "options": [
+        { "name": "--local-only", "description": "仅在本地执行", "descriptions": { "zh-CN": "仅在本地执行", "en-US": "Execute locally only" } },
+        { "name": "--remote-only", "description": "仅在远端执行", "descriptions": { "zh-CN": "仅在远端执行", "en-US": "Execute remotely only" } },
+        { "name": "--jobs", "description": "限制并行任务数", "descriptions": { "zh-CN": "限制并行任务数", "en-US": "Limit concurrent jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--target-platforms", "description": "指定目标平台", "descriptions": { "zh-CN": "指定目标平台", "en-US": "Set the target platform" }, "value": "text" },
+        { "name": "--include", "description": "只运行指定标签的测试", "descriptions": { "zh-CN": "只运行指定标签的测试", "en-US": "Only run tests with a matching label" }, "value": "text" },
+        { "name": "--exclude", "description": "跳过指定标签的测试", "descriptions": { "zh-CN": "跳过指定标签的测试", "en-US": "Skip tests with a matching label" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "目标标签或匹配模式", "descriptions": { "zh-CN": "目标标签或匹配模式", "en-US": "Target label or pattern" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "构建并运行程序",
+      "descriptions": { "zh-CN": "构建并运行程序", "en-US": "Build and run a program" },
+      "options": [
+        { "name": "--local-only", "description": "仅在本地执行", "descriptions": { "zh-CN": "仅在本地执行", "en-US": "Execute locally only" } },
+        { "name": "--remote-only", "description": "仅在远端执行", "descriptions": { "zh-CN": "仅在远端执行", "en-US": "Execute remotely only" } },
+        { "name": "--jobs", "description": "限制并行任务数", "descriptions": { "zh-CN": "限制并行任务数", "en-US": "Limit concurrent jobs" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--target-platforms", "description": "指定目标平台", "descriptions": { "zh-CN": "指定目标平台", "en-US": "Set the target platform" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "可执行目标", "descriptions": { "zh-CN": "可执行目标", "en-US": "Executable target" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "targets",
+      "description": "列出匹配的构建目标",
+      "descriptions": { "zh-CN": "列出匹配的构建目标", "en-US": "List matching build targets" },
+      "options": [
+        { "name": "--show-output", "description": "显示输出文件的相对路径", "descriptions": { "zh-CN": "显示输出文件的相对路径", "en-US": "Show relative output paths" } },
+        { "name": "--show-full-output", "description": "显示输出文件的绝对路径", "descriptions": { "zh-CN": "显示输出文件的绝对路径", "en-US": "Show absolute output paths" } },
+        { "name": "--json", "description": "以 JSON 格式显示输出", "descriptions": { "zh-CN": "以 JSON 格式显示输出", "en-US": "Show outputs as JSON" } }
+      ],
+      "positionals": [
+        { "description": "目标标签或匹配模式", "descriptions": { "zh-CN": "目标标签或匹配模式", "en-US": "Target label or pattern" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "uquery",
+      "description": "查询未配置的依赖图",
+      "descriptions": { "zh-CN": "查询未配置的依赖图", "en-US": "Query the unconfigured dependency graph" },
+      "positionals": [
+        { "description": "查询表达式", "descriptions": { "zh-CN": "查询表达式", "en-US": "Query expression" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "cquery",
+      "description": "查询已配置的依赖图",
+      "descriptions": { "zh-CN": "查询已配置的依赖图", "en-US": "Query the configured dependency graph" },
+      "positionals": [
+        { "description": "查询表达式", "descriptions": { "zh-CN": "查询表达式", "en-US": "Query expression" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "aquery",
+      "description": "查询构建动作",
+      "descriptions": { "zh-CN": "查询构建动作", "en-US": "Query build actions" },
+      "positionals": [
+        { "description": "查询表达式", "descriptions": { "zh-CN": "查询表达式", "en-US": "Query expression" }, "value": "text" }
+      ]
+    },
+    { "name": "clean", "description": "清理构建产物并停止守护进程", "descriptions": { "zh-CN": "清理构建产物并停止守护进程", "en-US": "Remove build outputs and stop the daemon" } },
+    { "name": "root", "description": "显示项目根目录", "descriptions": { "zh-CN": "显示项目根目录", "en-US": "Show the project root" } },
+    { "name": "status", "description": "查看守护进程状态", "descriptions": { "zh-CN": "查看守护进程状态", "en-US": "Show daemon status" } },
+    { "name": "kill", "description": "停止守护进程", "descriptions": { "zh-CN": "停止守护进程", "en-US": "Stop the daemon" } },
+    { "name": "help", "description": "查看命令用法", "descriptions": { "zh-CN": "查看命令用法", "en-US": "Show command usage" } }
+  ]
+}

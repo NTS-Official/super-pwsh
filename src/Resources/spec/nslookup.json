@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "nslookup",
+  "description": "查询 DNS",
+  "descriptions": {
+    "zh-CN": "查询 DNS",
+    "en-US": "Query DNS"
+  },
+  "ignoreCase": true,
+  "argument": "native",
+  "options": [
+    { "name": "-debug", "description": "显示 DNS 查询调试信息", "descriptions": { "zh-CN": "显示 DNS 查询调试信息", "en-US": "Show DNS query debug output" } },
+    { "name": "-nodebug", "description": "关闭 DNS 查询调试输出", "descriptions": { "zh-CN": "关闭 DNS 查询调试输出", "en-US": "Disable DNS query debug output" } },
+    { "name": "-d2", "description": "显示更详细的 DNS 调试信息", "descriptions": { "zh-CN": "显示更详细的 DNS 调试信息", "en-US": "Show detailed DNS query debug output" } },
+    { "name": "-nod2", "description": "关闭详细 DNS 调试输出", "descriptions": { "zh-CN": "关闭详细 DNS 调试输出", "en-US": "Disable detailed DNS query debug output" } },
+    { "name": "-recurse", "description": "要求 DNS 服务器递归查询", "descriptions": { "zh-CN": "要求 DNS 服务器递归查询", "en-US": "Request recursive queries from the DNS server" } },
+    { "name": "-norecurse", "description": "发送非递归 DNS 查询", "descriptions": { "zh-CN": "发送非递归 DNS 查询", "en-US": "Send non-recursive DNS queries" } },
+    { "name": "-search", "description": "尝试用 DNS 搜索列表补全短域名", "descriptions": { "zh-CN": "尝试用 DNS 搜索列表补全短域名", "en-US": "Try the DNS search list when resolving short names" } },
+    { "name": "-nosearch", "description": "跳过 DNS 搜索列表", "descriptions": { "zh-CN": "跳过 DNS 搜索列表", "en-US": "Skip the DNS search list" } },
+    { "name": "-vc", "description": "使用 TCP 发送 DNS 查询", "descriptions": { "zh-CN": "使用 TCP 发送 DNS 查询", "en-US": "Send DNS queries over TCP" } },
+    { "name": "-novc", "description": "优先使用 UDP 发送 DNS 查询", "descriptions": { "zh-CN": "优先使用 UDP 发送 DNS 查询", "en-US": "Prefer UDP for DNS queries" } },
+    { "name": "-defname", "description": "为单标签名称附加默认域名后缀", "descriptions": { "zh-CN": "为单标签名称附加默认域名后缀", "en-US": "Append the default domain to single-label names" } },
+    { "name": "-nodefname", "description": "关闭默认域名后缀补全", "descriptions": { "zh-CN": "关闭默认域名后缀补全", "en-US": "Disable default domain suffix expansion" } },
+    { "name": "-timeout=", "description": "设置首次查询等待时间（秒）", "descriptions": { "zh-CN": "设置首次查询等待时间（秒）", "en-US": "Set the initial query timeout in seconds" }, "value": "text" },
+    { "name": "-retry=", "description": "设置查询重试次数", "descriptions": { "zh-CN": "设置查询重试次数", "en-US": "Set the number of query retries" }, "value": "text" },
+    { "name": "-port=", "description": "指定 DNS 服务器端口", "descriptions": { "zh-CN": "指定 DNS 服务器端口", "en-US": "Set the DNS server port" }, "value": "text" },
+    { "name": "-domain=", "description": "指定默认 DNS 域名", "descriptions": { "zh-CN": "指定默认 DNS 域名", "en-US": "Set the default DNS domain" }, "value": "text" },
+    { "name": "-srchlist=", "description": "指定搜索域名列表和默认域名", "descriptions": { "zh-CN": "指定搜索域名列表和默认域名", "en-US": "Set the domain search list and default domain" }, "value": "text" },
+    { "name": "-type=", "choices": ["A", "AAAA", "ANY", "CNAME", "MX", "NS", "PTR", "SOA", "SRV", "TXT"], "aliases": ["-querytype="], "description": "指定 DNS 记录类型", "descriptions": { "zh-CN": "指定 DNS 记录类型", "en-US": "Select the DNS record type" } },
+    { "name": "-class=", "description": "指定 DNS 查询类别", "descriptions": { "zh-CN": "指定 DNS 查询类别", "en-US": "Select the DNS query class" }, "choices": ["IN", "CHAOS", "HESIOD", "ANY"] }
+  ]
+}

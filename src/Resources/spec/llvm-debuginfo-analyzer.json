@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "llvm-debuginfo-analyzer",
+  "description": "按源码结构查看和比较底层调试信息",
+  "descriptions": {
+    "zh-CN": "按源码结构查看和比较底层调试信息",
+    "en-US": "View and compare debug information by source structure"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "--print=", "choices": ["all", "lines", "scopes", "symbols", "types", "summary"],"description": "选择要显示的调试元素", "descriptions": { "zh-CN": "选择要显示的调试元素", "en-US": "Select debug elements to print" } },
+    { "name": "--output-file=", "value": "path", "description": "将结果写入文件", "descriptions": { "zh-CN": "将结果写入文件", "en-US": "Write the result to a file" } },
+    { "name": "--output-folder=", "value": "path", "description": "指定输出目录", "descriptions": { "zh-CN": "指定输出目录", "en-US": "Choose the output directory" } },
+    { "name": "--output-level=", "value": "text", "description": "指定显示的最大词法嵌套层级", "descriptions": { "zh-CN": "指定显示的最大词法嵌套层级", "en-US": "Limit output to a lexical depth" } },
+    { "name": "--output-sort=", "choices": ["line", "name", "kind", "offset"],"description": "选择调试元素的排序依据", "descriptions": { "zh-CN": "选择调试元素的排序依据", "en-US": "Select how to order debug elements" } },
+    { "name": "--report=", "choices": ["all", "list", "view"],"description": "选择报告布局", "descriptions": { "zh-CN": "选择报告布局", "en-US": "Select the report layout" } },
+    { "name": "--select=", "value": "text", "description": "选择名称匹配的调试元素", "descriptions": { "zh-CN": "选择名称匹配的调试元素", "en-US": "Select elements by name" } },
+    { "name": "--select-nocase", "description": "查找时忽略大小写", "descriptions": { "zh-CN": "查找时忽略大小写", "en-US": "Ignore case during selection" } },
+    { "name": "--select-regex", "description": "按正则表达式筛选", "descriptions": { "zh-CN": "按正则表达式筛选", "en-US": "Select by regular expression" } },
+    { "name": "--compare=", "value": "text", "description": "指定需要比较的调试元素", "descriptions": { "zh-CN": "指定需要比较的调试元素", "en-US": "Select the debug elements to compare" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

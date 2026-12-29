@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "launch-vsdevshell",
+  "description": "在 PowerShell 中载入 Visual Studio 开发环境",
+  "descriptions": {
+    "zh-CN": "在 PowerShell 中载入 Visual Studio 开发环境",
+    "en-US": "Load a Visual Studio developer environment in PowerShell"
+  },
+  "ignoreCase": true,
+  "aliases": ["launch-vsdevshell.ps1"],
+  "options": [
+    {"name": "-VsInstallationPath", "description": "选择 Visual Studio 安装目录", "descriptions": {"zh-CN": "选择 Visual Studio 安装目录", "en-US": "Select the Visual Studio installation directory"}, "value": "path"},
+    {"name": "-Latest", "description": "使用最新的 Visual Studio 安装", "descriptions": {"zh-CN": "使用最新的 Visual Studio 安装", "en-US": "Use the newest Visual Studio installation"}},
+    {"name": "-List", "description": "列出可选择的 Visual Studio 安装", "descriptions": {"zh-CN": "列出可选择的 Visual Studio 安装", "en-US": "List Visual Studio installations for selection"}},
+    {"name": "-DisplayProperties", "description": "选择安装列表要显示的属性", "descriptions": {"zh-CN": "选择安装列表要显示的属性", "en-US": "Select which properties to show in the installation list"}, "value": "text"},
+    {"name": "-VsInstanceId", "description": "按实例 ID 选择 Visual Studio 安装", "descriptions": {"zh-CN": "按实例 ID 选择 Visual Studio 安装", "en-US": "Select a Visual Studio installation by instance ID"}, "value": "text"},
+    {"name": "-ExcludePrerelease", "description": "在选择安装时排除预览版", "descriptions": {"zh-CN": "在选择安装时排除预览版", "en-US": "Exclude prerelease installations from selection"}},
+    {"name": "-Arch", "description": "指定构建目标架构", "descriptions": {"zh-CN": "指定构建目标架构", "en-US": "Set the build target architecture"}, "choices": ["x86", "amd64", "x64", "arm", "arm64"]},
+    {"name": "-HostArch", "description": "指定运行工具的主机架构", "descriptions": {"zh-CN": "指定运行工具的主机架构", "en-US": "Set the build tool host architecture"}, "choices": ["x86", "amd64", "x64", "arm64"]},
+    {"name": "-NoLogo", "description": "不显示开发环境横幅", "descriptions": {"zh-CN": "不显示开发环境横幅", "en-US": "Suppress the developer shell banner"}},
+    {"name": "-Preview", "description": "选择最新的预览版工具集", "descriptions": {"zh-CN": "选择最新的预览版工具集", "en-US": "Select the newest preview toolset"}},
+    {"name": "-SkipAutomaticLocation", "description": "初始化后保留当前目录", "descriptions": {"zh-CN": "初始化后保留当前目录", "en-US": "Keep the current directory after initialization"}},
+    {"name": "-VsWherePath", "description": "指定用于查找 Visual Studio 的 vswhere 路径", "descriptions": {"zh-CN": "指定用于查找 Visual Studio 的 vswhere 路径", "en-US": "Set the path to vswhere used to locate Visual Studio"}, "value": "path"}
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "name": "llvm-cov",
+  "description": "查看和导出测试覆盖率",
+  "descriptions": { "zh-CN": "查看和导出测试覆盖率", "en-US": "View and export test coverage" },
+  "subcommands": [
+    {
+      "name": "show",
+      "description": "逐行显示源代码覆盖率",
+      "descriptions": { "zh-CN": "逐行显示源代码覆盖率", "en-US": "Show coverage by source line" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--instr-profile", "aliases": ["-instr-profile"], "description": "读取合并后的性能数据", "descriptions": { "zh-CN": "读取合并后的性能数据", "en-US": "Read indexed profile data" }, "value": "path" },
+        { "name": "--object", "aliases": ["-object"], "description": "指定另一个目标文件", "descriptions": { "zh-CN": "指定另一个目标文件", "en-US": "Add an object file" }, "value": "path" },
+        { "name": "--format", "aliases": ["-format"], "description": "选择覆盖率报告格式", "descriptions": { "zh-CN": "选择覆盖率报告格式", "en-US": "Choose a coverage report format" }, "choices": ["text", "html", "lcov"] },
+        { "name": "--ignore-filename-regex", "description": "排除匹配的源文件", "descriptions": { "zh-CN": "排除匹配的源文件", "en-US": "Exclude matching source files" }, "value": "text" },
+        { "name": "--include-filename-regex", "description": "包含匹配的源文件", "descriptions": { "zh-CN": "包含匹配的源文件", "en-US": "Include matching source files" }, "value": "text" },
+        { "name": "--name", "description": "按函数名筛选", "descriptions": { "zh-CN": "按函数名筛选", "en-US": "Filter by function name" }, "value": "text" },
+        { "name": "--name-regex", "description": "用正则表达式筛选函数", "descriptions": { "zh-CN": "用正则表达式筛选函数", "en-US": "Match function names with a regular expression" }, "value": "text" },
+        { "name": "--path-equivalence", "description": "映射构建时的源文件路径", "descriptions": { "zh-CN": "映射构建时的源文件路径", "en-US": "Remap build-time source paths" }, "value": "text" },
+        { "name": "--compilation-dir", "description": "指定编译时的工作目录", "descriptions": { "zh-CN": "指定编译时的工作目录", "en-US": "Set the compilation working directory" }, "value": "path" },
+        { "name": "--num-threads", "aliases": ["-j"], "description": "限制并行线程数", "descriptions": { "zh-CN": "限制并行线程数", "en-US": "Limit the number of worker threads" }, "value": "text" },
+        { "name": "--summary-only", "description": "只输出摘要", "descriptions": { "zh-CN": "只输出摘要", "en-US": "Show only summary statistics" } },
+        { "name": "--show-branch-summary", "description": "显示分支覆盖率摘要", "descriptions": { "zh-CN": "显示分支覆盖率摘要", "en-US": "Summarize branch coverage" } },
+        { "name": "--arch", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Select the target architecture" }, "value": "text" },
+        { "name": "--debug-file-directory", "description": "添加调试文件搜索目录", "descriptions": { "zh-CN": "添加调试文件搜索目录", "en-US": "Add a debug file search directory" }, "value": "path" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--output-dir", "aliases": ["-output-dir"], "description": "指定报告目录", "descriptions": { "zh-CN": "指定报告目录", "en-US": "Set the report directory" }, "value": "path" },
+        { "name": "--show-branches", "description": "显示分支计数或百分比", "descriptions": { "zh-CN": "显示分支计数或百分比", "en-US": "Show branch counts or percentages" }, "choices": ["count", "percent"] },
+        { "name": "--show-regions", "description": "标注代码区域的执行次数", "descriptions": { "zh-CN": "标注代码区域的执行次数", "en-US": "Annotate region execution counts" } },
+        { "name": "--show-line-counts", "description": "显示行执行次数", "descriptions": { "zh-CN": "显示行执行次数", "en-US": "Show line execution counts" } },
+        { "name": "--show-instantiations", "description": "显示每个模板实例", "descriptions": { "zh-CN": "显示每个模板实例", "en-US": "Show each template instantiation" } },
+        { "name": "--show-expansions", "description": "展开宏覆盖率", "descriptions": { "zh-CN": "展开宏覆盖率", "en-US": "Show coverage of macro expansions" } },
+        { "name": "--project-title", "description": "指定报告标题", "descriptions": { "zh-CN": "指定报告标题", "en-US": "Set the report title" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "report",
+      "description": "按文件或函数汇总覆盖率",
+      "descriptions": { "zh-CN": "按文件或函数汇总覆盖率", "en-US": "Summarize coverage by file or function" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--instr-profile", "aliases": ["-instr-profile"], "description": "读取合并后的性能数据", "descriptions": { "zh-CN": "读取合并后的性能数据", "en-US": "Read indexed profile data" }, "value": "path" },
+        { "name": "--object", "aliases": ["-object"], "description": "指定另一个目标文件", "descriptions": { "zh-CN": "指定另一个目标文件", "en-US": "Add an object file" }, "value": "path" },
+        { "name": "--format", "aliases": ["-format"], "description": "选择覆盖率报告格式", "descriptions": { "zh-CN": "选择覆盖率报告格式", "en-US": "Choose a coverage report format" }, "choices": ["text", "html", "lcov"] },
+        { "name": "--ignore-filename-regex", "description": "排除匹配的源文件", "descriptions": { "zh-CN": "排除匹配的源文件", "en-US": "Exclude matching source files" }, "value": "text" },
+        { "name": "--include-filename-regex", "description": "包含匹配的源文件", "descriptions": { "zh-CN": "包含匹配的源文件", "en-US": "Include matching source files" }, "value": "text" },
+        { "name": "--name", "description": "按函数名筛选", "descriptions": { "zh-CN": "按函数名筛选", "en-US": "Filter by function name" }, "value": "text" },
+        { "name": "--name-regex", "description": "用正则表达式筛选函数", "descriptions": { "zh-CN": "用正则表达式筛选函数", "en-US": "Match function names with a regular expression" }, "value": "text" },
+        { "name": "--path-equivalence", "description": "映射构建时的源文件路径", "descriptions": { "zh-CN": "映射构建时的源文件路径", "en-US": "Remap build-time source paths" }, "value": "text" },
+        { "name": "--compilation-dir", "description": "指定编译时的工作目录", "descriptions": { "zh-CN": "指定编译时的工作目录", "en-US": "Set the compilation working directory" }, "value": "path" },
+        { "name": "--num-threads", "aliases": ["-j"], "description": "限制并行线程数", "descriptions": { "zh-CN": "限制并行线程数", "en-US": "Limit the number of worker threads" }, "value": "text" },
+        { "name": "--summary-only", "description": "只输出摘要", "descriptions": { "zh-CN": "只输出摘要", "en-US": "Show only summary statistics" } },
+        { "name": "--show-branch-summary", "description": "显示分支覆盖率摘要", "descriptions": { "zh-CN": "显示分支覆盖率摘要", "en-US": "Summarize branch coverage" } },
+        { "name": "--arch", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Select the target architecture" }, "value": "text" },
+        { "name": "--debug-file-directory", "description": "添加调试文件搜索目录", "descriptions": { "zh-CN": "添加调试文件搜索目录", "en-US": "Add a debug file search directory" }, "value": "path" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--show-functions", "description": "按函数显示统计", "descriptions": { "zh-CN": "按函数显示统计", "en-US": "Report per-function totals" } }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "导出 JSON 或 LCOV 覆盖率数据",
+      "descriptions": { "zh-CN": "导出 JSON 或 LCOV 覆盖率数据", "en-US": "Export coverage as JSON or LCOV" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "--instr-profile", "aliases": ["-instr-profile"], "description": "读取合并后的性能数据", "descriptions": { "zh-CN": "读取合并后的性能数据", "en-US": "Read indexed profile data" }, "value": "path" },
+        { "name": "--object", "aliases": ["-object"], "description": "指定另一个目标文件", "descriptions": { "zh-CN": "指定另一个目标文件", "en-US": "Add an object file" }, "value": "path" },
+        { "name": "--format", "aliases": ["-format"], "description": "选择覆盖率报告格式", "descriptions": { "zh-CN": "选择覆盖率报告格式", "en-US": "Choose a coverage report format" }, "choices": ["text", "html", "lcov"] },
+        { "name": "--ignore-filename-regex", "description": "排除匹配的源文件", "descriptions": { "zh-CN": "排除匹配的源文件", "en-US": "Exclude matching source files" }, "value": "text" },
+        { "name": "--include-filename-regex", "description": "包含匹配的源文件", "descriptions": { "zh-CN": "包含匹配的源文件", "en-US": "Include matching source files" }, "value": "text" },
+        { "name": "--name", "description": "按函数名筛选", "descriptions": { "zh-CN": "按函数名筛选", "en-US": "Filter by function name" }, "value": "text" },
+        { "name": "--name-regex", "description": "用正则表达式筛选函数", "descriptions": { "zh-CN": "用正则表达式筛选函数", "en-US": "Match function names with a regular expression" }, "value": "text" },
+        { "name": "--path-equivalence", "description": "映射构建时的源文件路径", "descriptions": { "zh-CN": "映射构建时的源文件路径", "en-US": "Remap build-time source paths" }, "value": "text" },
+        { "name": "--compilation-dir", "description": "指定编译时的工作目录", "descriptions": { "zh-CN": "指定编译时的工作目录", "en-US": "Set the compilation working directory" }, "value": "path" },
+        { "name": "--num-threads", "aliases": ["-j"], "description": "限制并行线程数", "descriptions": { "zh-CN": "限制并行线程数", "en-US": "Limit the number of worker threads" }, "value": "text" },
+        { "name": "--summary-only", "description": "只输出摘要", "descriptions": { "zh-CN": "只输出摘要", "en-US": "Show only summary statistics" } },
+        { "name": "--show-branch-summary", "description": "显示分支覆盖率摘要", "descriptions": { "zh-CN": "显示分支覆盖率摘要", "en-US": "Summarize branch coverage" } },
+        { "name": "--arch", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Select the target architecture" }, "value": "text" },
+        { "name": "--debug-file-directory", "description": "添加调试文件搜索目录", "descriptions": { "zh-CN": "添加调试文件搜索目录", "en-US": "Add a debug file search directory" }, "value": "path" },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+        { "name": "--skip-branches", "description": "忽略分支数据", "descriptions": { "zh-CN": "忽略分支数据", "en-US": "Omit branch data" } },
+        { "name": "--skip-functions", "description": "忽略函数数据", "descriptions": { "zh-CN": "忽略函数数据", "en-US": "Omit function data" } },
+        { "name": "--skip-expansions", "description": "忽略宏展开", "descriptions": { "zh-CN": "忽略宏展开", "en-US": "Omit macro expansions" } }
+      ]
+    },
+    {
+      "name": "gcov",
+      "description": "读取 gcov 兼容的覆盖率文件",
+      "descriptions": { "zh-CN": "读取 gcov 兼容的覆盖率文件", "en-US": "Read gcov-compatible coverage files" },
+      "argument": "path",
+      "showPathsOnEmpty": false,
+      "options": [
+        { "name": "-a", "description": "显示所有基本块", "descriptions": { "zh-CN": "显示所有基本块", "en-US": "Show all basic blocks" } },
+        { "name": "-b", "description": "显示分支概率", "descriptions": { "zh-CN": "显示分支概率", "en-US": "Show branch probabilities" } },
+        { "name": "-c", "description": "显示分支次数", "descriptions": { "zh-CN": "显示分支次数", "en-US": "Show branch counts" } },
+        { "name": "-f", "description": "显示函数摘要", "descriptions": { "zh-CN": "显示函数摘要", "en-US": "Show function summaries" } },
+        { "name": "-o", "description": "指定目标文件或所在目录", "descriptions": { "zh-CN": "指定目标文件或所在目录", "en-US": "Choose the object or its directory" }, "value": "path" },
+        { "name": "-p", "description": "保留路径", "descriptions": { "zh-CN": "保留路径", "en-US": "Preserve paths" } },
+        { "name": "-t", "description": "输出到标准输出", "descriptions": { "zh-CN": "输出到标准输出", "en-US": "Write to standard output" } },
+        { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+      ]
+    }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-help"], "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"], "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "clang-include-cleaner",
+  "description": "查找缺失和未使用的头文件引用",
+  "descriptions": {
+    "zh-CN": "查找缺失和未使用的头文件引用",
+    "en-US": "Find missing and unused include directives"
+  },
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的源文件", "descriptions": { "zh-CN": "要处理的源文件", "en-US": "Source files to process" } }
+  ],
+  "options": [
+    { "name": "--disable-insert", "description": "不建议添补头文件", "descriptions": { "zh-CN": "不建议添补头文件", "en-US": "Disable recommendations to insert includes" } },
+    { "name": "--disable-remove", "description": "不建议删除头文件", "descriptions": { "zh-CN": "不建议删除头文件", "en-US": "Disable recommendations to remove includes" } },
+    { "name": "--edit", "description": "将改动直接应用到源文件", "descriptions": { "zh-CN": "将改动直接应用到源文件", "en-US": "Apply edits to source files" } },
+    { "name": "--print=", "choices": ["changes"],"description": "输出建议改动或修改后的代码", "descriptions": { "zh-CN": "输出建议改动或修改后的代码", "en-US": "Print recommended changes or the resulting source" } },
+    { "name": "--html=", "value": "path", "description": "将建议及原因写入 HTML 报告", "descriptions": { "zh-CN": "将建议及原因写入 HTML 报告", "en-US": "Write recommendations and explanations to an HTML report" } },
+    { "name": "--ignore-headers=", "value": "text", "description": "忽略匹配这些正则表达式的头文件", "descriptions": { "zh-CN": "忽略匹配这些正则表达式的头文件", "en-US": "Ignore headers matching these regular expressions" } },
+    { "name": "--only-headers=", "value": "text", "description": "仅分析匹配这些正则表达式的头文件", "descriptions": { "zh-CN": "仅分析匹配这些正则表达式的头文件", "en-US": "Only analyze headers matching these regular expressions" } },
+    { "name": "-p", "value": "path", "description": "查找含编译命令数据库的构建目录", "descriptions": { "zh-CN": "查找含编译命令数据库的构建目录", "en-US": "Read the compilation database from this build directory" } },
+    { "name": "--extra-arg=", "value": "text", "description": "在编译命令末尾追加参数", "descriptions": { "zh-CN": "在编译命令末尾追加参数", "en-US": "Append an argument to each compiler command" } },
+    { "name": "--extra-arg-before=", "value": "text", "description": "在编译命令开头添加参数", "descriptions": { "zh-CN": "在编译命令开头添加参数", "en-US": "Prepend an argument to each compiler command" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } }
+  ]
+}

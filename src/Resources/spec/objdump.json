@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "objdump",
+  "description": "查看目标文件、库和可执行文件的内容",
+  "descriptions": {"zh-CN":"查看目标文件、库和可执行文件的内容","en-US":"Inspect the contents of objects, libraries, and executables"},
+  "aliases": ["x86_64-w64-mingw32-objdump","i686-w64-mingw32-objdump"],
+  "positionals": [
+    { "description": "目标文件、库或可执行文件", "descriptions": {"zh-CN": "目标文件、库或可执行文件", "en-US": "Objects, libraries, or executables"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-H"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--demangle", "aliases": ["-C"],"description": "将修饰的符号名称解码为原名", "descriptions": {"zh-CN": "将修饰的符号名称解码为原名", "en-US": "Demangle encoded symbol names"} },
+    { "name": "--debugging", "aliases": ["-g"],"description": "显示调试信息", "descriptions": {"zh-CN": "显示调试信息", "en-US": "Display debugging information"} },
+    { "name": "--archive-headers", "aliases": ["-a"],"description": "显示档案成员头", "descriptions": {"zh-CN": "显示档案成员头", "en-US": "Display archive member headers"} },
+    { "name": "--file-headers", "aliases": ["-f"],"description": "显示各输入文件的文件头", "descriptions": {"zh-CN": "显示各输入文件的文件头", "en-US": "Display the header of each input file"} },
+    { "name": "--private-headers", "aliases": ["-p"],"description": "显示格式专用的文件头和表", "descriptions": {"zh-CN": "显示格式专用的文件头和表", "en-US": "Display format-specific headers and tables"} },
+    { "name": "--section-headers", "aliases": ["-h", "--headers"],"description": "显示各段的文件头信息", "descriptions": {"zh-CN": "显示各段的文件头信息", "en-US": "Display section header summaries"} },
+    { "name": "--all-headers", "aliases": ["-x"],"description": "显示所有可用的头、符号和重定位信息", "descriptions": {"zh-CN": "显示所有可用的头、符号和重定位信息", "en-US": "Display all available headers, symbols, and relocations"} },
+    { "name": "--disassemble", "aliases": ["-d"],"description": "反汇编含指令的段", "descriptions": {"zh-CN": "反汇编含指令的段", "en-US": "Disassemble sections containing instructions"} },
+    { "name": "--disassemble-all", "aliases": ["-D"],"description": "反汇编所有非空段", "descriptions": {"zh-CN": "反汇编所有非空段", "en-US": "Disassemble all nonempty sections"} },
+    { "name": "--source", "aliases": ["-S"],"description": "将源代码与反汇编结果交错显示", "descriptions": {"zh-CN": "将源代码与反汇编结果交错显示", "en-US": "Interleave source code with disassembly"} },
+    { "name": "--line-numbers", "aliases": ["-l"],"description": "显示源文件名和行号", "descriptions": {"zh-CN": "显示源文件名和行号", "en-US": "Display source filenames and line numbers"} },
+    { "name": "--syms", "aliases": ["-t"],"description": "显示符号表", "descriptions": {"zh-CN": "显示符号表", "en-US": "Display the symbol table"} },
+    { "name": "--dynamic-syms", "aliases": ["-T"],"description": "显示动态符号表", "descriptions": {"zh-CN": "显示动态符号表", "en-US": "Display the dynamic symbol table"} },
+    { "name": "--reloc", "aliases": ["-r"],"description": "显示重定位记录", "descriptions": {"zh-CN": "显示重定位记录", "en-US": "Display relocation entries"} },
+    { "name": "--dynamic-reloc", "aliases": ["-R"],"description": "显示动态重定位记录", "descriptions": {"zh-CN": "显示动态重定位记录", "en-US": "Display dynamic relocation entries"} },
+    { "name": "--full-contents", "aliases": ["-s"],"description": "显示各段的完整内容", "descriptions": {"zh-CN": "显示各段的完整内容", "en-US": "Display full section contents"} },
+    { "name": "--section", "aliases": ["-j"],"description": "仅显示指定段", "descriptions": {"zh-CN": "仅显示指定段", "en-US": "Display a selected section only"},"value": "text" },
+    { "name": "--target", "aliases": ["-b"],"description": "指定输入文件的 BFD 格式", "descriptions": {"zh-CN": "指定输入文件的 BFD 格式", "en-US": "Set the input BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--architecture", "aliases": ["-m"],"description": "选择反汇编架构", "descriptions": {"zh-CN": "选择反汇编架构", "en-US": "Set the disassembly architecture"},"value": "text" },
+    { "name": "--disassembler-options", "aliases": ["-M"],"description": "设置反汇编格式", "descriptions": {"zh-CN": "设置反汇编格式", "en-US": "Set the disassembly format"},"choices": ["intel", "att", "intel-mnemonic", "att-mnemonic"] },
+    { "name": "--start-address", "description": "从指定地址开始显示", "descriptions": {"zh-CN": "从指定地址开始显示", "en-US": "Start displaying at the specified address"},"value": "text" },
+    { "name": "--stop-address", "description": "在指定地址停止显示", "descriptions": {"zh-CN": "在指定地址停止显示", "en-US": "Stop displaying at the specified address"},"value": "text" },
+    { "name": "--dwarf", "aliases": ["-W"],"description": "显示 DWARF 调试段", "descriptions": {"zh-CN": "显示 DWARF 调试段", "en-US": "Display DWARF debugging sections"} },
+    { "name": "--wide", "aliases": ["-w"],"description": "使用宽输出格式", "descriptions": {"zh-CN": "使用宽输出格式", "en-US": "Use wide output formatting"} }
+  ]
+}

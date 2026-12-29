@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "sptaggregate",
+  "description": "将 ETL 跟踪汇总为 SPT 文件",
+  "descriptions": {
+    "zh-CN": "将 ETL 跟踪汇总为 SPT 文件",
+    "en-US": "Aggregate ETL traces into an SPT file"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "输出 SPT 文件", "descriptions": {"zh-CN": "输出 SPT 文件", "en-US": "Output SPT file"}}
+  ],
+  "options": [
+    {"name": "/help", "description": "显示跟踪汇总帮助", "descriptions": {"zh-CN": "显示跟踪汇总帮助", "en-US": "Show trace aggregation help"}},
+    {"name": "/etl", "description": "指定 ETL 输入文件", "descriptions": {"zh-CN": "指定 ETL 输入文件", "en-US": "Set the input ETL file"}, "value": "path"},
+    {"name": "/process:", "description": "按进程映像筛选采样事件", "descriptions": {"zh-CN": "按进程映像筛选采样事件", "en-US": "Filter samples by process image"}, "value": "path"},
+    {"name": "/binary:", "description": "按模块名筛选采样事件", "descriptions": {"zh-CN": "按模块名筛选采样事件", "en-US": "Filter samples by module name"}, "value": "text"},
+    {"name": "/nokernel", "description": "排除操作系统内核样本", "descriptions": {"zh-CN": "排除操作系统内核样本", "en-US": "Exclude operating system kernel samples"}}
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "name": "meson",
+  "description": "配置、编译和测试 Meson 项目",
+  "descriptions": {
+    "zh-CN": "配置、编译和测试 Meson 项目",
+    "en-US": "Configure, build and test Meson projects"
+  },
+  "options": [
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show help for the command" }, "aliases": ["-h"], "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "setup",
+      "description": "创建或更新构建目录",
+      "descriptions": { "zh-CN": "创建或更新构建目录", "en-US": "Create or update a build directory" },
+      "options": [
+        { "name": "--backend", "description": "选择构建后端", "descriptions": { "zh-CN": "选择构建后端", "en-US": "Choose the build backend" }, "choices": ["ninja", "none", "vs", "vs2010", "vs2012", "vs2013", "vs2015", "vs2017", "vs2019", "vs2022", "vs2026", "xcode"] },
+        { "name": "--buildtype", "description": "选择构建类型", "descriptions": { "zh-CN": "选择构建类型", "en-US": "Choose the build type" }, "choices": ["plain", "debug", "debugoptimized", "release", "minsize", "custom"] },
+        { "name": "--prefix", "description": "指定安装前缀", "descriptions": { "zh-CN": "指定安装前缀", "en-US": "Set the installation prefix" }, "value": "path" },
+        { "name": "--default-library", "description": "指定默认库类型", "descriptions": { "zh-CN": "指定默认库类型", "en-US": "Set the default library type" }, "choices": ["shared", "static", "both"] },
+        { "name": "--warning-level", "description": "指定编译器警告级别", "descriptions": { "zh-CN": "指定编译器警告级别", "en-US": "Set the compiler warning level" }, "choices": ["0", "1", "2", "3", "everything"] },
+        { "name": "--werror", "description": "将编译警告视为错误", "descriptions": { "zh-CN": "将编译警告视为错误", "en-US": "Treat compiler warnings as errors" } },
+        { "name": "-D", "description": "设置项目选项（名称=值）", "descriptions": { "zh-CN": "设置项目选项（名称=值）", "en-US": "Set a project option as name=value" }, "value": "text" },
+        { "name": "--cross-file", "description": "指定交叉编译配置文件", "descriptions": { "zh-CN": "指定交叉编译配置文件", "en-US": "Read a cross-compilation file" }, "value": "path" },
+        { "name": "--native-file", "description": "指定本机编译配置文件", "descriptions": { "zh-CN": "指定本机编译配置文件", "en-US": "Read a native machine file" }, "value": "path" },
+        { "name": "--reconfigure", "description": "重新配置已有构建目录", "descriptions": { "zh-CN": "重新配置已有构建目录", "en-US": "Reconfigure an existing build" } },
+        { "name": "--wipe", "description": "清空并重新配置构建目录", "descriptions": { "zh-CN": "清空并重新配置构建目录", "en-US": "Wipe and reconfigure the build directory" } }
+      ],
+      "positionals": [
+        { "description": "构建目录", "descriptions": { "zh-CN": "构建目录", "en-US": "Build directory" }, "value": "path" },
+        { "description": "源代码目录", "descriptions": { "zh-CN": "源代码目录", "en-US": "Source directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "compile",
+      "description": "编译指定目标",
+      "descriptions": { "zh-CN": "编译指定目标", "en-US": "Compile selected targets" },
+      "options": [
+        { "name": "-C", "description": "指定构建目录", "descriptions": { "zh-CN": "指定构建目录", "en-US": "Use the specified build directory" }, "value": "path" },
+        { "name": "--jobs", "description": "设置并发编译任务数", "descriptions": { "zh-CN": "设置并发编译任务数", "en-US": "Set the parallel job count" }, "aliases": ["-j"], "value": "text" },
+        { "name": "--clean", "description": "清理编译产物", "descriptions": { "zh-CN": "清理编译产物", "en-US": "Clean compiled outputs" } },
+        { "name": "--verbose", "description": "显示完整编译命令", "descriptions": { "zh-CN": "显示完整编译命令", "en-US": "Print full compiler commands" }, "aliases": ["-v"] }
+      ],
+      "positionals": [
+        { "description": "编译目标", "descriptions": { "zh-CN": "编译目标", "en-US": "Build target" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "运行测试",
+      "descriptions": { "zh-CN": "运行测试", "en-US": "Run tests" },
+      "options": [
+        { "name": "-C", "description": "指定构建目录", "descriptions": { "zh-CN": "指定构建目录", "en-US": "Use the specified build directory" }, "value": "path" },
+        { "name": "--suite", "description": "选择测试套件", "descriptions": { "zh-CN": "选择测试套件", "en-US": "Select a test suite" }, "value": "text" },
+        { "name": "--print-errorlogs", "description": "显示失败测试的日志", "descriptions": { "zh-CN": "显示失败测试的日志", "en-US": "Print logs from failing tests" } },
+        { "name": "--no-rebuild", "description": "跳过重新构建", "descriptions": { "zh-CN": "跳过重新构建", "en-US": "Skip rebuilding" } },
+        { "name": "--verbose", "description": "显示完整测试输出", "descriptions": { "zh-CN": "显示完整测试输出", "en-US": "Show full test output" }, "aliases": ["-v"] }
+      ],
+      "positionals": [
+        { "description": "测试名称", "descriptions": { "zh-CN": "测试名称", "en-US": "Test name" }, "value": "text", "repeatable": true }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "安装构建产物",
+      "descriptions": { "zh-CN": "安装构建产物", "en-US": "Install build outputs" },
+      "options": [
+        { "name": "-C", "description": "指定构建目录", "descriptions": { "zh-CN": "指定构建目录", "en-US": "Use the specified build directory" }, "value": "path" },
+        { "name": "--destdir", "description": "指定暂存安装目录", "descriptions": { "zh-CN": "指定暂存安装目录", "en-US": "Set the staging directory" }, "value": "path" },
+        { "name": "--dry-run", "description": "预览安装操作", "descriptions": { "zh-CN": "预览安装操作", "en-US": "Preview installation steps" }, "aliases": ["-n"] },
+        { "name": "--only-changed", "description": "仅安装已更改的文件", "descriptions": { "zh-CN": "仅安装已更改的文件", "en-US": "Install only changed files" } }
+      ]
+    },
+    {
+      "name": "configure",
+      "description": "查看或修改构建选项",
+      "descriptions": { "zh-CN": "查看或修改构建选项", "en-US": "Inspect or change build options" },
+      "options": [
+        { "name": "--buildtype", "description": "选择构建类型", "descriptions": { "zh-CN": "选择构建类型", "en-US": "Choose the build type" }, "choices": ["plain", "debug", "debugoptimized", "release", "minsize", "custom"] },
+        { "name": "--prefix", "description": "指定安装前缀", "descriptions": { "zh-CN": "指定安装前缀", "en-US": "Set the installation prefix" }, "value": "path" },
+        { "name": "--default-library", "description": "指定默认库类型", "descriptions": { "zh-CN": "指定默认库类型", "en-US": "Set the default library type" }, "choices": ["shared", "static", "both"] },
+        { "name": "--warning-level", "description": "指定编译器警告级别", "descriptions": { "zh-CN": "指定编译器警告级别", "en-US": "Set the compiler warning level" }, "choices": ["0", "1", "2", "3", "everything"] },
+        { "name": "--werror", "description": "将编译警告视为错误", "descriptions": { "zh-CN": "将编译警告视为错误", "en-US": "Treat compiler warnings as errors" } },
+        { "name": "-D", "description": "设置项目选项（名称=值）", "descriptions": { "zh-CN": "设置项目选项（名称=值）", "en-US": "Set a project option as name=value" }, "value": "text" }
+      ],
+      "positionals": [
+        { "description": "构建目录", "descriptions": { "zh-CN": "构建目录", "en-US": "Build directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "introspect",
+      "description": "查询项目和目标信息",
+      "descriptions": { "zh-CN": "查询项目和目标信息", "en-US": "Inspect the project and its targets" },
+      "options": [
+        { "name": "--targets", "description": "列出构建目标", "descriptions": { "zh-CN": "列出构建目标", "en-US": "List build targets" } },
+        { "name": "--dependencies", "description": "列出项目依赖", "descriptions": { "zh-CN": "列出项目依赖", "en-US": "List project dependencies" } },
+        { "name": "--buildoptions", "description": "列出构建选项", "descriptions": { "zh-CN": "列出构建选项", "en-US": "List build options" } }
+      ],
+      "positionals": [
+        { "description": "构建目录", "descriptions": { "zh-CN": "构建目录", "en-US": "Build directory" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "dist",
+      "description": "生成源码分发包",
+      "descriptions": { "zh-CN": "生成源码分发包", "en-US": "Create a source distribution" },
+      "options": [
+        { "name": "-C", "description": "指定构建目录", "descriptions": { "zh-CN": "指定构建目录", "en-US": "Use the specified build directory" }, "value": "path" },
+        { "name": "--formats", "description": "选择归档格式", "descriptions": { "zh-CN": "选择归档格式", "en-US": "Choose archive formats" }, "choices": ["xztar", "gztar", "zip"] }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "初始化项目",
+      "descriptions": { "zh-CN": "初始化项目", "en-US": "Initialize a project" },
+      "options": [
+        { "name": "--name", "description": "设置项目名", "descriptions": { "zh-CN": "设置项目名", "en-US": "Set the project name" }, "aliases": ["-n"], "value": "text" },
+        { "name": "--type", "description": "选择项目类型", "descriptions": { "zh-CN": "选择项目类型", "en-US": "Choose a project type" }, "choices": ["executable", "library"] }
+      ]
+    },
+    { "name": "wrap", "description": "管理子项目包", "descriptions": { "zh-CN": "管理子项目包", "en-US": "Manage subproject wraps" } },
+    { "name": "help", "description": "查看命令用法", "descriptions": { "zh-CN": "查看命令用法", "en-US": "Show command usage" } }
+  ]
+}

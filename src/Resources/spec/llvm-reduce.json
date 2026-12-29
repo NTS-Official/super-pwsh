@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "llvm-reduce",
+  "description": "缩减可复现问题的 LLVM IR 测试用例",
+  "descriptions": {
+    "zh-CN": "缩减可复现问题的 LLVM IR 测试用例",
+    "en-US": "Reduce LLVM IR test cases while preserving a reproducer"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+  ],
+  "options": [
+    { "name": "--test=", "value": "path", "description": "指定判断问题能否复现的测试程序", "descriptions": { "zh-CN": "指定判断问题能否复现的测试程序", "en-US": "Select the program that checks the reproducer" } },
+    { "name": "--test-arg=", "value": "text", "description": "向测试程序追加参数", "descriptions": { "zh-CN": "向测试程序追加参数", "en-US": "Append an argument to the test program" } },
+    { "name": "--abort-on-invalid-reduction", "description": "缩减产生无效代码时停止", "descriptions": { "zh-CN": "缩减产生无效代码时停止", "en-US": "Stop if reduction produces invalid code" } },
+    { "name": "--delta-passes=", "value": "text", "description": "选择缩减步骤", "descriptions": { "zh-CN": "选择缩减步骤", "en-US": "Select reduction passes" } },
+    { "name": "--print-delta-passes", "description": "列出可用的缩减步骤", "descriptions": { "zh-CN": "列出可用的缩减步骤", "en-US": "List available reduction passes" } },
+    { "name": "--skip-delta-passes=", "value": "text", "description": "跳过指定缩减步骤", "descriptions": { "zh-CN": "跳过指定缩减步骤", "en-US": "Skip named reduction passes" } },
+    { "name": "--max-pass-iterations=", "value": "text", "description": "限制缩减轮数", "descriptions": { "zh-CN": "限制缩减轮数", "en-US": "Limit reduction iterations" } },
+    { "name": "--mtriple=", "value": "text", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Set the target triple" } },
+    { "name": "--verbose", "description": "显示缩减过程", "descriptions": { "zh-CN": "显示缩减过程", "en-US": "Show reduction details" } },
+    { "name": "-x=", "choices": ["ir", "mir"],"description": "指定输入表示形式", "descriptions": { "zh-CN": "指定输入表示形式", "en-US": "Set the input representation" } },
+    { "name": "-j", "value": "text", "description": "指定并行任务数", "descriptions": { "zh-CN": "指定并行任务数", "en-US": "Set parallel job count" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

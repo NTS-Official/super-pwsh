@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "msbuild",
+  "description": "运行 MSBuild 构建、还原和项目检查",
+  "descriptions": {
+    "zh-CN": "运行 MSBuild 构建、还原和项目检查",
+    "en-US": "Run MSBuild builds, restores, and project inspection"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "项目文件、解决方案或解决方案筛选文件", "descriptions": {"zh-CN": "项目文件、解决方案或解决方案筛选文件", "en-US": "Project, solution, or solution filter file"}}
+  ],
+  "options": [
+    {"name": "/help", "description": "显示 MSBuild 命令帮助", "descriptions": {"zh-CN": "显示 MSBuild 命令帮助", "en-US": "Show MSBuild command help"}, "aliases": ["/?", "/h", "-help", "-?", "-h"]},
+    {"name": "/nologo", "description": "不显示构建工具启动横幅", "descriptions": {"zh-CN": "不显示构建工具启动横幅", "en-US": "Suppress the build tool banner"}, "aliases": ["-nologo"]},
+    {"name": "/version", "description": "显示 MSBuild 版本", "descriptions": {"zh-CN": "显示 MSBuild 版本", "en-US": "Print the MSBuild version"}, "aliases": ["/ver", "-version", "-ver"]},
+    {"name": "/target:", "description": "运行指定目标，可用分号分隔多个名称", "descriptions": {"zh-CN": "运行指定目标，可用分号分隔多个名称", "en-US": "Run named targets separated by semicolons"}, "value": "text", "aliases": ["/t:", "-target:", "-t:"]},
+    {"name": "/property:", "description": "设置项目属性，格式为名称和值", "descriptions": {"zh-CN": "设置项目属性，格式为名称和值", "en-US": "Set project properties by name and value"}, "value": "text", "aliases": ["/p:", "-property:", "-p:"]},
+    {"name": "/restore:", "description": "控制是否在构建前还原依赖", "descriptions": {"zh-CN": "控制是否在构建前还原依赖", "en-US": "Restore dependencies before building, unless set to false"}, "choices": ["true", "false"], "aliases": ["/r:", "-restore:", "-r:"]},
+    {"name": "/restoreProperty:", "description": "设置仅在还原时生效的项目属性", "descriptions": {"zh-CN": "设置仅在还原时生效的项目属性", "en-US": "Set project properties used only during restore"}, "value": "text", "aliases": ["/rp:", "-restoreProperty:", "-rp:"]},
+    {"name": "/maxCpuCount:", "description": "限制并行构建进程数", "descriptions": {"zh-CN": "限制并行构建进程数", "en-US": "Limit the number of concurrent build processes"}, "value": "text", "aliases": ["/m:", "-maxCpuCount:", "-m:"]},
+    {"name": "/verbosity:", "description": "选择构建日志详细程度", "descriptions": {"zh-CN": "选择构建日志详细程度", "en-US": "Select the build log verbosity"}, "choices": ["quiet", "minimal", "normal", "detailed", "diagnostic", "q", "m", "n", "d", "diag"], "aliases": ["/v:", "-verbosity:", "-v:"]},
+    {"name": "/binaryLogger:", "description": "将构建事件写入二进制日志，可指定日志路径", "descriptions": {"zh-CN": "将构建事件写入二进制日志，可指定日志路径", "en-US": "Write build events to a binary log with an optional filename"}, "value": "path", "aliases": ["/bl:", "-binaryLogger:", "-bl:"]},
+    {"name": "/fileLogger", "description": "将构建事件写入文本日志", "descriptions": {"zh-CN": "将构建事件写入文本日志", "en-US": "Write build events to a text log"}, "aliases": ["/fl", "-fileLogger", "-fl"]},
+    {"name": "/fileLoggerParameters:", "description": "指定文本日志的路径、级别和其他参数", "descriptions": {"zh-CN": "指定文本日志的路径、级别和其他参数", "en-US": "Set the text log path, verbosity, and other parameters"}, "value": "text", "aliases": ["/flp:", "-fileLoggerParameters:", "-flp:"]},
+    {"name": "/distributedFileLogger", "description": "为每个构建节点单独记录日志", "descriptions": {"zh-CN": "为每个构建节点单独记录日志", "en-US": "Write a separate log for each build node"}, "aliases": ["/dfl", "-distributedFileLogger", "-dfl"]},
+    {"name": "/consoleLoggerParameters:", "description": "配置控制台日志的内容和格式", "descriptions": {"zh-CN": "配置控制台日志的内容和格式", "en-US": "Configure console logger content and formatting"}, "value": "text", "aliases": ["/clp:", "-consoleLoggerParameters:", "-clp:"]},
+    {"name": "/noConsoleLogger", "description": "关闭控制台日志记录", "descriptions": {"zh-CN": "关闭控制台日志记录", "en-US": "Disable console logging"}, "aliases": ["/noconlog", "-noConsoleLogger", "-noconlog"]},
+    {"name": "/logger:", "description": "加载指定的自定义构建日志记录器", "descriptions": {"zh-CN": "加载指定的自定义构建日志记录器", "en-US": "Load a custom build logger"}, "value": "text", "aliases": ["/l:", "-logger:", "-l:"]},
+    {"name": "/distributedLogger:", "description": "配置中央日志记录器和转发记录器", "descriptions": {"zh-CN": "配置中央日志记录器和转发记录器", "en-US": "Configure central and forwarding loggers"}, "value": "text", "aliases": ["/dl:", "-distributedLogger:", "-dl:"]},
+    {"name": "/terminalLogger:", "description": "控制是否使用交互式终端日志界面", "descriptions": {"zh-CN": "控制是否使用交互式终端日志界面", "en-US": "Choose whether to use the terminal logger"}, "choices": ["auto", "on", "off"], "aliases": ["/tl:", "-terminalLogger:", "-tl:"]},
+    {"name": "/terminalLoggerParameters:", "description": "配置终端日志界面的参数", "descriptions": {"zh-CN": "配置终端日志界面的参数", "en-US": "Configure terminal logger settings"}, "value": "text", "aliases": ["/tlp:", "-terminalLoggerParameters:", "-tlp:"]},
+    {"name": "/nodeReuse:", "description": "控制构建完成后是否保留工作进程", "descriptions": {"zh-CN": "控制构建完成后是否保留工作进程", "en-US": "Control whether build worker nodes are kept for reuse"}, "choices": ["true", "false"], "aliases": ["/nr:", "-nodeReuse:", "-nr:"]},
+    {"name": "/graphBuild:", "description": "控制是否先评估项目引用图再调度构建", "descriptions": {"zh-CN": "控制是否先评估项目引用图再调度构建", "en-US": "Control whether the project reference graph is evaluated before scheduling"}, "choices": ["true", "false"], "aliases": ["/graph:", "-graphBuild:", "-graph:"]},
+    {"name": "/isolateProjects:", "description": "设置项目隔离模式", "descriptions": {"zh-CN": "设置项目隔离模式", "en-US": "Set the project isolation mode"}, "choices": ["true", "false", "MessageUponIsolationViolation"], "aliases": ["/isolate:", "-isolateProjects:", "-isolate:"]},
+    {"name": "/toolsVersion:", "description": "选择用于构建的 MSBuild 工具集版本", "descriptions": {"zh-CN": "选择用于构建的 MSBuild 工具集版本", "en-US": "Choose the MSBuild toolset version"}, "value": "text", "aliases": ["/tv:", "-toolsVersion:", "-tv:"]},
+    {"name": "/validate:", "description": "按默认或指定架构文件验证项目", "descriptions": {"zh-CN": "按默认或指定架构文件验证项目", "en-US": "Validate the project with the default or specified schema"}, "value": "path", "aliases": ["/val:", "-validate:", "-val:"]},
+    {"name": "/preprocess:", "description": "展开项目导入并可将结果写入文件", "descriptions": {"zh-CN": "展开项目导入并可将结果写入文件", "en-US": "Expand project imports with optional output to a file"}, "value": "path", "aliases": ["/pp:", "-preprocess:", "-pp:"]},
+    {"name": "/targets:", "description": "列出项目可用目标并可将结果写入文件", "descriptions": {"zh-CN": "列出项目可用目标并可将结果写入文件", "en-US": "List available targets with optional output to a file"}, "value": "path", "aliases": ["/ts:", "-targets:", "-ts:"]},
+    {"name": "/profileEvaluation:", "description": "将项目评估耗时写入报告", "descriptions": {"zh-CN": "将项目评估耗时写入报告", "en-US": "Write a project evaluation timing report"}, "value": "path", "aliases": ["-profileEvaluation:"]},
+    {"name": "/getProperty:", "description": "打印求值后的项目属性", "descriptions": {"zh-CN": "打印求值后的项目属性", "en-US": "Print evaluated project property values"}, "value": "text", "aliases": ["-getProperty:"]},
+    {"name": "/getItem:", "description": "打印求值后的项目项", "descriptions": {"zh-CN": "打印求值后的项目项", "en-US": "Print evaluated project items"}, "value": "text", "aliases": ["-getItem:"]},
+    {"name": "/getTargetResult:", "description": "运行目标并打印其结果", "descriptions": {"zh-CN": "运行目标并打印其结果", "en-US": "Run named targets and print their results"}, "value": "text", "aliases": ["-getTargetResult:"]},
+    {"name": "/inputResultsCaches:", "description": "从已有的缓存文件读取构建结果", "descriptions": {"zh-CN": "从已有的缓存文件读取构建结果", "en-US": "Read build results from cache files"}, "value": "path", "aliases": ["/irc:", "-inputResultsCaches:", "-irc:"]},
+    {"name": "/outputResultsCache:", "description": "将构建结果写到缓存文件", "descriptions": {"zh-CN": "将构建结果写到缓存文件", "en-US": "Write build results to a cache file"}, "value": "path", "aliases": ["/orc:", "-outputResultsCache:", "-orc:"]},
+    {"name": "/warnAsError:", "description": "把全部警告或指定警告编号视为错误", "descriptions": {"zh-CN": "把全部警告或指定警告编号视为错误", "en-US": "Treat all warnings or the listed codes as errors"}, "value": "text", "aliases": ["/err:", "-warnAsError:", "-err:"]},
+    {"name": "/warnNotAsError:", "description": "排除不应视为错误的警告编号", "descriptions": {"zh-CN": "排除不应视为错误的警告编号", "en-US": "Exclude listed warning codes from treatment as errors"}, "value": "text", "aliases": ["/noerr:", "-warnNotAsError:", "-noerr:"]},
+    {"name": "/warnAsMessage:", "description": "将指定编号的警告降为普通消息", "descriptions": {"zh-CN": "将指定编号的警告降为普通消息", "en-US": "Report the listed warning codes as messages"}, "value": "text", "aliases": ["/noWarn:", "-warnAsMessage:", "-noWarn:"]},
+    {"name": "/noAutoResponse", "description": "跳过自动加载的响应文件", "descriptions": {"zh-CN": "跳过自动加载的响应文件", "en-US": "Skip automatically loaded response files"}, "aliases": ["/noautorsp", "-noAutoResponse", "-noautorsp"]},
+    {"name": "/interactive:", "description": "控制构建任务是否可以与用户交互", "descriptions": {"zh-CN": "控制构建任务是否可以与用户交互", "en-US": "Control whether build tasks can interact with the user"}, "choices": ["true", "false"], "aliases": ["-interactive:"]},
+    {"name": "/ignoreProjectExtensions:", "description": "自动搜索项目时忽略指定扩展名", "descriptions": {"zh-CN": "自动搜索项目时忽略指定扩展名", "en-US": "Ignore listed extensions during automatic project discovery"}, "value": "text", "aliases": ["/ignore:", "-ignoreProjectExtensions:", "-ignore:"]}
+  ]
+}

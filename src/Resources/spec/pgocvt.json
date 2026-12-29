@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "pgocvt",
+  "description": "将代码优化分析数据库转换为目标文件",
+  "descriptions": {
+    "zh-CN": "将代码优化分析数据库转换为目标文件",
+    "en-US": "Convert a profile-guided optimization database to an object file"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    {"value": "path", "description": "PGD 分析数据库", "descriptions": {"zh-CN": "PGD 分析数据库", "en-US": "PGD profile database"}}
+  ],
+  "options": [
+    {"name": "/?", "description": "显示命令帮助", "descriptions": {"zh-CN": "显示命令帮助", "en-US": "Show command help"}},
+    {"name": "/NOLOGO", "description": "不显示启动横幅", "descriptions": {"zh-CN": "不显示启动横幅", "en-US": "Suppress the startup banner"}},
+    {"name": "/OUT:", "description": "指定输出目标文件路径", "descriptions": {"zh-CN": "指定输出目标文件路径", "en-US": "Set the output object file path"}, "value": "path"},
+    {"name": "/MACHINE:", "description": "指定目标计算机架构", "descriptions": {"zh-CN": "指定目标计算机架构", "en-US": "Set the target machine architecture"}, "value": "text"},
+    {"name": "/VERBOSE", "description": "显示详细处理信息", "descriptions": {"zh-CN": "显示详细处理信息", "en-US": "Show verbose processing information"}}
+  ]
+}

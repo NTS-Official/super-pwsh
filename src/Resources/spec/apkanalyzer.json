@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "name": "apkanalyzer",
+  "options": [
+    {
+      "name": "--human-readable",
+      "description": "以便于阅读的格式输出",
+      "descriptions": {
+        "zh-CN": "以便于阅读的格式输出",
+        "en-US": "Use human-readable output"
+      }
+    }
+  ],
+  "description": "查看 APK 内容",
+  "descriptions": {
+    "zh-CN": "分析 APK 的内容和大小",
+    "en-US": "Analyze APK contents and size"
+  },
+  "subcommands": [
+    {
+      "name": "apk",
+      "description": "查看 APK 的基本信息和大小",
+      "descriptions": {
+        "zh-CN": "查看 APK 的基本信息和大小",
+        "en-US": "Inspect APK metadata and sizes"
+      },
+      "subcommands": [
+        {
+          "name": "summary",
+          "description": "显示应用标识、版本号和版本名",
+          "descriptions": {
+            "zh-CN": "显示应用标识、版本号和版本名",
+            "en-US": "Show the app ID, version code, and version name"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "file-size",
+          "description": "查看 APK 文件的大小",
+          "descriptions": {
+            "zh-CN": "查看 APK 文件的大小",
+            "en-US": "Show the size of the APK file"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "download-size",
+          "description": "估算压缩下载的大小",
+          "descriptions": {
+            "zh-CN": "估算压缩下载的大小",
+            "en-US": "Estimate the compressed download size"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "features",
+          "description": "列出应用依赖的 Android 功能",
+          "descriptions": {
+            "zh-CN": "列出应用依赖的 Android 功能",
+            "en-US": "List Android features required by the app"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "compare",
+          "description": "比较两个 APK 的文件大小",
+          "descriptions": {
+            "zh-CN": "比较两个 APK 的文件大小",
+            "en-US": "Compare file sizes between two APKs"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "作为基准的 APK 文件",
+              "descriptions": {
+                "zh-CN": "作为基准的 APK 文件",
+                "en-US": "Baseline APK for the comparison"
+              }
+            },
+            {
+              "value": "path",
+              "description": "要与基准比较的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要与基准比较的 APK 文件",
+                "en-US": "APK to compare with the baseline"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "description": "检查 APK 中的文件",
+      "descriptions": {
+        "zh-CN": "检查 APK 中的文件",
+        "en-US": "Inspect files inside an APK"
+      },
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出 APK 内的文件和目录",
+          "descriptions": {
+            "zh-CN": "列出 APK 内的文件和目录",
+            "en-US": "List files and directories inside an APK"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "cat",
+          "description": "输出 APK 内指定文件的内容",
+          "descriptions": {
+            "zh-CN": "输出 APK 内指定文件的内容",
+            "en-US": "Print the contents of a file inside the APK"
+          },
+          "options": [
+            {
+              "name": "--file",
+              "description": "指定 APK 内部的路径",
+              "descriptions": {
+                "zh-CN": "指定 APK 内部的路径",
+                "en-US": "Set the file path inside the APK"
+              },
+              "value": "text"
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "manifest",
+      "description": "读取 Android 清单及其属性",
+      "descriptions": {
+        "zh-CN": "读取 Android 清单及其属性",
+        "en-US": "Inspect the Android manifest and its attributes"
+      },
+      "subcommands": [
+        {
+          "name": "print",
+          "description": "把清单打印为可读 XML",
+          "descriptions": {
+            "zh-CN": "把清单打印为可读 XML",
+            "en-US": "Print the manifest as readable XML"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "application-id",
+          "description": "显示应用 ID",
+          "descriptions": {
+            "zh-CN": "显示应用 ID",
+            "en-US": "Show the application ID"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "version-name",
+          "description": "显示用户可见的版本名称",
+          "descriptions": {
+            "zh-CN": "显示用户可见的版本名称",
+            "en-US": "Show the user-facing version name"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "version-code",
+          "description": "显示应用的数字版本号",
+          "descriptions": {
+            "zh-CN": "显示应用的数字版本号",
+            "en-US": "Show the numeric version code"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "min-sdk",
+          "description": "显示最低支持的 Android API 级别",
+          "descriptions": {
+            "zh-CN": "显示最低支持的 Android API 级别",
+            "en-US": "Show the minimum supported Android API level"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "target-sdk",
+          "description": "显示应用面向的 Android API 级别",
+          "descriptions": {
+            "zh-CN": "显示应用面向的 Android API 级别",
+            "en-US": "Show the app's target Android API level"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "permissions",
+          "description": "列出清单中声明的权限",
+          "descriptions": {
+            "zh-CN": "列出清单中声明的权限",
+            "en-US": "List permissions declared in the manifest"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "debuggable",
+          "description": "检查清单是否启用应用调试",
+          "descriptions": {
+            "zh-CN": "检查清单是否启用应用调试",
+            "en-US": "Check whether the manifest allows debugging"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dex",
+      "description": "查看 APK 的 DEX 文件和字节码",
+      "descriptions": {
+        "zh-CN": "查看 APK 的 DEX 文件和字节码",
+        "en-US": "Inspect DEX files and bytecode inside an APK"
+      },
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "列出 APK 中的 DEX 文件",
+          "descriptions": {
+            "zh-CN": "列出 APK 中的 DEX 文件",
+            "en-US": "List DEX files inside the APK"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "description": "统计各 DEX 文件的方法引用数",
+          "descriptions": {
+            "zh-CN": "统计各 DEX 文件的方法引用数",
+            "en-US": "Count method references in each DEX file"
+          },
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "packages",
+          "description": "按包列出 DEX 中的类",
+          "descriptions": {
+            "zh-CN": "按包列出 DEX 中的类",
+            "en-US": "List DEX classes by package"
+          },
+          "options": [
+            {
+              "name": "--files",
+              "description": "限定要检查的 DEX 文件",
+              "descriptions": {
+                "zh-CN": "限定要检查的 DEX 文件",
+                "en-US": "Select the DEX files to inspect"
+              },
+              "value": "text"
+            },
+            {
+              "name": "--defined-only",
+              "description": "只显示 DEX 中定义的类和成员",
+              "descriptions": {
+                "zh-CN": "只显示 DEX 中定义的类和成员",
+                "en-US": "Show only classes and members defined in the DEX files"
+              }
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        },
+        {
+          "name": "code",
+          "description": "以 smali 格式显示字节码",
+          "descriptions": {
+            "zh-CN": "以 smali 格式显示字节码",
+            "en-US": "Display bytecode in smali format"
+          },
+          "options": [
+            {
+              "name": "--class",
+              "description": "指定要反汇编的完整类名",
+              "descriptions": {
+                "zh-CN": "指定要反汇编的完整类名",
+                "en-US": "Set the qualified name of the class to disassemble"
+              },
+              "value": "text"
+            },
+            {
+              "name": "--method",
+              "description": "指定要反汇编的方法",
+              "descriptions": {
+                "zh-CN": "指定要反汇编的方法",
+                "en-US": "Select a method to disassemble"
+              },
+              "value": "text"
+            }
+          ],
+          "positionals": [
+            {
+              "value": "path",
+              "description": "要分析的 APK 文件",
+              "descriptions": {
+                "zh-CN": "要分析的 APK 文件",
+                "en-US": "APK file to analyze"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resources",
+      "description": "查询编译后的应用资源",
+      "descriptions": {
+        "zh-CN": "查询编译后的应用资源",
+        "en-US": "Query compiled app resources"
+      },
+      "argument": "native"
+    }
+  ],
+  "aliases": [
+    "apkanalyzer.bat",
+    "apkanalyzer.cmd"
+  ]
+}

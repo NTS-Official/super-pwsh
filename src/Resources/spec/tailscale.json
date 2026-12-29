@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "name": "tailscale",
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "--version", "description": "显示版本", "descriptions": { "zh-CN": "显示版本", "en-US": "Show the version" } },
+    { "name": "--socket", "description": "指定 Tailscale 服务的套接字", "descriptions": { "zh-CN": "指定 Tailscale 服务的套接字", "en-US": "Specify the Tailscale daemon socket" }, "value": "text" }
+  ],
+  "subcommands": [
+    {
+      "name": "up",
+      "description": "连接到 Tailscale 网络并按需登录",
+      "descriptions": {
+        "zh-CN": "连接到 Tailscale 网络并按需登录",
+        "en-US": "Connect to the Tailscale network and sign in if needed"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--accept-routes", "description": "接受其他设备发布的子网路由", "descriptions": { "zh-CN": "接受其他设备发布的子网路由", "en-US": "Accept subnet routes advertised by other devices" } },
+        { "name": "--accept-dns", "description": "采用 Tailscale 提供的 DNS 设置", "descriptions": { "zh-CN": "采用 Tailscale 提供的 DNS 设置", "en-US": "Use the DNS settings provided by Tailscale" } },
+        { "name": "--ssh", "description": "在本机启用 Tailscale SSH 服务", "descriptions": { "zh-CN": "在本机启用 Tailscale SSH 服务", "en-US": "Enable the Tailscale SSH server on this device" } },
+        { "name": "--reset", "description": "将未指定的设置恢复为默认值", "descriptions": { "zh-CN": "将未指定的设置恢复为默认值", "en-US": "Reset unspecified settings to their defaults" } },
+        { "name": "--auth-key", "description": "使用指定的认证密钥登录", "descriptions": { "zh-CN": "使用指定的认证密钥登录", "en-US": "Authenticate with the specified auth key" }, "value": "text" },
+        { "name": "--hostname", "description": "设置本机在 Tailscale 网络中的名称", "descriptions": { "zh-CN": "设置本机在 Tailscale 网络中的名称", "en-US": "Set this device's hostname on the Tailscale network" }, "value": "text" },
+        { "name": "--advertise-routes", "description": "向 Tailscale 网络发布子网路由", "descriptions": { "zh-CN": "向 Tailscale 网络发布子网路由", "en-US": "Advertise subnet routes to the Tailscale network" }, "value": "text" },
+        { "name": "--exit-node", "description": "选择转发互联网流量的出口节点", "descriptions": { "zh-CN": "选择转发互联网流量的出口节点", "en-US": "Choose an exit node for internet traffic" }, "value": "text" },
+        { "name": "--login-server", "description": "指定 Tailscale 控制服务器地址", "descriptions": { "zh-CN": "指定 Tailscale 控制服务器地址", "en-US": "Specify the Tailscale control server URL" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "down",
+      "description": "断开本机的 Tailscale 连接",
+      "descriptions": {
+        "zh-CN": "断开本机的 Tailscale 连接",
+        "en-US": "Disconnect this device from Tailscale"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "status",
+      "description": "查看本机和其他 Tailscale 设备的状态",
+      "descriptions": {
+        "zh-CN": "查看本机和其他 Tailscale 设备的状态",
+        "en-US": "Show the status of this device and its Tailscale peers"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } },
+        { "name": "--active", "description": "仅显示活跃的设备", "descriptions": { "zh-CN": "仅显示活跃的设备", "en-US": "Show only active devices" } },
+        { "name": "--peers", "description": "显示其他设备的状态", "descriptions": { "zh-CN": "显示其他设备的状态", "en-US": "Show peer status" } },
+        { "name": "--self", "description": "显示本机状态", "descriptions": { "zh-CN": "显示本机状态", "en-US": "Show this device's status" } }
+      ]
+    },
+    {
+      "name": "ip",
+      "description": "显示设备的 Tailscale IP 地址",
+      "descriptions": {
+        "zh-CN": "显示设备的 Tailscale IP 地址",
+        "en-US": "Show a device's Tailscale IP addresses"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "-4", "description": "仅显示 IPv4 地址", "descriptions": { "zh-CN": "仅显示 IPv4 地址", "en-US": "Show only IPv4 addresses" } },
+        { "name": "-6", "description": "仅显示 IPv6 地址", "descriptions": { "zh-CN": "仅显示 IPv6 地址", "en-US": "Show only IPv6 addresses" } }
+      ]
+    },
+    {
+      "name": "ping",
+      "description": "检查与另一台 Tailscale 设备的连通性",
+      "descriptions": {
+        "zh-CN": "检查与另一台 Tailscale 设备的连通性",
+        "en-US": "Check connectivity to another Tailscale device"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--verbose", "description": "显示详细输出", "descriptions": { "zh-CN": "显示详细输出", "en-US": "Show verbose output" } },
+        { "name": "--c", "description": "设置最多发送多少次 ping", "descriptions": { "zh-CN": "设置最多发送多少次 ping", "en-US": "Set the maximum number of pings to send" }, "value": "text" },
+        { "name": "--timeout", "description": "设置每次 ping 的超时时间", "descriptions": { "zh-CN": "设置每次 ping 的超时时间", "en-US": "Set the timeout for each ping" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "显示 Tailscale 版本",
+      "descriptions": {
+        "zh-CN": "显示 Tailscale 版本",
+        "en-US": "Show the Tailscale version"
+      },
+      "options": [
+        { "name": "--json", "description": "输出 JSON", "descriptions": { "zh-CN": "输出 JSON", "en-US": "Output JSON" } }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "注销本机配置的 Tailscale 账户",
+      "descriptions": {
+        "zh-CN": "注销本机配置的 Tailscale 账户",
+        "en-US": "Sign out of the current Tailscale account on this device"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } }
+      ]
+    },
+    {
+      "name": "set",
+      "description": "修改本机的 Tailscale 设置",
+      "descriptions": {
+        "zh-CN": "修改本机的 Tailscale 设置",
+        "en-US": "Change this device's Tailscale settings"
+      },
+      "options": [
+        { "name": "--help", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+        { "name": "--accept-routes", "description": "接受其他设备发布的子网路由", "descriptions": { "zh-CN": "接受其他设备发布的子网路由", "en-US": "Accept subnet routes advertised by other devices" } },
+        { "name": "--accept-dns", "description": "采用 Tailscale 提供的 DNS 设置", "descriptions": { "zh-CN": "采用 Tailscale 提供的 DNS 设置", "en-US": "Use the DNS settings provided by Tailscale" } },
+        { "name": "--ssh", "description": "在本机启用 Tailscale SSH 服务", "descriptions": { "zh-CN": "在本机启用 Tailscale SSH 服务", "en-US": "Enable the Tailscale SSH server on this device" } },
+        { "name": "--hostname", "description": "设置本机在 Tailscale 网络中的名称", "descriptions": { "zh-CN": "设置本机在 Tailscale 网络中的名称", "en-US": "Set this device's hostname on the Tailscale network" }, "value": "text" },
+        { "name": "--exit-node", "description": "选择转发互联网流量的出口节点", "descriptions": { "zh-CN": "选择转发互联网流量的出口节点", "en-US": "Choose an exit node for internet traffic" }, "value": "text" },
+        { "name": "--advertise-routes", "description": "向 Tailscale 网络发布子网路由", "descriptions": { "zh-CN": "向 Tailscale 网络发布子网路由", "en-US": "Advertise subnet routes to the Tailscale network" }, "value": "text" }
+      ]
+    }
+  ],
+  "description": "管理本机 Tailscale 连接",
+  "descriptions": {
+    "zh-CN": "管理本机 Tailscale 连接",
+    "en-US": "Manage this device's Tailscale connection"
+  }
+}

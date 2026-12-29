@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "dsymutil",
+  "description": "将目标文件的调试信息链接到 dSYM 包",
+  "descriptions": {
+    "zh-CN": "将目标文件的调试信息链接到 dSYM 包",
+    "en-US": "Link object debug information into a dSYM bundle"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入文件", "descriptions": { "zh-CN": "输入文件", "en-US": "Input file" } }
+  ],
+  "options": [
+    { "name": "--accelerator=", "choices": ["Apple", "Dwarf", "Default", "None"],"description": "选择调试信息的加速索引表", "descriptions": { "zh-CN": "选择调试信息的加速索引表", "en-US": "Select an accelerator table format" } },
+    { "name": "--arch", "choices": ["arm64", "arm64e", "x86_64", "x86_64h", "i386", "armv7"],"description": "只处理选定架构", "descriptions": { "zh-CN": "只处理选定架构", "en-US": "Process only this architecture" } },
+    { "name": "--dump-debug-map", "description": "输出调试映射", "descriptions": { "zh-CN": "输出调试映射", "en-US": "Dump the debug map" } },
+    { "name": "--flat", "aliases": ["-f"],"description": "输出单个 DWARF 文件", "descriptions": { "zh-CN": "输出单个 DWARF 文件", "en-US": "Write a flat DWARF file" } },
+    { "name": "--num-threads", "aliases": ["-j"],"value": "text", "description": "设置并行链接线程数", "descriptions": { "zh-CN": "设置并行链接线程数", "en-US": "Set the number of linking threads" } },
+    { "name": "--oso-prepend-path", "value": "path", "description": "为目标文件路径添加前缀", "descriptions": { "zh-CN": "为目标文件路径添加前缀", "en-US": "Prepend a directory to object paths" } },
+    { "name": "--out", "aliases": ["-o"],"value": "path", "description": "选择 dSYM 包的输出位置", "descriptions": { "zh-CN": "选择 dSYM 包的输出位置", "en-US": "Choose the output dSYM path" } },
+    { "name": "--no-odr", "description": "保留重复的类型信息", "descriptions": { "zh-CN": "保留重复的类型信息", "en-US": "Keep duplicate type information" } },
+    { "name": "--statistics", "description": "输出调试信息统计", "descriptions": { "zh-CN": "输出调试信息统计", "en-US": "Print debug information statistics" } },
+    { "name": "--symtab", "aliases": ["-s"],"description": "列出符号表", "descriptions": { "zh-CN": "列出符号表", "en-US": "Display the symbol table" } },
+    { "name": "--quiet", "aliases": ["-q"],"description": "减少日志输出", "descriptions": { "zh-CN": "减少日志输出", "en-US": "Suppress routine messages" } },
+    { "name": "--help", "aliases": ["-h"],"description": "显示链接选项", "descriptions": { "zh-CN": "显示链接选项", "en-US": "Show linking options" } }
+  ]
+}

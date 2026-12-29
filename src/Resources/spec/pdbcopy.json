@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "pdbcopy",
+  "description": "复制 PDB 并筛选符号",
+  "descriptions": {
+    "zh-CN": "复制 PDB 并筛选符号",
+    "en-US": "Copy a PDB with optional symbol filtering"
+  },
+  "positionals": [
+    {"value": "path", "description": "源 PDB 文件", "descriptions": {"zh-CN": "源 PDB 文件", "en-US": "Source PDB file"}},
+    {"value": "path", "description": "目标 PDB 文件", "descriptions": {"zh-CN": "目标 PDB 文件", "en-US": "Destination PDB file"}}
+  ],
+  "options": [
+    {"name": "-p", "description": "只保留公共符号", "descriptions": {"zh-CN": "只保留公共符号", "en-US": "Retain public symbols only"}},
+    {"name": "-f:", "description": "删除指定的公共符号或列表中的符号", "descriptions": {"zh-CN": "删除指定的公共符号或列表中的符号", "en-US": "Remove a public symbol or symbols in a list"}, "value": "text"},
+    {"name": "-F:", "description": "只保留指定的公共符号或列表中的符号", "descriptions": {"zh-CN": "只保留指定的公共符号或列表中的符号", "en-US": "Keep a public symbol or symbols in a list"}, "value": "text"},
+    {"name": "-s", "description": "为副本生成新的 PDB 签名", "descriptions": {"zh-CN": "为副本生成新的 PDB 签名", "en-US": "Generate a new PDB signature for the copy"}},
+    {"name": "-vc6", "description": "使用 Visual C++ 6.0 的 PDB 组件", "descriptions": {"zh-CN": "使用 Visual C++ 6.0 的 PDB 组件", "en-US": "Use the Visual C++ 6.0 PDB component"}}
+  ]
+}

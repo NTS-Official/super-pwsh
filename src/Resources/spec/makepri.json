@@ -1,0 +1,723 @@
+{
+  "version": 1,
+  "name": "makepri",
+  "description": "创建、更新和查看 Windows 包资源索引文件",
+  "descriptions": {
+    "zh-CN": "创建、更新和查看 Windows 包资源索引文件",
+    "en-US": "Create, update, and inspect Windows Package Resource Index files"
+  },
+  "ignoreCase": true,
+  "options": [
+    {
+      "name": "/?",
+      "description": "显示资源索引工具帮助",
+      "descriptions": {
+        "zh-CN": "显示资源索引工具帮助",
+        "en-US": "Show help for the resource indexing tool"
+      },
+      "aliases": [
+        "/h",
+        "/Help"
+      ],
+      "global": true
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "createconfig",
+      "description": "生成包含默认限定符的 PRI 配置文件",
+      "descriptions": {
+        "zh-CN": "生成包含默认限定符的 PRI 配置文件",
+        "en-US": "Generate a PRI configuration file with default qualifiers"
+      },
+      "options": [
+        {
+          "name": "/cf",
+          "description": "指定配置文件的输出路径",
+          "descriptions": {
+            "zh-CN": "指定配置文件的输出路径",
+            "en-US": "Set the configuration file output path"
+          },
+          "aliases": [
+            "/ConfigXml"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/dq",
+          "description": "指定默认语言或缩放等资源限定符",
+          "descriptions": {
+            "zh-CN": "指定默认语言或缩放等资源限定符",
+            "en-US": "Set default resource qualifiers such as language or scale"
+          },
+          "aliases": [
+            "/Default"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/pv",
+          "description": "选择与生成的配置对应的平台版本",
+          "descriptions": {
+            "zh-CN": "选择与生成的配置对应的平台版本",
+            "en-US": "Set the platform version of the generated configuration"
+          },
+          "aliases": [
+            "/Platform"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite an existing output file"
+          },
+          "aliases": [
+            "/Overwrite"
+          ]
+        },
+        {
+          "name": "/ex",
+          "description": "指定 MRT 环境扩展 DLL",
+          "descriptions": {
+            "zh-CN": "指定 MRT 环境扩展 DLL",
+            "en-US": "Set the MRT environment extension DLL"
+          },
+          "aliases": [
+            "/ExtensionDll"
+          ],
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "new",
+      "description": "根据项目文件生成新的资源索引",
+      "descriptions": {
+        "zh-CN": "根据项目文件生成新的资源索引",
+        "en-US": "Build a new resource index from project files"
+      },
+      "options": [
+        {
+          "name": "/pr",
+          "description": "指定要建立索引的项目根目录",
+          "descriptions": {
+            "zh-CN": "指定要建立索引的项目根目录",
+            "en-US": "Set the project root directory to index"
+          },
+          "aliases": [
+            "/ProjectRoot"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/cf",
+          "description": "选择用于建立索引的 PRI 配置文件",
+          "descriptions": {
+            "zh-CN": "选择用于建立索引的 PRI 配置文件",
+            "en-US": "Select the PRI configuration file used for indexing"
+          },
+          "aliases": [
+            "/ConfigXml"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/of",
+          "description": "指定输出 PRI 文件",
+          "descriptions": {
+            "zh-CN": "指定输出 PRI 文件",
+            "en-US": "Set the output PRI file"
+          },
+          "aliases": [
+            "/OutputFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/il",
+          "description": "将已建立索引的资源列表写入 XML 日志",
+          "descriptions": {
+            "zh-CN": "将已建立索引的资源列表写入 XML 日志",
+            "en-US": "Write an XML log of indexed resources"
+          },
+          "aliases": [
+            "/IndexLog"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/am",
+          "description": "为生成的 PRI 设置自动合并标志",
+          "descriptions": {
+            "zh-CN": "为生成的 PRI 设置自动合并标志",
+            "en-US": "Set the auto-merge flag in the generated PRI"
+          },
+          "aliases": [
+            "/AutoMerge"
+          ]
+        },
+        {
+          "name": "/rm",
+          "description": "生成用于调试的反向资源映射",
+          "descriptions": {
+            "zh-CN": "生成用于调试的反向资源映射",
+            "en-US": "Generate a reverse resource map for debugging"
+          },
+          "aliases": [
+            "/ReverseMap"
+          ]
+        },
+        {
+          "name": "/mf",
+          "description": "按指定格式生成资源映射文件",
+          "descriptions": {
+            "zh-CN": "按指定格式生成资源映射文件",
+            "en-US": "Generate a resource mapping file in the selected format"
+          },
+          "aliases": [
+            "/MappingFile"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/sf",
+          "description": "将资源架构写入指定 XML 文件",
+          "descriptions": {
+            "zh-CN": "将资源架构写入指定 XML 文件",
+            "en-US": "Write the resource schema to the selected XML file"
+          },
+          "aliases": [
+            "/SchemaFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/io",
+          "description": "指定资源索引器的细节选项",
+          "descriptions": {
+            "zh-CN": "指定资源索引器的细节选项",
+            "en-US": "Set detailed options for the resource indexers"
+          },
+          "aliases": [
+            "/IndexOptions"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite an existing output file"
+          },
+          "aliases": [
+            "/Overwrite"
+          ]
+        },
+        {
+          "name": "/v",
+          "description": "输出详细的资源索引处理消息",
+          "descriptions": {
+            "zh-CN": "输出详细的资源索引处理消息",
+            "en-US": "Print detailed resource indexing messages"
+          },
+          "aliases": [
+            "/Verbose"
+          ]
+        },
+        {
+          "name": "/ex",
+          "description": "指定 MRT 环境扩展 DLL",
+          "descriptions": {
+            "zh-CN": "指定 MRT 环境扩展 DLL",
+            "en-US": "Set the MRT environment extension DLL"
+          },
+          "aliases": [
+            "/ExtensionDll"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/mn",
+          "description": "选择提供资源索引名称的应用清单",
+          "descriptions": {
+            "zh-CN": "选择提供资源索引名称的应用清单",
+            "en-US": "Select the app manifest providing the resource index name"
+          },
+          "aliases": [
+            "/Manifest"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/in",
+          "description": "设置生成的资源索引名称",
+          "descriptions": {
+            "zh-CN": "设置生成的资源索引名称",
+            "en-US": "Set the name of the generated resource index"
+          },
+          "aliases": [
+            "/IndexName"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/vma",
+          "description": "设置资源索引的主版本号，已弃用",
+          "descriptions": {
+            "zh-CN": "设置资源索引的主版本号，已弃用",
+            "en-US": "Set the resource index major version using the deprecated switch"
+          },
+          "aliases": [
+            "/VersionMajor"
+          ],
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "name": "versioned",
+      "description": "从先前版本的资源索引生成新的 PRI 文件",
+      "descriptions": {
+        "zh-CN": "从先前版本的资源索引生成新的 PRI 文件",
+        "en-US": "Create a PRI file based on a previous resource index version"
+      },
+      "options": [
+        {
+          "name": "/pr",
+          "description": "指定要建立索引的项目根目录",
+          "descriptions": {
+            "zh-CN": "指定要建立索引的项目根目录",
+            "en-US": "Set the project root directory to index"
+          },
+          "aliases": [
+            "/ProjectRoot"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/cf",
+          "description": "选择用于建立索引的 PRI 配置文件",
+          "descriptions": {
+            "zh-CN": "选择用于建立索引的 PRI 配置文件",
+            "en-US": "Select the PRI configuration file used for indexing"
+          },
+          "aliases": [
+            "/ConfigXml"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/of",
+          "description": "指定输出 PRI 文件",
+          "descriptions": {
+            "zh-CN": "指定输出 PRI 文件",
+            "en-US": "Set the output PRI file"
+          },
+          "aliases": [
+            "/OutputFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/il",
+          "description": "将已建立索引的资源列表写入 XML 日志",
+          "descriptions": {
+            "zh-CN": "将已建立索引的资源列表写入 XML 日志",
+            "en-US": "Write an XML log of indexed resources"
+          },
+          "aliases": [
+            "/IndexLog"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/am",
+          "description": "为生成的 PRI 设置自动合并标志",
+          "descriptions": {
+            "zh-CN": "为生成的 PRI 设置自动合并标志",
+            "en-US": "Set the auto-merge flag in the generated PRI"
+          },
+          "aliases": [
+            "/AutoMerge"
+          ]
+        },
+        {
+          "name": "/rm",
+          "description": "生成用于调试的反向资源映射",
+          "descriptions": {
+            "zh-CN": "生成用于调试的反向资源映射",
+            "en-US": "Generate a reverse resource map for debugging"
+          },
+          "aliases": [
+            "/ReverseMap"
+          ]
+        },
+        {
+          "name": "/mf",
+          "description": "按指定格式生成资源映射文件",
+          "descriptions": {
+            "zh-CN": "按指定格式生成资源映射文件",
+            "en-US": "Generate a resource mapping file in the selected format"
+          },
+          "aliases": [
+            "/MappingFile"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/sf",
+          "description": "将资源架构写入指定 XML 文件",
+          "descriptions": {
+            "zh-CN": "将资源架构写入指定 XML 文件",
+            "en-US": "Write the resource schema to the selected XML file"
+          },
+          "aliases": [
+            "/SchemaFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/io",
+          "description": "指定资源索引器的细节选项",
+          "descriptions": {
+            "zh-CN": "指定资源索引器的细节选项",
+            "en-US": "Set detailed options for the resource indexers"
+          },
+          "aliases": [
+            "/IndexOptions"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite an existing output file"
+          },
+          "aliases": [
+            "/Overwrite"
+          ]
+        },
+        {
+          "name": "/v",
+          "description": "输出详细的资源索引处理消息",
+          "descriptions": {
+            "zh-CN": "输出详细的资源索引处理消息",
+            "en-US": "Print detailed resource indexing messages"
+          },
+          "aliases": [
+            "/Verbose"
+          ]
+        },
+        {
+          "name": "/ex",
+          "description": "指定 MRT 环境扩展 DLL",
+          "descriptions": {
+            "zh-CN": "指定 MRT 环境扩展 DLL",
+            "en-US": "Set the MRT environment extension DLL"
+          },
+          "aliases": [
+            "/ExtensionDll"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/if",
+          "description": "指定作为基础的 PRI 或资源架构文件",
+          "descriptions": {
+            "zh-CN": "指定作为基础的 PRI 或资源架构文件",
+            "en-US": "Set the base PRI or resource schema file"
+          },
+          "aliases": [
+            "/IndexFile"
+          ],
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "resourcepack",
+      "description": "为基础索引生成含其他资源变体的 PRI 文件",
+      "descriptions": {
+        "zh-CN": "为基础索引生成含其他资源变体的 PRI 文件",
+        "en-US": "Create a PRI file containing extra resource variants for a base index"
+      },
+      "options": [
+        {
+          "name": "/pr",
+          "description": "指定要建立索引的项目根目录",
+          "descriptions": {
+            "zh-CN": "指定要建立索引的项目根目录",
+            "en-US": "Set the project root directory to index"
+          },
+          "aliases": [
+            "/ProjectRoot"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/cf",
+          "description": "选择用于建立索引的 PRI 配置文件",
+          "descriptions": {
+            "zh-CN": "选择用于建立索引的 PRI 配置文件",
+            "en-US": "Select the PRI configuration file used for indexing"
+          },
+          "aliases": [
+            "/ConfigXml"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/of",
+          "description": "指定输出 PRI 文件",
+          "descriptions": {
+            "zh-CN": "指定输出 PRI 文件",
+            "en-US": "Set the output PRI file"
+          },
+          "aliases": [
+            "/OutputFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/il",
+          "description": "将已建立索引的资源列表写入 XML 日志",
+          "descriptions": {
+            "zh-CN": "将已建立索引的资源列表写入 XML 日志",
+            "en-US": "Write an XML log of indexed resources"
+          },
+          "aliases": [
+            "/IndexLog"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/am",
+          "description": "为生成的 PRI 设置自动合并标志",
+          "descriptions": {
+            "zh-CN": "为生成的 PRI 设置自动合并标志",
+            "en-US": "Set the auto-merge flag in the generated PRI"
+          },
+          "aliases": [
+            "/AutoMerge"
+          ]
+        },
+        {
+          "name": "/rm",
+          "description": "生成用于调试的反向资源映射",
+          "descriptions": {
+            "zh-CN": "生成用于调试的反向资源映射",
+            "en-US": "Generate a reverse resource map for debugging"
+          },
+          "aliases": [
+            "/ReverseMap"
+          ]
+        },
+        {
+          "name": "/mf",
+          "description": "按指定格式生成资源映射文件",
+          "descriptions": {
+            "zh-CN": "按指定格式生成资源映射文件",
+            "en-US": "Generate a resource mapping file in the selected format"
+          },
+          "aliases": [
+            "/MappingFile"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/sf",
+          "description": "将资源架构写入指定 XML 文件",
+          "descriptions": {
+            "zh-CN": "将资源架构写入指定 XML 文件",
+            "en-US": "Write the resource schema to the selected XML file"
+          },
+          "aliases": [
+            "/SchemaFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/io",
+          "description": "指定资源索引器的细节选项",
+          "descriptions": {
+            "zh-CN": "指定资源索引器的细节选项",
+            "en-US": "Set detailed options for the resource indexers"
+          },
+          "aliases": [
+            "/IndexOptions"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite an existing output file"
+          },
+          "aliases": [
+            "/Overwrite"
+          ]
+        },
+        {
+          "name": "/v",
+          "description": "输出详细的资源索引处理消息",
+          "descriptions": {
+            "zh-CN": "输出详细的资源索引处理消息",
+            "en-US": "Print detailed resource indexing messages"
+          },
+          "aliases": [
+            "/Verbose"
+          ]
+        },
+        {
+          "name": "/ex",
+          "description": "指定 MRT 环境扩展 DLL",
+          "descriptions": {
+            "zh-CN": "指定 MRT 环境扩展 DLL",
+            "en-US": "Set the MRT environment extension DLL"
+          },
+          "aliases": [
+            "/ExtensionDll"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/if",
+          "description": "指定作为基础的 PRI 或资源架构文件",
+          "descriptions": {
+            "zh-CN": "指定作为基础的 PRI 或资源架构文件",
+            "en-US": "Set the base PRI or resource schema file"
+          },
+          "aliases": [
+            "/IndexFile"
+          ],
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "dump",
+      "description": "将 PRI 索引及资源转换为可查看的 XML",
+      "descriptions": {
+        "zh-CN": "将 PRI 索引及资源转换为可查看的 XML",
+        "en-US": "Write a readable XML dump of a PRI index and its resources"
+      },
+      "options": [
+        {
+          "name": "/if",
+          "description": "选择要查看的 PRI 文件",
+          "descriptions": {
+            "zh-CN": "选择要查看的 PRI 文件",
+            "en-US": "Select the PRI file to inspect"
+          },
+          "aliases": [
+            "/IndexFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/of",
+          "description": "指定 XML 转储文件的输出路径",
+          "descriptions": {
+            "zh-CN": "指定 XML 转储文件的输出路径",
+            "en-US": "Set the XML dump output path"
+          },
+          "aliases": [
+            "/OutputFile"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/dt",
+          "description": "选择 XML 转储的详细程度或架构视图",
+          "descriptions": {
+            "zh-CN": "选择 XML 转储的详细程度或架构视图",
+            "en-US": "Select the XML dump detail level or schema view"
+          },
+          "aliases": [
+            "/DumpType"
+          ],
+          "choices": [
+            "Basic",
+            "Detailed",
+            "Schema",
+            "Summary"
+          ]
+        },
+        {
+          "name": "/oo",
+          "description": "指定要写入 XML 的内容选项",
+          "descriptions": {
+            "zh-CN": "指定要写入 XML 的内容选项",
+            "en-US": "Select the information to include in the XML"
+          },
+          "aliases": [
+            "/OutputOptions"
+          ],
+          "value": "text"
+        },
+        {
+          "name": "/es",
+          "description": "选择外部资源架构文件",
+          "descriptions": {
+            "zh-CN": "选择外部资源架构文件",
+            "en-US": "Select an external resource schema file"
+          },
+          "aliases": [
+            "/ExternalSchema"
+          ],
+          "value": "path"
+        },
+        {
+          "name": "/o",
+          "description": "覆盖同名输出文件",
+          "descriptions": {
+            "zh-CN": "覆盖同名输出文件",
+            "en-US": "Overwrite an existing output file"
+          },
+          "aliases": [
+            "/Overwrite"
+          ]
+        },
+        {
+          "name": "/v",
+          "description": "输出详细的资源索引处理消息",
+          "descriptions": {
+            "zh-CN": "输出详细的资源索引处理消息",
+            "en-US": "Print detailed resource indexing messages"
+          },
+          "aliases": [
+            "/Verbose"
+          ]
+        },
+        {
+          "name": "/ex",
+          "description": "指定 MRT 环境扩展 DLL",
+          "descriptions": {
+            "zh-CN": "指定 MRT 环境扩展 DLL",
+            "en-US": "Set the MRT environment extension DLL"
+          },
+          "aliases": [
+            "/ExtensionDll"
+          ],
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "显示 MakePRI 的命令列表和用法",
+      "descriptions": {
+        "zh-CN": "显示 MakePRI 的命令列表和用法",
+        "en-US": "Show MakePRI commands and usage"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "ar",
+  "description": "创建、更新和解包静态档案",
+  "descriptions": {"zh-CN":"创建、更新和解包静态档案","en-US":"Create, update, and extract static archives"},
+  "aliases": ["x86_64-w64-mingw32-ar","i686-w64-mingw32-ar"],
+  "positionals": [
+    { "description": "选择档案操作和修饰字母", "descriptions": {"zh-CN": "选择档案操作和修饰字母", "en-US": "Select an archive operation and modifier letters"},"choices": ["d", "m", "p", "q", "r", "s", "t", "x", "rcs", "rcsD", "tV", "tv", "xv"] },
+    { "description": "静态库文件", "descriptions": {"zh-CN": "静态库文件", "en-US": "Archive file"},"value": "path" },
+    { "description": "要加入或处理的库成员", "descriptions": {"zh-CN": "要加入或处理的库成员", "en-US": "Members to add or process"},"value": "path", "repeatable": true }
+  ],
+  "options": [
+    { "name": "--help", "description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--plugin", "description": "加载处理 LTO 目标文件的插件", "descriptions": {"zh-CN": "加载处理 LTO 目标文件的插件", "en-US": "Load a plugin for LTO objects"},"value": "path" },
+    { "name": "--target", "description": "指定目标 BFD 文件格式", "descriptions": {"zh-CN": "指定目标 BFD 文件格式", "en-US": "Set the target BFD file format"},"choices": ["pei-i386", "pei-x86-64", "pe-i386", "pe-x86-64", "elf32-i386", "elf64-x86-64", "binary", "ihex", "srec"] },
+    { "name": "--output", "description": "指定解包目录", "descriptions": {"zh-CN": "指定解包目录", "en-US": "Set the extraction directory"},"value": "path" },
+    { "name": "--thin", "description": "创建引用原始成员的精简档案", "descriptions": {"zh-CN": "创建引用原始成员的精简档案", "en-US": "Create a thin archive referencing its original members"} },
+    { "name": "--record-libdeps", "description": "记录档案所依赖的其他库", "descriptions": {"zh-CN": "记录档案所依赖的其他库", "en-US": "Record the archive's library dependencies"},"value": "text" },
+    { "name": "--full-paths", "aliases": ["-P"],"description": "使用完整路径匹配档案成员", "descriptions": {"zh-CN": "使用完整路径匹配档案成员", "en-US": "Match archive members by their full paths"} },
+    { "name": "-M", "description": "从标准输入读取 MRI 档案操作脚本", "descriptions": {"zh-CN": "从标准输入读取 MRI 档案操作脚本", "en-US": "Read an MRI archive script from standard input"} }
+  ]
+}

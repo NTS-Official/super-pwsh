@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "sfc",
+  "options": [
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "/scannow", "description": "扫描并尝试修复所有受保护的系统文件", "descriptions": { "zh-CN": "扫描并尝试修复所有受保护的系统文件", "en-US": "Scan and repair protected system files" } },
+    { "name": "/verifyonly", "description": "仅检查所有受保护系统文件的完整性", "descriptions": { "zh-CN": "仅检查所有受保护系统文件的完整性", "en-US": "Verify the integrity of all protected system files" } },
+    { "name": "/scanfile", "description": "检查并尝试修复指定的系统文件", "descriptions": { "zh-CN": "检查并尝试修复指定的系统文件", "en-US": "Scan and repair the specified system file" } },
+    { "name": "/verifyfile", "description": "仅检查指定系统文件的完整性", "descriptions": { "zh-CN": "仅检查指定系统文件的完整性", "en-US": "Verify the integrity of the specified system file" } },
+    { "name": "/offbootdir", "description": "指定脱机 Windows 的启动目录", "descriptions": { "zh-CN": "指定脱机 Windows 的启动目录", "en-US": "Specify the boot directory of the offline Windows installation" } },
+    { "name": "/offwindir", "description": "指定脱机 Windows 的系统目录", "descriptions": { "zh-CN": "指定脱机 Windows 的系统目录", "en-US": "Specify the Windows directory of the offline installation" } },
+    { "name": "/offlogfile", "description": "指定脱机检查的日志文件", "descriptions": { "zh-CN": "指定脱机检查的日志文件", "en-US": "Specify the log file for offline scanning" } }
+  ],
+  "description": "检查和修复 Windows 系统文件",
+  "descriptions": {
+    "zh-CN": "检查和修复 Windows 系统文件",
+    "en-US": "Check and repair Windows system files"
+  },
+  "ignoreCase": true
+}

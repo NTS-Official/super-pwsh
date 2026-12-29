@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "name": "signtool",
+  "description": "签署和验证 Windows 文件及目录文件",
+  "descriptions": {
+    "zh-CN": "签署和验证 Windows 文件及目录文件",
+    "en-US": "Sign and verify Windows files and catalogs"
+  },
+  "ignoreCase": true,
+  "subcommands": [
+    {
+      "name": "sign",
+      "description": "为文件添加数字签名",
+      "descriptions": {
+        "zh-CN": "为文件添加数字签名",
+        "en-US": "Digitally sign files"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+      ],
+      "options": [
+        { "name": "/a", "description": "自动选择签名证书", "descriptions": { "zh-CN": "自动选择签名证书", "en-US": "Select the signing certificate automatically" } },
+        { "name": "/ac", "value": "path", "description": "添加证书链中的证书文件", "descriptions": { "zh-CN": "添加证书链中的证书文件", "en-US": "Include a certificate from a file in the chain" } },
+        { "name": "/f", "value": "path", "description": "指定签名证书文件", "descriptions": { "zh-CN": "指定签名证书文件", "en-US": "Select the signing certificate file" } },
+        { "name": "/n", "value": "text", "description": "按证书主题名选择证书", "descriptions": { "zh-CN": "按证书主题名选择证书", "en-US": "Select by certificate subject name" } },
+        { "name": "/i", "value": "text", "description": "按颁发者选择证书", "descriptions": { "zh-CN": "按颁发者选择证书", "en-US": "Select by issuer" } },
+        { "name": "/s", "value": "text", "description": "指定证书存储区", "descriptions": { "zh-CN": "指定证书存储区", "en-US": "Select a certificate store" } },
+        { "name": "/sm", "description": "使用计算机证书存储区", "descriptions": { "zh-CN": "使用计算机证书存储区", "en-US": "Use the machine certificate store" } },
+        { "name": "/sha1", "value": "text", "description": "按证书的 SHA-1 指纹选择证书", "descriptions": { "zh-CN": "按证书的 SHA-1 指纹选择证书", "en-US": "Select a certificate by its SHA-1 thumbprint" } },
+        { "name": "/fd", "choices": ["SHA256", "SHA384", "SHA512"],"description": "选择文件摘要算法", "descriptions": { "zh-CN": "选择文件摘要算法", "en-US": "Select the file digest algorithm" } },
+        { "name": "/as", "description": "在保留原签名的同时追加签名", "descriptions": { "zh-CN": "在保留原签名的同时追加签名", "en-US": "Append a signature to existing signatures" } },
+        { "name": "/d", "value": "text", "description": "设置签名内容的描述", "descriptions": { "zh-CN": "设置签名内容的描述", "en-US": "Describe the signed content" } },
+        { "name": "/du", "value": "text", "description": "设置签名内容的说明链接", "descriptions": { "zh-CN": "设置签名内容的说明链接", "en-US": "Set the URL describing the signed content" } },
+        { "name": "/t", "value": "text", "description": "指定 Authenticode 时间戳服务器地址", "descriptions": { "zh-CN": "指定 Authenticode 时间戳服务器地址", "en-US": "Set the Authenticode timestamp server URL" } },
+        { "name": "/tr", "value": "text", "description": "指定 RFC 3161 时间戳服务器地址", "descriptions": { "zh-CN": "指定 RFC 3161 时间戳服务器地址", "en-US": "Set the RFC 3161 timestamp server URL" } },
+        { "name": "/td", "choices": ["SHA256", "SHA384", "SHA512"],"description": "选择时间戳摘要算法", "descriptions": { "zh-CN": "选择时间戳摘要算法", "en-US": "Select the timestamp digest algorithm" } },
+        { "name": "/debug", "description": "显示调试信息", "descriptions": { "zh-CN": "显示调试信息", "en-US": "Show debugging details" } },
+        { "name": "/q", "description": "成功时不显示信息", "descriptions": { "zh-CN": "成功时不显示信息", "en-US": "Suppress messages on success" } },
+        { "name": "/v", "description": "显示详细状态", "descriptions": { "zh-CN": "显示详细状态", "en-US": "Print detailed status" } }
+      ]
+    },
+    {
+      "name": "verify",
+      "description": "验证嵌入式签名或目录签名",
+      "descriptions": {
+        "zh-CN": "验证嵌入式签名或目录签名",
+        "en-US": "Verify embedded or catalog signatures"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+      ],
+      "options": [
+        { "name": "/a", "description": "尝试所有可用的验证方式", "descriptions": { "zh-CN": "尝试所有可用的验证方式", "en-US": "Try all available verification methods" } },
+        { "name": "/pa", "description": "按默认 Authenticode 策略验证", "descriptions": { "zh-CN": "按默认 Authenticode 策略验证", "en-US": "Verify using the default Authenticode policy" } },
+        { "name": "/kp", "description": "按内核模式驱动程序策略验证", "descriptions": { "zh-CN": "按内核模式驱动程序策略验证", "en-US": "Verify using kernel driver policy" } },
+        { "name": "/all", "description": "验证文件中的所有签名", "descriptions": { "zh-CN": "验证文件中的所有签名", "en-US": "Verify every signature in each file" } },
+        { "name": "/ds", "value": "text", "description": "按索引选择要验证的签名", "descriptions": { "zh-CN": "按索引选择要验证的签名", "en-US": "Select the signature to verify by index" } },
+        { "name": "/c", "value": "path", "description": "指定包含签名的目录文件", "descriptions": { "zh-CN": "指定包含签名的目录文件", "en-US": "Specify the signed catalog file" } },
+        { "name": "/hash", "choices": ["SHA1", "SHA256"],"description": "选择查找目录项的哈希算法", "descriptions": { "zh-CN": "选择查找目录项的哈希算法", "en-US": "Select the digest for catalog lookup" } },
+        { "name": "/tw", "description": "缺少时间戳时显示警告", "descriptions": { "zh-CN": "缺少时间戳时显示警告", "en-US": "Warn about missing timestamps" } },
+        { "name": "/ph", "description": "显示并验证页哈希", "descriptions": { "zh-CN": "显示并验证页哈希", "en-US": "Print and verify page hashes" } },
+        { "name": "/debug", "description": "显示调试信息", "descriptions": { "zh-CN": "显示调试信息", "en-US": "Show debugging details" } },
+        { "name": "/q", "description": "成功时不显示信息", "descriptions": { "zh-CN": "成功时不显示信息", "en-US": "Suppress messages on success" } },
+        { "name": "/v", "description": "显示详细状态", "descriptions": { "zh-CN": "显示详细状态", "en-US": "Print detailed status" } }
+      ]
+    },
+    {
+      "name": "timestamp",
+      "description": "为已签名文件添加时间戳",
+      "descriptions": {
+        "zh-CN": "为已签名文件添加时间戳",
+        "en-US": "Timestamp signed files"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+      ],
+      "options": [
+        { "name": "/tp", "value": "text", "description": "按索引选择要加时间戳的签名", "descriptions": { "zh-CN": "按索引选择要加时间戳的签名", "en-US": "Select a signature by index" } },
+        { "name": "/p7", "description": "为 PKCS #7 文件添加时间戳", "descriptions": { "zh-CN": "为 PKCS #7 文件添加时间戳", "en-US": "Timestamp PKCS #7 files" } },
+        { "name": "/t", "value": "text", "description": "指定 Authenticode 时间戳服务器地址", "descriptions": { "zh-CN": "指定 Authenticode 时间戳服务器地址", "en-US": "Set the Authenticode timestamp server URL" } },
+        { "name": "/tr", "value": "text", "description": "指定 RFC 3161 时间戳服务器地址", "descriptions": { "zh-CN": "指定 RFC 3161 时间戳服务器地址", "en-US": "Set the RFC 3161 timestamp server URL" } },
+        { "name": "/td", "choices": ["SHA256", "SHA384", "SHA512"],"description": "选择时间戳摘要算法", "descriptions": { "zh-CN": "选择时间戳摘要算法", "en-US": "Select the timestamp digest algorithm" } },
+        { "name": "/debug", "description": "显示调试信息", "descriptions": { "zh-CN": "显示调试信息", "en-US": "Show debugging details" } },
+        { "name": "/q", "description": "成功时不显示信息", "descriptions": { "zh-CN": "成功时不显示信息", "en-US": "Suppress messages on success" } },
+        { "name": "/v", "description": "显示详细状态", "descriptions": { "zh-CN": "显示详细状态", "en-US": "Print detailed status" } }
+      ]
+    },
+    {
+      "name": "catdb",
+      "description": "管理签名目录数据库",
+      "descriptions": {
+        "zh-CN": "管理签名目录数据库",
+        "en-US": "Manage the catalog database"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+      ],
+      "options": [
+        { "name": "/d", "description": "使用默认目录数据库", "descriptions": { "zh-CN": "使用默认目录数据库", "en-US": "Use the default catalog database" } },
+        { "name": "/g", "value": "text", "description": "按 GUID 指定目录数据库", "descriptions": { "zh-CN": "按 GUID 指定目录数据库", "en-US": "Select a catalog database by GUID" } },
+        { "name": "/r", "description": "从数据库移除指定目录", "descriptions": { "zh-CN": "从数据库移除指定目录", "en-US": "Remove the specified catalogs from the database" } },
+        { "name": "/u", "description": "为目录生成唯一名称", "descriptions": { "zh-CN": "为目录生成唯一名称", "en-US": "Generate a unique catalog name" } },
+        { "name": "/debug", "description": "显示调试信息", "descriptions": { "zh-CN": "显示调试信息", "en-US": "Show debugging details" } },
+        { "name": "/q", "description": "成功时不显示信息", "descriptions": { "zh-CN": "成功时不显示信息", "en-US": "Suppress messages on success" } },
+        { "name": "/v", "description": "显示详细状态", "descriptions": { "zh-CN": "显示详细状态", "en-US": "Print detailed status" } }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "移除签名或其附加信息",
+      "descriptions": {
+        "zh-CN": "移除签名或其附加信息",
+        "en-US": "Remove signatures or their supplemental information"
+      },
+      "positionals": [
+        { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+      ],
+      "options": [
+        { "name": "/s", "description": "移除文件签名", "descriptions": { "zh-CN": "移除文件签名", "en-US": "Remove file signatures" } },
+        { "name": "/u", "description": "移除未验证的属性", "descriptions": { "zh-CN": "移除未验证的属性", "en-US": "Remove unauthenticated attributes" } },
+        { "name": "/c", "description": "只保留签名者证书", "descriptions": { "zh-CN": "只保留签名者证书", "en-US": "Keep only the signing certificate" } },
+        { "name": "/q", "description": "成功时不显示信息", "descriptions": { "zh-CN": "成功时不显示信息", "en-US": "Suppress messages on success" } },
+        { "name": "/v", "description": "显示详细状态", "descriptions": { "zh-CN": "显示详细状态", "en-US": "Print detailed status" } }
+      ]
+    }
+  ],
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+  ],
+  "options": [
+    { "name": "/?", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show usage" } }
+  ]
+}

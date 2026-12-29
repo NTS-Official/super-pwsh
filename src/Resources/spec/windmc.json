@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "windmc",
+  "description": "把 Windows 消息定义编译为资源和头文件",
+  "descriptions": {"zh-CN":"把 Windows 消息定义编译为资源和头文件","en-US":"Compile Windows message definitions into resources and headers"},
+  "aliases": ["x86_64-w64-mingw32-windmc","i686-w64-mingw32-windmc"],
+  "positionals": [
+    { "description": "要编译的 .mc 消息定义", "descriptions": {"zh-CN": "要编译的 .mc 消息定义", "en-US": ".mc message definition to compile"},"value": "path" }
+  ],
+  "options": [
+    { "name": "--help", "aliases": ["-H"],"description": "显示帮助", "descriptions": {"zh-CN": "显示帮助", "en-US": "Show help"} },
+    { "name": "--version", "aliases": ["-V"],"description": "显示版本", "descriptions": {"zh-CN": "显示版本", "en-US": "Show the version"} },
+    { "name": "--ascii_in", "aliases": ["-a"],"description": "将消息定义视为单字节文本", "descriptions": {"zh-CN": "将消息定义视为单字节文本", "en-US": "Read message definitions as single-byte text"} },
+    { "name": "--ascii_out", "aliases": ["-A"],"description": "以单字节格式写入二进制消息", "descriptions": {"zh-CN": "以单字节格式写入二进制消息", "en-US": "Write binary messages as single-byte text"} },
+    { "name": "--unicode_in", "aliases": ["-u"],"description": "将消息定义视为 UTF-16", "descriptions": {"zh-CN": "将消息定义视为 UTF-16", "en-US": "Read message definitions as UTF-16"} },
+    { "name": "--unicode_out", "aliases": ["-U"],"description": "以 UTF-16 写入二进制消息", "descriptions": {"zh-CN": "以 UTF-16 写入二进制消息", "en-US": "Write binary messages as UTF-16"} },
+    { "name": "--codepage_in", "aliases": ["-C"],"description": "指定输入的默认代码页", "descriptions": {"zh-CN": "指定输入的默认代码页", "en-US": "Set the default input code page"},"value": "text" },
+    { "name": "--codepage_out", "aliases": ["-O"],"description": "指定输出文本的默认代码页", "descriptions": {"zh-CN": "指定输出文本的默认代码页", "en-US": "Set the default code page for text outputs"},"value": "text" },
+    { "name": "--headerdir", "aliases": ["-h"],"description": "指定头文件的输出目录", "descriptions": {"zh-CN": "指定头文件的输出目录", "en-US": "Set the header output directory"},"value": "path" },
+    { "name": "--rcdir", "aliases": ["-r"],"description": "指定资源脚本和消息数据的输出目录", "descriptions": {"zh-CN": "指定资源脚本和消息数据的输出目录", "en-US": "Set the directory for resource scripts and binary messages"},"value": "path" },
+    { "name": "--xdgb", "aliases": ["-x"],"description": "指定消息标识映射文件的路径", "descriptions": {"zh-CN": "指定消息标识映射文件的路径", "en-US": "Write a message identifier mapping file"},"value": "path" },
+    { "name": "--extension", "aliases": ["-e"],"description": "设置生成的头文件扩展名", "descriptions": {"zh-CN": "设置生成的头文件扩展名", "en-US": "Set the generated header extension"},"value": "text" },
+    { "name": "--maxlength", "aliases": ["-m"],"description": "设置超过后发出警告的消息字符数", "descriptions": {"zh-CN": "设置超过后发出警告的消息字符数", "en-US": "Warn when a message exceeds this character count"},"value": "text" },
+    { "name": "--binprefix", "aliases": ["-b"],"description": "用输入文件名作为二进制消息文件的前缀", "descriptions": {"zh-CN": "用输入文件名作为二进制消息文件的前缀", "en-US": "Prefix binary message filenames with the input basename"} },
+    { "name": "--customflag", "aliases": ["-c"],"description": "设置所有消息标识的自定义位", "descriptions": {"zh-CN": "设置所有消息标识的自定义位", "en-US": "Set the customer bit on all message identifiers"} },
+    { "name": "--decimal_values", "aliases": ["-d"],"description": "在头文件中用十进制写入常量", "descriptions": {"zh-CN": "在头文件中用十进制写入常量", "en-US": "Write constants in decimal in the header"} },
+    { "name": "--nullterminate", "aliases": ["-n"],"description": "使用空字符结束二进制消息文本", "descriptions": {"zh-CN": "使用空字符结束二进制消息文本", "en-US": "Terminate binary message text with a null character"} },
+    { "name": "--target", "aliases": ["-F"],"description": "选择输出的 BFD 格式", "descriptions": {"zh-CN": "选择输出的 BFD 格式", "en-US": "Select the output BFD format"},"choices": ["pei-i386", "pei-x86-64"] },
+    { "name": "--verbose", "aliases": ["-v"],"description": "显示消息资源生成细节", "descriptions": {"zh-CN": "显示消息资源生成细节", "en-US": "Show message resource generation details"} }
+  ]
+}

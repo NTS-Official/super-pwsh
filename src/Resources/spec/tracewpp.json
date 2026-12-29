@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "tracewpp",
+  "description": "预处理 WPP 跟踪语句并生成跟踪头文件",
+  "descriptions": {
+    "zh-CN": "预处理 WPP 跟踪语句并生成跟踪头文件",
+    "en-US": "Preprocess WPP tracing statements and generate trace headers"
+  },
+  "ignoreCase": true,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要处理的文件", "descriptions": { "zh-CN": "要处理的文件", "en-US": "Files to process" } }
+  ],
+  "options": [
+    { "name": "-km", "description": "生成内核模式跟踪代码", "descriptions": { "zh-CN": "生成内核模式跟踪代码", "en-US": "Generate kernel-mode tracing code" } },
+    { "name": "-um", "description": "生成用户模式跟踪代码", "descriptions": { "zh-CN": "生成用户模式跟踪代码", "en-US": "Generate user-mode tracing code" } },
+    { "name": "-dll", "description": "生成 DLL 的跟踪代码", "descriptions": { "zh-CN": "生成 DLL 的跟踪代码", "en-US": "Generate tracing code for a DLL" } },
+    { "name": "-ctl:", "value": "text", "description": "设置默认跟踪控制 GUID", "descriptions": { "zh-CN": "设置默认跟踪控制 GUID", "en-US": "Set the default trace control GUID" } },
+    { "name": "-p:", "value": "text", "description": "指定模块名称", "descriptions": { "zh-CN": "指定模块名称", "en-US": "Set the module name" } },
+    { "name": "-func:", "value": "text", "description": "声明跟踪函数及其参数", "descriptions": { "zh-CN": "声明跟踪函数及其参数", "en-US": "Declare a trace function and its parameters" } },
+    { "name": "-CfgDir:", "value": "path", "description": "添加配置和模板搜索目录", "descriptions": { "zh-CN": "添加配置和模板搜索目录", "en-US": "Add a configuration and template directory" } },
+    { "name": "-DefWpp:", "value": "path", "description": "指定主配置文件", "descriptions": { "zh-CN": "指定主配置文件", "en-US": "Select the primary configuration file" } },
+    { "name": "-gen:", "value": "text", "description": "指定模板及输出文件名", "descriptions": { "zh-CN": "指定模板及输出文件名", "en-US": "Choose a template and output name" } },
+    { "name": "-ini:", "value": "path", "description": "加载额外的配置文件", "descriptions": { "zh-CN": "加载额外的配置文件", "en-US": "Load an additional configuration file" } },
+    { "name": "-oDir:", "value": "path", "description": "指定输出目录", "descriptions": { "zh-CN": "指定输出目录", "en-US": "Set the output directory" } },
+    { "name": "-Scan:", "value": "path", "description": "扫描包含跟踪设置的头文件", "descriptions": { "zh-CN": "扫描包含跟踪设置的头文件", "en-US": "Scan a header for tracing settings" } },
+    { "name": "-NoDateTime", "description": "让模板使用固定的日期和时间", "descriptions": { "zh-CN": "让模板使用固定的日期和时间", "en-US": "Use fixed date and time in templates" } },
+    { "name": "-PerfReport", "description": "输出预处理耗时", "descriptions": { "zh-CN": "输出预处理耗时", "en-US": "Report preprocessing time" } },
+    { "name": "-TimeChk", "description": "仅在输出过期时重新生成", "descriptions": { "zh-CN": "仅在输出过期时重新生成", "en-US": "Regenerate outdated output only" } },
+    { "name": "-v", "description": "显示处理细节", "descriptions": { "zh-CN": "显示处理细节", "en-US": "Print processing details" } }
+  ]
+}

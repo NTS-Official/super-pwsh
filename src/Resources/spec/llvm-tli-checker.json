@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "llvm-tli-checker",
+  "description": "核对目标库描述与实际库符号",
+  "descriptions": {
+    "zh-CN": "核对目标库描述与实际库符号",
+    "en-US": "Compare LLVM target library definitions with library symbols"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "repeatable": true,"description": "要读取的输入文件", "descriptions": { "zh-CN": "要读取的输入文件", "en-US": "Input files to read" } }
+  ],
+  "options": [
+    { "name": "--dump-tli", "description": "显示目标库函数定义", "descriptions": { "zh-CN": "显示目标库函数定义", "en-US": "List known target library functions" } },
+    { "name": "--libdir=", "value": "path", "description": "设置库的搜索目录", "descriptions": { "zh-CN": "设置库的搜索目录", "en-US": "Set the library search directory" } },
+    { "name": "--report=", "choices": ["summary", "discrepancy", "full"],"description": "选择符号比较报告的详细程度", "descriptions": { "zh-CN": "选择符号比较报告的详细程度", "en-US": "Set symbol comparison report detail" } },
+    { "name": "--separate", "description": "分别列出各个库的结果", "descriptions": { "zh-CN": "分别列出各个库的结果", "en-US": "Report each library separately" } },
+    { "name": "--triple=", "value": "text", "description": "指定目标三元组", "descriptions": { "zh-CN": "指定目标三元组", "en-US": "Select a target triple" } },
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } }
+  ]
+}

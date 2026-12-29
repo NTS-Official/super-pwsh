@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "clangd",
+  "description": "为 C 和 C++ 编辑器提供补全、诊断和代码导航",
+  "descriptions": {
+    "zh-CN": "为 C 和 C++ 编辑器提供补全、诊断和代码导航",
+    "en-US": "Provide completion, diagnostics, and navigation for C and C++ editors"
+  },
+  "options": [
+    { "name": "--help", "description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--help-list", "description": "以列表形式显示帮助", "descriptions": { "zh-CN": "以列表形式显示帮助", "en-US": "List available options" } },
+    { "name": "--version", "description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Show the tool version" } },
+    { "name": "--compile-commands-dir=", "value": "path", "description": "指定编译命令数据库的搜索目录", "descriptions": { "zh-CN": "指定编译命令数据库的搜索目录", "en-US": "Set the directory to search for compile_commands.json" } },
+    { "name": "--query-driver=", "value": "text", "description": "允许查询匹配路径的编译器以获取系统头文件目录", "descriptions": { "zh-CN": "允许查询匹配路径的编译器以获取系统头文件目录", "en-US": "Allow querying matching compiler drivers for system include paths" } },
+    { "name": "--background-index", "description": "在后台建立项目索引", "descriptions": { "zh-CN": "在后台建立项目索引", "en-US": "Index project code in the background" } },
+    { "name": "--clang-tidy", "description": "启用 clang-tidy 诊断", "descriptions": { "zh-CN": "启用 clang-tidy 诊断", "en-US": "Enable clang-tidy diagnostics" } },
+    { "name": "--enable-config", "description": "读取用户和项目的 YAML 配置", "descriptions": { "zh-CN": "读取用户和项目的 YAML 配置", "en-US": "Read user and project YAML configuration" } },
+    { "name": "--check=", "value": "path", "description": "单独解析指定文件以检查配置", "descriptions": { "zh-CN": "单独解析指定文件以检查配置", "en-US": "Parse one file in isolation to check its configuration" } },
+    { "name": "--completion-style=", "choices": ["detailed", "bundled"],"description": "指定补全条目的详细程度", "descriptions": { "zh-CN": "指定补全条目的详细程度", "en-US": "Set the detail level of completion entries" } },
+    { "name": "--fallback-style=", "choices": ["LLVM", "GNU", "Google", "Chromium", "Microsoft", "Mozilla", "WebKit"],"description": "未找到 .clang-format 时使用指定风格", "descriptions": { "zh-CN": "未找到 .clang-format 时使用指定风格", "en-US": "Use this style when no .clang-format file is found" } },
+    { "name": "--header-insertion=", "choices": ["iwyu", "never"],"description": "设置接受补全时的头文件插入规则", "descriptions": { "zh-CN": "设置接受补全时的头文件插入规则", "en-US": "Select the header insertion policy for completions" } },
+    { "name": "--header-insertion-decorators", "description": "标明补全是否会插入头文件", "descriptions": { "zh-CN": "标明补全是否会插入头文件", "en-US": "Mark completions that will add an include" } },
+    { "name": "--all-scopes-completion", "description": "包含当前作用域之外的符号", "descriptions": { "zh-CN": "包含当前作用域之外的符号", "en-US": "Complete symbols outside visible scopes" } },
+    { "name": "--limit-results=", "value": "text", "description": "限制返回的补全等查询结果数量", "descriptions": { "zh-CN": "限制返回的补全等查询结果数量", "en-US": "Limit the number of returned results" } },
+    { "name": "--limit-references=", "value": "text", "description": "限制返回的引用数量", "descriptions": { "zh-CN": "限制返回的引用数量", "en-US": "Limit the number of returned references" } },
+    { "name": "--rename-file-limit=", "value": "text", "description": "限制重命名影响的文件数量", "descriptions": { "zh-CN": "限制重命名影响的文件数量", "en-US": "Limit how many files a rename can affect" } },
+    { "name": "-j", "value": "text", "description": "指定异步工作线程数", "descriptions": { "zh-CN": "指定异步工作线程数", "en-US": "Set the number of asynchronous workers" } },
+    { "name": "--pch-storage=", "choices": ["disk", "memory"],"description": "设置预编译头缓存位置", "descriptions": { "zh-CN": "设置预编译头缓存位置", "en-US": "Select where precompiled headers are stored" } },
+    { "name": "--log=", "choices": ["error", "info", "verbose"],"description": "设置标准错误上的日志级别", "descriptions": { "zh-CN": "设置标准错误上的日志级别", "en-US": "Set the logging level on standard error" } },
+    { "name": "--offset-encoding=", "choices": ["utf-8", "utf-16", "utf-32"],"description": "指定字符位置的偏移编码", "descriptions": { "zh-CN": "指定字符位置的偏移编码", "en-US": "Set the character offset encoding" } },
+    { "name": "--path-mappings=", "value": "text", "description": "设置客户端和服务端路径映射", "descriptions": { "zh-CN": "设置客户端和服务端路径映射", "en-US": "Map client paths to server paths" } },
+    { "name": "--pretty", "description": "缩进 JSON 输出", "descriptions": { "zh-CN": "缩进 JSON 输出", "en-US": "Pretty-print JSON output" } }
+  ]
+}

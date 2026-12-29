@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "llc",
+  "description": "把 LLVM IR 编译成汇编或目标文件",
+  "descriptions": {
+    "zh-CN": "把 LLVM IR 编译成汇编或目标文件",
+    "en-US": "Compile LLVM IR into assembly or a native object"
+  },
+  "showPathsOnEmpty": false,
+  "positionals": [
+    { "value": "path", "description": "输入 LLVM IR 文件（.ll 或 .bc）", "descriptions": { "zh-CN": "输入 LLVM IR 文件（.ll 或 .bc）", "en-US": "Input LLVM IR file (.ll or .bc)" } }
+  ],
+  "options": [
+    { "name": "-filetype=", "aliases": ["--filetype="],"choices": ["asm", "obj", "null"],"description": "选择文本汇编、目标文件或不写输出", "descriptions": { "zh-CN": "选择文本汇编、目标文件或不写输出", "en-US": "Select assembly, object, or no output" } },
+    { "name": "-march", "aliases": ["--march"],"value": "text", "description": "指定目标架构", "descriptions": { "zh-CN": "指定目标架构", "en-US": "Select the target architecture" } },
+    { "name": "-mtriple", "aliases": ["--mtriple"],"value": "text", "description": "覆盖模块的目标三元组", "descriptions": { "zh-CN": "覆盖模块的目标三元组", "en-US": "Override the module target triple" } },
+    { "name": "-mcpu", "aliases": ["--mcpu"],"value": "text", "description": "指定目标处理器", "descriptions": { "zh-CN": "指定目标处理器", "en-US": "Select the target processor" } },
+    { "name": "-mattr", "aliases": ["--mattr"],"value": "text", "description": "启用或禁用指定的目标处理器特性", "descriptions": { "zh-CN": "启用或禁用指定的目标处理器特性", "en-US": "Enable or disable target CPU features" } },
+    { "name": "-mtune", "aliases": ["--mtune"],"value": "text", "description": "按指定的微架构调整优化", "descriptions": { "zh-CN": "按指定的微架构调整优化", "en-US": "Tune optimization for the given microarchitecture" } },
+    { "name": "--x86-asm-syntax=", "aliases": ["-x86-asm-syntax="],"choices": ["att", "intel"],"description": "选择 x86 汇编的 AT&T 或 Intel 语法", "descriptions": { "zh-CN": "选择 x86 汇编的 AT&T 或 Intel 语法", "en-US": "Select AT&T or Intel syntax for x86 assembly" } },
+    { "name": "--relocation-model=", "aliases": ["-relocation-model="],"choices": ["static", "pic", "dynamic-no-pic", "ropi", "rwpi", "ropi-rwpi"],"description": "选择代码的重定位模型", "descriptions": { "zh-CN": "选择代码的重定位模型", "en-US": "Select the relocation model" } },
+    { "name": "--code-model=", "aliases": ["-code-model="],"choices": ["tiny", "small", "kernel", "medium", "large"],"description": "选择代码和数据的地址范围模型", "descriptions": { "zh-CN": "选择代码和数据的地址范围模型", "en-US": "Select the addressing model for code and data" } },
+    { "name": "-stats", "aliases": ["--stats"],"description": "显示各编译阶段收集的统计数据", "descriptions": { "zh-CN": "显示各编译阶段收集的统计数据", "en-US": "Print statistics collected by passes" } },
+    { "name": "-time-passes", "aliases": ["--time-passes"],"description": "统计各编译阶段的耗时", "descriptions": { "zh-CN": "统计各编译阶段的耗时", "en-US": "Report the time spent in each pass" } },
+    { "name": "-o", "value": "path", "description": "指定输出文件", "descriptions": { "zh-CN": "指定输出文件", "en-US": "Set the output file" } },
+    { "name": "-O", "choices": ["0", "1", "2", "3"],"description": "选择代码生成优化级别", "descriptions": { "zh-CN": "选择代码生成优化级别", "en-US": "Choose a code generation optimization level" },"joined": true },
+    { "name": "-M", "value": "text", "description": "向目标汇编打印器传递特定选项", "descriptions": { "zh-CN": "向目标汇编打印器传递特定选项", "en-US": "Pass target-specific options to the assembly printer" } },
+    { "name": "--frame-pointer=", "aliases": ["-frame-pointer="],"choices": ["all", "non-leaf", "none"],"description": "选择在哪些函数中保留帧指针", "descriptions": { "zh-CN": "选择在哪些函数中保留帧指针", "en-US": "Choose when to keep a frame pointer" } },
+    { "name": "--regalloc=", "aliases": ["-regalloc="],"choices": ["basic", "fast", "greedy", "pbqp"],"description": "选择寄存器分配器", "descriptions": { "zh-CN": "选择寄存器分配器", "en-US": "Choose a register allocator" } },
+    { "name": "-meabi=", "aliases": ["--meabi="],"choices": ["default", "gnu", "4", "5"],"description": "选择目标嵌入式 ABI 版本", "descriptions": { "zh-CN": "选择目标嵌入式 ABI 版本", "en-US": "Choose the embedded ABI version" } },
+    { "name": "--stack-size-section", "aliases": ["-stack-size-section"],"description": "写出记录函数栈空间的节", "descriptions": { "zh-CN": "写出记录函数栈空间的节", "en-US": "Emit a section with function stack sizes" } },
+    { "name": "--remarks-section", "aliases": ["-remarks-section"],"description": "写出包含优化诊断元数据的 Mach-O 节", "descriptions": { "zh-CN": "写出包含优化诊断元数据的 Mach-O 节", "en-US": "Emit the Mach-O optimization remarks metadata section" } },
+    { "name": "--print-after-isel", "aliases": ["-print-after-isel"],"description": "在指令选择后打印机器指令", "descriptions": { "zh-CN": "在指令选择后打印机器指令", "en-US": "Print machine instructions after instruction selection" } },
+    { "name": "--enable-no-infs-fp-math", "aliases": ["-enable-no-infs-fp-math"],"description": "允许假定浮点值中没有无穷大", "descriptions": { "zh-CN": "允许假定浮点值中没有无穷大", "en-US": "Allow optimizations that assume no floating-point infinities" } },
+    { "name": "--enable-no-nans-fp-math", "aliases": ["-enable-no-nans-fp-math"],"description": "允许假定浮点值中没有 NaN", "descriptions": { "zh-CN": "允许假定浮点值中没有 NaN", "en-US": "Allow optimizations that assume no floating-point NaNs" } },
+    { "name": "--enable-no-signed-zeros-fp-math", "aliases": ["-enable-no-signed-zeros-fp-math"],"description": "允许忽略浮点零的符号", "descriptions": { "zh-CN": "允许忽略浮点零的符号", "en-US": "Allow optimizations that ignore the sign of zero" } },
+    { "name": "--save-stats=", "aliases": ["-save-stats="],"choices": ["cwd", "obj"],"description": "将统计数据保存到当前目录或输出文件所在目录", "descriptions": { "zh-CN": "将统计数据保存到当前目录或输出文件所在目录", "en-US": "Save statistics in the current or output directory" } },
+    { "name": "--help", "aliases": ["-help"],"description": "显示命令帮助", "descriptions": { "zh-CN": "显示命令帮助", "en-US": "Show command help" } },
+    { "name": "--version", "aliases": ["-version"],"description": "显示工具版本", "descriptions": { "zh-CN": "显示工具版本", "en-US": "Print the tool version" } }
+  ]
+}

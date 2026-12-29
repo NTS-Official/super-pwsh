@@ -256,7 +256,7 @@ public static class Phase1B
                 e=Editor(h,"ab\n👍🏽x"); Press(e,'A',true); Press(e,35); Press(e,Down,shift:true);
                 Check(e.Buffer.Cursor is 3 or 7,"Vertical selection ended inside a grapheme");
                 // A provider may intentionally replace just the modifier. Keep its scalar-safe UTF-16 range exact.
-                e=Editor(h,"A👍🏽B"); Press(e,Left); var snap=Pending(e,"🏻") with {ReplacementIndex=3, ReplacementLength=2};
+                e=Editor(h,"A👍🏽B"); Press(e,Left); var snap=Pending(e,"🏻").Copy(replacementIndex: 3, replacementLength: 2);
                 Check(snap.Cursor==5 && e.Apply(snap),"Completion did not receive the original UTF-16 offset");
                 Press(e,Down); State(e,"A👍🏻B",true,5); Press(e,Esc); State(e,"A👍🏽B",cursor:5);
             });
@@ -283,6 +283,26 @@ public static class Phase1B
                 Check(new InputLayout("界", 7, 8).Position(1) == (1,2), "wide glyph crossed right margin");
                 Check(new InputLayout("abcd", 0, 4).Position(4) == (1,0), "exact margin wrap");
                 Check(TextWidth.SingleLine("a\n\tb") == "a ↵  b", "history row spilled into the grid");
+            });
+            Run("Inline hints move only the displayed caret and never displace input", () =>
+            {
+                const string text = "中a";
+                InlineDecoration[] hints = [
+                    new(1, "名:", DecorationKind.Parameter, false, true, ""),
+                    new(2, "warning", DecorationKind.Warning, true, false, "")
+                ];
+                var layout = new InputLayout(text, 0, 20);
+                var row = new StringBuilder();
+                int token = 0;
+                var shift = layout.AppendRow(row, 0, new(text), ref token, 1, 2, hints, text.Length);
+                Check(TextWidth.WithoutSgr(row.ToString()) == "中名: a warning" && row.ToString().Contains("\x1b[7ma"),
+                    "Inline hints changed the text selection or padding");
+                Check(shift == 4 && layout.Position(text.Length) == (0, 3), "End diagnostic moved the caret or changed the source column");
+
+                var narrow = new InputLayout(text, 0, 4);
+                token = 0;
+                shift = narrow.AppendRow(row.Clear(), 0, new(text), ref token, 0, 0, hints, text.Length);
+                Check(shift == 0 && TextWidth.WithoutSgr(row.ToString()) == text, "A hint displaced the draft at the right margin");
             });
             Run("VT bracket boundaries across reads, control data, typed Escape, modified keys", () =>
             {

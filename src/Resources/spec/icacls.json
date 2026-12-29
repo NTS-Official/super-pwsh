@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "icacls",
+  "options": [
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" } },
+    { "name": "/T", "description": "递归处理子目录及其中的文件", "descriptions": { "zh-CN": "递归处理子目录及其中的文件", "en-US": "Recurse through subdirectories and their files" } },
+    { "name": "/C", "description": "遇到文件错误时继续处理", "descriptions": { "zh-CN": "遇到文件错误时继续处理", "en-US": "Continue after file errors" } },
+    { "name": "/L", "description": "操作符号链接本身", "descriptions": { "zh-CN": "操作符号链接本身", "en-US": "Operate on the symbolic link itself" } },
+    { "name": "/Q", "description": "隐藏成功消息", "descriptions": { "zh-CN": "隐藏成功消息", "en-US": "Suppress success messages" } },
+    { "name": "/reset", "description": "将访问权限重置为默认继承权限", "descriptions": { "zh-CN": "将访问权限重置为默认继承权限", "en-US": "Reset access permissions to inherited defaults" } },
+    { "name": "/verify", "description": "检查访问控制列表的顺序和长度", "descriptions": { "zh-CN": "检查访问控制列表的顺序和长度", "en-US": "Check ACL ordering and length" } },
+    { "name": "/inheritance", "choices": ["e", "d", "r"], "description": "启用、禁用或移除继承的权限", "descriptions": { "zh-CN": "启用继承，或禁用继承并选择保留或移除现有条目", "en-US": "Enable inheritance, or disable it and keep or remove inherited entries" } },
+    { "name": "/save", "description": "将文件权限保存到指定文件", "descriptions": { "zh-CN": "将文件权限保存到指定文件", "en-US": "Save file permissions to the specified file" }, "value": "path" },
+    { "name": "/restore", "description": "从指定文件恢复目录下的文件权限", "descriptions": { "zh-CN": "从指定文件恢复目录下的文件权限", "en-US": "Restore permissions under a directory from the specified file" }, "value": "path" },
+    { "name": "/setowner", "description": "设置文件或目录的所有者", "descriptions": { "zh-CN": "设置文件或目录的所有者", "en-US": "Set the owner of the file or directory" }, "value": "text" },
+    { "name": "/findsid", "description": "查找权限中明确提及指定 SID 的文件", "descriptions": { "zh-CN": "查找权限中明确提及指定 SID 的文件", "en-US": "Find files whose permissions explicitly mention the specified SID" }, "value": "text" },
+    { "name": "/substitute", "description": "恢复权限时将旧 SID 替换为新 SID", "descriptions": { "zh-CN": "恢复权限时将旧 SID 替换为新 SID", "en-US": "Replace an old SID with a new SID when restoring permissions" }, "value": "text" },
+    { "name": "/grant", "description": "向指定用户或组授予权限", "descriptions": { "zh-CN": "向指定用户或组授予权限", "en-US": "Grant permissions to a user or group" }, "value": "text" },
+    { "name": "/deny", "description": "拒绝指定用户或组的权限", "descriptions": { "zh-CN": "拒绝指定用户或组的权限", "en-US": "Deny permissions to a user or group" }, "value": "text" },
+    { "name": "/remove", "description": "移除指定用户或组的权限条目", "descriptions": { "zh-CN": "移除指定用户或组的权限条目", "en-US": "Remove permission entries for a user or group" }, "value": "text" }
+  ],
+  "argument": "path",
+  "description": "查看和管理 Windows 文件权限",
+  "descriptions": {
+    "zh-CN": "查看和管理 Windows 文件权限",
+    "en-US": "View and manage Windows file permissions"
+  },
+  "ignoreCase": true
+}

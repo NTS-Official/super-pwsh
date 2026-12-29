@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "name": "schtasks",
+  "description": "管理 Windows 计划任务",
+  "descriptions": {
+    "zh-CN": "管理 Windows 计划任务",
+    "en-US": "Manage Windows scheduled tasks"
+  },
+  "ignoreCase": true,
+  "options": [
+    { "name": "/?", "description": "显示帮助", "descriptions": { "zh-CN": "显示帮助", "en-US": "Show help" }, "global": true },
+    { "name": "/S", "description": "指定远程计算机的名称或地址", "descriptions": { "zh-CN": "指定远程计算机的名称或地址", "en-US": "Specify the remote computer name or address" }, "value": "text", "global": true },
+    { "name": "/U", "description": "指定运行此命令的账户", "descriptions": { "zh-CN": "指定运行此命令的账户", "en-US": "Specify the account used to run this command" }, "value": "text", "global": true },
+    { "name": "/P", "description": "指定 /U 账户的密码", "descriptions": { "zh-CN": "指定 /U 账户的密码", "en-US": "Specify the password for the /U account" }, "value": "text", "global": true }
+  ],
+  "subcommands": [
+    {
+      "name": "/Create",
+      "description": "创建计划任务",
+      "descriptions": {
+        "zh-CN": "创建计划任务",
+        "en-US": "Create a scheduled task"
+      },
+      "options": [
+        { "name": "/NP", "description": "不保存密码并以非交互方式运行任务", "descriptions": { "zh-CN": "不保存密码并以非交互方式运行任务", "en-US": "Run the task non-interactively without storing a password" } },
+        { "name": "/V1", "description": "创建兼容任务计划程序 1.0 的任务", "descriptions": { "zh-CN": "创建兼容任务计划程序 1.0 的任务", "en-US": "Create a task compatible with Task Scheduler 1.0" } },
+        { "name": "/HRESULT", "description": "以 HRESULT 格式返回退出代码", "descriptions": { "zh-CN": "以 HRESULT 格式返回退出代码", "en-US": "Return an HRESULT as the process exit code" } },
+        { "name": "/F", "description": "覆盖同名任务时跳过确认", "descriptions": { "zh-CN": "覆盖同名任务时跳过确认", "en-US": "Skip confirmation when replacing a task with the same name" } },
+        { "name": "/IT", "description": "仅在运行账户已登录时交互式运行", "descriptions": { "zh-CN": "仅在运行账户已登录时交互式运行", "en-US": "Run interactively only while the task account is logged on" } },
+        { "name": "/Z", "description": "计划完成后删除任务", "descriptions": { "zh-CN": "计划完成后删除任务", "en-US": "Delete the task when its schedule ends" } },
+        { "name": "/K", "description": "到达结束时间或时限时停止任务", "descriptions": { "zh-CN": "到达结束时间或时限时停止任务", "en-US": "Stop the task when its end time or duration limit is reached" } },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径", "descriptions": { "zh-CN": "任务名称或路径", "en-US": "Specify the task name or path" } },
+        { "name": "/TR", "description": "指定任务运行的程序或命令", "descriptions": { "zh-CN": "指定任务运行的程序或命令", "en-US": "Specify the program or command the task runs" }, "value": "text" },
+        { "name": "/ST", "description": "设置任务的开始时间", "descriptions": { "zh-CN": "设置任务的开始时间", "en-US": "Set the task start time" }, "value": "text" },
+        { "name": "/SD", "description": "设置计划的开始日期", "descriptions": { "zh-CN": "设置计划的开始日期", "en-US": "Set the schedule start date" }, "value": "text" },
+        { "name": "/ED", "description": "设置计划的结束日期", "descriptions": { "zh-CN": "设置计划的结束日期", "en-US": "Set the schedule end date" }, "value": "text" },
+        { "name": "/ET", "description": "设置当天停止触发任务的时间", "descriptions": { "zh-CN": "设置当天停止触发任务的时间", "en-US": "Set the time of day when the schedule stops triggering the task" }, "value": "text" },
+        { "name": "/MO", "description": "设置时间间隔等计划修饰项", "descriptions": { "zh-CN": "设置时间间隔等计划修饰项", "en-US": "Set a schedule modifier such as the recurrence interval" }, "value": "text" },
+        { "name": "/D", "description": "选择运行任务的星期或日期", "descriptions": { "zh-CN": "选择运行任务的星期或日期", "en-US": "Choose the weekday or day of the month on which to run the task" }, "value": "text" },
+        { "name": "/M", "description": "选择运行任务的月份", "descriptions": { "zh-CN": "选择运行任务的月份", "en-US": "Choose the months in which to run the task" }, "value": "text" },
+        { "name": "/RU", "description": "指定任务运行时使用的账户", "descriptions": { "zh-CN": "指定任务运行时使用的账户", "en-US": "Specify the account that runs the task" }, "value": "text" },
+        { "name": "/RP", "description": "指定任务运行账户的密码", "descriptions": { "zh-CN": "指定任务运行账户的密码", "en-US": "Specify the password for the account that runs the task" }, "value": "text" },
+        { "name": "/I", "description": "设置触发任务前计算机的空闲分钟数", "descriptions": { "zh-CN": "设置触发任务前计算机的空闲分钟数", "en-US": "Set the number of idle minutes required to trigger the task" }, "value": "text" },
+        { "name": "/RI", "description": "设置任务重复运行的间隔（分钟）", "descriptions": { "zh-CN": "设置任务重复运行的间隔（分钟）", "en-US": "Set the task repetition interval in minutes" }, "value": "text" },
+        { "name": "/DU", "description": "设置计划的持续时间", "descriptions": { "zh-CN": "设置计划的持续时间", "en-US": "Set the duration of the schedule" }, "value": "text" },
+        { "name": "/DELAY", "description": "设置任务触发后等待多久才运行", "descriptions": { "zh-CN": "设置任务触发后等待多久才运行", "en-US": "Set how long the task waits after it is triggered" }, "value": "text" },
+        { "name": "/EC", "description": "指定事件触发器监视的事件日志通道", "descriptions": { "zh-CN": "指定事件触发器监视的事件日志通道", "en-US": "Specify the event log channel watched by the trigger" }, "value": "text" },
+        { "name": "/SC", "choices": ["MINUTE", "HOURLY", "DAILY", "WEEKLY", "MONTHLY", "ONCE", "ONSTART", "ONLOGON", "ONIDLE", "ONEVENT"], "description": "指定任务计划类型", "descriptions": { "zh-CN": "指定任务计划类型", "en-US": "Select the type of task schedule" } },
+        { "name": "/RL", "description": "设置任务运行时的权限级别", "descriptions": { "zh-CN": "设置任务运行时的权限级别", "en-US": "Set the privilege level the task runs with" }, "choices": ["LIMITED", "HIGHEST"] },
+        { "name": "/XML", "description": "从 XML 文件导入任务定义", "descriptions": { "zh-CN": "从 XML 文件导入任务定义", "en-US": "Import the task definition from an XML file" }, "value": "path" }
+      ]
+    },
+    {
+      "name": "/Query",
+      "description": "查看已注册的计划任务",
+      "descriptions": {
+        "zh-CN": "查看已注册的计划任务",
+        "en-US": "List registered scheduled tasks"
+      },
+      "options": [
+        { "name": "/NH", "description": "隐藏任务列表的列标题", "descriptions": { "zh-CN": "隐藏任务列表的列标题", "en-US": "Hide column headings in the task list" } },
+        { "name": "/V", "description": "显示任务的详细信息", "descriptions": { "zh-CN": "显示任务的详细信息", "en-US": "Show detailed task information" } },
+        { "name": "/XML", "description": "以 XML 格式输出任务定义", "descriptions": { "zh-CN": "以 XML 格式输出任务定义", "en-US": "Output task definitions as XML" } },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径", "descriptions": { "zh-CN": "任务名称或路径", "en-US": "Specify the task name or path" } },
+        { "name": "/FO", "choices": ["TABLE", "LIST", "CSV"], "description": "指定任务列表的输出格式", "descriptions": { "zh-CN": "指定任务列表的输出格式", "en-US": "Choose the output format for the task list" } }
+      ]
+    },
+    {
+      "name": "/Delete",
+      "description": "删除计划任务",
+      "descriptions": {
+        "zh-CN": "删除计划任务",
+        "en-US": "Delete a scheduled task"
+      },
+      "options": [
+        { "name": "/F", "description": "删除任务时跳过确认", "descriptions": { "zh-CN": "删除任务时跳过确认", "en-US": "Delete the task without asking for confirmation" } },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径", "descriptions": { "zh-CN": "任务名称或路径", "en-US": "Specify the task name or path" } }
+      ]
+    },
+    {
+      "name": "/Change",
+      "description": "修改计划任务的设置",
+      "descriptions": {
+        "zh-CN": "修改计划任务的设置",
+        "en-US": "Change the settings of a scheduled task"
+      },
+      "options": [
+        { "name": "/ENABLE", "description": "启用计划任务", "descriptions": { "zh-CN": "启用计划任务", "en-US": "Enable the scheduled task" } },
+        { "name": "/DISABLE", "description": "禁用计划任务", "descriptions": { "zh-CN": "禁用计划任务", "en-US": "Disable the scheduled task" } },
+        { "name": "/IT", "description": "仅在运行账户已登录时交互式运行", "descriptions": { "zh-CN": "仅在运行账户已登录时交互式运行", "en-US": "Run interactively only while the task account is logged on" } },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径", "descriptions": { "zh-CN": "任务名称或路径", "en-US": "Specify the task name or path" } },
+        { "name": "/TR", "description": "指定任务运行的程序或命令", "descriptions": { "zh-CN": "指定任务运行的程序或命令", "en-US": "Specify the program or command the task runs" }, "value": "text" },
+        { "name": "/ST", "description": "设置任务的开始时间", "descriptions": { "zh-CN": "设置任务的开始时间", "en-US": "Set the task start time" }, "value": "text" },
+        { "name": "/SD", "description": "设置计划的开始日期", "descriptions": { "zh-CN": "设置计划的开始日期", "en-US": "Set the schedule start date" }, "value": "text" },
+        { "name": "/ED", "description": "设置计划的结束日期", "descriptions": { "zh-CN": "设置计划的结束日期", "en-US": "Set the schedule end date" }, "value": "text" },
+        { "name": "/ET", "description": "设置当天停止触发任务的时间", "descriptions": { "zh-CN": "设置当天停止触发任务的时间", "en-US": "Set the time of day when the schedule stops triggering the task" }, "value": "text" },
+        { "name": "/RU", "description": "指定任务运行时使用的账户", "descriptions": { "zh-CN": "指定任务运行时使用的账户", "en-US": "Specify the account that runs the task" }, "value": "text" },
+        { "name": "/RP", "description": "指定任务运行账户的密码", "descriptions": { "zh-CN": "指定任务运行账户的密码", "en-US": "Specify the password for the account that runs the task" }, "value": "text" }
+      ]
+    },
+    {
+      "name": "/Run",
+      "description": "立即启动计划任务",
+      "descriptions": {
+        "zh-CN": "立即启动计划任务",
+        "en-US": "Start a scheduled task immediately"
+      },
+      "options": [
+        { "name": "/I", "description": "忽略任务限制并立即运行", "descriptions": { "zh-CN": "忽略任务限制并立即运行", "en-US": "Run the task immediately, ignoring task constraints" } },
+        { "name": "/TN", "value": "native", "description": "任务名称或路径", "descriptions": { "zh-CN": "任务名称或路径", "en-US": "Specify the task name or path" } }
+      ]
+    },
+    {
+      "name": "/End",
+      "description": "停止正在运行的任务实例",
+      "descriptions": {
+        "zh-CN": "停止正在运行的任务实例",
+        "en-US": "Stop a running task instance"
+      },
+      "options": [
+        { "name": "/TN", "value": "native", "description": "任务名称或路径", "descriptions": { "zh-CN": "任务名称或路径", "en-US": "Specify the task name or path" } }
+      ]
+    },
+    {
+      "name": "/ShowSid",
+      "description": "显示指定任务名称对应的安全标识符",
+      "descriptions": {
+        "zh-CN": "显示指定任务名称对应的安全标识符",
+        "en-US": "Show the security identifier for a task name"
+      },
+      "options": [
+        { "name": "/TN", "value": "native", "description": "任务名称或路径", "descriptions": { "zh-CN": "任务名称或路径", "en-US": "Specify the task name or path" } }
+      ]
+    }
+  ]
+}
